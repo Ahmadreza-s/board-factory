@@ -1,0 +1,5 @@
+:HL["/boardlab/_next/static/css/044104d86b4d67d6.css","style"]
+:HL["/boardlab/_next/static/css/99cba785837e93f2.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"section","t":"d","k":"simulation","s":["_not-found","_global-error"]},"h":65632,"c":"$Q2"}]]
+0:{"b":"pKDsElCVYKzk_bkOEg2Db","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}

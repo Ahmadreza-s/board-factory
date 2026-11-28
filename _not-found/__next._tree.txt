@@ -1,0 +1,4 @@
+:HL["/boardlab/_next/static/css/044104d86b4d67d6.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"pKDsElCVYKzk_bkOEg2Db","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
