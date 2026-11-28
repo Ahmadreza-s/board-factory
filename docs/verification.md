@@ -50,3 +50,7 @@ The production build passed 64 automated regression tests and the TypeScript che
 The motion suite sampled the rendered assembly during all six directed transitions between Assembled, Exploded and Housing. It checked intermediate poses, a reversal while the lid was moving, eased rotation controls, continuous orbit and the reduced-motion preference. Timeline timings follow wall-clock time and the available frame rate depends on the browser and graphics hardware. A local HTTP worker check compared the bytes and cache validators for all 88 deployed static assets with the production build.
 
 The feedback workflow used a generated 32-reading CSV fixture to exercise import, fitting, eight held-out rows, a suggested capacitor change from 16 nF to 18 nF, model export and project persistence after reload. These readings verify application behavior. Physical model accuracy requires measurements from real boards.
+
+## Public GitHub Pages deployment
+
+The November 28, 2026 production check opened all seven workspaces directly under `/boardlab/`. Chromium loaded the WebGL assembly, switched to Exploded, returned through browser history, imported the supplied two-page PDF using its PDF.js worker, and generated a new fabrication ZIP. The check also fetched the original PDF, a board-analysis skill, the NEO and remote sample bundles, the SVG logo and the assembly video from the public host. Run `npm run test:pages` to repeat the check against the [live site](https://ahmadreza-s.github.io/boardlab/).

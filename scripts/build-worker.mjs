@@ -1,5 +1,5 @@
 import {build} from 'esbuild';
-import {readFile,writeFile,readdir,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,readdir,mkdir,rm} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 import {extname} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -32,4 +32,18 @@ export default {async fetch(request,env){
  return new Response(gz?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes,{headers});
 }};
 `;
-await mkdir(new URL('server/',dist),{recursive:true});await writeFile(new URL('server/index.js',dist),src);await mkdir(new URL('.openai/',dist),{recursive:true});await writeFile(new URL('.openai/hosting.json',dist),await readFile(new URL('.openai/hosting.json',root)));console.log(Object.keys(assets).length+' static assets; '+(Buffer.byteLength(src)/1048576).toFixed(2)+' MiB worker.');
+await mkdir(new URL('server/',dist),{recursive:true});
+await writeFile(new URL('server/index.js',dist),src);
+const manifest = new URL('.openai/hosting.json', root);
+const target = new URL('.openai/hosting.json', dist);
+const config = await readFile(manifest).catch(error => {
+  if (error.code !== 'ENOENT') throw error;
+  return null;
+});
+if (config) {
+  await mkdir(new URL('.openai/', dist), {recursive:true});
+  await writeFile(target, config);
+} else {
+  await rm(target, {force:true});
+}
+console.log(Object.keys(assets).length+' static assets; '+(Buffer.byteLength(src)/1048576).toFixed(2)+' MiB worker.');
