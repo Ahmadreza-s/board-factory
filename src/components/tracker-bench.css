@@ -1,0 +1,45 @@
+.tracker-bench{display:grid;gap:14px;min-width:0;color:var(--ink)}
+.tracker-bench .tk-panel{background:var(--paper);border:1px solid var(--line);padding:clamp(14px,2vw,22px);border-radius:13px;min-width:0}
+.tracker-bench .tk-header,.tracker-bench .tk-actions,.tracker-bench .tk-seg,.tracker-bench .tk-sample,.tracker-bench .tk-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tracker-bench .tk-header,.tracker-bench .tk-sample{justify-content:space-between}
+.tracker-bench h2,.tracker-bench h3,.tracker-bench h4,.tracker-bench summary{margin:0;color:var(--ink);letter-spacing:-.02em}
+.tracker-bench h2{display:flex;align-items:center;gap:8px;font-size:1.15rem}
+.tracker-bench h2 svg{color:var(--lime)}
+.tracker-bench h3,.tracker-bench summary{font-size:1rem;font-weight:650}
+.tracker-bench summary{cursor:pointer}
+.tracker-bench h4{font-size:.86rem}
+.tracker-bench p,.tracker-bench li{font-size:.84rem;color:var(--muted);line-height:1.52}
+.tracker-bench p{margin:5px 0 12px}
+.tracker-bench .tk-metrics,.tracker-bench .tk-channels,.tracker-bench .tk-plots,.tracker-bench .tk-inputs{display:grid;gap:10px;margin-top:15px}
+.tracker-bench .tk-metrics,.tracker-bench .tk-channels{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tracker-bench .tk-metrics>div,.tracker-bench .tk-channels>div,.tracker-bench .tk-chart{background:var(--deep);border:1px solid var(--line);border-radius:9px;padding:11px;min-width:0}
+.tracker-bench .tk-metrics small,.tracker-bench .tk-metrics strong{display:block}
+.tracker-bench .tk-metrics small,.tracker-bench label{font-size:.73rem;color:var(--muted);font-weight:550}
+.tracker-bench .tk-metrics strong{font-size:1.15rem;margin-top:4px;font-variant-numeric:tabular-nums}
+.tracker-bench .tk-sample{margin-top:8px}
+.tracker-bench label{display:grid;gap:4px}
+.tracker-bench .tk-sample label{min-width:min(260px,100%);grid-template-columns:1fr auto}
+.tracker-bench .tk-sample output{font-family:var(--mono);color:var(--lime)}
+.tracker-bench .tk-sample input{grid-column:span 2;width:100%;accent-color:var(--lime)}
+.tracker-bench .tk-seg button,.tracker-bench .tk-actions button{border:1px solid var(--line);background:var(--soft);border-radius:7px;min-height:32px;display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:5px 9px;font-size:.75rem}
+.tracker-bench .tk-seg button[aria-pressed=true]{color:var(--lime);border-color:#7a995c}
+.tracker-bench .tk-plots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tracker-bench .tk-chart svg{width:100%;height:auto;display:block;margin:7px 0}
+.tracker-bench .tk-chart svg text{font:11px var(--mono);fill:var(--muted)}
+.tracker-bench .tk-grid{stroke:var(--line);stroke-dasharray:4 4}
+.tracker-bench .tk-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.7rem}
+.tracker-bench .tk-legend i{display:inline-block;width:14px;border-top:2px solid;margin-right:5px;vertical-align:middle}
+.tracker-bench .tk-scroll{margin-top:14px;overflow:auto}
+.tracker-bench table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:left;font-size:.77rem}
+.tracker-bench table th,.tracker-bench table td{border-bottom:1px solid var(--line);padding:8px 6px}
+.tracker-bench table th{color:var(--muted);font-weight:550}
+.tracker-bench tr.tk-active td:first-child{color:var(--lime);font-weight:650}
+.tracker-bench .tk-channels strong{font-size:.82rem}
+.tracker-bench .tk-channels label{margin-top:8px}
+.tracker-bench .tk-inputs{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+.tracker-bench input[type=number]{background:var(--paper);border:1px solid var(--line);border-radius:6px;color:var(--ink);min-height:34px;font:inherit;font-size:.84rem;padding:6px 8px;min-width:0;width:100%}
+.tracker-bench .tk-foot{font-size:.75rem;margin:12px 0 0}
+.tracker-bench li+li{margin-top:8px}
+.tracker-bench .tk-links a{color:var(--cyan);font-size:.74rem}
+@media(max-width:800px){.tracker-bench .tk-plots{grid-template-columns:100%}.tracker-bench .tk-channels,.tracker-bench .tk-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.tracker-bench .tk-panel{padding:12px}.tracker-bench .tk-metrics strong{font-size:.95rem}}

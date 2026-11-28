@@ -1,0 +1,77 @@
+R/C circuit: {
+  dcV: 3.3,
+  samples: 101,
+  magnitudeErrorV: 4.993769631145284e-8,
+  phaseErrorDeg: 0.00028133156693854744
+}
+Manual circuit indicator {
+  dcV: 1.8075486858611725,
+  dcErrorV: 0.0000013141388275350607,
+  magnitudeErrorV: 1.462386848899086e-7,
+  phaseErrorDeg: 0
+}
+Manual circuit open-contact {
+  dcV: 3.2999978125055467,
+  dcErrorV: 0.000019453379845213448,
+  magnitudeErrorV: 2.3102637858318786e-9,
+  phaseErrorDeg: 0
+}
+Manual circuit signal-diode {
+  dcV: 0.6588071636320679,
+  dcErrorV: 1.6363206789549167e-7,
+  magnitudeErrorV: 7.159744218939584e-10,
+  phaseErrorDeg: 0
+}
+Manual circuit transistor {
+  dcV: 0.12499046679613114,
+  dcErrorV: 2.0806353151492374e-7,
+  magnitudeErrorV: 3.4382759231963225e-10,
+  phaseErrorDeg: 0.000019847842821718586
+}
+Manual circuit rlc {
+  dcV: 3.3,
+  dcErrorV: 0,
+  magnitudeErrorV: 4.944080977953291e-9,
+  phaseErrorDeg: 0.00028319430884948815
+}
+Manual circuit mosfet {
+  dcV: 0.04067938592634803,
+  dcErrorV: 3.6842105233247935e-7,
+  magnitudeErrorV: 4.133353997612388e-10,
+  phaseErrorDeg: 0.000019847842821718586
+}
+Manual circuit mosfet-saturation {
+  dcV: 2.160939188079426,
+  dcErrorV: 3.913043478132039e-7,
+  magnitudeErrorV: 2.259649312108536e-8,
+  phaseErrorDeg: 0.000019847842821718586
+}
+Manual circuit mosfet-off {
+  dcV: 3.2999999999900003,
+  dcErrorV: 9.99955673819386e-12,
+  magnitudeErrorV: 1.3877787807814457e-17,
+  phaseErrorDeg: 0
+}
+Power stage: {
+  appVrms: 225.22314051382133,
+  ngVrms: 225.218,
+  appIrms: 6.3759362097791525,
+  ngIrms: 6.37591,
+  voltageErrorPercent: 0.002282409262928262,
+  currentErrorPercent: 0.00041107342184750075
+}
+Acquisition filters stock: {
+  targetV: 2.08599784413424,
+  measuredV: [ 2.08605, 2.08605, 2.08605, 2.08605 ]
+}
+Acquisition filters custom: {
+  targetV: 2.08599784413424,
+  measuredV: [ 2.08605, 2.086, 2.086, 2.086 ]
+}
+stock: 13 electronic components, 15 plated drills, 4 mounting drills, 49 IPC records, minimum copper clearance 0.650 mm.
+edited: 13 electronic components, 20 plated drills, 4 mounting drills, 54 IPC records, minimum copper clearance 0.275 mm.
+manual-indicator: 10 pads, 4 distinct connected nets, 16 plated drills and 0.790 mm minimum copper gap.
+manual-mosfet: 13 pads, 4 distinct connected nets, 8 plated drills and 0.300 mm minimum copper gap.
+manual-transistor: 11 pads, 4 distinct connected nets, 15 plated drills and 0.375 mm minimum copper gap.
+AVR: all five stock rebuilds match the exported HEX contents; the custom calibration source also builds.
+All requested external checks passed.

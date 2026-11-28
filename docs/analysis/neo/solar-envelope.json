@@ -1,0 +1,74 @@
+{
+  "config": {
+    "variant": 2500,
+    "panelW": 600,
+    "voltage": 40,
+    "acVoltage": 230,
+    "filters": [
+      {
+        "rOhm": 1000,
+        "cNf": 10
+      },
+      {
+        "rOhm": 1000,
+        "cNf": 10
+      },
+      {
+        "rOhm": 1000,
+        "cNf": 10
+      },
+      {
+        "rOhm": 1000,
+        "cNf": 10
+      }
+    ],
+    "referenceMv": 3300,
+    "samplePeriodMs": 250,
+    "irradiance": [
+      1000,
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "channels": [
+    {
+      "irradiance": 1000,
+      "availableW": 600,
+      "dcW": 600,
+      "dcA": 15,
+      "status": "tracking"
+    },
+    {
+      "irradiance": 1000,
+      "availableW": 600,
+      "dcW": 600,
+      "dcA": 15,
+      "status": "tracking"
+    },
+    {
+      "irradiance": 1000,
+      "availableW": 600,
+      "dcW": 600,
+      "dcA": 15,
+      "status": "tracking"
+    },
+    {
+      "irradiance": 1000,
+      "availableW": 600,
+      "dcW": 600,
+      "dcA": 15,
+      "status": "tracking"
+    }
+  ],
+  "status": "tracking",
+  "availableW": 2400,
+  "dcW": 2400,
+  "acW": 2316,
+  "acA": 10.069565217391304,
+  "clippingW": 0,
+  "currentLimitedW": 0,
+  "conversionLossW": 84,
+  "lossW": 84,
+  "efficiency": 0.965
+}

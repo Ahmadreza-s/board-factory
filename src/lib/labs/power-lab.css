@@ -1,0 +1,33 @@
+.pw-lab{color:#213d32;display:grid;gap:.8rem;min-width:0;--pw-line:#d5ded6}
+.pw-lab h3,.pw-lab h4,.pw-lab p{margin:0}
+.pw-lab h3{font-size:1.22rem}.pw-lab h4{font-size:1rem}
+.pw-lab p{font-size:.96rem;color:#50655a;line-height:1.85;margin-top:.4rem}
+.pw-box,.pw-main{padding:clamp(.85rem,2vw,1.4rem);border:1px solid var(--pw-line);border-radius:15px;background:#fff;min-width:0}
+.pw-main{background:#eff5ee}
+.pw-columns,.pw-toplevel{display:grid;gap:.65rem}
+.pw-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pw-toplevel{margin-top:.8rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pw-toplevel>div{display:grid;gap:.15rem;background:#fff;border-radius:9px;padding:.6rem .8rem;border:1px solid var(--pw-line)}
+.pw-toplevel span,.pw-inputs label{font-size:.87rem;color:#50655a}
+.pw-toplevel b{font-size:1rem;color:#15553d}
+.pw-lab svg{width:100%;height:auto;display:block;margin-top:.35rem}
+.pw-lab svg text{font:13px ui-monospace,monospace;fill:#54685e}
+.pw-mid{text-anchor:middle}.pw-end{text-anchor:end}
+.pw-grid path{stroke:#dbe4dd;fill:none;stroke-width:1;stroke-dasharray:3 4}
+.pw-pwm,.pw-filter{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.pw-pwm{stroke:#b15c26;stroke-width:1.6}.pw-filter{stroke:#087553;stroke-width:2.5}
+.pw-legend,.pw-inputs,.pw-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+.pw-legend span{font-size:.82rem;display:inline-flex;gap:.35rem;align-items:center;color:#416452}
+.pw-legend span::before{content:"";width:14px;height:2px;background:#087553}.pw-legend span+span::before{background:#b15c26}
+.pw-inputs{margin-top:.65rem}
+.pw-inputs label{flex:1 1 8rem;max-width:14rem;min-width:0}
+.pw-inputs input{width:100%;box-sizing:border-box;margin-top:.3rem;background:#fbfdfa;border:1px solid #beccbf;color:#213d32;border-radius:7px;padding:.4rem .5rem;font:.94rem/1.5 ui-monospace,monospace}
+.pw-inputs input:invalid{border-color:#a44832}
+.pw-box details{margin-top:.9rem;padding-top:.6rem;border-top:1px solid var(--pw-line)}
+.pw-box summary{font-size:.9rem;cursor:pointer;color:#24583f}
+.pw-box code{display:block;background:#f1f6f1;margin-top:.5rem;padding:.5rem .75rem;border-radius:.5rem;text-align:left;font-size:.86rem;line-height:1.7}
+.pw-actions{margin-top:.8rem}
+.pw-actions button{padding:.45rem .7rem;border:1px solid #c1d1c3;border-radius:8px;background:#eff5ee;color:#24533b;font:inherit;font-size:.9rem}
+.pw-actions button:hover{background:#dfece1}
+@media(max-width:850px){.pw-columns{grid-template-columns:1fr}}
+@media(max-width:540px){.pw-toplevel{grid-template-columns:repeat(2,minmax(0,1fr))}.pw-toplevel>div:last-child{grid-column:1/-1}.pw-inputs label{flex-basis:40%}.pw-lab svg text{font-size:18px}}

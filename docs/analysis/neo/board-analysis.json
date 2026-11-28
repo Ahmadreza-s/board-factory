@@ -1,0 +1,42 @@
+{
+  "project": "growatt-neo",
+  "title": "NEO microinverter",
+  "findings": [
+    {
+      "skill": "catalog-provenance",
+      "status": "Computed",
+      "result": "15 / 15 specification rows carry page and evidence fields.",
+      "next": "Spot-check the wording and column alignment against the cited variant."
+    },
+    {
+      "skill": "board-first-article",
+      "status": "Computed",
+      "result": "4 physical parts and 3 nets on the circuit board. Computed minimum copper clearance 0.79 mm.",
+      "next": "Compare the routed pad netlist and recorded fabrication rules with the fabricator. Measure the physical first article."
+    },
+    {
+      "skill": "mechanical-ingress-review",
+      "status": "Open",
+      "result": "Current modeled envelope 396 × 270 × 45 mm, wall 3 mm.",
+      "next": "Record actual datum measurements and connector clearance. A modeled enclosure carries no measured ingress rating."
+    },
+    {
+      "skill": "pv-tracker-analysis",
+      "status": "Computed",
+      "result": "4 modeled channels, 2400.0 W aggregate DC power. Operating state: tracking.",
+      "next": "Compare per-channel operating points with a characterized I–V source. The clipping envelope cannot measure dynamic tracking efficiency."
+    },
+    {
+      "skill": "converter-loss-audit",
+      "status": "Computed",
+      "result": "Modeled 2316.0 W AC. Conversion loss estimate 84.0 W, additional clipping 0.0 W.",
+      "next": "Meter input and output under a common steady-state condition. Do not treat clipped available power as measured enclosure heating."
+    },
+    {
+      "skill": "grid-protection-evidence",
+      "status": "Open",
+      "result": "The electrical models contain no independently qualified protective interface.",
+      "next": "Attach revision-specific grid and anti-islanding evidence from the responsible test facility."
+    }
+  ]
+}

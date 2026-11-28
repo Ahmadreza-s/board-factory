@@ -1,0 +1,24 @@
+{
+  "project": "example-tv-remote",
+  "title": "Three-key infrared TV remote",
+  "findings": [
+    {
+      "skill": "catalog-provenance",
+      "status": "Computed",
+      "result": "17 / 17 specification rows carry page and evidence fields.",
+      "next": "Spot-check the wording and column alignment against the cited variant."
+    },
+    {
+      "skill": "board-first-article",
+      "status": "Computed",
+      "result": "9 physical parts and 6 nets on the circuit board. Computed minimum copper clearance 0.79 mm.",
+      "next": "Compare the routed pad netlist and recorded fabrication rules with the fabricator. Measure the physical first article."
+    },
+    {
+      "skill": "mechanical-ingress-review",
+      "status": "Open",
+      "result": "Current modeled envelope 132 × 106 × 35 mm, wall 3 mm.",
+      "next": "Record actual datum measurements and connector clearance. A modeled enclosure carries no measured ingress rating."
+    }
+  ]
+}

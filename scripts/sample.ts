@@ -1,0 +1,11 @@
+import {writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {sampleProject} from '../src/lib/project';
+import {exampleProject} from '../src/lib/project-catalog';
+import {pack} from '../src/lib/package';
+const [path,example]=process.argv.slice(2);
+if(!path)throw Error('Supply a destination ZIP path and optional library example ID.');
+const project=example?exampleProject(example):sampleProject();
+const sample=pack(project,'all');
+await writeFile(resolve(path),sample.content);
+console.log('Created '+resolve(path));
