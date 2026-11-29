@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '/boardlab';
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '/board-factory';
 if (base && !/^\/[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(base)) {
   throw new Error('NEXT_PUBLIC_BASE_PATH must be empty or an absolute URL path without a trailing slash.');
 }

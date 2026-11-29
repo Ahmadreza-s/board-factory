@@ -6,12 +6,12 @@ if ! command -v node >/dev/null 2>&1; then
   done
 fi
 if ! command -v node >/dev/null 2>&1; then
-  print 'Boardlab requires Node.js 22 or newer.'
+  print 'Board Factory requires Node.js 22 or newer.'
   read -k 1
   exit 1
 fi
 if ! node --input-type=module -e 'process.exit(Number(process.versions.node.split(".")[0])>=22?0:1)'; then
-  print 'Boardlab requires Node.js 22 or newer.'
+  print 'Board Factory requires Node.js 22 or newer.'
   read -k 1
   exit 1
 fi

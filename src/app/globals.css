@@ -352,6 +352,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .sidebar {background:linear-gradient(180deg,#12181b 0%,#111619 54%,#0f1417 100%);width:216px;border-right:1px solid #2b343a;padding:22px 14px 16px;color:var(--ink);height:100dvh;position:sticky;top:0;overflow:auto;scrollbar-width:thin}
 .brand-row {display:flex;align-items:center;justify-content:space-between}
 .brand {text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:9px;letter-spacing:-.065em;font-weight:710;font-size:1.52rem;padding-left:3px}
+.brand-name{line-height:1.04;letter-spacing:-.04em}.brand-name>span{display:block}
 .brand-period{color:var(--lime)}.mobile-close {display:none}
 .project-picker {min-height:61px;margin:24px 0 22px;display:flex;align-items:center;gap:10px;padding:10px;background:linear-gradient(135deg,#20282c,#181e22);border:1px solid #354147;border-radius:9px;width:100%;text-align:left}
 .project-picker>span:nth-child(2){min-width:0;flex:1}.project-picker b,.project-picker small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

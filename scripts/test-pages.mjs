@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 
-const root = new URL(process.env.BOARDLAB_PAGES_URL || 'https://ahmadreza-s.github.io/boardlab/');
+const root = new URL(process.env.BOARD_FACTORY_PAGES_URL || process.env.BOARDLAB_PAGES_URL || 'https://ahmadreza-s.github.io/board-factory/');
 const browser = await chromium.launch({
   ...(process.env.CHROME_BIN ? {executablePath: process.env.CHROME_BIN} : {channel: 'chrome'}),
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -22,6 +22,8 @@ try {
     const url = new URL(path, root);
     const response = await page.goto(url.href);
     assert.equal(response.status(), 200, path);
+    assert.match(await page.title(), /Board Factory/);
+    await page.getByRole('link', {name: 'Board Factory', exact: true}).waitFor();
     await page.locator('#content h1').first().waitFor();
     assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('href'), url.pathname);
   }

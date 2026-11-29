@@ -25,7 +25,7 @@ Variant: NEO 2500M-X2
 - Maximum power tracking — Each tracker finds a useful operating point for one solar panel. A shaded panel can change its own output while the other three channels continue delivering power. [Catalog · pp. 1–2]
 - Magnetic conversion — The catalog identifies a transformer topology. The transformer changes the voltage level through magnetic coupling between windings. [Catalog · p. 2 / proposed geometry]
 - AC output stage — The product delivers single-phase AC. Its final switching circuit, grid synchronization and protection controls require a product-specific electrical design. [Catalog · p. 2]
-- Measurement and control — Boardlab’s independent ACQ4 board measures four conditioned analog voltages with an on-board ATtiny1614. It provides a concrete subsystem for prototyping and review. [Boardlab design · ACQ4 Rev A]
+- Measurement and control — Board Factory’s independent ACQ4 board measures four conditioned analog voltages with an on-board ATtiny1614. It provides a concrete subsystem for prototyping and review. [Board Factory design · ACQ4 Rev A]
 - Wireless telemetry — Wi-Fi provides a link between the inverter and its monitoring app. The catalog names the interface and leaves the radio module and protocol unspecified. [Catalog · pp. 1–2]
 
 ## Open engineering items

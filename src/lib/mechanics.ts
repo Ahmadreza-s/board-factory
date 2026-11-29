@@ -118,7 +118,7 @@ export function makeCaseMesh(part:CasePart,values:Partial<CaseParameters>,boardP
   }
   return mesh;
 }
-export function binarySTL(mesh:Solid,name='Boardlab'){
+export function binarySTL(mesh:Solid,name='Board Factory'){
   const p=mesh.positions,out=new Uint8Array(84+p.length/9*50),v=new DataView(out.buffer);
   out.set(new TextEncoder().encode(name).slice(0,80));v.setUint32(80,p.length/9,true);
   for(let i=0,o=84;i<p.length;i+=9,o+=50){
@@ -132,9 +132,9 @@ export function binarySTL(mesh:Solid,name='Boardlab'){
 export function mechanicalFiles(values:Partial<CaseParameters>,boardPosts:MountPost[]=stockMounts):FileMap{
   const v=caseValues(values);
   const files:FileMap={'mechanical/parameters.json':JSON.stringify({units:'mm',...v,draftDegrees:1,pcb:{origin:'Case centre, top view',standoffMm:5,posts:boardPosts},revision:'P0'},null,2),
-    'mechanical/README.txt':`BOARDLAB / MECHANICAL P0 / millimetres\nEnvelope: ${v.width} x ${v.depth} x ${v.height} mm. Wall and lid: ${v.wall} mm.\nbase.stl and lid.stl are prototype solids. Four case screw posts, ${boardPosts.length} internal board posts matching the applied PCB mounting plan. Model includes a one-degree draw. Set slicer units to mm; print at 100%. Check the full bounding box (tooling is 28 mm wider and deeper than the case).\ncavity.stl + core.stl are a prototype cold-casting tool for the base. Flip the printed core about its Y axis, match the three asymmetric keys, and check register and clearance in a dry fit. One fill opening and one vent are present. Pilot holes are drilled after casting. Validate material, release, venting and shrinkage on a test casting; embedded bores and clearance require checking. Lid is a separate directly printable part.\nThis is an editable mechanical envelope for fit checks. Power PCB mounts, cable penetrations, heat dissipation, creepage, seals, and enclosure qualification remain open engineering items. There is no IP rating or approved mains use. Do not infer the commercial case tooling from this design.\n`};
+    'mechanical/README.txt':`Board Factory / MECHANICAL P0 / millimetres\nEnvelope: ${v.width} x ${v.depth} x ${v.height} mm. Wall and lid: ${v.wall} mm.\nbase.stl and lid.stl are prototype solids. Four case screw posts, ${boardPosts.length} internal board posts matching the applied PCB mounting plan. Model includes a one-degree draw. Set slicer units to mm; print at 100%. Check the full bounding box (tooling is 28 mm wider and deeper than the case).\ncavity.stl + core.stl are a prototype cold-casting tool for the base. Flip the printed core about its Y axis, match the three asymmetric keys, and check register and clearance in a dry fit. One fill opening and one vent are present. Pilot holes are drilled after casting. Validate material, release, venting and shrinkage on a test casting; embedded bores and clearance require checking. Lid is a separate directly printable part.\nThis is an editable mechanical envelope for fit checks. Power PCB mounts, cable penetrations, heat dissipation, creepage, seals, and enclosure qualification remain open engineering items. There is no IP rating or approved mains use. Do not infer the commercial case tooling from this design.\n`};
   files['mechanical/case.scad']=caseSource(v,boardPosts);
-  for(const key of Object.keys(caseParts) as CasePart[])files['mechanical/'+key+'.stl']=binarySTL(makeCaseMesh(key,v,boardPosts),'BOARDLAB '+key+' | mm');
+  for(const key of Object.keys(caseParts) as CasePart[])files['mechanical/'+key+'.stl']=binarySTL(makeCaseMesh(key,v,boardPosts),'Board Factory '+key+' | mm');
   return files;
 }
 
@@ -152,12 +152,12 @@ export function threeMF(part:CasePart,values:Partial<CaseParameters>,zip:(files:
     }
     faces.push(face);
   }
-  const model='<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Boardlab '+part+'</metadata><resources><object id="1" type="model" name="'+part+'"><mesh><vertices>'+points.map(([x,y,z])=>'<vertex x="'+x+'" y="'+y+'" z="'+z+'"/>').join('')+'</vertices><triangles>'+faces.map(([a,b,c])=>'<triangle v1="'+a+'" v2="'+b+'" v3="'+c+'"/>').join('')+'</triangles></mesh></object></resources><build><item objectid="1"/></build></model>';
+  const model='<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Board Factory '+part+'</metadata><resources><object id="1" type="model" name="'+part+'"><mesh><vertices>'+points.map(([x,y,z])=>'<vertex x="'+x+'" y="'+y+'" z="'+z+'"/>').join('')+'</vertices><triangles>'+faces.map(([a,b,c])=>'<triangle v1="'+a+'" v2="'+b+'" v3="'+c+'"/>').join('')+'</triangles></mesh></object></resources><build><item objectid="1"/></build></model>';
   return zip({'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>','_rels/.rels':'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" Target="/3D/3dmodel.model"/></Relationships>','3D/3dmodel.model':model});
 }
 export function caseSource(values:Partial<CaseParameters>,boardPosts:MountPost[]=stockMounts){
  const v=caseValues(values);
- return `// Boardlab P0 — parametrically editable fit prototype; dimensions in millimetres.
+ return `// Board Factory P0 — parametrically editable fit prototype; dimensions in millimetres.
 part = "base";  // base, lid, cavity, core
 w = ${v.width}; d = ${v.depth}; height = ${v.height}; t = ${v.wall};
 shellH=height-t; plate=7; draft=tan(1); eps=0.015; $fn=40;

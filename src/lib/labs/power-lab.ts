@@ -110,7 +110,7 @@ const fp=(n:number)=>String(Number(n.toPrecision(11)));
 function deck(s:ReturnType<typeof simulatePower>) {
   const c=s.config;
   return [
-    'Boardlab independent SPWM full bridge feeding an isolated R load',
+    'Board Factory independent SPWM full bridge feeding an isolated R load',
     '* Proposed ideal switching model; topology and parameters do not describe the vendor product.',
     '* No grid, MPPT, power semiconductor losses, dead time, protection or regulation.',
     '.param VBUS='+fp(c.dcLink)+' MODINDEX='+fp(c.modulation)+' FC='+fp(c.carrierHz)+' FLINE='+fp(c.fundamentalHz),

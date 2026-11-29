@@ -26,4 +26,4 @@ A product rating does not identify its component values or PCB netlist.
 
 ## Sources
 
-- [Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/boardlab/assets/neo-catalog.pdf#page=2)
+- [Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/board-factory/assets/neo-catalog.pdf#page=2)

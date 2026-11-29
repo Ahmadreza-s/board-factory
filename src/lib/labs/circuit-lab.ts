@@ -230,7 +230,7 @@ export function simulateCircuit(input?:unknown):CircuitResult {
 }
 const cleanNum=(n:number)=>String(Number(n.toPrecision(12)));
 function spice(c:Circuit) {
-  return ['Boardlab circuit analysis','* SI units. AC magnitude is voltage relative to 1 V. ngspice vp() is in radians; the app CSV exports degrees.',
+  return ['Board Factory circuit analysis','* SI units. AC magnitude is voltage relative to 1 V. ngspice vp() is in radians; the app CSV exports degrees.',
     ...c.parts.map(p=>{
       if(p.type==='D'||p.type==='E')return (p.type==='E'?'D_LED_'+p.id:p.id)+' '+p.p+' '+p.n+' BL_'+p.type;
       if(p.type==='M')return [p.id,p.p,p.base,p.n,p.n,'BL_'+p.id,'W=1u L=1u'].join(' ');
@@ -256,7 +256,7 @@ export function circuitFiles(input?:unknown):Record<string,string> {
 export function parseSpice(source:string):Circuit {
   if(typeof source!=='string'||source.length>65536) throw Error('The netlist must be 64 KiB or smaller.');
   const data:Circuit={...DEFAULT,parts:[]};
-  const own=/^\uFEFF?\s*Boardlab (?:circuit analysis|linear circuit)\s*$/im.test(source),library=new SpiceLibrary(own);
+  const own=/^\uFEFF?\s*(?:Board Factory|Boardlab) (?:circuit analysis|linear circuit)\s*$/im.test(source),library=new SpiceLibrary(own);
   let first=true,ended=false,outputRequested=false;
   for(const [index,line] of source.replace(/^\ufeff/,'').split(/\r?\n/).entries()) {
     const row=line.split(/[;$]/,1)[0].trim();

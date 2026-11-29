@@ -10,7 +10,7 @@ export function serializeCircuit(circuit:Circuit,placements:Placements):string{
 export function readCircuit(source:string):{circuit:Circuit;placements:Placements}{
   const raw:unknown=JSON.parse(source);
   if(!record(raw)||raw.format!=='boardlab-circuit'||!record(raw.circuit)||!Array.isArray(raw.circuit.parts))
-    throw Error('Choose a Boardlab circuit JSON export.');
+    throw Error('Choose a Board Factory circuit JSON export.');
   if(raw.circuit.parts.length>24)throw Error('The schematic is limited to 24 devices.');
   const node=(v:unknown)=>typeof v==='string'&&/^(?:0|[a-z0-9][a-z0-9_-]{0,15})$/i.test(v);
   const ids=new Set();

@@ -1,4 +1,4 @@
-# Boardlab interface rules
+# Board Factory interface rules
 
 Use the shared tokens in `src/app/globals.css`. The work surface is graphite, adjacent panels are one shade lighter, and thin neutral borders divide independent tools. Geist is used for reading and controls. Use monospace for identifiers, coordinates, units and measured values.
 

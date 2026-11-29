@@ -27,7 +27,7 @@ export const ANALYSIS_SKILLS:AnalysisSkill[]=[
 ];
 // Downloaded evidence can be opened outside the application origin.
 function documentSource(source:SourceLink){
- return source.url.startsWith('/')?'https://ahmadreza-s.github.io/boardlab'+source.url:source.url;
+ return source.url.startsWith('/')?'https://ahmadreza-s.github.io/board-factory'+source.url:source.url;
 }
 export function skillMarkdown(s:AnalysisSkill){
  const list=(x:string[])=>x.map(v=>'- '+v).join('\n');

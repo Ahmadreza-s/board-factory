@@ -37,7 +37,7 @@ export function readMeasurement(raw:unknown):Measurement {
   board:{componentCount:Number(b.componentCount),netCount:Number(b.netCount),areaCm2:Number(b.areaCm2),viaCount:Number(b.viaCount),scope:field(b.scope,100)||emptyBoard.scope,...(b.family==='single-pole-rc'&&checked(b.resistanceOhm,1,1e7)?{family:'single-pole-rc' as const,resistanceOhm:Number(b.resistanceOhm)}:{})}};
 }
 export function parseDataset(input:unknown):Measurement[]{
- if(!object(input)||input.format!=='boardlab-feedback'||input.version!==1||!Array.isArray(input.records)||input.records.length>MAX_RECORDS)throw Error('Choose a Boardlab feedback dataset (version 1, up to 1,000 readings).');
+ if(!object(input)||input.format!=='boardlab-feedback'||input.version!==1||!Array.isArray(input.records)||input.records.length>MAX_RECORDS)throw Error('Choose a Board Factory feedback dataset (version 1, up to 1,000 readings).');
  const rows=input.records.map(readMeasurement);if(new Set(rows.map(r=>r.id)).size!==rows.length)throw Error('Duplicate measurement IDs in the dataset.');
  return rows;
 }

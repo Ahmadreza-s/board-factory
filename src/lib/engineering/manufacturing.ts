@@ -2,7 +2,7 @@ import type {ControllerBoard} from './types';
 
 /** IPC-D-356A fixed-column test records, metric units of 1 µm. */
 export function ipcNetlist(board:ControllerBoard){
-  const out=['C  BoardLab ACQ4 Rev A: electrical test netlist','P  JOB ACQ4-A','P  UNITS CUST 1','P  DIM N'];
+  const out=['C  Board Factory ACQ4 Rev A: electrical test netlist','P  JOB ACQ4-A','P  UNITS CUST 1','P  DIM N'];
   const length=(n:number,digits:number)=>Math.round(Math.abs(n)*1000).toString().padStart(digits,'0');
   function add(through:boolean,ref:string,pin:number|undefined,net:string,x:number,y:number,w:number,h:number,drill:number,tented:boolean){
     const loc=(label:string,n:number)=>label+(n<0?'-':'+')+length(n,6);

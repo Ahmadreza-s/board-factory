@@ -20,7 +20,7 @@ const cards=[
  ['mechanical',Printer,'Housing and mold','Printable base, lid, cavity and core, plus their editable parametric source.','STL · 3MF · OpenSCAD'],
  ['linear',Network,'Circuit analysis','Export the edited netlist, DC operating point and AC response data.','SPICE · CSV'],
  ['simulation',Activity,'Simulation data','Download the numerical results and assumptions for your configured benches.','JSON · CSV · SPICE'],
- ['project',FileJson,'Editable project','Restore catalog evidence, placement, controls and review progress in Boardlab.','JSON'],
+ ['project',FileJson,'Editable project','Restore catalog evidence, placement, controls and review progress in Board Factory.','JSON'],
  ['brief',FileText,'Engineering brief','Version the requirements, architecture, review notes and unresolved items.','Markdown'],
  ['architecture',Box,'Functional architecture','A vector drawing of the project’s current functional blocks.','SVG']
 ] as const;

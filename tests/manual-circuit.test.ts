@@ -109,6 +109,7 @@ test('exported semiconductor models and connector/state annotations survive a SP
     c.parts.push({type:'J',id:'J7',p:c.output,n:'0',value:1});
     const deck=circuitFiles(c)['circuit.cir'],back=parseSpice(deck);
     assert.deepEqual(back.parts,c.parts);
+    assert.deepEqual(parseSpice(deck.replace('Board Factory circuit analysis','Boardlab circuit analysis')).parts,c.parts);
     assert.deepEqual(simulateCircuit(back).dc,simulateCircuit(c).dc);
     if(name==='mosfet')assert.throws(()=>parseSpice(deck.replace('KP=0.08','KP=2')),/outside the supported library/);
   }

@@ -27,4 +27,4 @@ A catalog peak MPPT figure does not determine tracking firmware.
 ## Sources
 
 - [IEC 62891 — static and dynamic MPPT efficiency](https://webstore.iec.ch/en/publication/28105)
-- [Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/boardlab/assets/neo-catalog.pdf#page=2)
+- [Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/board-factory/assets/neo-catalog.pdf#page=2)

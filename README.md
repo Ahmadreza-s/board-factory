@@ -1,8 +1,8 @@
-# Boardlab Studio
+# Board Factory
 
-Boardlab is an English-language electronics workbench built with Next.js 16.4.6, TypeScript 7.0.2, React 19.3.1 and Three.js. Start with the supplied Growatt NEO catalog or import another searchable PDF or text catalog. Inspect the evidence for a specification, edit the design, simulate a circuit and export the results from the same project.
+Board Factory is an English-language electronics workbench built with Next.js 16.4.6, TypeScript 7.0.2, React 19.3.1 and Three.js. Start with the supplied Growatt NEO catalog or import another searchable PDF or text catalog. Inspect the evidence for a specification, edit the design, simulate a circuit and export the results from the same project.
 
-**[Open the live workbench](https://ahmadreza-s.github.io/boardlab/)** · [3D assembly video](https://ahmadreza-s.github.io/boardlab/downloads/Assembly-motion.mp4) · [Engineering analysis and evidence](docs/analysis/README.md)
+**[Open the live workbench](https://ahmadreza-s.github.io/board-factory/)** · [3D assembly video](https://ahmadreza-s.github.io/board-factory/downloads/Assembly-motion.mp4) · [Engineering analysis and evidence](docs/analysis/README.md)
 
 ## Run from source
 
@@ -10,13 +10,13 @@ Use Node.js 22 or newer. Run `npm ci` followed by `npm run dev`, then open the U
 
 ## GitHub Pages
 
-The public site runs under `/boardlab/`. All seven workspaces, PDF import, the local feedback model and fabrication exports run in the browser. The optional hosted language-model integration requires the Node server described below. Project data is stored in the browser for this origin. Use a project JSON export to transfer a design from another installation.
+The public site runs under `/board-factory/`. All seven workspaces, PDF import, the local feedback model and fabrication exports run in the browser. The optional hosted language-model integration requires the Node server described below. Project data is stored in the browser for this origin. Existing browser storage keys and project/feedback file formats remain compatible with Boardlab exports. Use a project JSON export to transfer a design from another installation.
 
-`npm run build:pages` builds the Pages version into `out/`, including `.nojekyll`. To publish an update, commit the contents of `out/` to the root of `gh-pages` and push that branch. Source and verification records live on `main`. Run `npm run test:pages` to exercise the published site in Chromium. Set `BOARDLAB_PAGES_URL` to test a different deployment URL with a trailing slash.
+`npm run build:pages` builds the Pages version into `out/`, including `.nojekyll`. To publish an update, commit the contents of `out/` to the root of `gh-pages` and push that branch. Source and verification records live on `main`. Run `npm run test:pages` to exercise the published site in Chromium. Set `BOARD_FACTORY_PAGES_URL` to test a different deployment URL with a trailing slash.
 
 ## Run the packaged app
 
-The [release download](https://github.com/Ahmadreza-s/boardlab/releases/download/v1.0.0/Boardlab-Studio.zip) includes the prebuilt website and its local API. Install Node.js 22 or newer. On macOS, double-click **Start Boardlab.command**. On Windows, macOS or Linux, open a terminal in the extracted Boardlab directory and run:
+The [previous 1.0.0 release download](https://github.com/Ahmadreza-s/board-factory/releases/download/v1.0.0/Boardlab-Studio.zip) includes the prebuilt website and its local API. Install Node.js 22 or newer. On macOS, double-click **Start Boardlab.command** in that archive (the current source launcher is **Start Board Factory.command**). On Windows, macOS or Linux, open a terminal in the extracted app directory and run:
 
 ```sh
 npm start
@@ -27,7 +27,7 @@ Open http://127.0.0.1:4173/ for the workbench. The macOS launcher reopens a runn
 ## Try the NEO example
 
 1. Open the assembly inspector. Drag to orbit, scroll to zoom, and select a part to learn its function. Switch between Assembled, Exploded and Housing views. Open Source & specifications to see the evidence and choose one of the five NEO variants.
-2. Change the assembly to **ACQ4 acquisition PCB**. Inspect U1 to see its pin assignments. In Placement, change its coordinates or rotation and apply. Boardlab checks the placement and rebuilds the routes. Undo restores the previous layout. The component selector provides keyboard access to the same parts as the viewport.
+2. Change the assembly to **ACQ4 acquisition PCB**. Inspect U1 to see its pin assignments. In Placement, change its coordinates or rotation and apply. Board Factory checks the placement and rebuilds the routes. Undo restores the previous layout. The component selector provides keyboard access to the same parts as the viewport.
 3. Open **Circuit lab** to edit the schematic, place devices and connect pins. Run operating-point and small-signal AC analysis and inspect the generated signal board for supported topologies. The simulation lab also exposes solar operating assumptions and a switching power-stage fixture with downloadable SPICE models and waveforms.
 4. Open the mechanical lab to change the enclosure dimensions, inspect the base, lid and two mold halves, and export the meshes. Check dimensions, fit, material, tolerances and printer capacity before printing. The mold geometry is for cold-casting studies.
 5. Follow the build guide, then use **Fabrication** to export an individual subsystem or a ZIP. The release manifest explains which files were generated and which engineering checks remain. Restore the exported project JSON through the import dialog.
@@ -54,7 +54,7 @@ Train the compact local ridge-regression model to predict the residual between i
 
 ## Interface rules
 
-See [Boardlab interface rules](design-skills/UI-RULES.md) for the color tokens, type, density, motion, keyboard behavior and manufacturing-state conventions. Analysis skills are available in the Design intelligence panel and in its downloadable engineering records.
+See [Board Factory interface rules](design-skills/UI-RULES.md) for the color tokens, type, density, motion, keyboard behavior and manufacturing-state conventions. Analysis skills are available in the Design intelligence panel and in its downloadable engineering records.
 
 ## Catalog analysis
 

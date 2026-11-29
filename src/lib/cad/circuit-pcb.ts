@@ -346,7 +346,7 @@ function kicad(b:BoardLayout){
   for(const p of b.parts){
     o.push('  (footprint '+q(footprintId(p.type))+' (layer "F.Cu") (at '+coord([p.x,p.y])+' '+p.rotation+') (path "/'+symbolUuid(p.ref)+'")',footprintBody(p,false,net),'  )');
   }
-  for(const [i,h] of b.holes.entries())o.push('  (footprint "Boardlab:MountingHole" (layer "F.Cu") (at '+coord(h.at)+') (attr exclude_from_pos_files exclude_from_bom) (fp_text reference "H'+(i+1)+'" (at 0 0) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15)))) (pad "" np_thru_hole circle (at 0 0) (size '+h.diameter+' '+h.diameter+') (drill '+h.diameter+') (layers "*.Cu" "*.Mask")))');
+  for(const [i,h] of b.holes.entries())o.push('  (footprint "BoardFactory:MountingHole" (layer "F.Cu") (at '+coord(h.at)+') (attr exclude_from_pos_files exclude_from_bom) (fp_text reference "H'+(i+1)+'" (at 0 0) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15)))) (pad "" np_thru_hole circle (at 0 0) (size '+h.diameter+' '+h.diameter+') (drill '+h.diameter+') (layers "*.Cu" "*.Mask")))');
   o.push('  (gr_rect (start 0 0) (end '+sp([b.width,b.height])+') (stroke (width 0.05) (type solid)) (fill none) (layer "Edge.Cuts"))');
   for(const t of b.tracks)o.push('  (segment (start '+coord(t.points[0])+') (end '+coord(t.points[1])+') (width '+t.width+') (layer "'+t.side+'.Cu") (net '+net(t.net)+'))');
   for(const v of b.vias)o.push('  (via (at '+coord(v.at)+') (size '+v.diameter+') (drill '+v.drill+') (layers "F.Cu" "B.Cu") (net '+net(v.net)+'))');
@@ -367,7 +367,7 @@ function gerber(title:string,plot:(pen:PlotPen)=>void){
     line(w,points){select('C',[w]);commands.push(...points.map((p,i)=>coords(p)+(i?'D01*':'D02*')));}
   };
   plot(pen);
-  return ['G04 BoardLab editable circuit / '+title+'*','%FSLAX46Y46*%','%MOMM*%',
+  return ['G04 Board Factory editable circuit / '+title+'*','%FSLAX46Y46*%','%MOMM*%',
     ...Array.from(defs,([def,id])=>'%ADD'+id+def+'*%'),'%LPD*%','G01*',...commands,'M02*',''].join('\n');
 }
 function copperFilms(b:BoardLayout,side:Side){
@@ -413,7 +413,7 @@ function drill(b:BoardLayout,plated:boolean){
     for(const v of b.vias)add(v.drill,v.at);
   }else for(const h of b.holes)add(h.diameter,h.at);
   const entries=[...tools];
-  return ['M48','; BoardLab '+(plated?'PLATED':'NON-PLATED')+' / metric explicit decimal',
+  return ['M48','; Board Factory '+(plated?'PLATED':'NON-PLATED')+' / metric explicit decimal',
     'METRIC,TZ',...entries.map(([d],i)=>'T'+(i+1)+'C'+d.toFixed(3)),'G90','%','G05',
     ...entries.flatMap(([,points],i)=>['T'+(i+1),...points.map(([x,y])=>'X'+x.toFixed(4)+'Y'+y.toFixed(4))]),'M30',''].join('\n');
 }
@@ -444,13 +444,13 @@ function connectionDrawing(b:BoardLayout){
   return xml.join('\n')+'</g></svg>\n';
 }
 function physicalNetlist(b:BoardLayout){
-  return ['<?xml version="1.0" encoding="UTF-8"?>','<export version="D"><design><source>BoardLab circuit</source><tool>BoardLab</tool></design><components>',
+  return ['<?xml version="1.0" encoding="UTF-8"?>','<export version="D"><design><source>Board Factory circuit</source><tool>Board Factory</tool></design><components>',
     ...b.parts.map(p=>'<comp ref="'+xesc(p.ref)+'"><value>'+xesc(p.value)+'</value><footprint>'+xesc(p.footprint)+'</footprint></comp>'),'</components><nets>',
     ...b.nets.map((n,i)=>'<net code="'+(i+1)+'" name="'+xesc(n)+'">'+b.pads.filter(p=>p.net===n).map(p=>'<node ref="'+xesc(p.ref)+'" pin="'+p.pin+'"/>').join('')+'</net>'),'</nets></export>',''].join('\n');
 }
 const csv=(header:string[],rows:unknown[][])=>[header,...rows].map(row=>row.map(s=>'"'+String(s).replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
 function notes(b:BoardLayout) {
-  return `BoardLab – small-signal circuit P0
+  return `Board Factory – small-signal circuit P0
 Board: ${b.width} × ${b.height} mm, two copper layers, nominal FR-4 thickness 1.6 mm.
 The PCB, Gerbers and drill files all describe the same current netlist. All manufacturing coordinates are in millimetres from the board's bottom left. KiCad display Y increases downwards.
 Connectivity check: all ${b.nets.length} physical nets form one connected island each across both layers. Minimum measured clearance between different nets: ${b.minClearance} mm. Track width ${b.rules.track} mm, vias ${b.rules.viaDiameter} / ${b.rules.viaDrill} mm. Copper-to-NPTH and copper-to-outline checked at ${b.rules.clearance} mm.

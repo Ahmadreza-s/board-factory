@@ -85,7 +85,7 @@ export function simulate(input:Partial<ModelConfig> = {}) {
 
 export function firmware(input:Partial<ModelConfig> = {}) {
   const c = normalizeConfig(input);
-  return `/* BoardLab ACQ4 rev A | Microchip ATtiny1614-SSNR
+  return `/* Board Factory ACQ4 rev A | Microchip ATtiny1614-SSNR
  * J1: GND, IN1..IN4 (conditioned 0..3.3 V), GND.
  * J2: regulated 3.3 V, GND, UPDI, TX (3.3 V CMOS, 9600 8N1).
  * Factory oscillator 20 MHz /6. ADC reference is the measured supply.
@@ -213,7 +213,7 @@ export function controllerLayout(overrides:PlacementOverrides = {},filters?:read
 
 const coord=(...p:number[])=>'X'+Math.round(p[0]*1e6)+'Y'+Math.round(p[1]*1e6);
 const gerber=(kind:string,content:string[],polarity='Positive')=>[
-  'G04 BoardLab ACQ4 Rev A*','%FSLAX46Y46*%','%MOMM*%',
+  'G04 Board Factory ACQ4 Rev A*','%FSLAX46Y46*%','%MOMM*%',
   '%TF.FileFunction,'+kind+'*%','%TF.FilePolarity,'+polarity+'*%','%LPD*%','G01*',...content,'M02*',''
 ].join('\n');
 const draw=(pts:Point[])=>pts.map(([x,y],i)=>coord(x,y)+(i?'D01*':'D02*'));
@@ -323,7 +323,7 @@ function silkGroups(b:ControllerBoard) {
 
 function drill(b:ControllerBoard,plated:boolean) {
   const groups:Array<[number,Array<{x:number,y:number}>]>=plated?[[0.30,b.vias],[1.00,padList(b).filter(p=>p.hole)]]:[[3.20,b.holes]];
-  const out=['M48','; BoardLab ACQ4 Rev A '+(plated?'plated holes':'non-plated mounting holes'),';FILE_FORMAT=3:3','METRIC,TZ'];
+  const out=['M48','; Board Factory ACQ4 Rev A '+(plated?'plated holes':'non-plated mounting holes'),';FILE_FORMAT=3:3','METRIC,TZ'];
   groups.forEach(([d],i)=>out.push('T0'+(i+1)+'C'+d.toFixed(3)));
   out.push('G90','%','G05');
   groups.forEach(([,points],i)=>{
@@ -415,7 +415,7 @@ acq4.hex: acq4.elf
 .PHONY: all
 `;
 
-const assemblyGuide = (filters:readonly FilterChoice[]) => `BoardLab ACQ4 | Rev A
+const assemblyGuide = (filters:readonly FilterChoice[]) => `Board Factory ACQ4 | Rev A
 Standalone acquisition subsystem for conditioned sensor signals.
 
 FABRICATION AND ASSEMBLY

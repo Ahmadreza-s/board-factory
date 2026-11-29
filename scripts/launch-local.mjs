@@ -14,7 +14,7 @@ async function launch(port) {
   const url = 'http://127.0.0.1:' + port;
   try {
     const response = await fetch(url, {method:'HEAD', signal:AbortSignal.timeout(600)});
-    if (response.headers.get('X-Boardlab') === '1') {
+    if (response.headers.get('X-Board-Factory') === '1') {
       console.info('Using the running workbench at ' + url);
       openStudio(url);
       return;

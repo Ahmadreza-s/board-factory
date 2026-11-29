@@ -27,7 +27,7 @@ export function mechFiles(p:Project){
 export function simulationFiles(p:Project):FileMap{if(p.exampleId==='tv-remote')return remoteTests(p);if(p.kind!=='neo')return {'simulation/power-budget.json':JSON.stringify(p.budget,null,2)};const r=simulate(p.config);return {...trackerFiles(p),...prefix('simulation/switching',powerFiles(p.power)),'simulation/solar-envelope.json':JSON.stringify(r,null,2),'simulation/solar-channels.csv':'channel,irradiance_W_m2,input_W,input_A,status\n'+r.channels.map((s,i)=>[i+1,s.irradiance,s.dcW,s.dcA,s.status].join(',')).join('\n'),'simulation/thermal-scenario.json':JSON.stringify({assumptions:normalizeStudy(p.study),scope:'Lumped steady-state base temperature, requires measured efficiency and thermal path',result:thermalBudget(p.config.variant,p.study||{})},null,2),'simulation/assumptions.txt':MODEL_NOTES.join('\n\n')};}
 export type Pack='all'|'acq'|'signal'|'firmware'|'mechanical'|'linear'|'simulation'|'project'|'brief'|'architecture';
 export function pack(p:Project,kind:Pack):{name:string;content:string|Uint8Array;mime:string}{
- const slug=p.kind==='neo'?'NEO-'+p.config.variant:p.exampleId||'Boardlab-project';
+ const slug=p.kind==='neo'?'NEO-'+p.config.variant:p.exampleId||'Board-Factory-project';
  if(kind==='project')return {name:slug+'.boardlab.json',content:projectFile(p),mime:'application/json'};
  if(kind==='brief')return {name:slug+'-design.md',content:designBrief(p),mime:'text/markdown'};
  if(kind==='architecture')return {name:slug+'-architecture.svg',content:architecture(p),mime:'image/svg+xml'};

@@ -32,7 +32,7 @@ export function keyProfile(p:Project){
 }
 export function remoteFirmware(p:Project){
  const {keys,address}=keyProfile(p);
- return `/* Boardlab three-key IR remote. ATtiny1614, ACQ4 hardware, factory 20 MHz / 6.
+ return `/* Board Factory three-key IR remote. ATtiny1614, ACQ4 hardware, factory 20 MHz / 6.
  * PA4/AIN4: filtered keypad input. PB2/WO2: IR emitter through 680 ohms.
  * One NEC frame per stable press. Use codes measured for the target receiver.
  */

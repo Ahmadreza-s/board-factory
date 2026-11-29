@@ -19,11 +19,11 @@ const server=createServer(async(req,res)=>{try{
    res.writeHead(308,{Location:url.pathname+'/'+url.search}).end();return;
  }
  if(!target.startsWith(root+sep)||!s.isFile()){res.writeHead(404).end();return;}
- res.writeHead(200,{'Content-Type':mime[extname(target)]||'application/octet-stream','Cache-Control':'no-cache','Content-Length':s.size,'X-Boardlab':'1','X-Content-Type-Options':'nosniff'});
+ res.writeHead(200,{'Content-Type':mime[extname(target)]||'application/octet-stream','Cache-Control':'no-cache','Content-Length':s.size,'X-Board-Factory':'1','X-Content-Type-Options':'nosniff'});
  if(req.method==='HEAD')res.end();else createReadStream(target).on('error',()=>res.destroy()).pipe(res);
 }catch{if(!res.headersSent)res.writeHead(400);res.end();}});
 server.on('error',error=>{
- console.error(error.code==='EADDRINUSE'?'Boardlab port is already in use.':error.message);
+ console.error(error.code==='EADDRINUSE'?'Board Factory port is already in use.':error.message);
  process.exitCode=error.code==='EADDRINUSE'?98:1;
 });
-server.listen(Number(process.env.PORT??4173),'127.0.0.1',()=>console.log('Boardlab · http://127.0.0.1:'+server.address().port));
+server.listen(Number(process.env.PORT??4173),'127.0.0.1',()=>console.log('Board Factory · http://127.0.0.1:'+server.address().port));

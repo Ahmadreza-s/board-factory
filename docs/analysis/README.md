@@ -8,7 +8,7 @@ The source catalog gives the product envelope and electrical ratings. The intern
 - [Proposed architecture](neo/architecture.svg) and [board findings](neo/board-analysis.json)
 - [Eight-stage verification plan](../../public/analysis-skills/neo-verification.md) and [analysis methods](../../public/analysis-skills/)
 - [Simulation, CAM and firmware results](../verification.md) and [numerical run output](engineering-run.txt)
-- [Release manifest](neo/release-manifest.json) and [engineering ZIP](https://ahmadreza-s.github.io/boardlab/downloads/NEO-2500-engineering.zip)
+- [Release manifest](neo/release-manifest.json) and [engineering ZIP](https://ahmadreza-s.github.io/board-factory/downloads/NEO-2500-engineering.zip)
 
 The engineering ZIP contains editable KiCad drawings, fabrication films, drill and placement data, firmware, simulation inputs and results, and enclosure and mold files. The release manifest identifies the implemented subsystems.
 
@@ -18,6 +18,6 @@ The remote uses an ATtiny1614 controller, a routed keypad, and an external infra
 
 - [Design brief](tv-remote/design-brief.md) and [functional architecture](tv-remote/architecture.svg)
 - [Board findings](tv-remote/board-analysis.json) and [release manifest](tv-remote/release-manifest.json)
-- [Engineering ZIP](https://ahmadreza-s.github.io/boardlab/downloads/TV-remote-engineering.zip)
+- [Engineering ZIP](https://ahmadreza-s.github.io/board-factory/downloads/TV-remote-engineering.zip)
 
 The project library also contains a sensor low-pass filter, a reference divider and a potentiometer filter. Each can be edited and exported in the workbench.
