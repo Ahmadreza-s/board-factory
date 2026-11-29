@@ -6,7 +6,7 @@ Board Factory is an English-language electronics workbench built with Next.js 16
 
 ## Download Board Factory
 
-Download [Board Factory 1.1.0](https://github.com/Ahmadreza-s/board-factory/releases/download/v1.1.0/Board-Factory-1.1.0.zip) from [Releases](https://github.com/Ahmadreza-s/board-factory/releases/latest). Extract the ZIP and install Node.js 22 or newer. On macOS, double-click **Start Board Factory.command**. On Windows, macOS or Linux, open a terminal in the extracted folder and run `npm start`, then open http://127.0.0.1:4173/.
+Download [Board Factory 1.1.1](https://github.com/Ahmadreza-s/board-factory/releases/download/v1.1.1/Board-Factory-1.1.1.zip) from [Releases](https://github.com/Ahmadreza-s/board-factory/releases/latest). Extract the ZIP and install Node.js 22 or newer. On macOS, double-click **Start Board Factory.command**. On Windows, macOS or Linux, open a terminal in the extracted folder and run `npm start`, then open http://127.0.0.1:4173/.
 
 The download includes the prebuilt app, bundled local API, source, documentation, example engineering archives and a `RELEASE.json` manifest with its source commit and file hashes. No dependency installation or build is required to run the downloaded app. Keep the terminal open while using it.
 
@@ -110,4 +110,4 @@ Run `npm run test:motion` and `npm run test:training` after building for the ani
 
 ## Package a release
 
-Commit source changes, run `NEXT_PUBLIC_BASE_PATH= npm run build` for the localhost version, then run `python3 scripts/package-release.py --output /absolute/path/to/Board-Factory-1.1.0.zip`. The packager includes committed source files and `out/`, preserves launcher permissions, and excludes Git metadata, local environment files and installed dependencies. Use the separate `build:pages` command for GitHub Pages.
+Commit source changes, run `NEXT_PUBLIC_BASE_PATH= npm run build` for the localhost version, then run `python3 scripts/package-release.py --output /absolute/path/to/Board-Factory-1.1.1.zip`. The packager includes committed source files and `out/`, preserves launcher permissions, and excludes Git metadata, local environment files and installed dependencies. Use the separate `build:pages` command for GitHub Pages.
