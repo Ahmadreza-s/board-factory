@@ -14,7 +14,7 @@ import {powerFiles,simulatePower} from '../../src/lib/labs/power-lab';
 
 const args=process.argv.slice(2);
 for(const flag of args)if(!['--cad','--avr','--keep'].includes(flag))throw Error('Unknown option '+flag);
-const work=mkdtempSync(join(tmpdir(),'boardlab-verify-'));
+const work=mkdtempSync(join(tmpdir(),'board-factory-verify-'));
 const ngspice=process.env.NGSPICE||'ngspice';
 const py=process.env.PYTHON||'python3';
 function run(deck:string,name:string){

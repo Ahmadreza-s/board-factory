@@ -55,7 +55,7 @@ test('shared API validates origins, payload and both provider protocols',async()
     globalThis.fetch=async(_url,opts)=>{assert.equal(JSON.parse(String(opts?.body)).text.format.type,'json_schema');return Response.json({output:[{content:[{type:'output_text',text:JSON.stringify(proposal)}]}]});};
     assert.equal((await (await handleAI(req(),env))!.json()).method,'ai');
     globalThis.fetch=async(_url,opts)=>{assert.equal(JSON.parse(String(opts?.body)).format.type,'object');return Response.json({message:{content:JSON.stringify(proposal)}});};
-    assert.equal((await handleAI(req(),{BOARDLAB_PROVIDER:'ollama',OLLAMA_MODEL:'test'}))?.status,200);
+    assert.equal((await handleAI(req(),{BOARD_FACTORY_PROVIDER:'ollama',OLLAMA_MODEL:'test'}))?.status,200);
     globalThis.fetch=async()=>new Response('',{status:429});assert.match((await (await handleAI(req(),env))!.json()).error,/quota/);
   } finally {globalThis.fetch=original;}
 });

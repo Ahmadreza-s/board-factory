@@ -1,15 +1,16 @@
 import {normalizeCircuit,type Circuit} from './circuit-lab';
 import {deviceTypes} from './devices';
 import type {Project} from '../project';
+import {hasDocumentKind} from '../document-format';
 
 type Placements=Project['passiveParts'];
 const record=(v:unknown):v is Record<string,unknown>=>Boolean(v)&&typeof v==='object'&&!Array.isArray(v);
 export function serializeCircuit(circuit:Circuit,placements:Placements):string{
-  return JSON.stringify({format:'boardlab-circuit',version:1,circuit,placements},null,2);
+  return JSON.stringify({format:'board-factory-circuit',version:1,circuit,placements},null,2);
 }
 export function readCircuit(source:string):{circuit:Circuit;placements:Placements}{
   const raw:unknown=JSON.parse(source);
-  if(!record(raw)||raw.format!=='boardlab-circuit'||!record(raw.circuit)||!Array.isArray(raw.circuit.parts))
+  if(!record(raw)||!hasDocumentKind(raw.format,'circuit')||raw.version!==1||!record(raw.circuit)||!Array.isArray(raw.circuit.parts))
     throw Error('Choose a Board Factory circuit JSON export.');
   if(raw.circuit.parts.length>24)throw Error('The schematic is limited to 24 devices.');
   const node=(v:unknown)=>typeof v==='string'&&/^(?:0|[a-z0-9][a-z0-9_-]{0,15})$/i.test(v);

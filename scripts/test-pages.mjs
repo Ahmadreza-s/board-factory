@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 
-const root = new URL(process.env.BOARD_FACTORY_PAGES_URL || process.env.BOARDLAB_PAGES_URL || 'https://ahmadreza-s.github.io/board-factory/');
+const root = new URL(process.env.BOARD_FACTORY_PAGES_URL || 'https://ahmadreza-s.github.io/board-factory/');
 const browser = await chromium.launch({
   ...(process.env.CHROME_BIN ? {executablePath: process.env.CHROME_BIN} : {channel: 'chrome'}),
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -31,9 +31,23 @@ try {
   await page.getByRole('button', {name: 'Export project bundle'}).click();
   assert.match((await archive).suggestedFilename(), /\.zip$/i);
   await page.getByRole('link', {name: 'Workbench', exact: true}).click();
-  await page.waitForFunction(() => document.querySelector('.boardlab-cad-canvas')?.dataset.renderer === 'webgl');
+  await page.waitForFunction(() => document.querySelector('.board-factory-cad-canvas')?.dataset.renderer === 'webgl');
+  const canvas = page.locator('.board-factory-cad-canvas').first();
+  const scale = Number(await canvas.getAttribute('data-scale'));
+  const azimuth = Number(await canvas.getAttribute('data-azimuth'));
+  const rect = await canvas.boundingBox(), x = rect.x + rect.width / 2, y = rect.y + rect.height / 2;
+  await page.mouse.move(x, y);await page.mouse.down();await page.mouse.move(x + 65, y + 18, {steps: 6});await page.mouse.up();
+  await page.waitForFunction(() => document.querySelector('.board-factory-cad-canvas').dataset.moving === 'false');
+  assert.notEqual(Number(await canvas.getAttribute('data-azimuth')), azimuth);
+  assert.equal(Number(await canvas.getAttribute('data-scale')), scale, 'Live dragging preserves world scale');
+  await page.mouse.wheel(0, -60);
+  await page.waitForFunction(scale => Number(document.querySelector('.board-factory-cad-canvas').dataset.scale) > scale, scale);
+  await page.getByRole('button', {name: 'Fit model', exact: true}).click();
+  await page.waitForFunction(() => document.querySelector('.board-factory-cad-canvas').dataset.moving === 'false');
+  assert.match(await page.locator('.brand img').getAttribute('src'), /v=board-factory/);
+  assert.match(await page.locator('link[rel="icon"]').getAttribute('href'), /v=board-factory/);
   await page.getByRole('button', {name: 'Exploded', exact: true}).click();
-  await page.waitForFunction(() => Number(document.querySelector('.boardlab-cad-canvas')?.dataset.explosion) === 1);
+  await page.waitForFunction(() => Number(document.querySelector('.board-factory-cad-canvas')?.dataset.explosion) === 1);
   await page.goBack();
   await page.getByRole('heading', {name: 'Fabrication outputs'}).waitFor();
   await page.getByRole('button', {name: 'Import catalog', exact: true}).click();
@@ -50,7 +64,7 @@ try {
     if (path.endsWith('.zip')) assert.equal(body.subarray(0, 2).toString(), 'PK');
   }
   assert.deepEqual(problems, []);
-  console.log('Verified seven direct routes, client navigation and browser history, WebGL explosion, real PDF import, live fabrication export and six static downloads at ' + root.href);
+  console.log('Verified seven direct routes, client navigation and browser history, fixed-scale WebGL drag, independent wheel zoom, new logo/favicon, explosion, real PDF import, live fabrication export and six static downloads at ' + root.href);
 } finally {
   await browser.close();
 }

@@ -28,7 +28,7 @@ export function simulationFiles(p:Project):FileMap{if(p.exampleId==='tv-remote')
 export type Pack='all'|'acq'|'signal'|'firmware'|'mechanical'|'linear'|'simulation'|'project'|'brief'|'architecture';
 export function pack(p:Project,kind:Pack):{name:string;content:string|Uint8Array;mime:string}{
  const slug=p.kind==='neo'?'NEO-'+p.config.variant:p.exampleId||'Board-Factory-project';
- if(kind==='project')return {name:slug+'.boardlab.json',content:projectFile(p),mime:'application/json'};
+ if(kind==='project')return {name:slug+'.board-factory.json',content:projectFile(p),mime:'application/json'};
  if(kind==='brief')return {name:slug+'-design.md',content:designBrief(p),mime:'text/markdown'};
  if(kind==='architecture')return {name:slug+'-architecture.svg',content:architecture(p),mime:'image/svg+xml'};
  let f:FileMap={};
@@ -38,7 +38,7 @@ export function pack(p:Project,kind:Pack):{name:string;content:string|Uint8Array
  }
  if(kind==='mechanical')f=mechFiles(p);if(kind==='linear')f=circuitFiles(p.circuit);if(kind==='simulation')f=simulationFiles(p);
  if(kind==='all'){
-  f={...learningFiles(p),...evidenceFiles(p),'project.boardlab.json':projectFile(p),'system/design-brief.md':designBrief(p),'system/architecture.svg':architecture(p)};
+  f={...learningFiles(p),...evidenceFiles(p),'project.board-factory.json':projectFile(p),'system/design-brief.md':designBrief(p),'system/architecture.svg':architecture(p)};
   const unavailable:string[]=[];
   try{Object.assign(f,mechFiles(p));}catch(e){unavailable.push('Mechanical fit: '+(e as Error).message);}
   try{Object.assign(f,simulationFiles(p));}catch(e){unavailable.push('Simulation: '+(e as Error).message);}

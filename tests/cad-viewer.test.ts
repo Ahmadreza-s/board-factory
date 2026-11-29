@@ -96,3 +96,40 @@ test('real viewer input path picks, drags, preserves board geometry on rejection
   }finally{v.destroy();Object.assign(globalThis,previous);}
   assert.equal(target.children.length,0);
 });
+
+test('orbit preserves world scale through drag, coast and presets while wheel and pinch still zoom',()=>{
+  const {window,document}=parseHTML('<main></main>'),target=document.querySelector('main')!;
+  const previous={window:globalThis.window,document:globalThis.document,requestAnimationFrame:globalThis.requestAnimationFrame,cancelAnimationFrame:globalThis.cancelAnimationFrame};
+  let frame:FrameRequestCallback|undefined,now=performance.now(),width=740;
+  Object.assign(globalThis,{window,document,requestAnimationFrame:(cb:FrameRequestCallback)=>{frame=cb;return 1;},cancelAnimationFrame:()=>{frame=undefined;}});
+  window.matchMedia=()=>({matches:false} as MediaQueryList);
+  const context=new Proxy({},{get:(_,key)=>key==='createRadialGradient'?()=>({addColorStop(){}}):()=>{},set:()=>true});
+  window.HTMLCanvasElement.prototype.getContext=(()=>context) as HTMLCanvasElement['getContext'];
+  const tick=()=>{const cb=frame;frame=undefined;now+=16;cb?.(now);};
+  const v=createViewer(target);
+  try{
+    const canvas=target.querySelector('canvas')!;
+    canvas.getBoundingClientRect=()=>({width,height:440,left:0,top:0}) as DOMRect;tick();
+    const scale=()=>Number(canvas.dataset.scale),initial=scale(),azimuth=Number(canvas.dataset.azimuth);
+    const pointer=(type:string,x:number,y:number,id=1)=>{const e=new window.Event(type);Object.assign(e,{clientX:x,clientY:y,button:0,pointerId:id});canvas.dispatchEvent(e);tick();};
+    const wheel=()=>{const e=new window.Event('wheel',{cancelable:true});Object.assign(e,{deltaY:-40});canvas.dispatchEvent(e);tick();};
+    pointer('pointerdown',300,200);
+    pointer('pointermove',420,230);
+    assert.notEqual(Number(canvas.dataset.azimuth),azimuth);
+    assert.equal(scale(),initial,'Dragging changes the orbit without auto-fitting the camera');
+    wheel();assert.equal(scale(),initial,'Scrolling during a drag must not zoom');
+    pointer('pointerup',420,230);
+    for(let i=0;i<100;i++){tick();assert.equal(scale(),initial,'Inertial orbit must keep the same world scale');}
+    v.view('top');for(let i=0;i<30;i++){tick();assert.equal(scale(),initial,'Camera presets must not change zoom');}
+    wheel();const zoomed=scale();assert(zoomed>initial,'Wheel zoom remains available outside a drag');
+    pointer('pointerdown',240,180);pointer('pointerdown',340,180,2);pointer('pointermove',390,180,2);
+    assert(Math.abs(scale()/zoomed-1.5)<1e-6,'Two-finger pinch still changes scale proportionally');
+    pointer('pointerup',390,180,2);const pinched=scale();
+    pointer('pointermove',280,195);assert.equal(scale(),pinched,'Returning to a single finger resumes orbit at the current zoom');
+    pointer('pointerup',280,195);
+    width=1000;window.dispatchEvent(new window.Event('resize'));tick();
+    const resized=scale();assert(resized>0);
+    v.rotate(.5);for(let i=0;i<30;i++){tick();assert.equal(scale(),resized,'Rotation remains stable after viewport resize');}
+    v.reset();for(let i=0;i<30;i++)tick();assert(scale()<resized,'Fit model resets explicit zoom');
+  }finally{v.destroy();Object.assign(globalThis,previous);}
+});

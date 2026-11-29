@@ -5,7 +5,7 @@ const q=(s:string)=>'"'+s.replaceAll('\\','\\\\').replaceAll('"','\\"')+'"';
 /** Stable lookup keys shared by PCB footprints and their schematic symbols. */
 export function cadId(key:string){
   let x=0x811c9dc5;
-  for(const ch of 'boardlab/acq4/revA/'+key){x^=ch.charCodeAt(0);x=Math.imul(x,0x01000193);}
+  for(const ch of 'board-factory/acq4/revA/'+key){x^=ch.charCodeAt(0);x=Math.imul(x,0x01000193);}
   const hex=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0).toString(16).padStart(8,'0');};
   const s=hex()+hex()+hex()+hex();
   return s.slice(0,8)+'-'+s.slice(8,12)+'-4'+s.slice(13,16)+'-a'+s.slice(17,20)+'-'+s.slice(20,32);

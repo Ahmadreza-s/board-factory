@@ -10,19 +10,13 @@ Use Node.js 22 or newer. Run `npm ci` followed by `npm run dev`, then open the U
 
 ## GitHub Pages
 
-The public site runs under `/board-factory/`. All seven workspaces, PDF import, the local feedback model and fabrication exports run in the browser. The optional hosted language-model integration requires the Node server described below. Project data is stored in the browser for this origin. Existing browser storage keys and project/feedback file formats remain compatible with Boardlab exports. Use a project JSON export to transfer a design from another installation.
+The public site runs under `/board-factory/`. All seven workspaces, PDF import, the local feedback model and fabrication exports run in the browser. The optional hosted language-model integration requires the Node server described below. Project data is stored in the browser for this origin. Earlier browser workspaces are copied into the new namespace automatically. Project, circuit and feedback imports validate the document kind, version and payload independently of the original product name. Use a project JSON export to transfer a design from another installation.
 
 `npm run build:pages` builds the Pages version into `out/`, including `.nojekyll`. To publish an update, commit the contents of `out/` to the root of `gh-pages` and push that branch. Source and verification records live on `main`. Run `npm run test:pages` to exercise the published site in Chromium. Set `BOARD_FACTORY_PAGES_URL` to test a different deployment URL with a trailing slash.
 
-## Run the packaged app
+## Start the built app
 
-The [previous 1.0.0 release download](https://github.com/Ahmadreza-s/board-factory/releases/download/v1.0.0/Boardlab-Studio.zip) includes the prebuilt website and its local API. Install Node.js 22 or newer. On macOS, double-click **Start Boardlab.command** in that archive (the current source launcher is **Start Board Factory.command**). On Windows, macOS or Linux, open a terminal in the extracted app directory and run:
-
-```sh
-npm start
-```
-
-Open http://127.0.0.1:4173/ for the workbench. The macOS launcher reopens a running workbench or uses the first available port starting at 4173. Keep the terminal open while using the app. Use the same browser and port to return to saved work. Export the project JSON in Fabrication before moving between browsers, ports or computers.
+After `npm ci` and `npm run build`, run `npm start` or double-click **Start Board Factory.command** on macOS. Open http://127.0.0.1:4173/. The macOS launcher reopens a running workbench or uses the first available port starting at 4173. Keep the terminal open while using the app. Export the project JSON in Fabrication before moving between browsers, ports or computers.
 
 ## Try the NEO example
 
@@ -80,7 +74,7 @@ npm run test:ui
 npm run test:accessibility
 ```
 
-Browser checks use a disposable Chromium profile and a private local test server. Install Chrome, or point CHROME_BIN at a Chromium executable. BOARDLAB_SCREENSHOTS can point to a local directory for screenshots.
+Browser checks use a disposable Chromium profile and a private local test server. Install Chrome, or point CHROME_BIN at a Chromium executable. BOARD_FACTORY_SCREENSHOTS can point to a local directory for screenshots.
 
 The development server uses http://127.0.0.1:3000/. The production build writes the Next.js export to `out/` and the Node API to `runtime/`. A clean source checkout requires `npm run build` before `npm start`. To build the Worker version after building the app, run `npm run build:site`. The interface uses a locally bundled Geist font, Motion and guidance from the MIT-licensed UI Skills resources in `design-skills/`.
 
@@ -89,6 +83,8 @@ See [Engineering verification](docs/verification.md) for the independent ngspice
 ## Assembly motion
 
 In the 3D workbench, drag to orbit and release for a short inertial settle. The curved-arrow buttons make eased 30° turns. **Play orbit** turns the board continuously at 0.5×, 1× or 2×. Dragging, choosing a camera view or entering placement takes control of the camera immediately. Switch among **Assembled**, **Exploded** and **Housing** during a transition to reverse or change direction from the current pose. The **Sequence** control plays the complete inspection cycle. The separation slider adjusts the exploded view directly. Reduced motion keeps the views usable with immediate transitions and manual rotation.
+
+Orbiting keeps the same world scale. Use the mouse wheel, a two-finger pinch or the zoom buttons to change magnification; wheel events during a pointer drag are ignored. **Fit model** restores the default framing. The factory-and-circuit mark is shared by the navigation and browser icon.
 
 **Design intelligence → Board evidence** stores calibrated top and bottom board photographs, component markings, continuity observations and instrument readings. **Simulation → Tracker dynamics** compares a proposed four-channel controller with a numerical maximum-power reference over time. The enclosure generator builds its posts from the physical PCB hole coordinates, including both the controller and keypad in the remote example.
 

@@ -33,7 +33,7 @@ interface DrawPiece {p:Piece;x:number;y:number;z:number;opacity:number;layer:num
 interface CameraMotion {from:{az:number;el:number};to:{az:number;el:number};start:number;duration:number}
 
 export function createViewer(container:HTMLElement,opts:ViewerOptions={}):ViewerControls{
-  const canvas=document.createElement('canvas');canvas.tabIndex=0;canvas.className='boardlab-cad-canvas';
+  const canvas=document.createElement('canvas');canvas.tabIndex=0;canvas.className='board-factory-cad-canvas';
   canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Interactive 3D model. Drag to orbit, scroll to zoom, use the arrow keys to rotate, and press Home to reset.');
   Object.assign(canvas.style,{display:'block',position:'relative',zIndex:'1',width:'100%',height:'100%',touchAction:'none',cursor:'grab',outlineOffset:'-3px'});
   container.append(canvas);
@@ -91,7 +91,8 @@ export function createViewer(container:HTMLElement,opts:ViewerOptions={}):Viewer
       oy:-1.60*progress-.50*outerMotion,ox:-.60*housing,oz:-.67*progress+.48*housing}:model.bounds;
     const {w,d,h,ox=0,oy=0,oz=0}=graphicBounds;
     const sa=Math.sin(az),ca=Math.cos(az),se=Math.sin(el),ce=Math.cos(el);
-    const fitW=w*Math.abs(ca)+d*Math.abs(sa),fitH=(d*Math.abs(ca)+w*Math.abs(sa))*Math.abs(se)+h*Math.abs(ce);
+    // Frame from the reference view; live orbit angles must not change world scale.
+    const fitW=w*Math.cos(ISO.az)+d*Math.sin(ISO.az),fitH=(d*Math.cos(ISO.az)+w*Math.sin(ISO.az))*Math.sin(ISO.el)+h*Math.cos(ISO.el);
     const scale=Math.min(width*(width<450?.92:.90)/(fitW||1),height*((height<310?.86:.89)-.03*progress)/(fitH||1))*zoomFactor;
     const origin=[width/2-scale*(ca*ox-sa*oz),height*(.494+.055*progress)-scale*((sa*ox+ca*oz)*se-(oy+h*.25)*ce)];
     const vx=sa*ce,vy=se,vz=ca*ce;
@@ -229,6 +230,7 @@ export function createViewer(container:HTMLElement,opts:ViewerOptions={}):Viewer
     ctx.restore();
     canvas.dataset.mode=state.mode||'pcb';canvas.dataset.explosion=progress.toFixed(2);canvas.dataset.housing=housing.toFixed(3);
     canvas.dataset.azimuth=az.toFixed(5);canvas.dataset.elevation=el.toFixed(5);
+    canvas.dataset.scale=scale.toFixed(6);
     canvas.dataset.moving=String(!!motion||!!cameraMotion||!!spinTarget||!!spinVelocity||Math.abs(coastAz)+Math.abs(coastEl)>.008);
     if(!document.hidden&&(motion||cameraMotion||spinTarget||spinVelocity||(!pointers.size&&(coastAz||coastEl))))next();
   }
@@ -329,7 +331,7 @@ export function createViewer(container:HTMLElement,opts:ViewerOptions={}):Viewer
   function reset(){zoomFactor=1;view('iso');}
   listen('pointerdown',onDown);listen('pointermove',onMove);listen('pointerup',onUp);listen('pointercancel',onUp);
   listen('pointerleave',()=>{if(!pointers.size){canvas.style.cursor='grab';if(hoverId)opts.onHover?.(null);hoverId='';}});
-  listen('wheel',e=>{e.preventDefault();zoom(-clamp(e.deltaY,-140,140)*.014);},{passive:false});
+  listen('wheel',e=>{e.preventDefault();if(!pointers.size)zoom(-clamp(e.deltaY,-140,140)*.014);},{passive:false});
   listen('dblclick',reset);
   listen('keydown',e=>{
     if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home'].includes(e.key))e.preventDefault();
@@ -341,7 +343,7 @@ export function createViewer(container:HTMLElement,opts:ViewerOptions={}):Viewer
   if(ctx&&typeof window.WebGL2RenderingContext!=='undefined'){
     void import('./gpu-scene').then(({createSurfaceRenderer})=>{
       if(finished)return;
-      try{gpu=createSurfaceRenderer(container,canvas);next();}catch{container.querySelector('.boardlab-gpu-surface')?.remove();}
+      try{gpu=createSurfaceRenderer(container,canvas);next();}catch{container.querySelector('.board-factory-gpu-surface')?.remove();}
     }).catch(()=>{});
   }
   const visibility=()=>{previousFrame=performance.now();if(!document.hidden)next();};

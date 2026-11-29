@@ -27,7 +27,7 @@ const instruction=[
 ].join(' ');
 
 function providerConfig(env:ProviderEnv):ProviderConfig|null {
-  const selected=(env.BOARDLAB_PROVIDER||'').toLowerCase();
+  const selected=(env.BOARD_FACTORY_PROVIDER||'').toLowerCase();
   if(selected==='off') return null;
   if((selected==='ollama' || !selected && env.OLLAMA_MODEL) && typeof env.OLLAMA_MODEL==='string' && env.OLLAMA_MODEL.trim())
     return {label:'Ollama',model:env.OLLAMA_MODEL.trim(),url:new URL('/api/chat',env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434').href};

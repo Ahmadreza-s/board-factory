@@ -1,4 +1,5 @@
 import {normalizeConfig,VARIANTS} from './engineering/engineering';
+import {hasDocumentKind} from './document-format';
 import type {ModelConfig, PlacementOverrides} from './engineering/types';
 import {normalizeCircuit} from './labs/circuit-lab';
 import {normalizePower} from './labs/power-lab';
@@ -58,7 +59,12 @@ export function sourceRows(p:Project):Spec[]{if(p.kind!=='neo')return p.specs;co
  ['Nominal active / apparent power',v.rating+' W / '+v.rating+' VA'],['Recommended module STC power',v.panelMin+'–'+v.panelMax+'+ W'],['Maximum DC voltage','60 V'],['Start / MPP operating window','20 V / 16–55 V'],['Independent trackers / strings per tracker','4 / 1'],['Input / short-circuit current per tracker','18 A / 20 A'],['Nominal single-phase AC voltage','220 / 230 / 240 V'],['Nominal AC current at 230 V',v.nominalAcCurrent[230]+' A'],['Grid frequency','50 / 60 Hz'],['Maximum efficiency / MPPT efficiency','96.5% / 99.5%'],['Enclosure dimensions (W × H × D)','396 × 270 × 45 mm'],['Mass / published ingress protection','5.1 kg / IP67'],['Operating temperature','−40 to +65 °C'],['Topology / cooling','Transformer / natural convection'],['Monitoring / display','Wi-Fi / LED + app']
  ].map(([label,value])=>({label,value,page:2,evidence:'Growatt NEO series datasheet, page 2'}));}
 export const projectName=(p:Project)=>p.kind==='neo'?'NEO '+p.config.variant+'M-X2':p.title;
-export function projectFile(p:Project){return JSON.stringify({format:'boardlab-project',version:2,project:p},null,2);}
+export function projectFile(p:Project){return JSON.stringify({format:'board-factory-project',version:2,project:p},null,2);}
+export function readProject(source:string):Project{
+ const raw=object(JSON.parse(source));
+ if(!hasDocumentKind(raw.format,'project')||raw.version!==2)throw Error('Choose a Board Factory version 2 project JSON.');
+ return normalizeProject(raw.project);
+}
 export const steps=[
  ['Read the product envelope','enclosure','pv','Choose a variant and read its DC, AC and thermal limits. Dimensions in the catalog describe the enclosure. The internal board geometry is an independent concept.','Compare the selected rating with the AC nominal power row on page 2.'],
  ['Trace the energy path','exploded','mppt','Follow a solar string through its tracker, magnetic conversion and AC output. Select each section to inspect the function and the evidence behind it.','Locate all four independent channels and vary one channel in Solar simulation.'],

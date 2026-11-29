@@ -256,7 +256,7 @@ export function circuitFiles(input?:unknown):Record<string,string> {
 export function parseSpice(source:string):Circuit {
   if(typeof source!=='string'||source.length>65536) throw Error('The netlist must be 64 KiB or smaller.');
   const data:Circuit={...DEFAULT,parts:[]};
-  const own=/^\uFEFF?\s*(?:Board Factory|Boardlab) (?:circuit analysis|linear circuit)\s*$/im.test(source),library=new SpiceLibrary(own);
+  const own=/^\uFEFF?\s*[A-Za-z][A-Za-z ]{0,60} (?:circuit analysis|linear circuit)\s*$/im.test(source),library=new SpiceLibrary(own);
   let first=true,ended=false,outputRequested=false;
   for(const [index,line] of source.replace(/^\ufeff/,'').split(/\r?\n/).entries()) {
     const row=line.split(/[;$]/,1)[0].trim();

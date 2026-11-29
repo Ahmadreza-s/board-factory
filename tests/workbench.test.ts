@@ -87,7 +87,8 @@ test('React workbench: actual canvas picking, routed placement, rejection, undo 
     const model=makeModel(state),part=model.details.find(v=>v.id===ref)!;
     assert(part?.position,'Part has physical geometry '+ref);
     const {w,d,h}=model.bounds,el=Math.PI/2-.001;
-    const scale=Math.min(W*.90/w,H*.89/d);
+    const scale=Number(one<HTMLCanvasElement>('canvas').dataset.scale);
+    assert(scale>0,'Read the actual camera scale when projecting a pick location');
     const p:Projection={width:W,height:H,ox:W/2,oy:H*.494+scale*h*.25*Math.cos(el),ca:1,sa:0,ce:Math.cos(el),se:Math.sin(el),scale,unit:model.unit,boardW:model.boardW,boardH:model.boardH};
     const [x,y]=boardToScreen(p,part.position.x,part.position.y);
     const canvas=one<HTMLCanvasElement>('canvas');
@@ -116,9 +117,9 @@ test('React workbench: actual canvas picking, routed placement, rejection, undo 
     await click('Placement');assert.match(one('.inspector').textContent,/regenerate copper and assembly files/);
     await click('Pins');
     await dispatch(()=>one<HTMLButtonElement>('.pin-box [title="Highlight out"]').click());
-    assert.equal(one<HTMLCanvasElement>('.boardlab-cad-canvas').dataset.trace,'out');
+    assert.equal(one<HTMLCanvasElement>('.board-factory-cad-canvas').dataset.trace,'out');
     assert.match(one('.wb-net-nodes').textContent,/R1[.]2/);
-    const traced=Number(one<HTMLCanvasElement>('.boardlab-cad-canvas').dataset.traceFeatures);assert(traced>1);
+    const traced=Number(one<HTMLCanvasElement>('.board-factory-cad-canvas').dataset.traceFeatures);assert(traced>1);
     await click('Edit copper routing');
     assert.match(one<HTMLSelectElement>('dialog aside select').value,/^[FB][|]out[|]/);
     const widthInput=one<HTMLInputElement>('dialog aside input[type=number]');
@@ -127,7 +128,7 @@ test('React workbench: actual canvas picking, routed placement, rejection, undo 
     await click('Apply trace');assert(Object.values(saved.circuit.traceEdits||{}).some(e=>e.width===.31));
     await click('Reset');await dispatch(()=>one<HTMLButtonElement>('dialog [aria-label="Close dialog"]').click());
     await dispatch(()=>one<HTMLButtonElement>('[aria-label="Clear highlighted net"]').click());
-    assert.equal(one<HTMLCanvasElement>('.boardlab-cad-canvas').dataset.trace,'');
+    assert.equal(one<HTMLCanvasElement>('.board-factory-cad-canvas').dataset.trace,'');
     await click('Placement');
     const baseline=circuitBoardFiles(saved.circuit);
     await form(17.22,8.43,90);assert.deepEqual(saved.passiveParts.R1,{x:17.22,y:8.43,rotation:90});
@@ -148,10 +149,10 @@ test('React workbench: actual canvas picking, routed placement, rejection, undo 
     await form(32,19,0);assert(host.querySelector('[role=alert]'));assert.equal(saved.daqParts.R1.x,17.5);
     await click('Undo');assert.deepEqual(saved.daqParts,{});
     await choose(assembly(),'system');await click('Exploded');
-    assert.equal(Number(one<HTMLCanvasElement>('.boardlab-cad-canvas').dataset.explosion),1.0);
+    assert.equal(Number(one<HTMLCanvasElement>('.board-factory-cad-canvas').dataset.explosion),1.0);
     const range=one<HTMLInputElement>('[aria-label="Exploded separation"]'),setValue=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value')!.set!;
     await dispatch(()=>{setValue.call(range,'55');range.dispatchEvent(new window.Event('input',{bubbles:true}));});
-    assert.equal(Number(one<HTMLCanvasElement>('.boardlab-cad-canvas').dataset.explosion),0.55);
+    assert.equal(Number(one<HTMLCanvasElement>('.board-factory-cad-canvas').dataset.explosion),0.55);
     await act(async()=>root.render(null));saved=exampleProject('tv-remote');
     await act(async()=>root.render(createElement(Harness)));await settle();
     assert.equal(assembly().value,'circuit');assert.match(one('.cad-over').textContent,/THREE-KEY INPUT/);

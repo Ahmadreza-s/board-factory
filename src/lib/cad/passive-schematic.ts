@@ -3,7 +3,7 @@ import {cadId} from '../engineering/schematic';
 import type {BoardLayout,BoardPart,FileMap} from './circuit-pcb';
 export const symbolUuid=(ref:string)=>cadId('linear-network/'+ref);
 const quote=(s:string)=>'"'+s.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';
-export const footprintId=(type:BoardPart['type'])=>'BoardLabPassive:'+({R:'R_1206',C:'C_0805',D:'D_SOD123',E:'LED_0805',M:'M_SOT23',Q:'Q_SOT23',L:'L_1210',J:'Header_1x02_horizontal_datum'}[type]);
+export const footprintId=(type:BoardPart['type'])=>'BoardFactoryPassive:'+({R:'R_1206',C:'C_0805',D:'D_SOD123',E:'LED_0805',M:'M_SOT23',Q:'Q_SOT23',L:'L_1210',J:'Header_1x02_horizontal_datum'}[type]);
 const effect='(effects (font (size 1 1)))',stroke='(stroke (width 0) (type default))';
 function poly(points:string){return '(polyline (pts '+points+') '+stroke+' (fill (type none)))';}
 function librarySymbol(t:BoardPart['type']){
@@ -24,7 +24,7 @@ function librarySymbol(t:BoardPart['type']){
     ...(t==='Q'||t==='M'?['(pin passive line (at 0 5.08 270) (length 2.54) (name '+quote(t==='M'?'D':'C')+' '+effect+') (number "3" '+effect+'))']:[]),'))'].join('\n');
 }
 export function nativeSchematic(b:BoardLayout):string{
-  const root=symbolUuid('sheet'),out=['(kicad_sch (version 20230121) (generator boardlab) (uuid '+root+') (paper "A3")',
+  const root=symbolUuid('sheet'),out=['(kicad_sch (version 20230121) (generator board_factory) (uuid '+root+') (paper "A3")',
     '(lib_symbols',...[...new Set(b.parts.map(p=>p.type))].map(librarySymbol),')'];
   b.parts.forEach((p,i)=>{
     const x=p.schematicXY?Number((16+p.schematicXY[0]*.33).toFixed(3)):45+(i%3)*83,y=p.schematicXY?Number((18+p.schematicXY[1]*.22).toFixed(3)):32+Math.floor(i/3)*26;
@@ -53,8 +53,8 @@ export function libraryFiles(board:BoardLayout,definition:(p:BoardPart,standalon
   for(const t of new Set(board.parts.map(p=>p.type))){
     const p=board.parts.find(x=>x.type===t)!;
     const entry=footprintId(t).split(':')[1];
-    src['circuit-pcb/BoardLabPassive.pretty/'+entry+'.kicad_mod']='(footprint '+quote(entry)+' (version 20221018) (generator boardlab) (layer "F.Cu")\n'+definition(p,true)+'\n)\n';
+    src['circuit-pcb/BoardFactoryPassive.pretty/'+entry+'.kicad_mod']='(footprint '+quote(entry)+' (version 20221018) (generator board_factory) (layer "F.Cu")\n'+definition(p,true)+'\n)\n';
   }
-  src['circuit-pcb/fp-lib-table']='(fp_lib_table (version 7) (lib (name "BoardLabPassive")(type "KiCad")(uri "${KIPRJMOD}/BoardLabPassive.pretty")(options "")(descr "Generated prototype footprints")))\n';
+  src['circuit-pcb/fp-lib-table']='(fp_lib_table (version 7) (lib (name "BoardFactoryPassive")(type "KiCad")(uri "${KIPRJMOD}/BoardFactoryPassive.pretty")(options "")(descr "Generated prototype footprints")))\n';
   return src;
 }

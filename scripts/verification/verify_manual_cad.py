@@ -92,7 +92,7 @@ def verify(folder):
                 y=pin.position.X*math.sin(angle)+pin.position.Y*math.cos(angle)
                 at=(round(symbol.position.X+x,4),round(symbol.position.Y-y,4))
                 assert labels[wire_ends[at]]==expected[ref][int(pin.number)-1]
-    for fp in (folder/'BoardLabPassive.pretty').glob('*.kicad_mod'):
+    for fp in (folder/'BoardFactoryPassive.pretty').glob('*.kicad_mod'):
         assert len(Footprint().from_file(str(fp)).pads) in (2,3)
     print(f'{folder.parent.name}: {len(pads)} pads, {len(net_roots)} distinct connected nets, {len(plated)} plated drills and {minimum:.3f} mm minimum copper gap.')
 

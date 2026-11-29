@@ -1,5 +1,6 @@
 /** A seven-feature ridge regression learns additive residuals from prototype
  * measurements. Training and held-out units are disjoint, including repeats. */
+import {hasDocumentKind} from '../document-format';
 export type Target='cutoff'|'output'|'thermal'|'efficiency'|'drill';
 export type Provenance='measured'|'synthetic';
 export interface BoardContext {componentCount:number;netCount:number;areaCm2:number;viaCount:number;scope:string;family?:'single-pole-rc';resistanceOhm?:number}
@@ -37,7 +38,7 @@ export function readMeasurement(raw:unknown):Measurement {
   board:{componentCount:Number(b.componentCount),netCount:Number(b.netCount),areaCm2:Number(b.areaCm2),viaCount:Number(b.viaCount),scope:field(b.scope,100)||emptyBoard.scope,...(b.family==='single-pole-rc'&&checked(b.resistanceOhm,1,1e7)?{family:'single-pole-rc' as const,resistanceOhm:Number(b.resistanceOhm)}:{})}};
 }
 export function parseDataset(input:unknown):Measurement[]{
- if(!object(input)||input.format!=='boardlab-feedback'||input.version!==1||!Array.isArray(input.records)||input.records.length>MAX_RECORDS)throw Error('Choose a Board Factory feedback dataset (version 1, up to 1,000 readings).');
+ if(!object(input)||!hasDocumentKind(input.format,'feedback')||input.version!==1||!Array.isArray(input.records)||input.records.length>MAX_RECORDS)throw Error('Choose a Board Factory feedback dataset (version 1, up to 1,000 readings).');
  const rows=input.records.map(readMeasurement);if(new Set(rows.map(r=>r.id)).size!==rows.length)throw Error('Duplicate measurement IDs in the dataset.');
  return rows;
 }
@@ -98,7 +99,7 @@ export function syntheticMeasurements(project:string,target:Target,board:BoardCo
  return rows;
 }
 export function datasetJson(records:Measurement[],evaluation?:Evaluation|null){
- return JSON.stringify({format:'boardlab-feedback',version:1,records,model:evaluation?.trained??null,
+ return JSON.stringify({format:'board-factory-feedback',version:1,records,model:evaluation?.trained??null,
   validation:evaluation?{method:'Deterministic group holdout; refit on all rows after scoring',heldOut:evaluation.testUnits,trainingGroups:evaluation.trainUnits,baselineMae:evaluation.baselineMae,modelMae:evaluation.modelMae,rmse:evaluation.rmse,nTest:evaluation.nTest}:null},null,2);
 }
 export const CSV_COLUMNS=['unit_id','revision','nominal','measured','condition','ambient_c','instrument'] as const;

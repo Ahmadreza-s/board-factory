@@ -1,5 +1,6 @@
 'use client';
 import {sitePath} from '@/lib/site-path';
+import {readStored} from '@/lib/persistence';
 import {useCallback,useEffect,useState,type MouseEvent} from 'react';
 import dynamic from 'next/dynamic';
 import {Activity,ArrowUpRight,BookOpen,Box,BrainCircuit,Check,ChevronDown,ChevronRight,CircuitBoard,Command,FileText,FolderOpen,FolderDown,Layers3,Menu,Plus,Printer,Search,ShieldCheck,X} from 'lucide-react';
@@ -25,7 +26,7 @@ const destinations=[
 ] as const;
 type DB={active:string;projects:Project[]};
 type Dialog=null|'specs'|'projects'|'import'|'commands';
-const storageKey='boardlab.studio.en.v2';
+const storageKey='board-factory.studio.en.v2';
 export default function Studio({initialSection='design'}:{initialSection?:Section}={}){
  const [db,setDB]=useState<DB>(()=>({active:'growatt-neo',projects:[sampleProject()]}));
  const [ready,setReady]=useState(false),[saved,setSaved]=useState(true),[section,setSection]=useState<Section>(initialSection);
@@ -34,11 +35,13 @@ export default function Studio({initialSection='design'}:{initialSection?:Sectio
  const current=destinations.find(item=>item.id===section)!;
  useEffect(()=>{
   try {
-   const raw=JSON.parse(localStorage.getItem(storageKey)||'null');
-   if(raw?.projects?.length){
+   const stored=readStored(localStorage,storageKey,'.studio.en.v2',text=>{
+    const raw=JSON.parse(text);
+    if(!Array.isArray(raw?.projects)||!raw.projects.length)throw Error('Invalid workspace.');
     const projects:Project[]=raw.projects.map(normalizeProject);
-    setDB({active:projects.some(p=>p.id===raw.active)?raw.active:projects[0].id,projects});
-   }
+    return {active:projects.some(p=>p.id===raw.active)?raw.active:projects[0].id,projects} as DB;
+   });
+   if(stored)setDB(stored);
   }catch{setToast('Saved projects could not be loaded. Restore a project JSON in Project library.');}
   setReady(true);
  },[]);
@@ -62,7 +65,7 @@ export default function Studio({initialSection='design'}:{initialSection?:Sectio
   <a className="skip" href="#content">Skip to workspace</a>
   {mobile&&<button className="nav-veil" aria-label="Close navigation" onClick={()=>setMobile(false)}/>}
   <aside className={'sidebar '+(mobile?'open':'')}>
-   <div className="brand-row"><a className="brand" aria-label="Board Factory" href={sitePath('/')} onClick={e=>nav(e,'design')}><img src={sitePath('/assets/mark.svg')} alt="" width="34" height="34"/><span className="brand-name">Board <span>Factory<span className="brand-period">.</span></span></span></a><button className="iconbtn mobile-close" aria-label="Close menu" onClick={()=>setMobile(false)}><X size={18}/></button></div>
+   <div className="brand-row"><a className="brand" aria-label="Board Factory" href={sitePath('/')} onClick={e=>nav(e,'design')}><img src={sitePath('/assets/mark.svg?v=board-factory')} alt="" width="34" height="34"/><span className="brand-name">Board <span>Factory<span className="brand-period">.</span></span></span></a><button className="iconbtn mobile-close" aria-label="Close menu" onClick={()=>setMobile(false)}><X size={18}/></button></div>
    <button className="project-picker" onClick={()=>show('projects')}><span className="project-icon"><CircuitBoard size={18}/></span><span><small>Active project</small><b>{project.kind==='neo'?projectName(project):project.title}</b></span><ChevronDown size={14}/></button>
    <nav aria-label="Workspace">{['Design','Analysis','Manufacturing'].map(label=><div key={label} className="nav-group"><span className="nav-label">{label}</span>{destinations.filter(d=>d.group===label).map(d=><a key={d.id} href={sitePath(paths[d.id])} onClick={e=>nav(e,d.id)} className={'nav-item '+(section===d.id?'selected':'')} aria-current={section===d.id?'page':undefined}>{section===d.id&&<motion.span layoutId="nav-cursor" className="nav-highlight" transition={{type:'spring',duration:.27,bounce:0}}/>}<d.icon size={18}/><span>{d.label}</span>{section===d.id&&<i className="nav-led"/>}</a>)}</div>)}</nav>
    <div className="sidebar-bottom"><button onClick={()=>show('projects')}><FolderOpen size={16}/>Project library</button><button onClick={()=>show('specs')}><FileText size={16}/>Source catalog</button></div>

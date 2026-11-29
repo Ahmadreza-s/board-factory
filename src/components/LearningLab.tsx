@@ -1,5 +1,6 @@
 'use client';
 import {sitePath} from '@/lib/site-path';
+import {readStored} from '@/lib/persistence';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {BookOpen,Download,FlaskConical,Layers3,Plus,RotateCcw,Upload} from 'lucide-react';
 import type {EditProject,Project} from '@/lib/project';
@@ -11,11 +12,11 @@ import {proposeRcRevision,rcTopology,revisionPatch} from '@/lib/learning/rc-revi
 import {BoardEvidence} from './BoardEvidence';
 import './learning-lab.css';
 
-const ROOT_KEY='boardlab.feedback.1';
+const ROOT_KEY='board-factory.feedback.1';
 const fmt=(x:number)=>Number(x.toPrecision(5)).toLocaleString('en-US',{maximumSignificantDigits:5});
 const download=(name:string,text:string,type='application/json')=>{const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);};
 const problem=(e:unknown)=>e instanceof Error?e.message:'This operation could not be completed.';
-function readLocal():Measurement[]{const text=localStorage.getItem(ROOT_KEY);return text?parseDataset(JSON.parse(text)):[];}
+function readLocal():Measurement[]{return readStored(localStorage,ROOT_KEY,'.feedback.1',text=>parseDataset(JSON.parse(text)),rows=>datasetJson(rows))??[];}
 type Draft={unitId:string;revision:string;instrument:string;nominal:string;measured:string;condition:string;ambient:string};
 function initialForm(p:Project|undefined,target:Target):Draft {const d=TARGETS[target];return {unitId:'',revision:'',instrument:'',nominal:String(suggestedNominal(p,target)),condition:String(d.defaultCondition),ambient:'25',measured:''};}
 function Dataset({p,edit,projectName}:{p?:Project;edit?:EditProject;projectName:string}){
@@ -90,7 +91,7 @@ function Dataset({p,edit,projectName}:{p?:Project;edit?:EditProject;projectName:
  <div className="lr-fields">{([['unitId','Unit or fabrication lot'],['revision','Board revision'],['instrument','Instrument or report reference'],['nominal','Nominal model ('+d.unit+')'],['measured','Measured value ('+d.unit+')'],['condition',d.condition+' ('+d.conditionUnit+')'],['ambient','Ambient temperature (°C)']] as const).map(([key,label],i)=><label key={key}>{label}<input required type={i<3?'text':'number'} step={i<3?undefined:'any'} maxLength={i<3?160:undefined} value={form[key]} onChange={e=>setForm({...form,[key]:e.target.value})}/></label>)}</div>
  <div className="lr-line"><small>{board.areaCm2?board.componentCount+' parts · '+board.netCount+' nets · '+fmt(board.areaCm2)+' cm² · '+board.viaCount+' vias':board.scope}</small><button className="lr-primary" type="submit"><Plus size={15}/>{editId?'Save correction':'Record reading'}</button></div></form>}
  {failure&&<p className="lr-alert" role="alert">{failure}</p>}{message&&<p className="lr-status" role="status">{message}</p>}
- {currentModel?<section className="lr-card"><div className="lr-line"><h3>Held-out prototype performance</h3><button onClick={()=>download('feedback-weights-'+target+'.json',JSON.stringify({format:'boardlab-residual-model',version:1,features:FEATURES,unit:d.unit,fit:'Ridge λ=1, unpenalized intercept',weights:currentModel.trained},null,2))}><Download size={15}/> Export weights</button></div>
+ {currentModel?<section className="lr-card"><div className="lr-line"><h3>Held-out prototype performance</h3><button onClick={()=>download('feedback-weights-'+target+'.json',JSON.stringify({format:'board-factory-residual-model',version:1,features:FEATURES,unit:d.unit,fit:'Ridge λ=1, unpenalized intercept',weights:currentModel.trained},null,2))}><Download size={15}/> Export weights</button></div>
  <div className="lr-metrics">{[['Nominal MAE',currentModel.baselineMae],['Learned MAE',currentModel.modelMae],['Learned RMSE',currentModel.rmse]].map(([name,value])=><div key={name}><small>{name}</small><strong>{fmt(Number(value))} <em>{d.unit}</em></strong></div>)}</div>
  <p>{currentModel.nTrain} training rows · {currentModel.nTest} held-out rows. Held-out units: {currentModel.testUnits.join(', ')}. Repeated observations of a unit always stay together.</p>
  <p>{currentModel.beatsBaseline?'The correction reduced mean absolute error on these held-out units.':'The nominal estimate matched or beat the correction on these held-out units. Collect independent measurements before using the correction.'}</p>

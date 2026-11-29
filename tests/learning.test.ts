@@ -50,7 +50,7 @@ test('structured and quoted CSV round-trip preserves units, board features, refe
  const csv=CSV_COLUMNS.join(',')+'\r\nA1,R2,1600,1672,1,25,"Meter 42, cal ""A"""\r\n';
  const read=()=>importMeasurementCsv(csv,p.id,'cutoff',projectContext(p,'cutoff')),first=read(),again=read();assert.equal(first[0].instrument,'Meter 42, cal "A"');assert.equal(mergeMeasurements(first,again).length,1);
  assert.equal(first[0].board.family,'single-pole-rc');assert.throws(()=>importMeasurementCsv(csv+'broken\r\n',p.id,'cutoff',emptyBoard),/column count/);assert.throws(()=>importMeasurementCsv('x\n1',p.id,'cutoff',emptyBoard),/header/);assert.throws(()=>importMeasurementCsv(csv+'"broken',p.id,'cutoff',emptyBoard),/quote/);
- assert.throws(()=>parseDataset({format:'boardlab-feedback',version:1,records:[rows[0],rows[0]]}),/Duplicate/);
+ assert.throws(()=>parseDataset({format:'board-factory-feedback',version:1,records:[rows[0],rows[0]]}),/Duplicate/);
 });
 test('validated hardware model previews and applies a standard capacitor on a compatible new design',()=>{
  const p=filterProject(),dest=filterProject('future'),rows=syntheticBenchRows(p),e=trainFeedback(rows),b=projectContext(dest,'cutoff');

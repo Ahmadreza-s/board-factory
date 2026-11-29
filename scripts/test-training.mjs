@@ -25,7 +25,7 @@ try {
  const confirmation=page.getByRole('checkbox',{name:/equivalent source impedance/});await confirmation.check();
  const revision=page.locator('.lr-card').filter({has:page.getByRole('heading',{name:'Apply a calibrated component revision'})});
  const preview=await revision.innerText();assert.match(preview,/16 → 18 nF/);await page.getByRole('button',{name:'Apply to circuit',exact:true}).click();
- await page.waitForFunction(()=>{const d=JSON.parse(localStorage.getItem('boardlab.studio.en.v2'));return d.projects.find(p=>p.id===d.active)?.circuit.parts.find(x=>x.id==='C1')?.value===18e-9;});
+ await page.waitForFunction(()=>{const d=JSON.parse(localStorage.getItem('board-factory.studio.en.v2'));return d.projects.find(p=>p.id===d.active)?.circuit.parts.find(x=>x.id==='C1')?.value===18e-9;});
  await page.reload({waitUntil:'domcontentloaded'});await page.getByLabel('Prediction target').selectOption('cutoff');await page.getByRole('heading',{name:'Held-out prototype performance'}).waitFor();
  assert.match(await page.getByLabel('Nominal model (Hz)').inputValue(),/^884/);
  const [file]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export weights',exact:true}).click()]);assert.equal(file.suggestedFilename(),'feedback-weights-cutoff.json');

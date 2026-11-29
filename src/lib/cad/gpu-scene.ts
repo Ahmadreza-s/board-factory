@@ -98,7 +98,7 @@ export function setProjectionCamera(camera:THREE.OrthographicCamera,p:Projection
 }
 export function createSurfaceRenderer(container:HTMLElement,overlay:HTMLCanvasElement):SurfaceRenderer{
   const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
-  renderer.domElement.className='boardlab-gpu-surface';
+  renderer.domElement.className='board-factory-gpu-surface';
   Object.assign(renderer.domElement.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'});renderer.domElement.setAttribute('aria-hidden','true');container.insertBefore(renderer.domElement,overlay);
   renderer.setClearColor(0,0);renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.90;
   const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-10,10,10,-10,.1,120);
