@@ -4,6 +4,12 @@ Board Factory is an English-language electronics workbench built with Next.js 16
 
 **[Open the live workbench](https://ahmadreza-s.github.io/board-factory/)** · [3D assembly video](https://ahmadreza-s.github.io/board-factory/downloads/Assembly-motion.mp4) · [Engineering analysis and evidence](docs/analysis/README.md)
 
+## Download Board Factory
+
+Download [Board Factory 1.1.0](https://github.com/Ahmadreza-s/board-factory/releases/download/v1.1.0/Board-Factory-1.1.0.zip) from [Releases](https://github.com/Ahmadreza-s/board-factory/releases/latest). Extract the ZIP and install Node.js 22 or newer. On macOS, double-click **Start Board Factory.command**. On Windows, macOS or Linux, open a terminal in the extracted folder and run `npm start`, then open http://127.0.0.1:4173/.
+
+The download includes the prebuilt app, bundled local API, source, documentation, example engineering archives and a `RELEASE.json` manifest with its source commit and file hashes. No dependency installation or build is required to run the downloaded app. Keep the terminal open while using it.
+
 ## Run from source
 
 Use Node.js 22 or newer. Run `npm ci` followed by `npm run dev`, then open the URL printed by the development server. For a production build served on localhost, run `npm run build` followed by `npm start`.
@@ -89,3 +95,7 @@ Orbiting keeps the same world scale. Use the mouse wheel, a two-finger pinch or 
 **Design intelligence → Board evidence** stores calibrated top and bottom board photographs, component markings, continuity observations and instrument readings. **Simulation → Tracker dynamics** compares a proposed four-channel controller with a numerical maximum-power reference over time. The enclosure generator builds its posts from the physical PCB hole coordinates, including both the controller and keypad in the remote example.
 
 Run `npm run test:motion` and `npm run test:training` after building for the animation and feedback-to-layout browser workflows.
+
+## Package a release
+
+Commit source changes, run `NEXT_PUBLIC_BASE_PATH= npm run build` for the localhost version, then run `python3 scripts/package-release.py --output /absolute/path/to/Board-Factory-1.1.0.zip`. The packager includes committed source files and `out/`, preserves launcher permissions, and excludes Git metadata, local environment files and installed dependencies. Use the separate `build:pages` command for GitHub Pages.
