@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '/board-factory';
 if (base && !/^\/[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(base)) {
-  throw new Error('NEXT_PUBLIC_BASE_PATH must be empty or an absolute URL path without a trailing slash.');
+  throw new Error(
+    'NEXT_PUBLIC_BASE_PATH must be empty or an absolute URL path without a trailing slash.',
+  );
 }
 const next = fileURLToPath(new URL('node_modules/next/dist/bin/next', root));
 const build = spawnSync(process.execPath, [next, 'build', '--webpack'], {

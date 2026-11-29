@@ -1,38 +1,64 @@
-import type {Project} from '../project';
-import {remoteCircuitForKey,remoteKeys} from '../learning/examples';
+import type { Project } from '../project';
+import { remoteCircuitForKey, remoteKeys } from '../learning/examples';
 
-export const remoteCarrierHz=3333333/88;
-export const remoteSources=[
- 'https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny1614-16-17-DataSheet-DS40002204A.pdf',
- 'https://ww1.microchip.com/downloads/en/Appnotes/AN2933-DC-Motor-Control-with-Touch-Interface-and-IR00002933A.pdf',
- 'https://www.vishay.com/docs/81010/tsal6200.pdf'
+export const remoteCarrierHz = 3333333 / 88;
+export const remoteSources = [
+  'https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny1614-16-17-DataSheet-DS40002204A.pdf',
+  'https://ww1.microchip.com/downloads/en/Appnotes/AN2933-DC-Motor-Control-with-Touch-Interface-and-IR00002933A.pdf',
+  'https://www.vishay.com/docs/81010/tsal6200.pdf',
 ];
-export function irFrame(address:number,command:number){
- const bytes=[address&255,255^(address&255),command&255,255^(command&255)];
- const pulses=[{mark:true,us:9000},{mark:false,us:4500}];
- for(const b of bytes)for(let i=0;i<8;i++)pulses.push({mark:true,us:562},{mark:false,us:b&(1<<i)?1687:562});
- pulses.push({mark:true,us:562});
- return {bytes,pulses,durationUs:pulses.reduce((total,p)=>total+p.us,0)};
+export function irFrame(address: number, command: number) {
+  const bytes = [address & 255, 255 ^ (address & 255), command & 255, 255 ^ (command & 255)];
+  const pulses = [
+    { mark: true, us: 9000 },
+    { mark: false, us: 4500 },
+  ];
+  for (const b of bytes)
+    for (let i = 0; i < 8; i++)
+      pulses.push({ mark: true, us: 562 }, { mark: false, us: b & (1 << i) ? 1687 : 562 });
+  pulses.push({ mark: true, us: 562 });
+  return { bytes, pulses, durationUs: pulses.reduce((total, p) => total + p.us, 0) };
 }
-export function keyProfile(p:Project){
- const wanted=remoteCircuitForKey().parts, actual=p.circuit.parts;
- if(actual.length!==wanted.length||wanted.some(e=>!actual.some(a=>a.id===e.id&&a.type===e.type&&a.p===e.p&&a.n===e.n))||p.circuit.output!=='adc_key')throw Error('Remote firmware requires the three-key reference connections. Restore the reference wiring or adapt its key decoder.');
- const value=(id:string)=>actual.find(e=>e.id===id)!.value;
- if(Math.abs(value('V1')-3.3)>.001)throw Error('The ACQ4 remote core requires the 3.3 V supply profile.');
- const pullup=value('R1');
- const keys=remoteKeys.map((k,i)=>{
-  const r=value(k.resistor);if(!(r>=100&&pullup>=100&&r<=100000&&pullup<=100000))throw Error('Key resistances must be between 100 Ω and 100 kΩ for this prototype.');
-  const adc=Math.round(1023*r/(pullup+r));
-  const low=Math.max(0,Math.floor(1023*(.95*r)/(1.05*pullup+.95*r))-6);
-  const high=Math.min(1023,Math.ceil(1023*(1.05*r)/(.95*pullup+1.05*r))+6);
-  return {...k,ohms:r,adc,low,high,command:p.remote?.commands[i]??k.command};
- });
- if(keys.some((k,i)=>k.high>=1004||keys.some((o,j)=>j!==i&&k.low<=o.high&&o.low<=k.high)))throw Error('ADC windows overlap or approach the idle level. Choose more widely separated resistor ratios.');
- return {keys,address:p.remote?.address??0,pullup};
+export function keyProfile(p: Project) {
+  const wanted = remoteCircuitForKey().parts,
+    actual = p.circuit.parts;
+  if (
+    actual.length !== wanted.length ||
+    wanted.some(
+      (e) => !actual.some((a) => a.id === e.id && a.type === e.type && a.p === e.p && a.n === e.n),
+    ) ||
+    p.circuit.output !== 'adc_key'
+  )
+    throw Error(
+      'Remote firmware requires the three-key reference connections. Restore the reference wiring or adapt its key decoder.',
+    );
+  const value = (id: string) => actual.find((e) => e.id === id)!.value;
+  if (Math.abs(value('V1') - 3.3) > 0.001)
+    throw Error('The ACQ4 remote core requires the 3.3 V supply profile.');
+  const pullup = value('R1');
+  const keys = remoteKeys.map((k, i) => {
+    const r = value(k.resistor);
+    if (!(r >= 100 && pullup >= 100 && r <= 100000 && pullup <= 100000))
+      throw Error('Key resistances must be between 100 Ω and 100 kΩ for this prototype.');
+    const adc = Math.round((1023 * r) / (pullup + r));
+    const low = Math.max(0, Math.floor((1023 * (0.95 * r)) / (1.05 * pullup + 0.95 * r)) - 6);
+    const high = Math.min(1023, Math.ceil((1023 * (1.05 * r)) / (0.95 * pullup + 1.05 * r)) + 6);
+    return { ...k, ohms: r, adc, low, high, command: p.remote?.commands[i] ?? k.command };
+  });
+  if (
+    keys.some(
+      (k, i) =>
+        k.high >= 1004 || keys.some((o, j) => j !== i && k.low <= o.high && o.low <= k.high),
+    )
+  )
+    throw Error(
+      'ADC windows overlap or approach the idle level. Choose more widely separated resistor ratios.',
+    );
+  return { keys, address: p.remote?.address ?? 0, pullup };
 }
-export function remoteFirmware(p:Project){
- const {keys,address}=keyProfile(p);
- return `/* Board Factory three-key IR remote. ATtiny1614, ACQ4 hardware, factory 20 MHz / 6.
+export function remoteFirmware(p: Project) {
+  const { keys, address } = keyProfile(p);
+  return `/* Board Factory three-key IR remote. ATtiny1614, ACQ4 hardware, factory 20 MHz / 6.
  * PA4/AIN4: filtered keypad input. PB2/WO2: IR emitter through 680 ohms.
  * One NEC frame per stable press. Use codes measured for the target receiver.
  */
@@ -44,9 +70,9 @@ export function remoteFirmware(p:Project){
 #include <util/delay.h>
 
 static const uint8_t address = ${address};
-static const uint8_t commands[3] = {${keys.map(k=>k.command).join(', ')}};
-static const uint16_t low[3] = {${keys.map(k=>k.low).join(', ')}};
-static const uint16_t high[3] = {${keys.map(k=>k.high).join(', ')}};
+static const uint8_t commands[3] = {${keys.map((k) => k.command).join(', ')}};
+static const uint16_t low[3] = {${keys.map((k) => k.low).join(', ')}};
+static const uint16_t high[3] = {${keys.map((k) => k.high).join(', ')}};
 
 static void carrier(uint8_t on) {
     TCA0.SINGLE.CTRLB = TCA_SINGLE_WGMODE_SINGLESLOPE_gc | (on ? TCA_SINGLE_CMP2EN_bm : 0);
@@ -100,8 +126,9 @@ int main(void) {
 }
 `;
 }
-export const remoteMakefile='MCU = attiny1614\nCC = avr-gcc\nOBJCOPY = avr-objcopy\n\nall: remote.hex\nremote.elf: main.c\n\t$(CC) -mmcu=$(MCU) -DF_CPU=3333333UL -Os -std=gnu11 -Wall -Wextra -Werror -o $@ $<\nremote.hex: remote.elf\n\t$(OBJCOPY) -O ihex -R .eeprom $< $@\nclean:\n\trm -f remote.elf remote.hex\n';
-export const remoteHarness=`# Three-key remote assembly
+export const remoteMakefile =
+  'MCU = attiny1614\nCC = avr-gcc\nOBJCOPY = avr-objcopy\n\nall: remote.hex\nremote.elf: main.c\n\t$(CC) -mmcu=$(MCU) -DF_CPU=3333333UL -Os -std=gnu11 -Wall -Wextra -Werror -o $@ $<\nremote.hex: remote.elf\n\t$(OBJCOPY) -O ihex -R .eeprom $< $@\nclean:\n\trm -f remote.elf remote.hex\n';
+export const remoteHarness = `# Three-key remote assembly
 
 Use the editable keypad board and the independent 62 × 38 mm ACQ4 controller together. The low-current 940 nm emitter is an external two-wire harness. The positions of the hand-held keys and emitter depend on the prototype enclosure. Verify fit before fabrication.
 
