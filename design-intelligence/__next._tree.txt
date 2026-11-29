@@ -1,5 +1,5 @@
-:HL["/board-factory/_next/static/css/694752bb19a39c8a.css","style"]
-:HL["/board-factory/_next/static/css/99cba785837e93f2.css","style"]
+:HL["/board-factory/_next/static/css/47224b6036bea953.css","style"]
+:HL["/board-factory/_next/static/css/47cb57673b7f8000.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"section","t":"d","k":"design-intelligence","s":["_not-found","_global-error"]},"h":65632,"c":"$Q2"}]]
-0:{"b":"jNhJ7ge1t1-Z0jiiG40vV","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"Tpg5JuV7sZBVZ0o6E2Vew","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
