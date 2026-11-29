@@ -70,6 +70,18 @@ When a provider is configured, enable the model option in the import dialog to s
 
 ## Develop and verify
 
+Source formatting is managed by Prettier (two-space indentation, single quotes and a 100-column target). ESLint checks JavaScript, TypeScript, React, accessibility and Next.js conventions. Generated runtime/build files, exported engineering records and vendored libraries are excluded from these edits.
+
+```sh
+npm run format        # Format maintained source and documentation
+npm run format:check  # Verify formatting without writing files
+npm run lint          # Lint with no warnings allowed
+npm run lint:fix      # Apply safe automatic lint fixes
+npm run check         # Formatting, lint, types and automated tests
+```
+
+Development tooling requires Node.js 22.13+ or 24+. TypeScript 7 remains available through `tsc`; the `typescript` package alias provides the TypeScript 6 API required by ESLint and other JavaScript tools. See [Microsoft's side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0).
+
 ```sh
 npm ci
 npm run dev

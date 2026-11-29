@@ -7,7 +7,7 @@
     "dev": "tsx scripts/dev.ts",
     "build": "next build --webpack && node scripts/build-api.mjs",
     "start": "node scripts/serve.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "build:pages": "node scripts/build-pages.mjs",
     "build:site": "node scripts/build-worker.mjs",
@@ -15,7 +15,12 @@
     "test:ui": "node scripts/test-ui.mjs",
     "test:accessibility": "node scripts/test-accessibility.mjs",
     "test:motion": "node scripts/test-motion.mjs",
-    "test:training": "node scripts/test-training.mjs"
+    "test:training": "node scripts/test-training.mjs",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.0",
@@ -28,17 +33,23 @@
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@types/earcut": "3.0.0",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/three": "0.187.0",
+    "@typescript/native": "npm:typescript@7.0.2",
     "axe-core": "4.14.1",
     "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.4.6",
+    "eslint-config-prettier": "10.1.9",
     "linkedom": "0.18.12",
     "playwright-core": "1.65.1",
+    "prettier": "3.10.1",
     "tsx": "4.23.15",
-    "typescript": "7.0.2"
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "engines": {
     "node": ">=22"

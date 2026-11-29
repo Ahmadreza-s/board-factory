@@ -69,6 +69,7 @@ export async function readCatalog(
     if (!/\.(txt|md|csv)$/i.test(name) && !/^text\//i.test(file.type))
       throw new Error('Choose a text-based PDF, TXT, MD or CSV file.');
     const raw = await file.text();
+    // eslint-disable-next-line no-control-regex -- Reject binary control bytes in text imports.
     if (/[\x00-\x08]/.test(raw) || /\ufffd.{0,12}\ufffd/u.test(raw))
       throw new Error('Save the text file as UTF-8 and try again.');
     return validateCatalog({
@@ -123,9 +124,9 @@ export async function readCatalog(
     return validateCatalog({ name, pages, warnings });
   } catch (e) {
     if (e instanceof Error && e.name === 'PasswordException')
-      throw new Error('This PDF is password-protected. Import an unlocked copy.');
+      throw new Error('This PDF is password-protected. Import an unlocked copy.', { cause: e });
     if (e instanceof Error && e.name === 'InvalidPDFException')
-      throw new Error('This PDF could not be read. Choose an intact copy.');
+      throw new Error('This PDF could not be read. Choose an intact copy.', { cause: e });
     throw e;
   } finally {
     await task.destroy();
@@ -168,7 +169,9 @@ export async function analyzeCatalog(
     });
   } catch (error) {
     if (signal?.aborted) throw error;
-    throw new Error('The analysis service is unreachable. Local analysis is available.');
+    throw new Error('The analysis service is unreachable. Local analysis is available.', {
+      cause: error,
+    });
   }
   if (!response.headers.get('content-type')?.includes('application/json'))
     throw new Error(

@@ -19,7 +19,9 @@ async function launch(port) {
       openStudio(url);
       return;
     }
-  } catch {}
+  } catch {
+    // No workbench is listening yet; start a local server below.
+  }
   active = spawn(process.execPath, ['scripts/serve.mjs'], {
     cwd: root,
     env: { ...process.env, PORT: String(port) },

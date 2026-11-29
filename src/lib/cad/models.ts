@@ -1,6 +1,4 @@
 import type {
-  Art,
-  Block,
   Bounds,
   DaqLayout,
   Feature,
@@ -15,10 +13,8 @@ import {
   base,
   blocksScene,
   box,
-  cylinder,
   disk,
   enclosure,
-  line,
   makePCB,
   outline,
   part,

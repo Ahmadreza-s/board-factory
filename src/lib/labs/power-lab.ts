@@ -383,7 +383,7 @@ export function mountPowerLab(
       '<div class="pw-legend"><span>Filtered output</span><span>Differential bridge voltage</span></div></div></div>' +
       '<div class="pw-box"><h4>Design parameters</h4><div class="pw-inputs">' +
       FIELDS.map(
-        ([key, label, unit, min, max, step]) =>
+        ([key, label, unit, min, max]) =>
           '<label>' +
           label +
           (unit ? ' <bdi>(' + unit + ')</bdi>' : '') +

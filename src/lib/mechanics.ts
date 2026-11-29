@@ -74,7 +74,7 @@ function meshBuilder() {
     });
     const idx = earcut(points.flat(), starts);
     for (let i = 0; i < idx.length; i += 3) {
-      let [a, b, c] = idx.slice(i, i + 3).map((j) => [...points[j], z] as V3);
+      const [a, b, c] = idx.slice(i, i + 3).map((j) => [...points[j], z] as V3);
       const normal = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
       if (Math.abs(normal) > 1e-9) {
         if (normal > 0 === up) face(a, b, c);

@@ -4,7 +4,6 @@ import type {
   FilterChoice,
   ModelConfig,
   Pad,
-  Part,
   PlacementOverrides,
   Point,
   Side,

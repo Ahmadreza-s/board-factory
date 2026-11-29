@@ -1,17 +1,11 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
-  ArrowDownToLine,
-  BookOpen,
   Box,
   Check,
-  CheckCircle2,
   ChevronRight,
-  CircuitBoard,
   Download,
-  FlaskConical,
-  Layers3,
   RotateCcw,
   SlidersHorizontal,
   Sun,
@@ -29,7 +23,6 @@ import {
   zipFiles,
 } from '@/lib/engineering/engineering';
 import { circuitBoardInfo } from '@/lib/cad/circuit-pcb';
-import { filterReport, FILTER_RESISTORS, FILTER_CAPACITORS } from '@/lib/engineering/filters';
 
 import { mountPowerLab } from '@/lib/labs/power-lab';
 import {
@@ -76,7 +69,9 @@ function PowerLab({ p, edit }: { p: Project; edit: EditProject }) {
   const r = useRef<HTMLDivElement>(null),
     initial = useRef(p.power),
     cb = useRef(edit);
-  cb.current = edit;
+  useLayoutEffect(() => {
+    cb.current = edit;
+  }, [edit]);
   useEffect(() => {
     if (!r.current) return;
     return mountPowerLab(r.current, {

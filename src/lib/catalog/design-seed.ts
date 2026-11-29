@@ -91,7 +91,7 @@ function extract(
     for (const hit of line.matchAll(re)) {
       const after = line.slice(hit.index + hit[0].length);
       // A range or alternative next to a scalar cannot serve as a nominal value.
-      if (/^\s*(?:[-–—~\/]|to\b|تا(?=\s|\d))\s*[+\d]/iu.test(after)) throw new AmbiguousValue();
+      if (/^\s*(?:[-–—~]|\/|to\b|تا(?=\s|\d))\s*[+\d]/iu.test(after)) throw new AmbiguousValue();
       const v = Number(hit[1]) * unitScale(hit[2]);
       if (!Number.isFinite(v) || v <= 0) throw new AmbiguousValue();
       if (results.length && Math.abs(results[0].v - v) > Math.max(v, results[0].v) * 1e-9)

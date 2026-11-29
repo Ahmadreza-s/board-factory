@@ -1,4 +1,4 @@
-import type { V, Piece, Scene, Block, Bounds } from './cad-types';
+import type { V, Piece, Scene, Block } from './cad-types';
 export const TAU = Math.PI * 2;
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const darkBoard = '#0e573a';

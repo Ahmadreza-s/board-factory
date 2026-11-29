@@ -195,7 +195,7 @@ test('React workbench: actual canvas picking, routed placement, rejection, undo 
     const model = makeModel(state),
       part = model.details.find((v) => v.id === ref)!;
     assert(part?.position, 'Part has physical geometry ' + ref);
-    const { w, d, h } = model.bounds,
+    const { h } = model.bounds,
       el = Math.PI / 2 - 0.001;
     const scale = Number(one<HTMLCanvasElement>('canvas').dataset.scale);
     assert(scale > 0, 'Read the actual camera scale when projecting a pick location');

@@ -5,24 +5,19 @@ import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 import dynamic from 'next/dynamic';
 import {
   Activity,
-  ArrowUpRight,
   BookOpen,
   Box,
   BrainCircuit,
-  Check,
   ChevronDown,
   ChevronRight,
   CircuitBoard,
-  Command,
   FileText,
   FolderOpen,
   FolderDown,
   Layers3,
   Menu,
   Plus,
-  Printer,
   Search,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 import { MotionConfig, motion } from 'motion/react';
@@ -92,6 +87,7 @@ export default function Studio({ initialSection = 'design' }: { initialSection?:
           projects,
         } as DB;
       });
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- The server render cannot read or migrate the browser workspace.
       if (stored) setDB(stored);
     } catch {
       setToast('Saved projects could not be loaded. Restore a project JSON in Project library.');
@@ -102,6 +98,7 @@ export default function Studio({ initialSection = 'design' }: { initialSection?:
     if (ready)
       try {
         localStorage.setItem(storageKey, JSON.stringify(db));
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- Save status reports the result of writing to the external browser store.
         setSaved(true);
       } catch {
         setSaved(false);
@@ -188,6 +185,7 @@ export default function Studio({ initialSection = 'design' }: { initialSection?:
               href={sitePath('/')}
               onClick={(e) => nav(e, 'design')}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element -- Render the small local SVG directly on the static host. */}
               <img
                 src={sitePath('/assets/mark.svg?v=board-factory')}
                 alt=""

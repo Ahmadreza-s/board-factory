@@ -18,14 +18,7 @@ import {
 import { getAIStatus, analyzeCatalog, readCatalog } from '@/lib/catalog/importer';
 import { designSeed } from '@/lib/catalog/design-seed';
 import type { CatalogAnalysis, CatalogRecord, ProviderStatus } from '@/lib/catalog/types';
-import {
-  sampleProject,
-  readProject,
-  projectName,
-  sourceRows,
-  type Project,
-  type EditProject,
-} from '@/lib/project';
+import { readProject, sourceRows, type Project, type EditProject } from '@/lib/project';
 import { VARIANTS } from '@/lib/engineering/engineering';
 import { Modal, Field, Note, saveFile } from './ui';
 import { projectFromCatalog, exampleProject } from '@/lib/project-catalog';

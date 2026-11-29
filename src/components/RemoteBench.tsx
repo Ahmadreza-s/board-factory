@@ -33,6 +33,20 @@ function ByteInput({
     </Field>
   );
 }
+function pulsePath(frame: ReturnType<typeof irFrame>) {
+  let time = 0;
+  const extent = 1000;
+  return (
+    frame.pulses
+      .map((s, i) => {
+        const y = s.mark ? 22 : 85;
+        time += s.us;
+        return (i ? 'V' + y : 'M0 ' + y) + ' H' + ((extent * time) / frame.durationUs).toFixed(3);
+      })
+      .join(' ') + ' V85'
+  );
+}
+
 export function RemoteBench({ p, edit }: { p: Project; edit: EditProject }) {
   const [key, setKey] = useState(0);
   const profile = p.remote ?? { address: 0, commands: [16, 17, 18] };
@@ -53,16 +67,7 @@ export function RemoteBench({ p, edit }: { p: Project; edit: EditProject }) {
   }
   const chosen = decoder.keys[key],
     frame = irFrame(profile.address, chosen.command);
-  let time = 0;
-  const extent = 1000;
-  const path =
-    frame.pulses
-      .map((s, i) => {
-        const y = s.mark ? 22 : 85;
-        time += s.us;
-        return (i ? 'V' + y : 'M0 ' + y) + ' H' + ((extent * time) / frame.durationUs).toFixed(3);
-      })
-      .join(' ') + ' V85';
+  const path = pulsePath(frame);
   return (
     <>
       <Heading

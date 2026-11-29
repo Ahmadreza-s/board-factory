@@ -16,6 +16,7 @@ export const LIMIT = Object.freeze({
   requestBytes: 700000,
 });
 const clean = (x: unknown) =>
+  // eslint-disable-next-line no-control-regex -- Remove non-printing catalog bytes while retaining whitespace.
   typeof x === 'string' ? x.replace(/[\x00-\x08\x0b\x0e-\x1f\x7f]/g, '').trim() : '';
 const flat = (s: unknown) => clean(s).replace(/\s+/gu, ' ');
 const letters = /\p{L}/u;

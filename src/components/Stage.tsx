@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   Box,
   Focus,
@@ -20,6 +20,13 @@ import {
 import { createViewer, type CameraView, type PartDetail } from '@/lib/cad/viewer';
 import type { ViewMode } from '@/lib/project';
 type CAD = ReturnType<typeof createViewer>;
+const cameraActions = [
+  { icon: Plus, label: 'Zoom in', run: (viewer: CAD) => viewer.zoom(1) },
+  { icon: Minus, label: 'Zoom out', run: (viewer: CAD) => viewer.zoom(-1) },
+  { icon: RotateCcw, label: 'Rotate left', run: (viewer: CAD) => viewer.rotate(-Math.PI / 6) },
+  { icon: RotateCw, label: 'Rotate right', run: (viewer: CAD) => viewer.rotate(Math.PI / 6) },
+  { icon: Focus, label: 'Fit model', run: (viewer: CAD) => viewer.reset() },
+];
 export type StageState = Parameters<CAD['update']>[0];
 type StageProps = {
   state: StageState;
@@ -87,7 +94,9 @@ export function Stage({
     [preset, setPreset] = useState<CameraView | 'custom'>('iso'),
     [hover, setHover] = useState<PartDetail | null>(null),
     [separation, setSeparation] = useState(1);
-  callbacks.current = { onPick, onMove };
+  useLayoutEffect(() => {
+    callbacks.current = { onPick, onMove };
+  }, [onPick, onMove]);
   useEffect(() => {
     if (!host.current) return;
     const view = createViewer(host.current, {
@@ -113,9 +122,12 @@ export function Stage({
   useEffect(() => {
     v.current?.update({ ...state, separation: state.separation ?? separation });
   }, [state, separation]);
-  useEffect(() => {
+  const hoverSource = mode + ':' + model;
+  const [previousHoverSource, setPreviousHoverSource] = useState(hoverSource);
+  if (previousHoverSource !== hoverSource) {
+    setPreviousHoverSource(hoverSource);
     setHover(null);
-  }, [mode, model]);
+  }
   useEffect(() => {
     if (!full) return;
     const fn = (e: KeyboardEvent) => {
@@ -128,13 +140,6 @@ export function Stage({
     card.current?.focus();
     return () => document.removeEventListener('keydown', fn);
   }, [full]);
-  const actions = [
-    { icon: Plus, label: 'Zoom in', run: () => v.current?.zoom(1) },
-    { icon: Minus, label: 'Zoom out', run: () => v.current?.zoom(-1) },
-    { icon: RotateCcw, label: 'Rotate left', run: () => v.current?.rotate(-Math.PI / 6) },
-    { icon: RotateCw, label: 'Rotate right', run: () => v.current?.rotate(Math.PI / 6) },
-    { icon: Focus, label: 'Fit model', run: () => v.current?.reset() },
-  ];
   return (
     <section
       tabIndex={-1}
@@ -196,8 +201,15 @@ export function Stage({
           )}
         </div>
         <div className="wb-camera-tools" role="group" aria-label="Viewport navigation">
-          {actions.map(({ icon: Icon, label, run }) => (
-            <button title={label} aria-label={label} onClick={run} key={label}>
+          {cameraActions.map(({ icon: Icon, label, run }) => (
+            <button
+              title={label}
+              aria-label={label}
+              onClick={() => {
+                if (v.current) run(v.current);
+              }}
+              key={label}
+            >
               <Icon size={15} />
             </button>
           ))}

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+dist/
+runtime/
+next-env.d.ts
+package-lock.json
+
+# Vendored libraries and imported guidance.
+public/pdfjs/
+design-skills/
+
+# Generated engineering records are checked against their exact exported bytes.
+public/analysis-skills/
+docs/analysis/

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sampleProject, normalizeProject, projectFile } from '../src/lib/project';
-import { pack, mechFiles } from '../src/lib/package';
+import { pack } from '../src/lib/package';
 import {
   caseParts,
   makeCaseMesh,

@@ -162,11 +162,14 @@ export function Workbench({ p, edit, initial, go, showSpecs }: Props) {
   const [x, setX] = useState(''),
     [y, setY] = useState(''),
     [rot, setRot] = useState(0);
-  useEffect(() => {
+  const placementSource = [current, pos?.x, pos?.y, pos?.rotation].join(':');
+  const [previousPlacementSource, setPreviousPlacementSource] = useState<string | null>(null);
+  if (previousPlacementSource !== placementSource) {
+    setPreviousPlacementSource(placementSource);
     setX(String(pos?.x ?? ''));
     setY(String(pos?.y ?? ''));
     setRot(pos?.rotation ?? 0);
-  }, [pos?.x, pos?.y, pos?.rotation, current]);
+  }
   function select(id: string, info?: PartDetail) {
     setSelection(id);
     setError('');

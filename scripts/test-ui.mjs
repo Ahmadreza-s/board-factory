@@ -44,6 +44,7 @@ try {
       errors.push(r.status() + ' ' + new URL(r.url()).pathname);
   });
   page.setDefaultTimeout(10000);
+  page.setDefaultNavigationTimeout(60000);
   const text = (role, name) => page.getByRole(role, { name, exact: true });
   const go = async (name) => {
     const link = text('link', name);
@@ -104,6 +105,26 @@ try {
   await text('button', 'PCB layout').click();
   await text('button', 'Analysis').click();
   await page.locator('.ce-bode').waitFor();
+  const startFrequency = page.getByLabel('Start frequency · Hz');
+  const initialFrequency = Number(await startFrequency.inputValue());
+  const waitForFrequency = (expected) =>
+    page.waitForFunction(
+      (value) =>
+        JSON.parse(localStorage.getItem('board-factory.studio.en.v2')).projects[0].circuit
+          .startHz === value &&
+        document.querySelector('input[aria-label="Start frequency · Hz"]').value === String(value),
+      expected,
+    );
+  await startFrequency.fill(String(initialFrequency * 2));
+  await startFrequency.press('Tab');
+  await waitForFrequency(initialFrequency * 2);
+  await text('button', 'Undo change').click();
+  await waitForFrequency(initialFrequency);
+  assert(await text('button', 'Undo change').isDisabled());
+  await text('button', 'Redo change').click();
+  await waitForFrequency(initialFrequency * 2);
+  await text('button', 'Undo change').click();
+  await waitForFrequency(initialFrequency);
   await go('Simulation');
   await text('button', 'Thermal budget').click();
   await page.getByLabel('Conversion efficiency (%)').fill('92');

@@ -1,6 +1,6 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
-import { Check, CornerDownRight, RotateCcw, ScanLine } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Check, RotateCcw, ScanLine } from 'lucide-react';
 import type { Project, EditProject } from '@/lib/project';
 import { circuitBoardInfo, type BoardTrack } from '@/lib/cad/circuit-pcb';
 import { shapeTrack, trackKey } from '@/lib/cad/trace-edits';
@@ -49,11 +49,22 @@ export function CopperEditor({
     [offset, setOffset] = useState('0'),
     [status, setStatus] = useState(''),
     values = p.circuit.traceEdits?.[id];
-  useEffect(() => {
+  const [draftSource, setDraftSource] = useState<{
+    id: string;
+    values: typeof values;
+    width: number | undefined;
+  } | null>(null);
+  if (
+    !draftSource ||
+    draftSource.id !== id ||
+    draftSource.values !== values ||
+    draftSource.width !== t?.width
+  ) {
+    setDraftSource({ id, values, width: t?.width });
     setWidth(String(values?.width ?? t?.width ?? 0.3));
     setOffset(String(values?.offset ?? 0));
     setStatus('');
-  }, [id, values, t?.width]);
+  }
   if (!base.ok) return <p className="error">Signal-board layout unavailable. {base.reason}</p>;
   const board = base.layout;
   function apply(reset = false) {

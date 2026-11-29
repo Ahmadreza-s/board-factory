@@ -118,6 +118,7 @@ function Dataset({
     ROOT_KEY + '.training.' + project + '.' + target + '.' + (demo ? 'demo' : 'measured');
   useEffect(() => {
     try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Browser-only storage must be restored after server hydration.
       setAll(readLocal());
     } catch (e) {
       setStorage(false);
@@ -140,14 +141,28 @@ function Dataset({
   }, []);
   useEffect(() => {
     if (!loaded) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the cached training session only after browser storage is available.
     setArchiveReady(false);
     setEvaluation(null);
     try {
       if (localStorage.getItem(stampKey) === recordHash) setEvaluation(trainFeedback(records));
-    } catch {}
+    } catch {
+      // A missing or stale training stamp leaves the model untrained.
+    }
   }, [recordHash, stampKey, loaded, records]);
   const [probe, setProbe] = useState({ nominal: '', condition: '', ambient: '25' });
-  useEffect(() => {
+  const [formSource, setFormSource] = useState<{
+    p: typeof p;
+    target: typeof target;
+    demo: boolean;
+  } | null>(null);
+  if (
+    !formSource ||
+    formSource.p !== p ||
+    formSource.target !== target ||
+    formSource.demo !== demo
+  ) {
+    setFormSource({ p, target, demo });
     const f = initialForm(p, target);
     setForm(f);
     setEditId('');
@@ -155,7 +170,7 @@ function Dataset({
     setMessage('');
     setFailure('');
     setProbe({ nominal: f.nominal, condition: f.condition, ambient: '25' });
-  }, [p, target, demo]);
+  }
   const rowsByUnit = new Set(records.map((x) => x.unitId.trim().toLowerCase())).size;
   const cleanOnAction = () => {
     setMessage('');
@@ -264,7 +279,9 @@ function Dataset({
       if (storage)
         try {
           localStorage.setItem(stampKey, recordHash);
-        } catch {}
+        } catch {
+          // The trained model remains usable if its cache stamp cannot be saved.
+        }
       setMessage(
         'Grouped validation completed. Deployment weights were refitted on the full selected dataset.',
       );
@@ -714,10 +731,26 @@ function Revision({ p, edit, all }: { p: Project; edit: EditProject; all: Measur
       return { reason: problem(e) };
     }
   }, [p, board, rc, all, selected, target, amplitude, ambient]);
-  useEffect(() => {
+  const [reviewSource, setReviewSource] = useState({
+    p,
+    selected,
+    target,
+    amplitude,
+    ambient,
+    all,
+  });
+  if (
+    reviewSource.p !== p ||
+    reviewSource.selected !== selected ||
+    reviewSource.target !== target ||
+    reviewSource.amplitude !== amplitude ||
+    reviewSource.ambient !== ambient ||
+    reviewSource.all !== all
+  ) {
+    setReviewSource({ p, selected, target, amplitude, ambient, all });
     setConfirmed(false);
     setMessage('');
-  }, [p, selected, target, amplitude, ambient, all]);
+  }
   const option = 'option' in preview ? preview.option : undefined;
   return (
     <section className="lr-card">
@@ -852,6 +885,7 @@ function Verification({ projectId }: { projectId: string }) {
     [message, setMessage] = useState('');
   useEffect(() => {
     try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Hydrate this project's persisted verification records on the client.
       setRows(stageRecords(JSON.parse(localStorage.getItem(key) || '{}')));
     } catch {
       setRows({});

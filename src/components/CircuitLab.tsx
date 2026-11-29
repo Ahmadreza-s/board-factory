@@ -10,7 +10,6 @@ import {
   Download,
   FileUp,
   GitBranch,
-  Grid2X2,
   Layers3,
   Library,
   Maximize2,
@@ -152,16 +151,23 @@ const valueText = (p: CircuitPart) =>
             : p.type === 'E'
               ? '630 nm'
               : '1 × 2';
-function numberField(
-  name: string,
-  value: number,
-  update: (n: number) => void,
-  min?: number,
-  max?: number,
-  step: number | string = 'any',
-) {
+function NumberField({
+  name,
+  value,
+  onUpdate,
+  min,
+  max,
+  step = 'any',
+}: {
+  name: string;
+  value: number;
+  onUpdate: (n: number) => void;
+  min?: number;
+  max?: number;
+  step?: number | string;
+}) {
   return (
-    <label className="ce-field" key={name}>
+    <label className="ce-field">
       <span>{name}</span>
       <input
         type="number"
@@ -176,8 +182,9 @@ function numberField(
         }}
         onBlur={(e) => {
           const n = e.currentTarget.valueAsNumber;
-          if (e.currentTarget.validity.valid && Number.isFinite(n)) update(n);
-          else e.currentTarget.value = String(value);
+          if (e.currentTarget.validity.valid && Number.isFinite(n)) {
+            if (n !== value) onUpdate(n);
+          } else e.currentTarget.value = String(value);
         }}
       />
     </label>
@@ -366,13 +373,13 @@ export function CircuitLab({
     [zoom, setZoom] = useState(1),
     [showRules, setShowRules] = useState(false);
   const [catalog, setCatalog] = useState(false);
-  const [revision, tick] = useState(0);
+  const [historyState, setHistoryState] = useState({ canUndo: false, canRedo: false });
   const past = useRef<Snapshot[]>([]),
     future = useRef<Snapshot[]>([]),
     surface = useRef<SVGSVGElement>(null),
     drag = useRef<Drag | null>(null),
     file = useRef<HTMLInputElement>(null);
-  const [preview, setPreview] = useState<XY | null>(null),
+  const [preview, setPreview] = useState<(XY & { ref: string }) | null>(null),
     [importError, setImportError] = useState('');
   const analysis = useMemo(() => simulateCircuit(c), [c]),
     nets = useMemo(() => allNets(c), [c]),
@@ -383,10 +390,8 @@ export function CircuitLab({
       : undefined;
   const visibleParts = useMemo(
     () =>
-      c.parts.map((item, i) =>
-        preview && drag.current?.kind === 'symbol' && drag.current.ref === item.id
-          ? { ...item, sx: preview.x, sy: preview.y }
-          : item,
+      c.parts.map((item) =>
+        preview && preview.ref === item.id ? { ...item, sx: preview.x, sy: preview.y } : item,
       ),
     [c.parts, preview],
   );
@@ -407,7 +412,7 @@ export function CircuitLab({
     if (past.current.length > 45) past.current.shift();
     future.current = [];
     edit({ circuit, passiveParts });
-    tick(revision + 1);
+    setHistoryState({ canUndo: past.current.length > 0, canRedo: future.current.length > 0 });
   }
   function history(back: boolean) {
     const from = back ? past.current : future.current,
@@ -417,7 +422,7 @@ export function CircuitLab({
       to.push({ circuit: c, passiveParts: placements });
       edit(next);
       setWire(null);
-      tick(revision + 1);
+      setHistoryState({ canUndo: past.current.length > 0, canRedo: future.current.length > 0 });
     }
   }
   const change = (id: string, patch: Partial<CircuitPart>) =>
@@ -705,7 +710,7 @@ export function CircuitLab({
                 <button
                   aria-label="Undo change"
                   title="Undo change"
-                  disabled={!past.current.length}
+                  disabled={!historyState.canUndo}
                   onClick={() => history(true)}
                 >
                   <Undo2 size={15} />
@@ -713,7 +718,7 @@ export function CircuitLab({
                 <button
                   aria-label="Redo change"
                   title="Redo change"
-                  disabled={!future.current.length}
+                  disabled={!historyState.canRedo}
                   onClick={() => history(false)}
                 >
                   <Redo2 size={15} />
@@ -740,6 +745,7 @@ export function CircuitLab({
                     if (!drag.current || !surface.current) return;
                     const t = svgPoint(e, surface.current);
                     setPreview({
+                      ref: drag.current.ref,
                       x: Math.max(65, Math.min(1120, Math.round((drag.current.x + t.x) / 5) * 5)),
                       y: Math.max(62, Math.min(1120, Math.round((drag.current.y + t.y) / 5) * 5)),
                     });
@@ -998,28 +1004,31 @@ export function CircuitLab({
                     ))}
                   </select>
                 </label>
-                {numberField(
-                  'Start frequency · Hz',
-                  c.startHz,
-                  (v) => commit({ ...c, startHz: v }),
-                  0.000001,
-                  c.endHz,
-                )}
-                {numberField(
-                  'Stop frequency · Hz',
-                  c.endHz,
-                  (v) => commit({ ...c, endHz: v }),
-                  c.startHz,
-                  1e10,
-                )}
-                {numberField(
-                  'Points per decade',
-                  c.perDecade,
-                  (v) => commit({ ...c, perDecade: v }),
-                  1,
-                  40,
-                  1,
-                )}
+                <NumberField
+                  key="Start frequency · Hz"
+                  name="Start frequency · Hz"
+                  value={c.startHz}
+                  onUpdate={(v) => commit({ ...c, startHz: v })}
+                  min={0.000001}
+                  max={c.endHz}
+                />
+                <NumberField
+                  key="Stop frequency · Hz"
+                  name="Stop frequency · Hz"
+                  value={c.endHz}
+                  onUpdate={(v) => commit({ ...c, endHz: v })}
+                  min={c.startHz}
+                  max={1e10}
+                />
+                <NumberField
+                  key="Points per decade"
+                  name="Points per decade"
+                  value={c.perDecade}
+                  onUpdate={(v) => commit({ ...c, perDecade: v })}
+                  min={1}
+                  max={40}
+                  step={1}
+                />
                 <p className="ce-help">
                   AC uses the DC bias point for diode, LED and transistor gain. The MOSFET uses a
                   level-1 model. These models omit switching charge and thermal effects.
@@ -1043,22 +1052,24 @@ export function CircuitLab({
                 </div>
                 {phys && (
                   <>
-                    {numberField(
-                      'X position · mm',
-                      phys.x,
-                      (v) => move(phys.ref, v, phys.y),
-                      0,
-                      300,
-                      0.05,
-                    )}
-                    {numberField(
-                      'Y position · mm',
-                      phys.y,
-                      (v) => move(phys.ref, phys.x, v),
-                      0,
-                      300,
-                      0.05,
-                    )}
+                    <NumberField
+                      key="X position · mm"
+                      name="X position · mm"
+                      value={phys.x}
+                      onUpdate={(v) => move(phys.ref, v, phys.y)}
+                      min={0}
+                      max={300}
+                      step={0.05}
+                    />
+                    <NumberField
+                      key="Y position · mm"
+                      name="Y position · mm"
+                      value={phys.y}
+                      onUpdate={(v) => move(phys.ref, phys.x, v)}
+                      min={0}
+                      max={300}
+                      step={0.05}
+                    />
                     <button
                       className="ce-link"
                       onClick={() => move(phys.ref, phys.x, phys.y, (phys.rotation + 90) % 360)}
@@ -1146,20 +1157,22 @@ export function CircuitLab({
                 )}
                 {part.type === 'V' && (
                   <>
-                    {numberField(
-                      'AC magnitude · V',
-                      part.ac ?? 0,
-                      (v) => change(part.id, { ac: v }),
-                      0,
-                      1e9,
-                    )}
-                    {numberField(
-                      'Phase · degrees',
-                      part.phase ?? 0,
-                      (v) => change(part.id, { phase: v }),
-                      -3600,
-                      3600,
-                    )}
+                    <NumberField
+                      key="AC magnitude · V"
+                      name="AC magnitude · V"
+                      value={part.ac ?? 0}
+                      onUpdate={(v) => change(part.id, { ac: v })}
+                      min={0}
+                      max={1e9}
+                    />
+                    <NumberField
+                      key="Phase · degrees"
+                      name="Phase · degrees"
+                      value={part.phase ?? 0}
+                      onUpdate={(v) => change(part.id, { phase: v })}
+                      min={-3600}
+                      max={3600}
+                    />
                   </>
                 )}
                 {part.type === 'S' && (
@@ -1436,16 +1449,17 @@ function RulesDialog({
         layout.
       </p>
       <div className="ce-ruleform">
-        {rulesList.map(([k, label, min, max, step]) =>
-          numberField(
-            label,
-            draft[k] ?? ref[k],
-            (v) => setDraft((o) => ({ ...o, [k]: v })),
-            min,
-            max,
-            step,
-          ),
-        )}
+        {rulesList.map(([k, label, min, max, step]) => (
+          <NumberField
+            key={label}
+            name={label}
+            value={draft[k] ?? ref[k]}
+            onUpdate={(v) => setDraft((o) => ({ ...o, [k]: v }))}
+            min={min}
+            max={max}
+            step={step}
+          />
+        ))}
       </div>
       {error && (
         <p className="ce-error" role="alert">

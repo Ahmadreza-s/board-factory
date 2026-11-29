@@ -114,11 +114,7 @@ export type BoardInfo =
       layout: BoardLayout;
     };
 export type FileMap = Record<string, string>;
-const GAP = 0.25,
-  TRACK = 0.3,
-  VIA = 0.76,
-  VIA_DRILL = 0.35,
-  PITCH = 8.0;
+const PITCH = 8.0;
 const nodeName = /^(0|[a-z0-9][a-z0-9_-]{0,15})$/i;
 const refName = /^[RCLDEQMSJV][A-Z0-9_]{0,13}$/;
 const nfmt = (n: number) => Number(n.toFixed(5));
@@ -421,7 +417,7 @@ function design(c: CircuitInput, options: BoardOptions): BoardLayout {
   let count = 0;
   const usedRefs = new Set(c.parts.filter((p) => p.type === 'J').map((p) => p.id));
   const nextHeader = () => {
-    let ref = '';
+    let ref: string;
     do {
       ref = 'J' + ++count;
     } while (usedRefs.has(ref));
@@ -703,14 +699,12 @@ function mazeRoute(b: BoardLayout) {
     f.vias = [];
     if (order.every((n) => routeNet(f, n, b.rules))) {
       b.tracks = f.tracks.flatMap((t) =>
-        t.points
-          .slice(1)
-          .map((q, i) => ({
-            net: t.net,
-            width: t.width,
-            side: t.side,
-            points: [t.points[i] as XY, q as XY] as [XY, XY],
-          })),
+        t.points.slice(1).map((q, i) => ({
+          net: t.net,
+          width: t.width,
+          side: t.side,
+          points: [t.points[i] as XY, q as XY] as [XY, XY],
+        })),
       );
       b.vias = f.vias.map((v) => ({
         net: v.net,

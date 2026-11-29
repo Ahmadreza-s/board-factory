@@ -1,3 +1,4 @@
+/* global axe -- Injected into the browser page by axe-core. */
 import { chromium } from 'playwright-core';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';

@@ -1,6 +1,6 @@
 'use client';
 import { useMemo } from 'react';
-import { Download, Thermometer, ChartNoAxesColumn, Settings2 } from 'lucide-react';
+import { Download, Thermometer, ChartNoAxesColumn } from 'lucide-react';
 import type { EditProject, Project } from '../lib/project';
 import {
   normalizeStudy,

@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Archive,
   Box,
-  ChevronRight,
   CircuitBoard,
   Code2,
   Download,
