@@ -2,4 +2,4 @@
 :HL["/board-factory/_next/static/css/47cb57673b7f8000.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"section","t":"d","k":"build-guide","s":["_not-found","_global-error"]},"h":65632,"c":"$Q2"}]]
-0:{"b":"e9JXzbETUx1-cX2Db7XjZ","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"m_2EMGrTf6CLIstXp3SdX","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
