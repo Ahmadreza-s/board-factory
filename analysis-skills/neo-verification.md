@@ -16,7 +16,7 @@ P0 · Requirements
 
 **Decision.** Accept the model only when each channel is bounded independently and scalar input power reconciles with the sum of the four channels.
 
-[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/boardlab/assets/neo-catalog.pdf#page=2)
+[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/board-factory/assets/neo-catalog.pdf#page=2)
 
 ## Measure tracking performance
 
@@ -32,7 +32,7 @@ P1 · Behavioral model
 
 **Decision.** Report captured-to-available energy and static operating error for each profile. Keep this metric separate from AC conversion efficiency.
 
-[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/boardlab/assets/neo-catalog.pdf#page=2) · [IEC 62891 — static and dynamic MPPT efficiency](https://webstore.iec.ch/en/publication/28105)
+[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/board-factory/assets/neo-catalog.pdf#page=2) · [IEC 62891 — static and dynamic MPPT efficiency](https://webstore.iec.ch/en/publication/28105)
 
 ## Close the power and loss budget
 
@@ -48,7 +48,7 @@ P1 · Architecture
 
 **Decision.** Reconcile losses within the measurement uncertainty. A 2,500 W example would dissipate about 90.7 W only if the device reached 96.5% at that operating point.
 
-[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/boardlab/assets/neo-catalog.pdf#page=2) · [IEC 61683 — power-conditioner efficiency measurement](https://webstore.iec.ch/en/publication/5720)
+[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/board-factory/assets/neo-catalog.pdf#page=2) · [IEC 61683 — power-conditioner efficiency measurement](https://webstore.iec.ch/en/publication/5720)
 
 ## Establish thermal headroom
 
@@ -64,7 +64,7 @@ P2 · Instrumented prototype
 
 **Decision.** A passing ambient or case measurement alone cannot establish junction margins. Review component-level limits and thermal resistance with the hardware design.
 
-[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/boardlab/assets/neo-catalog.pdf#page=2) · [IEC 61683 — power-conditioner efficiency measurement](https://webstore.iec.ch/en/publication/5720)
+[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/board-factory/assets/neo-catalog.pdf#page=2) · [IEC 61683 — power-conditioner efficiency measurement](https://webstore.iec.ch/en/publication/5720)
 
 ## Verify AC operation and protection
 
@@ -80,7 +80,7 @@ P2 · Qualified grid lab
 
 **Decision.** A PWM waveform into a resistor demonstrates the proposed switching model. A model-specific qualification report is needed to support grid performance claims.
 
-[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/boardlab/assets/neo-catalog.pdf#page=2) · [IEC 63409-3 — grid-connected basic operations](https://webstore.iec.ch/en/publication/75094)
+[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/board-factory/assets/neo-catalog.pdf#page=2) · [IEC 63409-3 — grid-connected basic operations](https://webstore.iec.ch/en/publication/75094)
 
 ## Obtain an anti-islanding result
 
@@ -96,7 +96,7 @@ P3 · Independent qualification
 
 **Decision.** Retain an open qualification item until an authorized review connects the actual prototype configuration to the report. A simulated event cannot close this item.
 
-[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/boardlab/assets/neo-catalog.pdf#page=2) · [IEC 62116 — anti-islanding test method](https://webstore.iec.ch/en/publication/6479)
+[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/board-factory/assets/neo-catalog.pdf#page=2) · [IEC 62116 — anti-islanding test method](https://webstore.iec.ch/en/publication/6479)
 
 ## Fit and seal the as-built enclosure
 
@@ -112,7 +112,7 @@ P2 · Mechanical first article
 
 **Decision.** Release the fit prototype separately from sealing qualification and tooling approval. The product’s catalog rating belongs to the manufacturer assembly.
 
-[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/boardlab/assets/neo-catalog.pdf#page=2) · [IEC 60529 — enclosure IP classification](https://webstore.iec.ch/en/publication/2452)
+[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/board-factory/assets/neo-catalog.pdf#page=2) · [IEC 60529 — enclosure IP classification](https://webstore.iec.ch/en/publication/2452)
 
 ## Trace firmware and telemetry to hardware
 
@@ -128,4 +128,4 @@ P2 · Controlled board bring-up
 
 **Decision.** Keep first-article acquisition results attached to that board. Re-test when pin mapping, firmware or analog conditioning changes.
 
-[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/boardlab/assets/neo-catalog.pdf#page=2)
+[Supplied Growatt catalog, page 2](https://ahmadreza-s.github.io/board-factory/assets/neo-catalog.pdf#page=2)
