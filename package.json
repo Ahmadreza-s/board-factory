@@ -1,6 +1,6 @@
 {
   "name": "board-factory",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,7 +20,8 @@
     "lint:fix": "eslint . --fix --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "test:schematics": "node scripts/test-board-schematics.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.0",

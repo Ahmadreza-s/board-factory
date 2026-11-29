@@ -97,6 +97,7 @@ try {
     () => !JSON.parse(localStorage.getItem('board-factory.studio.en.v2')).projects[0].daqParts.U1,
   );
   await go('Circuit lab');
+  await text('button', 'Edit signal circuit').click();
   await page.getByRole('heading', { name: 'Circuit editor' }).waitFor();
   await page.getByLabel('Search components').fill('diode');
   assert((await page.locator('.ce-family button').count()) >= 1);
@@ -218,6 +219,7 @@ try {
   }
   await m.getByRole('button', { name: 'Open navigation' }).click();
   await m.getByRole('link', { name: 'Circuit lab', exact: true }).click();
+  await m.getByRole('button', { name: 'Edit signal circuit', exact: true }).click();
   await m.getByRole('heading', { name: 'Circuit editor' }).waitFor();
   const retired = await fetch(origin + '/arduino-lab/');
   assert.equal(retired.status, 404);

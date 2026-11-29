@@ -30,7 +30,7 @@ export function cadId(key: string) {
 }
 const font = '(effects (font (size 1 1)))';
 const stroke = '(stroke (width 0) (type default))';
-const mcuPins = [
+export const mcuPins = [
   'VDD',
   'PA4/AIN4',
   'PA5/AIN5',

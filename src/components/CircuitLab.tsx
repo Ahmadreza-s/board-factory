@@ -59,6 +59,8 @@ import {
 } from '@/lib/labs/editor';
 import { circuitBoardFiles, circuitBoardInfo, type BoardLayout } from '@/lib/cad/circuit-pcb';
 import { zipFiles } from '@/lib/engineering/engineering';
+import { BoardSchematic } from './BoardSchematic';
+import { defaultStudyBoard, type StudyBoardId } from '@/lib/schematic/board-study';
 
 type View = 'schematic' | 'pcb' | 'analysis';
 type Snapshot = { circuit: Circuit; passiveParts: Project['passiveParts'] };
@@ -347,7 +349,7 @@ function LayerBoard({
   );
 }
 
-export function CircuitLab({
+function CircuitEditor({
   p,
   edit,
   onLayout,
@@ -1577,4 +1579,49 @@ function CatalogDialog({
 }
 function partFamily(part: SourcedDevice) {
   return deviceNames[part.type];
+}
+
+export function CircuitLab({
+  p,
+  edit,
+  onLayout,
+  onInspectBoard,
+}: {
+  p: Project;
+  edit: EditProject;
+  onLayout?: () => void;
+  onInspectBoard?: (board: StudyBoardId) => void;
+}) {
+  const [mode, setMode] = useState<'study' | 'editor'>('study');
+  const [studyBoard, setStudyBoard] = useState<StudyBoardId>(() => defaultStudyBoard(p));
+  return (
+    <div>
+      <div className="circuit-mode-switch" role="group" aria-label="Circuit lab mode">
+        <button aria-pressed={mode === 'study'} onClick={() => setMode('study')}>
+          <CircuitBoard size={16} />
+          Study board schematics
+        </button>
+        <button
+          aria-pressed={mode === 'editor'}
+          onClick={() => {
+            setStudyBoard('signal');
+            setMode('editor');
+          }}
+        >
+          <GitBranch size={16} />
+          Edit signal circuit
+        </button>
+      </div>
+      {mode === 'study' ? (
+        <BoardSchematic
+          p={p}
+          onInspect={onInspectBoard}
+          choice={studyBoard}
+          onChoice={setStudyBoard}
+        />
+      ) : (
+        <CircuitEditor p={p} edit={edit} onLayout={onLayout} />
+      )}
+    </div>
+  );
 }

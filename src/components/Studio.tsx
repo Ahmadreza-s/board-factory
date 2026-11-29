@@ -47,7 +47,7 @@ const LearningLab = dynamic(() => import('./LearningLab').then((m) => m.Learning
 const CircuitLab = dynamic(() => import('./CircuitLab').then((m) => m.CircuitLab), {
   loading: () => (
     <p className="lab-loading" aria-busy="true">
-      Loading circuit editor…
+      Loading circuit lab…
     </p>
   ),
 });
@@ -307,7 +307,17 @@ export default function Studio({ initialSection = 'design' }: { initialSection?:
                 showSpecs={() => show('specs')}
               />
             ) : section === 'circuit' ? (
-              <CircuitLab p={project} edit={edit} onLayout={() => go('design', 'circuit')} />
+              <CircuitLab
+                p={project}
+                edit={edit}
+                onLayout={() => go('design', 'circuit')}
+                onInspectBoard={(board) =>
+                  go(
+                    'design',
+                    board === 'system' ? 'pcb' : board === 'controller' ? 'controller' : 'circuit',
+                  )
+                }
+              />
             ) : section === 'simulation' ? (
               project.exampleId === 'tv-remote' ? (
                 <RemoteBench p={project} edit={edit} />

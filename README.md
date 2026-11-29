@@ -6,9 +6,17 @@ Board Factory is an English-language electronics workbench built with Next.js 16
 
 ## Download Board Factory
 
-Download [Board Factory 1.1.1](https://github.com/Ahmadreza-s/board-factory/releases/download/v1.1.1/Board-Factory-1.1.1.zip) from [Releases](https://github.com/Ahmadreza-s/board-factory/releases/latest). Extract the ZIP and install Node.js 22 or newer. On macOS, double-click **Start Board Factory.command**. On Windows, macOS or Linux, open a terminal in the extracted folder and run `npm start`, then open http://127.0.0.1:4173/.
+Download [Board Factory 1.2.0](https://github.com/Ahmadreza-s/board-factory/releases/download/v1.2.0/Board-Factory-1.2.0.zip) from [Releases](https://github.com/Ahmadreza-s/board-factory/releases/latest). Extract the ZIP and install Node.js 22 or newer. On macOS, double-click **Start Board Factory.command**. On Windows, macOS or Linux, open a terminal in the extracted folder and run `npm start`, then open http://127.0.0.1:4173/.
 
 The download includes the prebuilt app, bundled local API, source, documentation, example engineering archives and a `RELEASE.json` manifest with its source commit and file hashes. No dependency installation or build is required to run the downloaded app. Keep the terminal open while using it.
+
+## Whole-board circuit study
+
+**Circuit lab → Study board schematics** opens the board selector for the active project. ACQ4 includes every physical part and all 44 package/header pins, with six explicit MCU no-connects. Signal and keypad schematics use the generated PCB's actual references, footprint pins and nets, including physical headers for simulated sources and switches. Changes in the signal editor or controller filter selections appear in the study automatically.
+
+Select a functional section or component to read its purpose, pin assignments, footprint, part number and PCB position. Trace a named net to highlight every connected terminal. Matching labels denote electrical continuity; highlighted dashed paths visualize connectivity rather than copper geometry. Drag to pan, use the zoom controls, and export the entire SVG sheet or connection JSON. Section focus does not crop downloaded sheets. **Inspect in 3D** opens the corresponding assembly.
+
+The remote example also includes documented inter-board wiring, external switches, regulated supply and the infrared emitter harness. An incompatible edited keypad shows a review message instead of stale assembly instructions. The NEO inverter assembly contains a functional map of every modeled reference: its source material has no manufacturer electrical netlist, component values or package pinouts, so the app explicitly identifies this boundary and does not invent a power schematic.
 
 ## Run from source
 
@@ -28,7 +36,7 @@ After `npm ci` and `npm run build`, run `npm start` or double-click **Start Boar
 
 1. Open the assembly inspector. Drag to orbit, scroll to zoom, and select a part to learn its function. Switch between Assembled, Exploded and Housing views. Open Source & specifications to see the evidence and choose one of the five NEO variants.
 2. Change the assembly to **ACQ4 acquisition PCB**. Inspect U1 to see its pin assignments. In Placement, change its coordinates or rotation and apply. Board Factory checks the placement and rebuilds the routes. Undo restores the previous layout. The component selector provides keyboard access to the same parts as the viewport.
-3. Open **Circuit lab** to edit the schematic, place devices and connect pins. Run operating-point and small-signal AC analysis and inspect the generated signal board for supported topologies. The simulation lab also exposes solar operating assumptions and a switching power-stage fixture with downloadable SPICE models and waveforms.
+3. Open **Circuit lab** to study complete per-board schematics. Select **Edit signal circuit** to place devices and connect pins. Run operating-point and small-signal AC analysis and inspect the generated signal board for supported topologies. The simulation lab also exposes solar operating assumptions and a switching power-stage fixture with downloadable SPICE models and waveforms.
 4. Open the mechanical lab to change the enclosure dimensions, inspect the base, lid and two mold halves, and export the meshes. Check dimensions, fit, material, tolerances and printer capacity before printing. The mold geometry is for cold-casting studies.
 5. Follow the build guide, then use **Fabrication** to export an individual subsystem or a ZIP. The release manifest explains which files were generated and which engineering checks remain. Restore the exported project JSON through the import dialog.
 
@@ -36,7 +44,7 @@ The NEO catalog specifies externally observable ratings and dimensions. The syst
 
 ## Manual design and manufacturing
 
-Use the parts library in Circuit lab to place devices on the schematic, wire two terminals by selecting them, rename nets, rotate symbols and change values. The PCB tab exposes both copper layers, placement coordinates, the outline, routing widths, clearance and via geometry. On the 3D workbench, inspect an individual pin to trace its entire net. A valid edit updates the manufacturing output. A failed route shows the design rule that failed.
+Use **Circuit lab → Edit signal circuit** and its parts library to place devices on the schematic, wire two terminals by selecting them, rename nets, rotate symbols and change values. The PCB tab exposes both copper layers, placement coordinates, the outline, routing widths, clearance and via geometry. On the 3D workbench, inspect an individual pin to trace its entire net. A valid edit updates the manufacturing output. A failed route shows the design rule that failed.
 
 In Fabrication, **Edit signal-board copper** lets you select a segment on either layer and change its width or introduce a local orthogonal jog. Preview the shape, run clearance/connectivity checks and apply it. Edits are tied to geometric endpoints. After a part move, the editor identifies edits whose original endpoints no longer exist. The exported KiCad source is available for further custom fabrication work.
 
@@ -89,6 +97,7 @@ npm test
 npm run build
 npm run typecheck
 npm run test:ui
+npm run test:schematics
 npm run test:accessibility
 ```
 
@@ -110,4 +119,4 @@ Run `npm run test:motion` and `npm run test:training` after building for the ani
 
 ## Package a release
 
-Commit source changes, run `NEXT_PUBLIC_BASE_PATH= npm run build` for the localhost version, then run `python3 scripts/package-release.py --output /absolute/path/to/Board-Factory-1.1.1.zip`. The packager includes committed source files and `out/`, preserves launcher permissions, and excludes Git metadata, local environment files and installed dependencies. Use the separate `build:pages` command for GitHub Pages.
+Commit source changes, run `NEXT_PUBLIC_BASE_PATH= npm run build` for the localhost version, then run `python3 scripts/package-release.py --output /absolute/path/to/Board-Factory-1.2.0.zip`. The packager includes committed source files and `out/`, preserves launcher permissions, and excludes Git metadata, local environment files and installed dependencies. Use the separate `build:pages` command for GitHub Pages.
