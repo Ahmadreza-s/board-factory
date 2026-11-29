@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#c3f476"/><g fill="none" stroke="#172418" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13.5 20 7l11 6.5L20 20zM9 19l11 6.5L31 19M9 24.5 20 31l11-6.5"/><path d="M20 13v3"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-labelledby="title desc">
+  <title id="title">Board Factory</title>
+  <desc id="desc">A factory with circuit traces, representing electronic board design and manufacturing.</desc>
+  <rect width="40" height="40" rx="10" fill="#c3f476"/>
+  <g fill="#172418">
+    <rect x="27" y="8" width="5" height="11" rx="1"/>
+    <path d="M8 30V18l8-5v5l8-5v5h8v12a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2Z"/>
+  </g>
+  <g fill="none" stroke="#c3f476" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 23h6v5h8M12 28h3m9-5h4"/>
+    <circle cx="12" cy="23" r="1.4"/>
+    <circle cx="28" cy="28" r="1.4"/>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
 :HL["/board-factory/_next/static/css/694752bb19a39c8a.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"pXHLpWuPjak8FNsrPrZIH","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"jNhJ7ge1t1-Z0jiiG40vV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
