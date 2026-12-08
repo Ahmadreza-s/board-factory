@@ -13,3 +13,14 @@ design-skills/
 # Generated engineering records are checked against their exact exported bytes.
 public/analysis-skills/
 docs/analysis/
+
+# Project-local applications, source dependencies and original native reference files.
+.tools/
+.venv-engineering/
+engineering/reference-stm32/hardware/
+.pytest_cache/
+
+# Reviewed CAD library geometry and upstream licensing are byte-pinned.
+engineering/library/v1/BoardFactory.kicad_sym
+engineering/library/v1/BoardFactory.pretty/
+engineering/library/v1/LICENSE-KiCad.md

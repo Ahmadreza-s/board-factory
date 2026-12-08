@@ -39,6 +39,7 @@ try {
     if (
       r.url().startsWith(origin) &&
       r.status() >= 400 &&
+      !(r.status() === 503 && new URL(r.url()).pathname.startsWith('/api/engineering/')) &&
       new URL(r.url()).pathname !== '/favicon.ico'
     )
       errors.push(r.status() + ' ' + new URL(r.url()).pathname);

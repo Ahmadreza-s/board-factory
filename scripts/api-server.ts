@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { Readable } from 'node:stream';
 import { handleAI } from '../src/lib/catalog/ai-handler';
+import { handleEngineering } from '../src/lib/engineering-service/proxy';
 export async function api(req: IncomingMessage, res: ServerResponse, url: URL): Promise<boolean> {
   if (!url.pathname.startsWith('/api/')) return false;
   const controller = new AbortController();
@@ -19,7 +20,9 @@ export async function api(req: IncomingMessage, res: ServerResponse, url: URL): 
     init.body = Readable.toWeb(req) as ReadableStream<Uint8Array<ArrayBuffer>>;
     init.duplex = 'half';
   }
-  const answer = await handleAI(new Request(url, init), process.env);
+  const request = new Request(url, init);
+  const answer =
+    (await handleEngineering(request, process.env)) ?? (await handleAI(request, process.env));
   if (!answer) {
     res.writeHead(404).end();
     return true;

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "stm32f030k6-reference",
+  "purpose": "Fixed low-voltage toolchain fixture; engineering review and physical tests remain required",
+  "hardware_basename": "STM32F030K6T6TR_Devel",
+  "pcb": {
+    "copper_layers": ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"],
+    "width_mm": 69,
+    "height_mm": 50,
+    "thickness_mm": 1.6
+  },
+  "mcu": {
+    "reference": "U1",
+    "part_number": "STM32F030K6T6TR",
+    "schematic_value": "STM32F030K6Tx",
+    "family": "STM32F0",
+    "cpu": "cortex-m0",
+    "package": "LQFP32",
+    "footprint": "Package_QFP:LQFP-32_7x7mm_P0.8mm",
+    "flash_start": 134217728,
+    "flash_bytes": 32768,
+    "ram_start": 536870912,
+    "ram_bytes": 4096
+  },
+  "supply": { "net": "VCC", "nominal_v": 3.3 },
+  "firmware": {
+    "clock_hz": 8000000,
+    "clock_source": "internal HSI, external crystal unused",
+    "uart_baud": 9600
+  },
+  "signals": {
+    "led": {
+      "port": "B",
+      "pin": 5,
+      "mcu_pad": "28",
+      "net": "/PB5",
+      "connector": "J5",
+      "connector_pad": "6",
+      "active_low": true
+    },
+    "uart_tx": {
+      "port": "A",
+      "pin": 9,
+      "mcu_pad": "19",
+      "net": "/PA9",
+      "connector": "J4",
+      "connector_pad": "10",
+      "alternate_function": 1
+    },
+    "uart_rx": {
+      "port": "A",
+      "pin": 10,
+      "mcu_pad": "20",
+      "net": "/PA10",
+      "connector": "J4",
+      "connector_pad": "11",
+      "alternate_function": 1
+    },
+    "adc": {
+      "port": "A",
+      "pin": 0,
+      "mcu_pad": "6",
+      "net": "/PA0",
+      "connector": "J4",
+      "connector_pad": "1",
+      "channel": 0
+    },
+    "swdio": {
+      "port": "A",
+      "pin": 13,
+      "mcu_pad": "23",
+      "net": "/PA13",
+      "connector": "J3",
+      "connector_pad": "4"
+    },
+    "swclk": {
+      "port": "A",
+      "pin": 14,
+      "mcu_pad": "24",
+      "net": "/PA14",
+      "connector": "J3",
+      "connector_pad": "2"
+    }
+  },
+  "simulation": {
+    "scope": "Nominal reset RC network only; MCU loading, threshold qualification and regulator behavior are not simulated",
+    "resistor": "R3",
+    "capacitor": "C11",
+    "input_net": "VCC",
+    "output_net": "/STM32F030K6/RST",
+    "ground_net": "GND"
+  },
+  "mechanical": {
+    "board_clearance_mm": 5,
+    "wall_mm": 2,
+    "floor_mm": 2,
+    "standoff_mm": 5,
+    "component_height_assumption_mm": 15,
+    "lid_clearance_mm": 3,
+    "lid_mm": 2,
+    "mount_pilot_diameter_mm": 2
+  },
+  "sources": [
+    {
+      "title": "STM32F030 datasheet DS9773 Rev 5",
+      "url": "https://www.st.com/resource/en/datasheet/stm32f030k6.pdf",
+      "scope": "Exact device memory, LQFP32 pinout and alternate functions"
+    },
+    {
+      "title": "STM32F0 reference manual RM0360",
+      "url": "https://www.st.com/resource/en/reference_manual/dm00091010-stm32f030x4x6x8xc-and-stm32f070x6xb-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+      "scope": "Reset clocks, GPIO, USART1 and ADC registers"
+    }
+  ]
+}

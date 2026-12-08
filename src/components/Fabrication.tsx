@@ -27,6 +27,8 @@ import { remoteCoreFiles } from '@/lib/remote/files';
 import { remoteFirmware } from '@/lib/remote/transmitter';
 import { Field, Modal, Note, saveFile } from './ui';
 import { Heading } from './ProcessLabs';
+import { EngineeringRuns } from './EngineeringRuns';
+import { PromptDesign } from './PromptDesign';
 function FabView({ files }: { files: FileMap }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -105,6 +107,7 @@ const cards = [
   ],
 ] as const;
 export function Fabrication({ p, edit }: { p: Project; edit: EditProject }) {
+  const [engineeringRun, setEngineeringRun] = useState('');
   const [copper, setCopper] = useState(false);
   const [files, setFiles] = useState<FileMap | null>(null),
     [code, setCode] = useState(false),
@@ -169,6 +172,8 @@ export function Fabrication({ p, edit }: { p: Project; edit: EditProject }) {
           </p>
         </div>
       </div>
+      <PromptDesign onCreated={setEngineeringRun} />
+      <EngineeringRuns key={engineeringRun || 'history'} initialRunId={engineeringRun} />
       {err && (
         <p className="error" role="alert">
           {err}

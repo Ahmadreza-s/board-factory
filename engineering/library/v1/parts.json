@@ -1,0 +1,245 @@
+{
+  "version": "1.0.0",
+  "parts": {
+    "mcu": {
+      "mpn": "STM32F030K6T6TR",
+      "value": "STM32F030K6Tx",
+      "symbol": "STM32F030K6Tx",
+      "footprint": "LQFP-32_7x7mm_P0.8mm",
+      "package": "LQFP32",
+      "datasheet": "https://www.st.com/resource/en/datasheet/stm32f030k6.pdf",
+      "source": "DS9773 Rev 5, pp. 26\u201335, 42",
+      "role": "mcu"
+    },
+    "ldo": {
+      "mpn": "MCP1700T-3302E/TT",
+      "value": "MCP1700x-330xxTT",
+      "symbol": "MCP1700x-330xxTT",
+      "footprint": "SOT-23",
+      "package": "SOT-23",
+      "datasheet": "https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/DataSheets/MCP1700-Data-Sheet-20001826F.pdf",
+      "source": "DS20001826F, pp. 1\u20133, 10, 12",
+      "role": "regulator",
+      "minimum_output_capacitance_f": 1e-6,
+      "maximum_input_v": 6.0,
+      "maximum_output_a": 0.25
+    },
+    "r1k": {
+      "mpn": "RC0805FR-071KL",
+      "value": "1000",
+      "nominal": 1000,
+      "tolerance": 0.01,
+      "symbol": "R",
+      "footprint": "R_0805_2012Metric",
+      "package": "0805",
+      "datasheet": "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf",
+      "source": "Yageo RC_L resistor series, ordering and dimensions",
+      "role": "resistor"
+    },
+    "r4k7": {
+      "mpn": "RC0805FR-074K7L",
+      "value": "4700",
+      "nominal": 4700,
+      "tolerance": 0.01,
+      "symbol": "R",
+      "footprint": "R_0805_2012Metric",
+      "package": "0805",
+      "datasheet": "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf",
+      "source": "Yageo RC_L resistor series, ordering and dimensions",
+      "role": "resistor"
+    },
+    "r10k": {
+      "mpn": "RC0805FR-0710KL",
+      "value": "10000",
+      "nominal": 10000,
+      "tolerance": 0.01,
+      "symbol": "R",
+      "footprint": "R_0805_2012Metric",
+      "package": "0805",
+      "datasheet": "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf",
+      "source": "Yageo RC_L resistor series, ordering and dimensions",
+      "role": "resistor"
+    },
+    "r330": {
+      "mpn": "RC0805FR-07330RL",
+      "value": "330",
+      "nominal": 330,
+      "tolerance": 0.01,
+      "symbol": "R",
+      "footprint": "R_0805_2012Metric",
+      "package": "0805",
+      "datasheet": "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf",
+      "source": "Yageo RC_L resistor series, ordering and dimensions",
+      "role": "resistor"
+    },
+    "c10n": {
+      "mpn": "C0805C103K1RACTU",
+      "value": "10n",
+      "nominal": 1e-8,
+      "tolerance": 0.1,
+      "symbol": "C",
+      "footprint": "C_0805_2012Metric",
+      "package": "0805",
+      "datasheet": "https://content.kemet.com/datasheets/CER_ENG_KIT_30.pdf",
+      "source": "KEMET CER ENG KIT 30, 2023-10-02, p. 1",
+      "role": "capacitor"
+    },
+    "c100n": {
+      "mpn": "C0805C104K5RACTU",
+      "value": "100n",
+      "nominal": 1e-7,
+      "tolerance": 0.1,
+      "symbol": "C",
+      "footprint": "C_0805_2012Metric",
+      "package": "0805",
+      "datasheet": "https://content.kemet.com/datasheets/CER_ENG_KIT_30.pdf",
+      "source": "KEMET CER ENG KIT 30, 2023-10-02, p. 1",
+      "role": "capacitor"
+    },
+    "c1u": {
+      "mpn": "C0805C105K4RACTU",
+      "value": "1u",
+      "nominal": 1e-6,
+      "tolerance": 0.1,
+      "symbol": "C",
+      "footprint": "C_0805_2012Metric",
+      "package": "0805",
+      "datasheet": "https://content.kemet.com/datasheets/CER_ENG_KIT_30.pdf",
+      "source": "KEMET CER ENG KIT 30, 2023-10-02, p. 1",
+      "role": "capacitor"
+    },
+    "c4u7": {
+      "mpn": "C0805C475K8PACTU",
+      "value": "4.7u",
+      "nominal": 4.7e-6,
+      "tolerance": 0.1,
+      "symbol": "C",
+      "footprint": "C_0805_2012Metric",
+      "package": "0805",
+      "datasheet": "https://content.kemet.com/datasheets/CER_ENG_KIT_30.pdf",
+      "source": "KEMET CER ENG KIT 30, 2023-10-02, p. 1",
+      "role": "capacitor"
+    },
+    "led": {
+      "mpn": "LTST-C170KGKT",
+      "value": "Green LED",
+      "symbol": "LED",
+      "footprint": "LED_0805_2012Metric",
+      "package": "0805",
+      "datasheet": "https://www.mouser.com/catalog/specsheets/Lite-On-LTST-C170KGKT.pdf",
+      "source": "Lite-On BNS-OD-C131/A4, pp. 1\u20133; manufacturer datasheet mirror",
+      "role": "indicator"
+    },
+    "header2": {
+      "mpn": "TSW-102-07-G-S",
+      "value": "Conn_01x02",
+      "symbol": "Conn_01x02",
+      "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+      "package": "1x2 2.54 mm THT",
+      "datasheet": "https://www.samtec.com/products/tsw-102-07-g-s",
+      "source": "Samtec TSW series product and drawing",
+      "role": "connector"
+    },
+    "header3": {
+      "mpn": "TSW-103-07-G-S",
+      "value": "Conn_01x03",
+      "symbol": "Conn_01x03",
+      "footprint": "PinHeader_1x03_P2.54mm_Vertical",
+      "package": "1x3 2.54 mm THT",
+      "datasheet": "https://www.samtec.com/products/tsw-103-07-g-s",
+      "source": "Samtec TSW series product and drawing",
+      "role": "connector"
+    },
+    "header4": {
+      "mpn": "TSW-104-07-G-S",
+      "value": "Conn_01x04",
+      "symbol": "Conn_01x04",
+      "footprint": "PinHeader_1x04_P2.54mm_Vertical",
+      "package": "1x4 2.54 mm THT",
+      "datasheet": "https://www.samtec.com/products/tsw-104-07-g-s",
+      "source": "Samtec TSW series product and drawing",
+      "role": "connector"
+    },
+    "header5": {
+      "mpn": "TSW-105-07-G-S",
+      "value": "Conn_01x05",
+      "symbol": "Conn_01x05",
+      "footprint": "PinHeader_1x05_P2.54mm_Vertical",
+      "package": "1x5 2.54 mm THT",
+      "datasheet": "https://www.samtec.com/products/tsw-105-07-g-s",
+      "source": "Samtec TSW series product and drawing",
+      "role": "connector"
+    },
+    "mount": {
+      "mpn": null,
+      "value": "MountingHole",
+      "symbol": "MountingHole",
+      "footprint": "MountingHole_2.7mm_M2.5",
+      "package": "NPTH 2.7 mm",
+      "datasheet": "https://gitlab.com/kicad/libraries/kicad-footprints",
+      "source": "Pinned KiCad mounting-hole footprint; no purchased part",
+      "role": "mounting"
+    }
+  },
+  "mcu_pinout": {
+    "1": "VDD",
+    "2": "PF0",
+    "3": "PF1",
+    "4": "NRST",
+    "5": "VDDA",
+    "6": "PA0",
+    "7": "PA1",
+    "8": "PA2",
+    "9": "PA3",
+    "10": "PA4",
+    "11": "PA5",
+    "12": "PA6",
+    "13": "PA7",
+    "14": "PB0",
+    "15": "PB1",
+    "16": "VSS",
+    "17": "VDD",
+    "18": "PA8",
+    "19": "PA9",
+    "20": "PA10",
+    "21": "PA11",
+    "22": "PA12",
+    "23": "PA13",
+    "24": "PA14",
+    "25": "PA15",
+    "26": "PB3",
+    "27": "PB4",
+    "28": "PB5",
+    "29": "PB6",
+    "30": "PB7",
+    "31": "BOOT0",
+    "32": "VSS"
+  },
+  "ldo_pinout": {
+    "1": "GND",
+    "2": "VO",
+    "3": "VI"
+  },
+  "alternate_functions": {
+    "PA9": {
+      "uart_tx": 1
+    },
+    "PA10": {
+      "uart_rx": 1
+    },
+    "PB6": {
+      "i2c_scl": 1,
+      "uart_tx": 0
+    },
+    "PB7": {
+      "i2c_sda": 1,
+      "uart_rx": 0
+    },
+    "PA0": {
+      "adc": 0
+    },
+    "PA1": {
+      "adc": 1
+    }
+  }
+}

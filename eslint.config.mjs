@@ -31,5 +31,7 @@ export default defineConfig([
     'runtime/**',
     'public/pdfjs/**',
     'next-env.d.ts',
+    '.tools/**',
+    '.venv-engineering/**',
   ]),
 ]);

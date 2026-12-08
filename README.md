@@ -4,6 +4,50 @@ Board Factory is an English-language electronics workbench built with Next.js 16
 
 **[Open the live workbench](https://ahmadreza-s.github.io/board-factory/)** · [3D assembly video](https://ahmadreza-s.github.io/board-factory/downloads/Assembly-motion.mp4) · [Engineering analysis and evidence](docs/analysis/README.md)
 
+## Engineering automation
+
+The [English implementation plan](docs/engineering/plan.md) and [phased roadmap](docs/engineering/roadmap.md) describe the STM32 engineering execution path. Phase 0 uses a fixed, source-pinned [STM32F030K6 reference](engineering/reference-stm32/README.md) to exercise actual KiCad checks and manufacturing exports, ngspice simulation, Arm firmware compilation and headless FreeCAD geometry.
+
+On Apple Silicon macOS with Homebrew installed, run:
+
+```sh
+npm run engineering:bootstrap
+npm run engineering:doctor
+npm run engineering:phase0
+```
+
+CAD applications are installed into the ignored project-local `.tools/` directory from checksum-verified official disk images. The runner writes a unique evidence directory and ZIP under `dist/engineering/phase-0/`. Native ERC/DRC findings remain in the report; use `npm run engineering:phase0 -- --strict-native` to require zero native error findings as well as successful tool execution. Physical board operation and engineering approval are separate from this toolchain fixture. The existing browser workbench does not require these tools.
+
+See the [validated Phase 0 baseline](docs/engineering/phase-0-results.md) for installed versions, native check results, simulation and firmware evidence, and remaining review items.
+
+Phase 1 adds a persistent local engineering service and a **STM32 reference execution** panel in Fabrication. To install its pinned Python dependencies and start the web app, API and separate worker:
+
+```sh
+npm run engineering:setup
+npm run engineering:dev
+```
+
+Open `http://127.0.0.1:3000/fabrication/`. Runs persist through page closure and API restart, with isolated attempts, cancellation/resume, checkpoint evidence and hash-checked downloads. The local queue defaults to `dist/engineering/service/`. This phase executes the reviewed fixed reference; prompt-driven design starts in Phase 2. See the [service operating guide](services/engineering/README.md) and [Phase 1 validation report](docs/engineering/phase-1-results.md).
+
+Phase 2 adds **Design an STM32 sensor board** in Fabrication. Enter Persian or English requirements, resolve any missing range or pin conflict, review the supported specification, and generate a new native two-layer board. The reviewed family uses STM32F030K6, regulated 5 V input, 1–2 analog inputs within 0–3.0 V, I2C, UART, SWD and one logic control output. Native checks, nominal/tolerance ngspice runs, tested BF3 sensor/control firmware and a revision-bound review ZIP run in the background. Phase 3 adds ADC scaling/calibration, bounded UART commands and I2C reads, leased logic control, sanitized host tests, reproducible target images and separate pending physical bench records. Physical execution and engineering approval remain open.
+
+Existing Phase 0 installations should add the checksum-pinned routing tool once:
+
+```sh
+npm run engineering:bootstrap-routing
+npm run engineering:smoke:pilot
+```
+
+The full `engineering:bootstrap` command also installs routing. See the [Phase 2 report](docs/engineering/phase-2-results.md) for accepted prompt examples, actual output evidence, tested rejection cases and limits.
+
+Phases 4 and 5 add a parametric FreeCAD enclosure, independent CAM readback, pending engineering-review records, native-edit/tamper detection and a versioned bilingual evaluation benchmark. See the [consolidated results](docs/engineering/phase-3-5-results.md), [Phase 4 report](docs/engineering/phase-4-results.md), [Phase 5 report](docs/engineering/phase-5-results.md), and the [Phase 3 report](docs/engineering/phase-3-results.md) and [firmware protocol](engineering/pilot-firmware/README.md) for software validation and physical boundaries. The host checks use the installed Clang C compiler (`cc`); no commercial CAD tool or cloud key is required. To run only the generated firmware path:
+
+```sh
+npm run engineering:firmware -- --output dist/engineering/firmware-local
+# Alternate reviewed pins, two channels and fractional scheduling:
+npm run engineering:firmware -- --dual --swap-adc --rate 37 --output dist/engineering/firmware-swapped
+```
+
 ## Download Board Factory
 
 Download [Board Factory 1.2.0](https://github.com/Ahmadreza-s/board-factory/releases/download/v1.2.0/Board-Factory-1.2.0.zip) from [Releases](https://github.com/Ahmadreza-s/board-factory/releases/latest). Extract the ZIP and install Node.js 22 or newer. On macOS, double-click **Start Board Factory.command**. On Windows, macOS or Linux, open a terminal in the extracted folder and run `npm start`, then open http://127.0.0.1:4173/.

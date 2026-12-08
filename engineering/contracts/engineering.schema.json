@@ -1,0 +1,2166 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "bytes": {
+          "minimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "media_type": {
+          "title": "Media Type",
+          "type": "string"
+        }
+      },
+      "required": ["id", "attempt_id", "path", "bytes", "sha256", "media_type"],
+      "title": "Artifact",
+      "type": "object"
+    },
+    "Attempt": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "status": {
+          "enum": ["running", "abandoned", "cancelled", "failed", "succeeded"],
+          "title": "Status",
+          "type": "string"
+        },
+        "worker_id": {
+          "title": "Worker Id",
+          "type": "string"
+        },
+        "started_at": {
+          "title": "Started At",
+          "type": "string"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finished At"
+        },
+        "input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "status",
+        "worker_id",
+        "started_at",
+        "finished_at",
+        "input_hash",
+        "error"
+      ],
+      "title": "Attempt",
+      "type": "object"
+    },
+    "BenchCalibration": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Channel",
+          "type": "integer"
+        },
+        "raw_low": {
+          "anyOf": [
+            {
+              "maximum": 4095,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Low"
+        },
+        "raw_high": {
+          "anyOf": [
+            {
+              "maximum": 4095,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw High"
+        },
+        "measured_low_mv": {
+          "anyOf": [
+            {
+              "maximum": 3300,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measured Low Mv"
+        },
+        "measured_high_mv": {
+          "anyOf": [
+            {
+              "maximum": 3300,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measured High Mv"
+        },
+        "instrument_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instrument Id"
+        },
+        "evidence_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Sha256"
+        },
+        "evidence_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Path"
+        }
+      },
+      "required": ["channel"],
+      "title": "BenchCalibration",
+      "type": "object"
+    },
+    "BenchCalibrationObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Channel",
+          "type": "integer"
+        },
+        "raw_low": {
+          "maximum": 4095,
+          "minimum": 0,
+          "title": "Raw Low",
+          "type": "integer"
+        },
+        "raw_high": {
+          "maximum": 4095,
+          "minimum": 0,
+          "title": "Raw High",
+          "type": "integer"
+        },
+        "measured_low_mv": {
+          "maximum": 3300,
+          "minimum": 0,
+          "title": "Measured Low Mv",
+          "type": "integer"
+        },
+        "measured_high_mv": {
+          "maximum": 3300,
+          "minimum": 0,
+          "title": "Measured High Mv",
+          "type": "integer"
+        },
+        "instrument_id": {
+          "minLength": 1,
+          "title": "Instrument Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "raw_low",
+        "raw_high",
+        "measured_low_mv",
+        "measured_high_mv",
+        "instrument_id"
+      ],
+      "title": "BenchCalibrationObservation",
+      "type": "object"
+    },
+    "BenchEvidenceIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "board_kind": {
+          "enum": ["development_board", "custom_pcb"],
+          "title": "Board Kind",
+          "type": "string"
+        },
+        "unit_serial": {
+          "minLength": 1,
+          "title": "Unit Serial",
+          "type": "string"
+        },
+        "design_revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Design Revision",
+          "type": "string"
+        },
+        "firmware_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Firmware Sha256",
+          "type": "string"
+        }
+      },
+      "required": ["board_kind", "unit_serial", "design_revision", "firmware_sha256"],
+      "title": "BenchEvidenceIdentity",
+      "type": "object"
+    },
+    "BenchEvidenceManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "identity": {
+          "$ref": "#/$defs/BenchEvidenceIdentity"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/BenchObservation"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "calibrations": {
+          "items": {
+            "$ref": "#/$defs/BenchCalibrationObservation"
+          },
+          "title": "Calibrations",
+          "type": "array"
+        },
+        "raw_files": {
+          "items": {
+            "$ref": "#/$defs/BenchRawFile"
+          },
+          "minItems": 1,
+          "title": "Raw Files",
+          "type": "array"
+        }
+      },
+      "required": ["schema_version", "identity", "observations", "calibrations", "raw_files"],
+      "title": "BenchEvidenceManifest",
+      "type": "object"
+    },
+    "BenchMeasurement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "unit": {
+          "enum": ["V", "A", "Ohm", "F", "Hz", "mm", "s", "byte", "degC", "mm3", "1"],
+          "title": "Unit",
+          "type": "string"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "status": {
+          "default": "pending",
+          "enum": ["pending", "passed", "failed"],
+          "title": "Status",
+          "type": "string"
+        },
+        "instrument_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instrument Id"
+        },
+        "evidence_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Sha256"
+        },
+        "evidence_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Path"
+        }
+      },
+      "required": ["id", "description", "unit", "minimum", "maximum"],
+      "title": "BenchMeasurement",
+      "type": "object"
+    },
+    "BenchObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "number"
+        },
+        "unit": {
+          "enum": ["V", "A", "Ohm", "F", "Hz", "mm", "s", "byte", "degC", "mm3", "1"],
+          "title": "Unit",
+          "type": "string"
+        },
+        "instrument_id": {
+          "minLength": 1,
+          "title": "Instrument Id",
+          "type": "string"
+        }
+      },
+      "required": ["id", "observed", "unit", "instrument_id"],
+      "title": "BenchObservation",
+      "type": "object"
+    },
+    "BenchRawFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": ["path", "sha256"],
+      "title": "BenchRawFile",
+      "type": "object"
+    },
+    "BenchRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "board_kind": {
+          "enum": ["development_board", "custom_pcb"],
+          "title": "Board Kind",
+          "type": "string"
+        },
+        "design_revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Design Revision",
+          "type": "string"
+        },
+        "firmware_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Firmware Sha256",
+          "type": "string"
+        },
+        "target": {
+          "const": "STM32F030K6T6TR",
+          "title": "Target",
+          "type": "string"
+        },
+        "unit_serial": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Serial"
+        },
+        "board_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Board Name"
+        },
+        "assembly_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assembly Revision"
+        },
+        "operator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operator"
+        },
+        "recorded_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recorded At"
+        },
+        "status": {
+          "default": "pending",
+          "enum": ["pending", "in_progress", "complete"],
+          "title": "Status",
+          "type": "string"
+        },
+        "engineering_approved": {
+          "const": false,
+          "default": false,
+          "title": "Engineering Approved",
+          "type": "boolean"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/BenchMeasurement"
+          },
+          "minItems": 1,
+          "title": "Measurements",
+          "type": "array"
+        },
+        "calibrations": {
+          "items": {
+            "$ref": "#/$defs/BenchCalibration"
+          },
+          "title": "Calibrations",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "board_kind",
+        "design_revision",
+        "firmware_sha256",
+        "target",
+        "measurements",
+        "calibrations",
+        "notes"
+      ],
+      "title": "BenchRecord",
+      "type": "object"
+    },
+    "EngineeringDesign": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Revision",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/EvidenceSource"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/Part"
+          },
+          "minItems": 1,
+          "title": "Parts",
+          "type": "array"
+        },
+        "nets": {
+          "items": {
+            "$ref": "#/$defs/Net"
+          },
+          "title": "Nets",
+          "type": "array"
+        },
+        "geometry": {
+          "$ref": "#/$defs/Geometry"
+        },
+        "firmware": {
+          "$ref": "#/$defs/FirmwareContract"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "unknowns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "revision",
+        "title",
+        "requirements",
+        "sources",
+        "parts",
+        "nets",
+        "geometry",
+        "firmware",
+        "assumptions",
+        "unknowns"
+      ],
+      "title": "EngineeringDesign",
+      "type": "object"
+    },
+    "EvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "string"
+        },
+        "kind": {
+          "enum": ["source_fact", "assumption", "calculation", "measurement"],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": ["id", "title", "locator", "revision", "kind"],
+      "title": "EvidenceSource",
+      "type": "object"
+    },
+    "FirmwareContract": {
+      "additionalProperties": false,
+      "properties": {
+        "mcu_reference": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Mcu Reference",
+          "type": "string"
+        },
+        "part_number": {
+          "title": "Part Number",
+          "type": "string"
+        },
+        "cpu": {
+          "title": "Cpu",
+          "type": "string"
+        },
+        "flash_start": {
+          "minimum": 0,
+          "title": "Flash Start",
+          "type": "integer"
+        },
+        "flash_bytes": {
+          "exclusiveMinimum": 0,
+          "title": "Flash Bytes",
+          "type": "integer"
+        },
+        "ram_start": {
+          "minimum": 0,
+          "title": "Ram Start",
+          "type": "integer"
+        },
+        "ram_bytes": {
+          "exclusiveMinimum": 0,
+          "title": "Ram Bytes",
+          "type": "integer"
+        },
+        "clock_hz": {
+          "exclusiveMinimum": 0,
+          "title": "Clock Hz",
+          "type": "integer"
+        },
+        "clock_source": {
+          "title": "Clock Source",
+          "type": "string"
+        },
+        "uart_baud": {
+          "exclusiveMinimum": 0,
+          "title": "Uart Baud",
+          "type": "integer"
+        },
+        "sample_rate_hz": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Rate Hz"
+        },
+        "application_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Application Version"
+        },
+        "signals": {
+          "items": {
+            "$ref": "#/$defs/FirmwareSignal"
+          },
+          "title": "Signals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mcu_reference",
+        "part_number",
+        "cpu",
+        "flash_start",
+        "flash_bytes",
+        "ram_start",
+        "ram_bytes",
+        "clock_hz",
+        "clock_source",
+        "uart_baud",
+        "signals"
+      ],
+      "title": "FirmwareContract",
+      "type": "object"
+    },
+    "FirmwareSignal": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Role",
+          "type": "string"
+        },
+        "terminal": {
+          "$ref": "#/$defs/Terminal"
+        },
+        "net": {
+          "title": "Net",
+          "type": "string"
+        },
+        "port": {
+          "enum": ["A", "B", "C", "D", "E", "F", "G"],
+          "title": "Port",
+          "type": "string"
+        },
+        "pin": {
+          "maximum": 15,
+          "minimum": 0,
+          "title": "Pin",
+          "type": "integer"
+        },
+        "alternate_function": {
+          "anyOf": [
+            {
+              "maximum": 15,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Alternate Function"
+        },
+        "adc_channel": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Adc Channel"
+        },
+        "active_low": {
+          "title": "Active Low",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "role",
+        "terminal",
+        "net",
+        "port",
+        "pin",
+        "alternate_function",
+        "adc_channel",
+        "active_low"
+      ],
+      "title": "FirmwareSignal",
+      "type": "object"
+    },
+    "Geometry": {
+      "additionalProperties": false,
+      "properties": {
+        "units": {
+          "const": "mm",
+          "title": "Units",
+          "type": "string"
+        },
+        "coordinate_system": {
+          "const": "board-lower-left-x-right-y-up",
+          "title": "Coordinate System",
+          "type": "string"
+        },
+        "kicad_origin": {
+          "$ref": "#/$defs/Point"
+        },
+        "width_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Width Mm",
+          "type": "number"
+        },
+        "height_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "thickness_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Thickness Mm",
+          "type": "number"
+        },
+        "copper_layers": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Copper Layers",
+          "type": "array"
+        },
+        "outline_source": {
+          "title": "Outline Source",
+          "type": "string"
+        },
+        "mounting_holes": {
+          "items": {
+            "$ref": "#/$defs/Hole"
+          },
+          "title": "Mounting Holes",
+          "type": "array"
+        },
+        "placements": {
+          "items": {
+            "$ref": "#/$defs/Placement"
+          },
+          "title": "Placements",
+          "type": "array"
+        },
+        "clearance_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Clearance Mm",
+          "type": "number"
+        },
+        "copper_edge_clearance_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Copper Edge Clearance Mm",
+          "type": "number"
+        },
+        "component_height_assumption_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Component Height Assumption Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "units",
+        "coordinate_system",
+        "kicad_origin",
+        "width_mm",
+        "height_mm",
+        "thickness_mm",
+        "copper_layers",
+        "outline_source",
+        "mounting_holes",
+        "placements",
+        "clearance_mm",
+        "copper_edge_clearance_mm",
+        "component_height_assumption_mm"
+      ],
+      "title": "Geometry",
+      "type": "object"
+    },
+    "Hole": {
+      "additionalProperties": false,
+      "properties": {
+        "x_mm": {
+          "title": "X Mm",
+          "type": "number"
+        },
+        "y_mm": {
+          "title": "Y Mm",
+          "type": "number"
+        },
+        "reference": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Reference",
+          "type": "string"
+        },
+        "diameter_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Diameter Mm",
+          "type": "number"
+        }
+      },
+      "required": ["x_mm", "y_mm", "reference", "diameter_mm"],
+      "title": "Hole",
+      "type": "object"
+    },
+    "IntakeFact": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "start": {
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": ["field", "value", "source_id", "excerpt", "start", "end"],
+      "title": "IntakeFact",
+      "type": "object"
+    },
+    "IntakeQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": ["field", "message"],
+      "title": "IntakeQuestion",
+      "type": "object"
+    },
+    "Net": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Domain"
+        },
+        "terminals": {
+          "items": {
+            "$ref": "#/$defs/Terminal"
+          },
+          "minItems": 1,
+          "title": "Terminals",
+          "type": "array"
+        }
+      },
+      "required": ["name", "domain", "terminals"],
+      "title": "Net",
+      "type": "object"
+    },
+    "Part": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Reference",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "manufacturer_part_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Manufacturer Part Number"
+        },
+        "package": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Package"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Symbol"
+        },
+        "footprint": {
+          "title": "Footprint",
+          "type": "string"
+        },
+        "library_revision": {
+          "title": "Library Revision",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "pins": {
+          "items": {
+            "$ref": "#/$defs/Pin"
+          },
+          "minItems": 1,
+          "title": "Pins",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reference",
+        "value",
+        "manufacturer_part_number",
+        "package",
+        "symbol",
+        "footprint",
+        "library_revision",
+        "evidence_ids",
+        "pins"
+      ],
+      "title": "Part",
+      "type": "object"
+    },
+    "PilotSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "stm32-sensor-control-v1",
+          "default": "stm32-sensor-control-v1",
+          "title": "Profile",
+          "type": "string"
+        },
+        "supply_v": {
+          "title": "Supply V",
+          "type": "number"
+        },
+        "adc_min_v": {
+          "title": "Adc Min V",
+          "type": "number"
+        },
+        "adc_max_v": {
+          "title": "Adc Max V",
+          "type": "number"
+        },
+        "adc_channels": {
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Adc Channels",
+          "type": "integer"
+        },
+        "cutoff_hz": {
+          "exclusiveMinimum": 0,
+          "title": "Cutoff Hz",
+          "type": "number"
+        },
+        "cutoff_tolerance_pct": {
+          "exclusiveMinimum": 0,
+          "title": "Cutoff Tolerance Pct",
+          "type": "number"
+        },
+        "uart_baud": {
+          "enum": [9600, 115200],
+          "title": "Uart Baud",
+          "type": "integer"
+        },
+        "width_mm": {
+          "maximum": 100,
+          "minimum": 80,
+          "title": "Width Mm",
+          "type": "number"
+        },
+        "height_mm": {
+          "maximum": 75,
+          "minimum": 55,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "sample_rate_hz": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Sample Rate Hz",
+          "type": "integer"
+        },
+        "sensor_current_ma": {
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Sensor Current Ma",
+          "type": "number"
+        },
+        "pin_assignments": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Pin Assignments",
+          "type": "object"
+        }
+      },
+      "required": [
+        "supply_v",
+        "adc_min_v",
+        "adc_max_v",
+        "adc_channels",
+        "cutoff_hz",
+        "cutoff_tolerance_pct",
+        "uart_baud",
+        "width_mm",
+        "height_mm",
+        "sample_rate_hz",
+        "sensor_current_ma",
+        "pin_assignments"
+      ],
+      "title": "PilotSpec",
+      "type": "object"
+    },
+    "Pin": {
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Number",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "electrical_type": {
+          "enum": ["input", "output", "bidirectional", "power", "passive", "unspecified"],
+          "title": "Electrical Type",
+          "type": "string"
+        },
+        "net": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Net"
+        },
+        "no_connect": {
+          "title": "No Connect",
+          "type": "boolean"
+        }
+      },
+      "required": ["number", "name", "electrical_type", "net", "no_connect"],
+      "title": "Pin",
+      "type": "object"
+    },
+    "Placement": {
+      "additionalProperties": false,
+      "properties": {
+        "x_mm": {
+          "title": "X Mm",
+          "type": "number"
+        },
+        "y_mm": {
+          "title": "Y Mm",
+          "type": "number"
+        },
+        "reference": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Reference",
+          "type": "string"
+        },
+        "rotation_deg": {
+          "title": "Rotation Deg",
+          "type": "number"
+        },
+        "side": {
+          "enum": ["top", "bottom"],
+          "title": "Side",
+          "type": "string"
+        }
+      },
+      "required": ["x_mm", "y_mm", "reference", "rotation_deg", "side"],
+      "title": "Placement",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x_mm": {
+          "title": "X Mm",
+          "type": "number"
+        },
+        "y_mm": {
+          "title": "Y Mm",
+          "type": "number"
+        }
+      },
+      "required": ["x_mm", "y_mm"],
+      "title": "Point",
+      "type": "object"
+    },
+    "PromptAnswers": {
+      "additionalProperties": false,
+      "properties": {
+        "supply_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supply V"
+        },
+        "adc_min_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adc Min V"
+        },
+        "adc_max_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adc Max V"
+        },
+        "adc_channels": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adc Channels"
+        },
+        "cutoff_hz": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cutoff Hz"
+        },
+        "cutoff_tolerance_pct": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cutoff Tolerance Pct"
+        },
+        "uart_baud": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uart Baud"
+        },
+        "width_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width Mm"
+        },
+        "height_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height Mm"
+        },
+        "sample_rate_hz": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Rate Hz"
+        },
+        "sensor_current_ma": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sensor Current Ma"
+        },
+        "pin_assignments": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Pin Assignments",
+          "type": "object"
+        }
+      },
+      "title": "PromptAnswers",
+      "type": "object"
+    },
+    "PromptAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": ["ready", "needs_clarification", "unsupported"],
+          "title": "Status",
+          "type": "string"
+        },
+        "request_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Request Hash",
+          "type": "string"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PilotSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "design": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineeringDesign"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/IntakeFact"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/IntakeQuestion"
+          },
+          "title": "Questions",
+          "type": "array"
+        },
+        "unsupported": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unsupported",
+          "type": "array"
+        },
+        "decisions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Decisions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "request_hash",
+        "spec",
+        "design",
+        "facts",
+        "questions",
+        "unsupported",
+        "decisions"
+      ],
+      "title": "PromptAssessment",
+      "type": "object"
+    },
+    "PromptRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "answers": {
+          "$ref": "#/$defs/PromptAnswers"
+        },
+        "documents": {
+          "items": {
+            "$ref": "#/$defs/SourceDocument"
+          },
+          "maxItems": 5,
+          "title": "Documents",
+          "type": "array"
+        }
+      },
+      "required": ["prompt"],
+      "title": "PromptRequest",
+      "type": "object"
+    },
+    "Requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "unit": {
+          "enum": ["V", "A", "Ohm", "F", "Hz", "mm", "s", "byte", "degC", "mm3", "1"],
+          "title": "Unit",
+          "type": "string"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum"
+        },
+        "acceptance": {
+          "enum": ["native_check", "simulation", "build", "inspection", "physical_test"],
+          "title": "Acceptance",
+          "type": "string"
+        },
+        "test_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "title": "Test Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "unit",
+        "minimum",
+        "maximum",
+        "acceptance",
+        "test_ids",
+        "evidence_ids"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "RunCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "skill_id": {
+          "enum": ["stm32-reference-verify", "stm32-sensor-control"],
+          "title": "Skill Id",
+          "type": "string"
+        },
+        "design": {
+          "$ref": "#/$defs/EngineeringDesign"
+        },
+        "timeout_seconds": {
+          "default": 900,
+          "maximum": 3600,
+          "minimum": 1,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        },
+        "prompt_request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PromptRequest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": ["skill_id", "design"],
+      "title": "RunCreate",
+      "type": "object"
+    },
+    "RunEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "run_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attempt Id"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": ["sequence", "run_id", "attempt_id", "kind", "message", "created_at"],
+      "title": "RunEvent",
+      "type": "object"
+    },
+    "RunRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": ["queued", "running", "cancelling", "cancelled", "failed", "succeeded"],
+          "title": "Status",
+          "type": "string"
+        },
+        "skill_id": {
+          "title": "Skill Id",
+          "type": "string"
+        },
+        "design_id": {
+          "title": "Design Id",
+          "type": "string"
+        },
+        "design_revision": {
+          "title": "Design Revision",
+          "type": "string"
+        },
+        "input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "title": "Updated At",
+          "type": "string"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SkillOutput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "engineering_approved": {
+          "const": false,
+          "title": "Engineering Approved",
+          "type": "boolean"
+        },
+        "attempts": {
+          "items": {
+            "$ref": "#/$defs/Attempt"
+          },
+          "title": "Attempts",
+          "type": "array"
+        },
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/Artifact"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "skill_id",
+        "design_id",
+        "design_revision",
+        "input_hash",
+        "created_at",
+        "updated_at",
+        "stage",
+        "error",
+        "result",
+        "engineering_approved",
+        "attempts",
+        "artifacts"
+      ],
+      "title": "RunRecord",
+      "type": "object"
+    },
+    "SkillManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": ["stm32-reference-verify", "stm32-sensor-control"],
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "handler": {
+          "enum": ["fixed-stm32-v1", "stm32-pilot-v1"],
+          "title": "Handler",
+          "type": "string"
+        },
+        "allowed_tools": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Tools",
+          "type": "array"
+        },
+        "preconditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Preconditions",
+          "type": "array"
+        },
+        "postconditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Postconditions",
+          "type": "array"
+        },
+        "max_attempts": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "title",
+        "description",
+        "handler",
+        "allowed_tools",
+        "preconditions",
+        "postconditions",
+        "max_attempts"
+      ],
+      "title": "SkillManifest",
+      "type": "object"
+    },
+    "SkillOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "design_revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Design Revision",
+          "type": "string"
+        },
+        "skill_version": {
+          "title": "Skill Version",
+          "type": "string"
+        },
+        "toolchain_smoke_passed": {
+          "const": true,
+          "title": "Toolchain Smoke Passed",
+          "type": "boolean"
+        },
+        "native_errors_resolved": {
+          "const": true,
+          "title": "Native Errors Resolved",
+          "type": "boolean"
+        },
+        "engineering_approved": {
+          "const": false,
+          "title": "Engineering Approved",
+          "type": "boolean"
+        },
+        "native_warnings": {
+          "minimum": 0,
+          "title": "Native Warnings",
+          "type": "integer"
+        },
+        "stages": {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Stages",
+          "type": "object"
+        },
+        "physical_testing": {
+          "const": "pending",
+          "title": "Physical Testing",
+          "type": "string"
+        },
+        "open_items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Items",
+          "type": "array"
+        },
+        "completed_at": {
+          "title": "Completed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "attempt_id",
+        "input_hash",
+        "design_revision",
+        "skill_version",
+        "toolchain_smoke_passed",
+        "native_errors_resolved",
+        "engineering_approved",
+        "native_warnings",
+        "stages",
+        "physical_testing",
+        "open_items",
+        "completed_at"
+      ],
+      "title": "SkillOutput",
+      "type": "object"
+    },
+    "SourceDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "title": "Title",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": ["id", "title", "text"],
+      "title": "SourceDocument",
+      "type": "object"
+    },
+    "Terminal": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Reference",
+          "type": "string"
+        },
+        "pin": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Pin",
+          "type": "string"
+        }
+      },
+      "required": ["reference", "pin"],
+      "title": "Terminal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "design": {
+      "$ref": "#/$defs/EngineeringDesign"
+    },
+    "create": {
+      "$ref": "#/$defs/RunCreate"
+    },
+    "run": {
+      "$ref": "#/$defs/RunRecord"
+    },
+    "event": {
+      "$ref": "#/$defs/RunEvent"
+    },
+    "skill": {
+      "$ref": "#/$defs/SkillManifest"
+    },
+    "output": {
+      "$ref": "#/$defs/SkillOutput"
+    },
+    "prompt_request": {
+      "$ref": "#/$defs/PromptRequest"
+    },
+    "assessment": {
+      "$ref": "#/$defs/PromptAssessment"
+    },
+    "bench": {
+      "$ref": "#/$defs/BenchRecord"
+    },
+    "bench_evidence": {
+      "$ref": "#/$defs/BenchEvidenceManifest"
+    }
+  },
+  "required": [
+    "design",
+    "create",
+    "run",
+    "event",
+    "skill",
+    "output",
+    "prompt_request",
+    "assessment",
+    "bench",
+    "bench_evidence"
+  ],
+  "title": "ContractBundle",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://board-factory.local/engineering/v1"
+}

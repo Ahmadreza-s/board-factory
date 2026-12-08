@@ -1,0 +1,45 @@
+{
+  "id": "stm32-sensor-control",
+  "version": "1.1.0",
+  "title": "STM32 sensor/control synthesis",
+  "description": "Convert supported Persian/English requirements into a two-layer STM32 pilot with tested functional firmware, native checks and revision-bound bench records.",
+  "handler": "stm32-pilot-v1",
+  "allowed_tools": [
+    "kicad-cli",
+    "ngspice",
+    "freecadcmd",
+    "arm-none-eabi-gcc",
+    "arm-none-eabi-objcopy",
+    "arm-none-eabi-objdump",
+    "arm-none-eabi-nm",
+    "arm-none-eabi-readelf",
+    "cmake",
+    "ninja",
+    "openocd",
+    "python3.12",
+    "git",
+    "kicad-python",
+    "freerouting",
+    "cc"
+  ],
+  "preconditions": [
+    "complete-supported-requirements",
+    "controlled-library-valid",
+    "input-snapshot-valid",
+    "pinned-toolchain-ready"
+  ],
+  "postconditions": [
+    "minimum-system-valid",
+    "zero-native-errors",
+    "connectivity-agrees",
+    "supported-simulation",
+    "firmware-target-agrees",
+    "portable-firmware-tested",
+    "firmware-reproducible",
+    "mechanical-solids-valid",
+    "cam-readback-agrees",
+    "review-record-bound",
+    "manifest-complete"
+  ],
+  "max_attempts": 3
+}

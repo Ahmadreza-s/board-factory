@@ -1,0 +1,14 @@
+# STM32 sensor/control synthesis
+
+Execute only through Board Factory's reviewed `stm32-pilot-v1` handler. `engineering/pilot-profile.json` defines the supported family; arbitrary source text cannot extend its tools or component library.
+
+1. Extract requirements from Persian/English text and explicit answers, preserving exact source spans. Block missing analog range, power or filter requirements. Surface conflicting values and unsupported requests.
+2. Select exact MPNs, symbol pins, footprint pads and nominal RC values from the controlled library. Enforce all supply/ground pins, VDD/VDDA decoupling, NRST/BOOT0, SWD reservations, alternate functions, source/load limits and power budget.
+3. Generate a new native KiCad schematic and two-layer PCB from the shared model. Validate the unrouted baseline, then perform at most three reviewed routing repair attempts. Never lower design rules or reinterpret explicit pin assignments to obtain success.
+4. Run native ERC, DRC and schematic parity, plus independent model/schematic/PCB readback. Generate manufacturing files only from the accepted routed revision.
+5. Execute ngspice nominal and tolerance cases within the declared analog model boundary. Generate BF3 ADC/scaling/UART/I2C/logic-control firmware from the hardware contract, run its portable logic under memory/undefined-behavior sanitizers, and build the exact Cortex-M0 target twice in separate clean directories. Require matching ELF/BIN/HEX images, validated interrupt vectors and static RAM/stack budgets.
+6. Generate revision/firmware-bound test points, bring-up instructions and separate pending development-board/custom-PCB records. Do not program hardware or populate measurements during synthesis. Physical record validation requires the correct unit/revision, mandatory numerical tests, measured calibration and intact evidence files.
+7. Generate native parametric FreeCAD enclosure/assembly and tray/lid/board STEP/STL outputs from the accepted PCB and declared component envelopes. Independently reimport/check solids, clearances, holes and manufacturing CAM/BOM/placement data. Preserve uncertain mating-plug, height, fastener and material assumptions.
+8. Freeze native output hashes; later stages reject external edits and regeneration refuses existing native files. Publish requirement coverage, input/dependency hashes, attempt/repair history and an immutable review archive. Its automated engineering-review record remains pending human review and binds the payload file table; the final manifest binds the review record. Physical execution, absolute analog accuracy, measured enclosure fit and production approval remain open.
+
+Native files are immutable products of the accepted model. Changes to requirements, parts, pin assignments or geometry require a new revision and invalidate dependent evidence. Imported native edits are never overwritten as if they were part of the accepted source.

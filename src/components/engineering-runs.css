@@ -1,0 +1,159 @@
+.er-panel {
+  margin: 20px 0;
+  min-width: 0;
+  padding: 20px;
+}
+.er-panel .eyebrow {
+  color: var(--muted);
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.er-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+.er-heading h2 {
+  margin: 5px 0 8px;
+}
+.er-heading p {
+  max-width: 78ch;
+}
+.er-heading > .btn {
+  flex-shrink: 0;
+}
+.er-history {
+  display: block;
+  max-width: 600px;
+  margin: 20px 0;
+}
+.er-history select {
+  width: 100%;
+}
+.er-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: baseline;
+  margin: 16px 0;
+}
+.er-status strong {
+  text-transform: capitalize;
+}
+.er-status span,
+.er-stages small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.er-stages {
+  padding: 0;
+  margin: 16px 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+.er-stages li {
+  display: flex;
+  gap: 8px;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.er-stages li > span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.er-stages li[data-state='complete'],
+.er-stages li[data-state='running'] {
+  border-color: var(--lime);
+}
+.er-stages small {
+  display: block;
+  margin-top: 5px;
+}
+.er-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+.er-panel details {
+  padding-top: 12px;
+}
+.er-panel summary {
+  cursor: pointer;
+}
+.er-events,
+.er-attempts,
+.er-artifacts {
+  padding-left: 18px;
+  max-height: 260px;
+  overflow: auto;
+}
+.er-events li {
+  margin: 8px 0;
+}
+.er-events time {
+  color: var(--muted);
+  margin-right: 12px;
+  font-size: 12px;
+}
+.er-artifacts li {
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.er-artifacts span {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.er-panel .error,
+.er-panel code {
+  overflow-wrap: anywhere;
+}
+.er-native-preview {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: white;
+}
+.pd-prompt {
+  margin-top: 20px;
+}
+.pd-prompt textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 150px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--deep);
+}
+.pd-answer {
+  max-width: 700px;
+  margin: 15px 0;
+}
+.pd-answer small {
+  display: block;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.pd-assessment li {
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+@media (max-width: 700px) {
+  .er-heading {
+    flex-direction: column;
+  }
+  .er-history {
+    max-width: 100%;
+  }
+  .er-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

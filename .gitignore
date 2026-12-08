@@ -8,3 +8,7 @@ dist/
 !.env.example
 .DS_Store
 .openai/
+.tools/
+.venv-engineering/
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/danielvilas/STM32-kicad-reference-designs",
+  "revision": "f1a4f9eb2007e59d810d3d31eb38c6de61151e5c",
+  "path": "STM32F0/STM32F030/STM32F030K6T6TR_Devel",
+  "license": "MIT",
+  "files": {
+    "LICENSE.upstream": "975601bee178fcfc78ff1a9d3a81a25c8dd5cd486833757574d9556b2f5586e3",
+    "STM32F030K6.kicad_sch": "fca45222dec239fda2e35c51df33a6de7a2f2b415fe352914743b46617ac97dc",
+    "STM32F030K6T6TR_Devel-rescue.kicad_sym": "b7fd6f43d2888708f073b95984a0e78d00f883806f5a829d32cf060a1d910674",
+    "STM32F030K6T6TR_Devel.kicad_pcb": "0ffba9e6ec5931634f7854440997f384aaf4dc7ca582f831415d1916751d5a47",
+    "STM32F030K6T6TR_Devel.kicad_pro": "c980e533081eeac8b86bec1610da07687444d05deecc9d3f733a5016e0e26f41",
+    "STM32F030K6T6TR_Devel.kicad_sch": "069789b3c592196c684d63b2796c90b5b7b62e70085206f3ee6c2994ca990a33",
+    "fp-lib-table": "5f268950ed5ccf3cf5fd652529249d98fdc11cbff696f0a9520373f1be4857e9",
+    "lib/.DS_Store": "731d97e0d94c80373feb8a9a01d69598659041d2297616e2792ad7576d7e2ded",
+    "lib/STM32.dcm": "f2fb8a9e4b7daf9ee86cab0baa4b30a0ce599f232112f27952aaaf0c20b35477",
+    "lib/STM32.kicad_sym": "6878fa2ff057c1bb8500647b0ee675935e052d030350fed7cdec4912ef2a6fa7",
+    "lib/STM32.lib": "6dfc9f0fa773717052c0745faf483ed87199d9f3d9faa502e4e3c8da9dfcf8d7",
+    "lib/STM32103_Devel.pretty/LQFP-48_7x7mm_P0.5mm.kicad_mod": "3fe08fd717e0f1351c8cb794bf0df4f92c28614676e266efd262950b7ba74ea5",
+    "sym-lib-table": "cd6ca1e7d3d8c4dcd41beae01945e28b6952e2c9611785c678b3fa439a43fa4d"
+  }
+}

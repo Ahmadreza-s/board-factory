@@ -1,0 +1,32 @@
+{
+  "id": "stm32-reference-verify",
+  "version": "0.1.0",
+  "title": "STM32 reference verification",
+  "description": "Execute the reviewed fixed STM32F030 fixture with native CAD, analog, firmware and mechanical checks.",
+  "handler": "fixed-stm32-v1",
+  "allowed_tools": [
+    "kicad-cli",
+    "ngspice",
+    "freecadcmd",
+    "arm-none-eabi-gcc",
+    "arm-none-eabi-objcopy",
+    "arm-none-eabi-objdump",
+    "arm-none-eabi-nm",
+    "arm-none-eabi-readelf",
+    "cmake",
+    "ninja",
+    "openocd",
+    "python3.12",
+    "git"
+  ],
+  "preconditions": ["exact-reviewed-fixture", "input-snapshot-valid", "pinned-toolchain-ready"],
+  "postconditions": [
+    "zero-native-errors",
+    "connectivity-agrees",
+    "reset-rc-within-limits",
+    "firmware-target-agrees",
+    "mechanical-solids-valid",
+    "manifest-complete"
+  ],
+  "max_attempts": 3
+}

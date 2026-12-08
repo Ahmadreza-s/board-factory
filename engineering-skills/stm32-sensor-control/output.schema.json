@@ -1,0 +1,96 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "attempt_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "input_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "design_revision": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Design Revision",
+      "type": "string"
+    },
+    "skill_version": {
+      "title": "Skill Version",
+      "type": "string"
+    },
+    "toolchain_smoke_passed": {
+      "const": true,
+      "title": "Toolchain Smoke Passed",
+      "type": "boolean"
+    },
+    "native_errors_resolved": {
+      "const": true,
+      "title": "Native Errors Resolved",
+      "type": "boolean"
+    },
+    "engineering_approved": {
+      "const": false,
+      "title": "Engineering Approved",
+      "type": "boolean"
+    },
+    "native_warnings": {
+      "minimum": 0,
+      "title": "Native Warnings",
+      "type": "integer"
+    },
+    "stages": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Stages",
+      "type": "object"
+    },
+    "physical_testing": {
+      "const": "pending",
+      "title": "Physical Testing",
+      "type": "string"
+    },
+    "open_items": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Items",
+      "type": "array"
+    },
+    "completed_at": {
+      "title": "Completed At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "attempt_id",
+    "input_hash",
+    "design_revision",
+    "skill_version",
+    "toolchain_smoke_passed",
+    "native_errors_resolved",
+    "engineering_approved",
+    "native_warnings",
+    "stages",
+    "physical_testing",
+    "open_items",
+    "completed_at"
+  ],
+  "title": "SkillOutput",
+  "type": "object"
+}

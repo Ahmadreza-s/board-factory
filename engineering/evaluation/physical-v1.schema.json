@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "PhysicalSample": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Channel",
+          "type": "integer"
+        },
+        "raw": {
+          "maximum": 4095,
+          "minimum": 0,
+          "title": "Raw",
+          "type": "integer"
+        },
+        "measured_mv": {
+          "maximum": 3000,
+          "minimum": 0,
+          "title": "Measured Mv",
+          "type": "number"
+        },
+        "instrument_id": {
+          "minLength": 1,
+          "title": "Instrument Id",
+          "type": "string"
+        },
+        "evidence_path": {
+          "minLength": 1,
+          "title": "Evidence Path",
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Evidence Sha256",
+          "type": "string"
+        },
+        "raw_observation_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Raw Observation Id",
+          "type": "string"
+        },
+        "voltage_observation_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Voltage Observation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "raw",
+        "measured_mv",
+        "instrument_id",
+        "evidence_path",
+        "evidence_sha256",
+        "raw_observation_id",
+        "voltage_observation_id"
+      ],
+      "title": "PhysicalSample",
+      "type": "object"
+    },
+    "PhysicalUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "unit_serial": {
+          "minLength": 1,
+          "title": "Unit Serial",
+          "type": "string"
+        },
+        "split": {
+          "enum": ["calibration", "held_out"],
+          "title": "Split",
+          "type": "string"
+        },
+        "bench_record_path": {
+          "minLength": 1,
+          "title": "Bench Record Path",
+          "type": "string"
+        },
+        "samples": {
+          "items": {
+            "$ref": "#/$defs/PhysicalSample"
+          },
+          "minItems": 3,
+          "title": "Samples",
+          "type": "array"
+        }
+      },
+      "required": ["unit_serial", "split", "bench_record_path", "samples"],
+      "title": "PhysicalUnit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "dataset_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "board_kind": {
+      "const": "custom_pcb",
+      "title": "Board Kind",
+      "type": "string"
+    },
+    "design_revision": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Design Revision",
+      "type": "string"
+    },
+    "firmware_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Firmware Sha256",
+      "type": "string"
+    },
+    "units": {
+      "items": {
+        "$ref": "#/$defs/PhysicalUnit"
+      },
+      "minItems": 3,
+      "title": "Units",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "board_kind",
+    "design_revision",
+    "firmware_sha256",
+    "units"
+  ],
+  "title": "PhysicalDataset",
+  "type": "object"
+}

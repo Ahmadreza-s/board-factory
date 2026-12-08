@@ -1,0 +1,116 @@
+{
+  "kicad_version": "10.0.8",
+  "library_version": "1.0.0",
+  "source": "Official KiCad 10.0.8 application libraries",
+  "transformations": [
+    "Derived symbols flattened without changing pins",
+    "External 3D model references omitted"
+  ],
+  "assets": [
+    {
+      "kind": "symbol",
+      "name": "MCU_ST_STM32F0:STM32F030K6Tx",
+      "source_sha256": "a51e2fcff072d188836c7545ae078cbc1f0f2a5f369489e16fe840f18838e68b"
+    },
+    {
+      "kind": "symbol",
+      "name": "Regulator_Linear:MCP1700x-330xxTT",
+      "source_sha256": "761a17fcecc71c90340ffc1d60e997b482768615788864a7dd5f0510ede8b813"
+    },
+    {
+      "kind": "symbol",
+      "name": "Device:R",
+      "source_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
+      "kind": "symbol",
+      "name": "Device:C",
+      "source_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
+      "kind": "symbol",
+      "name": "Device:LED",
+      "source_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
+      "kind": "symbol",
+      "name": "Connector_Generic:Conn_01x02",
+      "source_sha256": "b40057d620867e58e8c3d1be9ab822bba6955e76ccfc566fd0945eedcf527fd3"
+    },
+    {
+      "kind": "symbol",
+      "name": "Connector_Generic:Conn_01x03",
+      "source_sha256": "b40057d620867e58e8c3d1be9ab822bba6955e76ccfc566fd0945eedcf527fd3"
+    },
+    {
+      "kind": "symbol",
+      "name": "Connector_Generic:Conn_01x04",
+      "source_sha256": "b40057d620867e58e8c3d1be9ab822bba6955e76ccfc566fd0945eedcf527fd3"
+    },
+    {
+      "kind": "symbol",
+      "name": "Connector_Generic:Conn_01x05",
+      "source_sha256": "b40057d620867e58e8c3d1be9ab822bba6955e76ccfc566fd0945eedcf527fd3"
+    },
+    {
+      "kind": "symbol",
+      "name": "Mechanical:MountingHole",
+      "source_sha256": "7eb7affded8c741aed9762b1c54655ac0f876fba66959e69518928849bc1a2ed"
+    },
+    {
+      "kind": "symbol",
+      "name": "power:PWR_FLAG",
+      "source_sha256": "dfd086b4029e347d7a0041744b684ba8dda351ba8d8f7838cc0cbaeb06c87b54"
+    },
+    {
+      "kind": "footprint",
+      "name": "Package_QFP:LQFP-32_7x7mm_P0.8mm",
+      "source_sha256": "d3a8db080529cbea610fd0d7edae6f7eaa790861e547ad583bf037edbe0f5214"
+    },
+    {
+      "kind": "footprint",
+      "name": "Package_TO_SOT_SMD:SOT-23",
+      "source_sha256": "0d88c86c1b6d8c1aae4aa8c09386264c089d4451a128b6ccd63ed253f4300b15"
+    },
+    {
+      "kind": "footprint",
+      "name": "Resistor_SMD:R_0805_2012Metric",
+      "source_sha256": "f050b6a50cc7e6f86291fb7aa8f87b0d02255e21cfbddf291cdccc87e5889794"
+    },
+    {
+      "kind": "footprint",
+      "name": "Capacitor_SMD:C_0805_2012Metric",
+      "source_sha256": "62775a51fe74ba7f1b572de327bdbd3fc92582721b2abcaa47787865590d89cb"
+    },
+    {
+      "kind": "footprint",
+      "name": "LED_SMD:LED_0805_2012Metric",
+      "source_sha256": "8806125556e590701b13b47a1725dff28fc47fca41a7905c7d78c8312d08cbbd"
+    },
+    {
+      "kind": "footprint",
+      "name": "MountingHole:MountingHole_2.7mm_M2.5",
+      "source_sha256": "d28d0215a45e6dd7c7ea0a27ffc55c41e75cd87ce37ab43b84c6cbe6abfe67d8"
+    },
+    {
+      "kind": "footprint",
+      "name": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      "source_sha256": "5301303268f72ba9cc94b7fdbac355951933e6854272ce8d300b679b86b5d45d"
+    },
+    {
+      "kind": "footprint",
+      "name": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+      "source_sha256": "e5f24b6fea852f86171042806da48490229c9c8025b6d266b8cad6485b26e79f"
+    },
+    {
+      "kind": "footprint",
+      "name": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+      "source_sha256": "571d2d16b49795f8f9a91f96cc83fd2adf49890cd66c377189c44204ebd03c29"
+    },
+    {
+      "kind": "footprint",
+      "name": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+      "source_sha256": "4b62e226ec163657a79acde1229c1fca2b2453ff75fddcbc038fc7484bbc2711"
+    }
+  ]
+}

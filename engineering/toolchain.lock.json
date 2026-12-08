@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "platform": "darwin-arm64",
+  "applications": {
+    "kicad": {
+      "version": "10.0.8",
+      "url": "https://github.com/KiCad/kicad-source-mirror/releases/download/10.0.8/kicad-unified-universal-10.0.8.dmg",
+      "sha256": "501d3e2933a385f1833497469f55326662df7e5d40401239826c40d6fa583f16"
+    },
+    "freecad": {
+      "version": "26.3",
+      "url": "https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-macOS15-arm64.dmg",
+      "sha256": "ae6e50eac61e826b7beb48502f612f7ab7b28c0306a79f4e6c9625f047dfbb42"
+    }
+  },
+  "formulae": ["ngspice", "cmake", "ninja", "openocd", "arm-none-eabi-gcc", "python@3.12"],
+  "validated_tool_versions": {
+    "ngspice": "ngspice-47",
+    "cmake": "4.5.1",
+    "ninja": "1.13.2",
+    "openocd": "0.12.0",
+    "arm-none-eabi-gcc": "16.2.0",
+    "arm-none-eabi-objcopy": "2.47",
+    "arm-none-eabi-objdump": "2.47",
+    "arm-none-eabi-nm": "2.47",
+    "arm-none-eabi-readelf": "2.47",
+    "python3.12": "3.12.16"
+  },
+  "source_dependencies": {
+    "libopencm3": {
+      "url": "https://github.com/libopencm3/libopencm3.git",
+      "revision": "a3977e14519e4cff8d1feb96445655465797908b"
+    }
+  }
+}
