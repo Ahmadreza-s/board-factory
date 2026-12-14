@@ -15,7 +15,7 @@ const supplied = process.env.BOARD_FACTORY_LAB_TEST_DATA;
 const nativeOnly = process.argv.includes('--native-only');
 assert(!nativeOnly || supplied, '--native-only requires actual native project data');
 const example =
-  'Design an STM32F030K6 sensor and control board with a regulated 5 V supply, 1 analog input from 0 to 3.0 V, a nominal filter cutoff of 160 Hz, I2C at 100 kHz, UART at 9600 baud, SWD and one logic control output. Board size 80 x 55 mm.';
+  'Design an STM32F030K6 sensor and control board with a regulated 5 V supply, 1 analog input from 0 to 3.0 V, a nominal filter cutoff of 160 Hz, I2C at 100 kHz, UART at 9600 baud, SWD and one logic control output. Board size 60 x 40 mm.';
 const oldRoutes = [
   '/workbench/',
   '/fabrication/',
@@ -32,6 +32,7 @@ const oldRoutes = [
 const outcomes = [];
 const accessibilityEvidence = [];
 const graphicsEvidence = [];
+const schematicEvidence = [];
 await mkdir(scratch, { recursive: true });
 if (images) await mkdir(images, { recursive: true });
 
@@ -196,6 +197,8 @@ async function session(data, action) {
           error: error instanceof Error ? error.stack : String(error),
           outcomes,
           accessibility: accessibilityEvidence,
+          graphics_geometry: graphicsEvidence,
+          schematic_navigation: schematicEvidence,
         },
         null,
         2,
@@ -260,7 +263,7 @@ async function chooseSearchOption(
     await until(
       async () =>
         (await trigger.getAttribute('aria-expanded')) === 'false' &&
-        (await page.locator('[data-lab-select-popup]').count()) === 0 &&
+        (await page.locator('[data-lab-select-popup]').filter({ visible: true }).count()) === 0 &&
         (await page.locator('[data-base-ui-focus-guard]').count()) === idleGuardCount,
       label + ' complete popup teardown',
     );
@@ -373,6 +376,417 @@ async function checkFittedNativeImage(page, preview, label) {
     label + ' has insufficient light backing for native dark silkscreen',
   );
   graphicsEvidence.push({ label, ...geometry });
+}
+
+async function nativeSvgGeometry(preview) {
+  return preview.evaluate((image) => {
+    const surface = image.closest('.dv-svg-surface');
+    const viewport = image.closest('.dv-canvas');
+    const rect = (element) => {
+      const box = element.getBoundingClientRect();
+      return { x: box.x, y: box.y, width: box.width, height: box.height };
+    };
+    const ancestors = [];
+    for (let element = image; element; element = element.parentElement) {
+      const style = getComputedStyle(element);
+      ancestors.push({
+        tag: element.tagName,
+        class: typeof element.className === 'string' ? element.className : '',
+        transform: style.transform,
+        will_change: style.willChange,
+      });
+      if (element === viewport) break;
+    }
+    return {
+      image: rect(image),
+      canvas: rect(viewport),
+      css_width: Number.parseFloat(getComputedStyle(image).width),
+      css_height: Number.parseFloat(getComputedStyle(image).height),
+      render_width: Number(surface.dataset.renderWidth),
+      render_height: Number(surface.dataset.renderHeight),
+      zoom: Number(surface.dataset.svgZoom),
+      region_id: surface.dataset.focusRegion,
+      ancestors,
+      source_url: image.src,
+      device_pixel_ratio: devicePixelRatio,
+    };
+  });
+}
+
+async function waitForSelectDismissal(page, trigger, detail) {
+  await until(
+    async () =>
+      (await trigger.getAttribute('aria-expanded')) === 'false' &&
+      (await page.locator('[data-lab-select-popup]').filter({ visible: true }).count()) === 0 &&
+      (await trigger.evaluate((element) => element === document.activeElement)),
+    detail,
+  );
+  // Base UI can retain hidden Select measurement nodes; observe dismissal and
+  // real focus restoration instead of assuming that every popup is destroyed.
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
+  assert(await trigger.evaluate((element) => element === document.activeElement), detail);
+}
+
+function assertNativeSvgResolution(geometry, detail) {
+  assert(geometry.image.width > 0 && geometry.image.height > 0, detail);
+  for (const row of geometry.ancestors) {
+    assert.equal(row.transform, 'none', detail + ' scales a cached native raster');
+    assert(
+      !row.will_change.split(/\s*,\s*/).includes('transform'),
+      detail + ' forces raster scaling',
+    );
+  }
+  for (const [actual, declared] of [
+    [geometry.image.width, geometry.css_width],
+    [geometry.image.height, geometry.css_height],
+    [geometry.image.width, geometry.render_width],
+    [geometry.image.height, geometry.render_height],
+  ])
+    assert(
+      Math.abs(actual - declared) < 0.1,
+      detail + ' render dimensions differ from native image',
+    );
+}
+
+async function checkSchematicNavigation(page, descriptor, origin, run) {
+  const regions = descriptor.regions;
+  assert(regions, 'The newly generated schematic has no native region index');
+  assert.equal(regions.paper, 'A4');
+  assert.equal(regions.run_id, run.id);
+  assert.equal(regions.project_id, run.project_id);
+  assert.equal(regions.project_version, run.project_version);
+  assert.equal(regions.design_revision, run.design_revision);
+  assert.equal(regions.preview_sha256, descriptor.sha256);
+  assert.equal(regions.regions.length, 12);
+  const response = await fetch(origin + '/api/lab/runs/' + run.id + '/previews/schematic/regions');
+  assert.equal(response.status, 200);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  assert.equal(
+    response.headers.get('etag'),
+    '"' + createHash('sha256').update(bytes).digest('hex') + '"',
+  );
+  assert.deepEqual(JSON.parse(bytes.toString()), regions);
+  const preview = page.getByRole('img', { name: 'Native schematic preview', exact: true });
+  const surface = page.getByRole('region', { name: 'Native SVG drawing', exact: true });
+  const control = page.getByRole('combobox', { name: 'Schematic area', exact: true });
+  await until(
+    () => surface.getAttribute('data-focus-region').then((id) => id === regions.default_region_id),
+    'source-defined readable default schematic area',
+  );
+  const sourceUrl = await preview.getAttribute('src');
+  const referenceFonts = await preview.evaluate(async (image) => {
+    const document = new DOMParser().parseFromString(
+      await (await fetch(image.src)).text(),
+      'image/svg+xml',
+    );
+    return Array.from(document.querySelectorAll('text'), (node) => ({
+      text: node.textContent,
+      size: Number(node.getAttribute('font-size')),
+      x: Number(node.getAttribute('x')),
+      y: Number(node.getAttribute('y')),
+    })).filter((row) => row.size > 0);
+  });
+  async function inspectRegion(region, label) {
+    await until(
+      async () => (await nativeSvgGeometry(preview)).region_id === region.id,
+      label + ' native area selected',
+    );
+    const geometry = await nativeSvgGeometry(preview);
+    assertNativeSvgResolution(geometry, label);
+    const [vx, vy, vw, vh] = regions.view_box;
+    const [x, y, width, height] = region.bounds;
+    const box = {
+      x: geometry.image.x + ((x - vx) / vw) * geometry.image.width,
+      y: geometry.image.y + ((y - vy) / vh) * geometry.image.height,
+      width: (width / vw) * geometry.image.width,
+      height: (height / vh) * geometry.image.height,
+    };
+    const canvas = geometry.canvas;
+    assert(
+      box.x >= canvas.x + 10 &&
+        box.y >= canvas.y + 10 &&
+        box.x + box.width <= canvas.x + canvas.width - 10 &&
+        box.y + box.height <= canvas.y + canvas.height - 10,
+      label + ' does not fit the exact native source region: ' + JSON.stringify({ box, geometry }),
+    );
+    const visibleFonts = referenceFonts.filter(
+      (font) => font.x >= x && font.x <= x + width && font.y >= y && font.y <= y + height,
+    );
+    const fonts = visibleFonts
+      .filter((font) => region.references.includes(font.text))
+      .map((font) => (font.size * geometry.image.width) / vw);
+    assert(visibleFonts.length, label + ' has no native text');
+    const record = {
+      label,
+      region_id: region.id,
+      source_bounds: region.bounds,
+      screen_bounds: box,
+      minimum_reference_font_px: fonts.length ? Math.min(...fonts) : null,
+      minimum_visible_text_font_px: Math.min(
+        ...visibleFonts.map((font) => (font.size * geometry.image.width) / vw),
+      ),
+      ...geometry,
+    };
+    schematicEvidence.push(record);
+    return record;
+  }
+  async function chooseRegion(region) {
+    await control.click();
+    const popup = page.locator('[data-lab-select-popup]').filter({ visible: true });
+    await popup.getByRole('option', { name: region.title, exact: true }).waitFor();
+    await until(
+      () => popup.evaluate((element) => element.contains(document.activeElement)),
+      'schematic area keyboard navigation is ready',
+    );
+    const enabled = await popup
+      .getByRole('option')
+      .evaluateAll((options) =>
+        options
+          .filter((option) => option.getAttribute('aria-disabled') !== 'true')
+          .map((option) => option.textContent),
+      );
+    const index = enabled.findIndex((label) => label.startsWith(region.title));
+    assert(index >= 0);
+    await page.keyboard.press('Home');
+    for (let step = 0; step < index; step++) await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await waitForSelectDismissal(page, control, 'native area selection closes and restores focus');
+  }
+  const defaultArea = regions.regions.find((region) => region.id === regions.default_region_id);
+  const defaultState = await inspectRegion(defaultArea, 'default native schematic detail');
+  if (defaultState.canvas.width >= 900)
+    assert(
+      defaultState.minimum_reference_font_px >= 12,
+      'Default native area reference text remains too small',
+    );
+  if (images)
+    await page.screenshot({
+      path: resolve(images, 'lab-schematic-default-detail.png'),
+      fullPage: true,
+    });
+  await control.click();
+  await page.getByRole('option', { name: defaultArea.title, exact: true }).waitFor();
+  await accessibility(page, 'native source schematic area selector', true);
+  await page.keyboard.press('Escape');
+  await waitForSelectDismissal(page, control, 'source area selector dismissal settles');
+  const processor = regions.regions.find((region) => region.references.includes('U1'));
+  assert(processor);
+  await chooseRegion(processor);
+  await inspectRegion(processor, 'native MCU schematic area');
+  const details = regions.regions.filter(
+    (region) => region.references.includes('U1') && region.id !== processor.id,
+  );
+  assert.equal(details.length, 2);
+  for (const detail of details) {
+    await chooseRegion(detail);
+    const state = await inspectRegion(detail, detail.title);
+    assert(
+      state.minimum_visible_text_font_px >= 12,
+      detail.title + ' remains too small for detail inspection',
+    );
+    if (images)
+      await page.screenshot({
+        path: resolve(images, 'lab-schematic-' + detail.id + '.png'),
+        fullPage: true,
+      });
+  }
+  for (const region of regions.regions.filter(
+    (region) =>
+      region.id !== defaultArea.id && region.id !== processor.id && !details.includes(region),
+  )) {
+    await chooseRegion(region);
+    await inspectRegion(region, 'native source area ' + region.id);
+    if (images)
+      await page.screenshot({
+        path: resolve(images, 'lab-schematic-region-' + region.id + '.png'),
+        fullPage: true,
+      });
+  }
+  await page.getByRole('button', { name: 'Fit', exact: true }).click();
+  await until(
+    () => surface.getAttribute('data-focus-region').then((id) => id === 'overview'),
+    'Fit returns source sheet overview',
+  );
+  const overview = await nativeSvgGeometry(preview);
+  for (let step = 0; step < 7; step++)
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  const enlarged = await nativeSvgGeometry(preview);
+  assertNativeSvgResolution(enlarged, 'high-zoom schematic');
+  assert(enlarged.image.width > overview.image.width * 4);
+  assert.equal(await preview.getAttribute('src'), sourceUrl, 'Zoom rewrote the checked native SVG');
+  schematicEvidence.push({ label: 'high-zoom native raster resolution', ...enlarged });
+  if (images)
+    await page.screenshot({ path: resolve(images, 'lab-schematic-high-zoom.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Fit', exact: true }).click();
+  const beforeWheel = await nativeSvgGeometry(preview);
+  const anchor = {
+    x: beforeWheel.canvas.x + beforeWheel.canvas.width * 0.4,
+    y: beforeWheel.canvas.y + beforeWheel.canvas.height * 0.45,
+  };
+  await page.mouse.move(anchor.x, anchor.y);
+  await page.mouse.wheel(0, -240);
+  await until(
+    async () => (await nativeSvgGeometry(preview)).zoom > beforeWheel.zoom,
+    'cursor wheel zoom',
+  );
+  const afterWheel = await nativeSvgGeometry(preview);
+  for (const [coordinate, dimension] of [
+    ['x', 'width'],
+    ['y', 'height'],
+  ]) {
+    const normalized =
+      (anchor[coordinate] - beforeWheel.image[coordinate]) / beforeWheel.image[dimension];
+    const mapped = afterWheel.image[coordinate] + normalized * afterWheel.image[dimension];
+    assert(Math.abs(mapped - anchor[coordinate]) < 1.5, 'Wheel zoom lost the native cursor anchor');
+  }
+  await page.keyboard.down('Shift');
+  await page.mouse.wheel(0, 60);
+  await page.keyboard.up('Shift');
+  await until(
+    async () => Math.abs((await nativeSvgGeometry(preview)).image.x - afterWheel.image.x + 60) < 1,
+    'Shift-wheel horizontal native pan',
+  );
+  const beforeKeys = await nativeSvgGeometry(preview);
+  await surface.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  const afterKeys = await nativeSvgGeometry(preview);
+  assert(Math.abs(afterKeys.image.x - beforeKeys.image.x + 32) < 1);
+  assert(Math.abs(afterKeys.image.y - beforeKeys.image.y + 32) < 1);
+  await page.mouse.move(anchor.x, anchor.y);
+  await page.mouse.down();
+  await page.mouse.move(anchor.x + 65, anchor.y + 40, { steps: 8 });
+  await page.mouse.up();
+  const afterDrag = await nativeSvgGeometry(preview);
+  assert(Math.abs(afterDrag.image.x - afterKeys.image.x - 65) < 1);
+  assert(Math.abs(afterDrag.image.y - afterKeys.image.y - 40) < 1);
+  await surface.press('0');
+  await until(async () => (await nativeSvgGeometry(preview)).zoom === 1, 'keyboard overview Fit');
+  await surface.press('+');
+  await until(async () => (await nativeSvgGeometry(preview)).zoom > 1, 'keyboard native zoom');
+  await surface.press('0');
+  await chooseRegion(defaultArea);
+  await inspectRegion(defaultArea, 'restored native default detail');
+  await chooseSearchOption(page, 'Inspect component', 'R1', /^R1\b/, 'Component');
+  const resetArea = regions.regions.find((region) => region.references.includes('R1'));
+  await inspectRegion(resetArea, 'inspected component selects actual native area');
+  await page.getByRole('button', { name: 'Expand design viewport', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Engineering design viewport', exact: true });
+  await dialog.waitFor();
+  await chooseRegion(details[1]);
+  await inspectRegion(details[1], 'expanded native MCU detail');
+  await control.click();
+  await page.getByRole('option', { name: defaultArea.title, exact: true }).waitFor();
+  await page.keyboard.press('Escape');
+  assert(await dialog.isVisible(), 'Child area Escape dismissed the entire design viewport');
+  await waitForSelectDismissal(page, control, 'expanded area closes and restores focus');
+  await accessibility(page, 'expanded native schematic detail', true);
+  await page.keyboard.press('Escape');
+  await until(() => dialog.count().then((count) => count === 0), 'expanded schematic closes');
+  await until(
+    () =>
+      page
+        .getByRole('button', { name: 'Expand design viewport', exact: true })
+        .evaluate((element) => element === document.activeElement),
+    'expanded schematic focus return',
+  );
+  await accessibility(page, 'readable native schematic detail');
+  return {
+    native_index_sha256: regions.index_sha256,
+    native_svg_sha256: descriptor.sha256,
+    default_region_id: regions.default_region_id,
+    regions: regions.regions.length,
+    real_pixel_size_zoom: true,
+    cursor_wheel_anchor: true,
+    drag_shift_wheel_and_keyboard_pan: true,
+    keyboard_region_selection: true,
+  };
+}
+
+async function checkMobileSchematic(page, descriptor, width) {
+  const regions = descriptor.regions;
+  assert(regions);
+  const defaultArea = regions.regions.find((region) => region.id === regions.default_region_id);
+  const control = page.getByRole('combobox', { name: 'Schematic area', exact: true });
+  const preview = page.getByRole('img', { name: 'Native schematic preview', exact: true });
+  const drawing = page.getByRole('region', { name: 'Native SVG drawing', exact: true });
+  await preview.waitFor();
+  await preview.evaluate((image) => image.decode());
+  await control.click();
+  await page.getByRole('option', { name: defaultArea.title, exact: true }).click();
+  await until(
+    () => drawing.getAttribute('data-focus-region').then((id) => id === defaultArea.id),
+    width + 'px source area selection',
+  );
+  await waitForSelectDismissal(page, control, 'mobile source area closes');
+  const fit = await nativeSvgGeometry(preview);
+  assertNativeSvgResolution(fit, width + 'px native schematic');
+  const source = await preview.getAttribute('src');
+  if (images)
+    await page.screenshot({
+      path: resolve(images, 'lab-schematic-' + width + '-area.png'),
+      fullPage: true,
+    });
+  for (let step = 0; step < 5; step++)
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  const detail = await nativeSvgGeometry(preview);
+  assertNativeSvgResolution(detail, width + 'px high-zoom native schematic');
+  assert(detail.image.width > fit.image.width * 3);
+  const smallestFont = await preview.evaluate(async (image) => {
+    const document = new DOMParser().parseFromString(
+      await (await fetch(image.src)).text(),
+      'image/svg+xml',
+    );
+    return Math.min(
+      ...Array.from(document.querySelectorAll('text'), (node) =>
+        Number(node.getAttribute('font-size')),
+      ).filter((size) => size > 0),
+    );
+  });
+  const fontPixels = (smallestFont * detail.image.width) / regions.view_box[2];
+  assert(fontPixels >= 12, width + 'px enlarged source text remains too small');
+  assert.equal(await preview.getAttribute('src'), source);
+  if (images)
+    await page.screenshot({
+      path: resolve(images, 'lab-schematic-' + width + '-detail.png'),
+      fullPage: true,
+    });
+  await drawing.focus();
+  await drawing.press('ArrowLeft');
+  const panned = await nativeSvgGeometry(preview);
+  assert(Math.abs(panned.image.x - detail.image.x - 32) < 1);
+  await drawing.press('0');
+  await until(
+    async () => (await nativeSvgGeometry(preview)).zoom === 1,
+    width + 'px keyboard sheet Fit',
+  );
+  await control.click();
+  const popup = page.locator('[data-lab-select-popup]').filter({ visible: true });
+  await popup.getByRole('option', { name: 'Sheet overview', exact: true }).waitFor();
+  await until(
+    () => popup.evaluate((element) => element.contains(document.activeElement)),
+    'mobile source picker focus',
+  );
+  await accessibility(page, width + 'px native source area picker', true);
+  await page.keyboard.press('End');
+  await page.keyboard.press('Enter');
+  await until(
+    () => drawing.getAttribute('data-focus-region').then((id) => id === regions.regions.at(-1).id),
+    width + 'px End chooses source final area',
+  );
+  await waitForSelectDismissal(page, control, 'mobile keyboard source picker closes');
+  await page.getByRole('button', { name: 'Fit', exact: true }).click();
+  await accessibility(page, width + 'px crisp native schematic');
+  schematicEvidence.push({
+    label: width + 'px native schematic zoom and keyboard',
+    minimum_high_zoom_font_px: fontPixels,
+    fit,
+    detail,
+    keyboard_pan_and_fit: true,
+    source_area_end_navigation: true,
+  });
 }
 
 async function inspectModel(page) {
@@ -915,6 +1329,8 @@ if (supplied) {
     const componentCount = project.assessment.design.parts.filter(
       (part) => !part.reference.startsWith('H'),
     ).length;
+    const boardGeometry = project.assessment.design.geometry;
+    assert.deepEqual([boardGeometry.width_mm, boardGeometry.height_mm], [60, 40]);
     assert.equal(Number(await nativeScene.getAttribute('data-native-components')), componentCount);
     assert(Number(await nativeScene.getAttribute('data-native-meshes')) >= componentCount + 1);
     assert.equal(await nativeScene.getAttribute('data-design-revision'), run.design_revision);
@@ -929,6 +1345,8 @@ if (supplied) {
     assert(
       sceneBounds.length === 3 && sceneBounds.every((value) => Number.isFinite(value) && value > 0),
     );
+    assert(Math.abs(sceneBounds[0] - boardGeometry.width_mm) < 0.1);
+    assert(Math.abs(sceneBounds[1] - boardGeometry.height_mm) < 0.1);
     const assemblyBlob = await nativeScene.getAttribute('data-source-url');
     assert.match(assemblyBlob, /^blob:/);
     const assemblyDigest = await page.evaluate(async (url) => {
@@ -1019,6 +1437,7 @@ if (supplied) {
       await page.screenshot({ path: resolve(images, 'lab-native-board-3d.png'), fullPage: true });
     await inspectModel(page);
     const previewDigests = {};
+    let schematicNavigation;
     for (const kind of ['pcb', 'schematic']) {
       await tab(kind === 'pcb' ? 'Preview PCB' : 'Preview schematic');
       const preview = page.getByRole('img', {
@@ -1048,6 +1467,8 @@ if (supplied) {
       );
       assert((await page.getByTestId('viewport-source').innerText()).includes(run.design_revision));
       previewDigests[kind] = digest;
+      if (kind === 'schematic')
+        schematicNavigation = await checkSchematicNavigation(page, descriptor, origin, run);
       await checkFittedNativeImage(page, preview, 'native ' + kind + ' desktop');
       if (images && kind === 'schematic')
         await page.screenshot({
@@ -1175,9 +1596,40 @@ if (supplied) {
     if (images)
       await page.screenshot({ path: resolve(images, 'lab-native-delivery.png'), fullPage: true });
     await page.setViewportSize({ width: 390, height: 1000 });
-    await page.reload();
-    await page.getByRole('heading', { name: project.title, exact: true }).waitFor();
-    await tab('System model');
+    // Gate only network timing, never the response bytes: a user's explicit
+    // choice of the current fallback tab must survive the real list arriving.
+    let releasePreviews;
+    const previewGate = new Promise((done) => (releasePreviews = done));
+    const previewsPath = '**/api/lab/runs/' + run.id + '/previews';
+    const delayPreviews = async (route) => {
+      await previewGate;
+      await route.continue();
+    };
+    await page.route(previewsPath, delayPreviews);
+    try {
+      await page.reload();
+      await page.getByRole('heading', { name: project.title, exact: true }).waitFor();
+      await tab('System model');
+      const received = page.waitForResponse(
+        (response) =>
+          response.url().endsWith('/runs/' + run.id + '/previews') && response.status() === 200,
+      );
+      releasePreviews();
+      await received;
+      await page.evaluate(
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+      );
+      assert.equal(
+        await page
+          .getByRole('tab', { name: 'System model', exact: true })
+          .getAttribute('aria-selected'),
+        'true',
+        'Real preview metadata replaced an explicit user view selection',
+      );
+    } finally {
+      releasePreviews();
+      await page.unroute(previewsPath, delayPreviews);
+    }
     await page.getByRole('button', { name: 'Inspect parts & nets', exact: true }).waitFor();
     await page.getByRole('button', { name: 'Inspect U1', exact: true }).click();
     await page.getByRole('button', { name: 'Hide parts & nets', exact: true }).waitFor();
@@ -1209,6 +1661,12 @@ if (supplied) {
       await accessibility(page, `actual native project at ${width}px`);
       if (images)
         await page.screenshot({ path: resolve(images, `lab-native-${width}.png`), fullPage: true });
+      await tab('Preview schematic');
+      await checkMobileSchematic(
+        page,
+        descriptors.previews.find((item) => item.kind === 'schematic'),
+        width,
+      );
     }
     await page.setViewportSize({ width: 1440, height: 1040 });
     await tab('Requirements');
@@ -1249,9 +1707,11 @@ if (supplied) {
         finite_bounds_mm: sceneBounds,
       },
       preview_sha256: previewDigests,
+      schematic_navigation: schematicNavigation,
       mechanical_inspection: mechanical,
       historical_preview_source_bound: true,
       native_responsive_widths: [390, 768],
+      explicit_view_during_preview_load: true,
       mobile_inspector_disclosure: true,
       exact_export_review: true,
       hash_verified_download: digest,
@@ -1272,6 +1732,7 @@ await writeFile(
       outcomes,
       accessibility: accessibilityEvidence,
       graphics_geometry: graphicsEvidence,
+      schematic_navigation: schematicEvidence,
     },
     null,
     2,

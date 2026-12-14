@@ -79,6 +79,9 @@ export type CandidateReport = {
 };
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+export const isReadOnlyPreview = process.env.NEXT_PUBLIC_LAB_PREVIEW === '1';
+export const previewReadOnlyMessage =
+  'This protected preview is read-only. Create and edit designs, run tools and approve exports in the local application.';
 export const apiUrl = (path: string) => basePath + '/api/lab' + path;
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 ajv.addSchema(schema, 'lab-contracts');
@@ -104,6 +107,8 @@ export class LabError extends Error {
   }
 }
 async function request(path: string, init: RequestInit = {}) {
+  if (isReadOnlyPreview && !['GET', 'HEAD'].includes((init.method ?? 'GET').toUpperCase()))
+    throw new LabError(previewReadOnlyMessage, 405);
   let response: Response;
   try {
     response = await fetch(apiUrl(path), {
@@ -114,7 +119,9 @@ async function request(path: string, init: RequestInit = {}) {
   } catch (reason) {
     if (reason instanceof DOMException && reason.name === 'AbortError') throw reason;
     throw new LabError(
-      'The lab service is unavailable. Start the local lab to load and generate projects.',
+      isReadOnlyPreview
+        ? 'The protected snapshot could not be loaded. Refresh the preview or sign in again.'
+        : 'The lab service is unavailable. Start the local lab to load and generate projects.',
       503,
     );
   }
@@ -153,6 +160,8 @@ export async function getSkills(signal?: AbortSignal): Promise<SkillManifest[]> 
   return value.map((item) => checked<SkillManifest>('SkillManifest', item));
 }
 export async function getLibraryCandidates(query: string, kind: string): Promise<CandidateReport> {
+  if (isReadOnlyPreview)
+    throw new LabError('Live library search is available in the local application.', 405);
   const value = await request(
     '/library/candidates?q=' +
       encodeURIComponent(query) +
@@ -292,6 +301,8 @@ export async function getSupplier(id: string, quantity: number): Promise<Supplie
   ) as Promise<SupplierReport>;
 }
 export async function artifactBlob(runId: string, artifact: Artifact) {
+  if (isReadOnlyPreview)
+    throw new LabError('Native file downloads are unavailable in this protected preview.', 405);
   const response = await fetch(
     apiUrl('/runs/' + encodeURIComponent(runId) + '/artifacts/' + encodeURIComponent(artifact.id)),
     { cache: 'no-store', signal: AbortSignal.timeout(45000) },
@@ -303,6 +314,8 @@ export async function artifactBlob(runId: string, artifact: Artifact) {
   return new Blob([bytes], { type: artifact.media_type });
 }
 export async function downloadRole(role: Deliverable) {
+  if (isReadOnlyPreview)
+    throw new LabError('Native package downloads are unavailable in this protected preview.', 405);
   if (
     !role.download_path ||
     !/^\/runs\/[A-Za-z0-9_.:-]+\/deliverables\/[a-z-]+$/.test(role.download_path) ||
@@ -339,4 +352,25 @@ export function saveFile(name: string, data: BlobPart, type: string) {
   link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export async function signOutPreview(): Promise<void> {
+  if (!isReadOnlyPreview) return;
+  const worker = navigator.serviceWorker?.controller;
+  if (!worker) throw new Error('The protected preview session is unavailable. Reload this page.');
+  await new Promise<void>((resolve, reject) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => {
+      channel.port1.close();
+      reject(new Error('The preview could not confirm sign-out. Reload and try again.'));
+    }, 5000);
+    channel.port1.onmessage = (event) => {
+      if (event.data?.type !== 'protected-pages:logged-out') return;
+      clearTimeout(timer);
+      channel.port1.close();
+      resolve();
+    };
+    worker.postMessage({ type: 'protected-pages:logout' }, [channel.port2]);
+  });
+  window.location.replace(basePath + '/');
 }

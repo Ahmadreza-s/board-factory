@@ -9,6 +9,7 @@ from board_engineering.models import (
     Contract,
     Digest,
     ExportReviewRequest,
+    Finite,
     Identifier,
     PilotSpec,
     PromptAssessment,
@@ -18,7 +19,7 @@ from board_engineering.models import (
     RunRecord,
     SkillManifest,
 )
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 
 
 class ProjectCreate(Contract):
@@ -219,6 +220,58 @@ class DeliverableList(Contract):
     roles: list[Deliverable] = Field(min_length=5, max_length=5)
 
 
+class SchematicRegion(Contract):
+    id: Identifier
+    title: str = Field(min_length=1, max_length=120, pattern=r"^\S(?:[^\r\n]*\S)?$")
+    bounds: list[Finite] = Field(min_length=4, max_length=4)
+    references: list[Identifier] = Field(default_factory=list, max_length=256)
+
+
+class NativeSchematicLayout(Contract):
+    schema_version: Literal[1] = 1
+    design_revision: Identifier
+    preview_sha256: Digest
+    schematic_sha256: Digest
+    paper: str = Field(min_length=1, max_length=20)
+    view_box: list[Finite] = Field(min_length=4, max_length=4)
+    default_region_id: Identifier | None = None
+    regions: list[SchematicRegion] = Field(min_length=1, max_length=32)
+
+    @model_validator(mode="after")
+    def safe_regions(self):
+        x, y, width, height = self.view_box
+        if width <= 0 or height <= 0 or any(abs(n) > 1_000_000 for n in self.view_box):
+            raise ValueError("Schematic view box is not bounded and positive")
+        ids = [region.id for region in self.regions]
+        if len(set(ids)) != len(ids):
+            raise ValueError("Schematic region IDs must be unique")
+        if self.default_region_id is not None and self.default_region_id not in ids:
+            raise ValueError(
+                "The default region must identify a checked schematic region"
+            )
+        for region in self.regions:
+            a, b, w, h = region.bounds
+            if (
+                w <= 0
+                or h <= 0
+                or a < x - 1e-6
+                or b < y - 1e-6
+                or a + w > x + width + 1e-6
+                or b + h > y + height + 1e-6
+            ):
+                raise ValueError("A schematic region escapes the native SVG view box")
+            if len(set(region.references)) != len(region.references):
+                raise ValueError("Schematic region references must be unique")
+        return self
+
+
+class SchematicRegions(NativeSchematicLayout):
+    run_id: Identifier
+    project_id: Identifier
+    project_version: int = Field(ge=1)
+    index_sha256: Digest
+
+
 class LabPreview(Contract):
     kind: Literal["schematic", "pcb", "pcb_back", "mechanical", "assembly"]
     title: str
@@ -228,6 +281,7 @@ class LabPreview(Contract):
     bytes: int | None = Field(ge=0)
     media_type: str | None
     inspection_only: Literal[True]
+    regions: SchematicRegions | None = None
 
 
 class LabPreviews(Contract):
@@ -256,3 +310,5 @@ class LabContracts(Contract):
     skills: list[SkillManifest]
     deliverables: DeliverableList
     previews: LabPreviews
+    schematic_layout: NativeSchematicLayout
+    schematic_regions: SchematicRegions

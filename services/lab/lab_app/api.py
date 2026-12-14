@@ -34,9 +34,10 @@ from .models import (
     ProjectTemplate,
     ProjectUpdate,
     RunApproval,
+    SchematicRegions,
     TemplateProjectCreate,
 )
-from .previews import get_preview, list_previews
+from .previews import get_preview, list_previews, schematic_regions
 from .settings import LabSettings
 from .store import LabStore
 from .templates import reviewed_templates, template_project
@@ -276,6 +277,18 @@ def create_app(settings=None):
     @app.get("/runs/{run_id}/previews", response_model=LabPreviews)
     def previews(run_id: str):
         return list_previews(store, run_id)
+
+    @app.get(
+        "/runs/{run_id}/previews/schematic/regions", response_model=SchematicRegions
+    )
+    def regions(run_id: str):
+        value = schematic_regions(store, store.run(run_id))
+        if value is None:
+            raise HTTPException(404, "This run has no indexed schematic regions")
+        response = JSONResponse(value.model_dump(mode="json"))
+        response.headers["ETag"] = '"' + hashlib.sha256(response.body).hexdigest() + '"'
+        response.headers["X-Lab-Preview"] = "inspection-only"
+        return response
 
     @app.get("/runs/{run_id}/previews/{kind}")
     def preview(run_id: str, kind: str):

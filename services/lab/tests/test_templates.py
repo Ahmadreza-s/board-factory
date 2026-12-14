@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from board_engineering.config import digest
 from board_engineering.intake import assess
@@ -7,10 +9,10 @@ from lab_app.api import create_app
 from test_projects import accepted
 
 EXPECTED = {
-    "sensor-control": (80.0, 55.0, 1, 3.0, 160.0, 10, 9600),
-    "slow-analog": (85.0, 60.0, 1, 1.8, 160.0, 10, 9600),
-    "dual-acquisition": (90.0, 65.0, 2, 3.0, 1600.0, 37, 115200),
-    "i2c-expansion": (100.0, 75.0, 1, 3.0, 3400.0, 50, 115200),
+    "sensor-control": (60.0, 40.0, 1, 3.0, 160.0, 10, 9600),
+    "slow-analog": (65.0, 45.0, 1, 1.8, 160.0, 10, 9600),
+    "dual-acquisition": (65.0, 45.0, 2, 3.0, 1600.0, 37, 115200),
+    "i2c-expansion": (65.0, 45.0, 1, 3.0, 3400.0, 50, 115200),
 }
 
 
@@ -87,6 +89,40 @@ def test_template_creation_persists_only_fresh_briefs_and_preserves_existing_his
             assert len(history) == 1 and history[0]["request"] == value["request"]
 
 
+@pytest.mark.parametrize(
+    "template_id,width,height",
+    [
+        ("sensor-control", 80, 55),
+        ("slow-analog", 85, 60),
+        ("dual-acquisition", 90, 65),
+        ("i2c-expansion", 100, 75),
+    ],
+)
+def test_previous_template_sizes_remain_supported_without_migrating_saved_briefs(
+    client, template_id, width, height
+):
+    template = next(
+        t for t in client.get("/project-templates").json() if t["id"] == template_id
+    )
+    request = template["request"]
+    request["prompt"], replacements = re.subn(
+        r"Board size \d+ x \d+ mm\.",
+        f"Board size {width} x {height} mm.",
+        request["prompt"],
+    )
+    assert replacements == 1
+    value = client.post(
+        "/projects", json={"title": "Preserved previous board size", "request": request}
+    ).json()
+    assessment = client.post(f"/projects/{value['id']}/assess").json()
+    assert assessment["status"] == "ready"
+    assert assessment["spec"]["width_mm"] == width
+    assert assessment["spec"]["height_mm"] == height
+    current = client.get(f"/projects/{value['id']}").json()
+    assert current["version"] == 1 and current["request"] == request
+    assert current["runs"] == []
+
+
 def test_template_create_retries_are_idempotent_but_distinct_projects_stay_distinct(
     client, app
 ):
@@ -136,7 +172,7 @@ def test_template_endpoint_cannot_override_claims_or_accept_execution_consent(
     [
         {"supply_v": 12.0},
         {"adc_channels": 3},
-        {"width_mm": 60.0},
+        {"width_mm": 50.0},
         {"sample_rate_hz": 1000},
         {"cutoff_hz": 1000.0},
     ],

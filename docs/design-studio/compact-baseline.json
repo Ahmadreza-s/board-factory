@@ -1,0 +1,2556 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "e03b5691a09d24a619a6aaa1c97af5b3b15668b6",
+  "baseline_scope": "Accepted pre-compact native outputs. Physical qualification remains pending. Courtyard boxes include native line stroke.",
+  "browser_diagnosis": {
+    "screenshot_directory": "/Users/ahmadreza/Documents/Codex/2026-12-08/https-github-com-ahmadreza-s-board/work/compact-baseline-01",
+    "zoom_percent": 381,
+    "image_css_px": [1006, 544],
+    "ancestor_transform_scale": 3.81,
+    "ancestor_will_change": "transform",
+    "observed_high_zoom": "Visible raster blur, preserved screenshot; fit overview small because whole A3 sheet is shown."
+  },
+  "cases": [
+    {
+      "case": "single",
+      "design_revision": "p3-a62a16a3f5b842b2ead8",
+      "archive_path": "/Users/ahmadreza/Documents/Codex/2026-12-08/https-github-com-ahmadreza-s-board/work/design-studio-native-final-01/project-1-review.zip",
+      "archive_sha256": "59119f7698f891022332af305edfa1228f7388d1db379e1b2b399a27efa20b77",
+      "native_pcb_sha256": "b140c169fb33f2d7e93de71583f996234b6e942b7f9cfdd70f65f22708746200",
+      "dimensions_mm": [80.0, 55.0],
+      "board_area_mm2": 4400.0,
+      "nonmount_component_count": 25,
+      "courtyard_box_area_sum_mm2": 451.3226000000005,
+      "courtyard_box_area_fraction": 0.1025733181818183,
+      "median_nearest_component_origin_mm": 3.8118237892118114,
+      "connector_to_mcu_origins_mm": {
+        "J4": 23.837994882120434,
+        "J6": 36.02239442346941,
+        "J3": 27.879203718901298,
+        "J2": 36.02239442346941,
+        "J1": 38.81043674065006,
+        "J5": 27.35415873317986
+      },
+      "track_length_mm": 646.9312400213279,
+      "via_count": 22,
+      "decoupler_to_mcu_power_pad_mm": {
+        "C3": 2.520044642461698,
+        "C4": 2.174999999999983,
+        "C5": 2.2749999999999773,
+        "C6": 2.870213406699909
+      },
+      "electrical_identity_sha256": "3a72b3dd12c293ed30a299132589c06e9a9968100a56da7aadf51b831ff6d3b3",
+      "electrical_identity": [
+        {
+          "reference": "C1",
+          "value": "4.7u",
+          "manufacturer_part_number": "C0805C475K8PACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "5V",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C2",
+          "value": "4.7u",
+          "manufacturer_part_number": "C0805C475K8PACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C3",
+          "value": "100n",
+          "manufacturer_part_number": "C0805C104K5RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C4",
+          "value": "100n",
+          "manufacturer_part_number": "C0805C104K5RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C5",
+          "value": "10n",
+          "manufacturer_part_number": "C0805C103K1RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C6",
+          "value": "1u",
+          "manufacturer_part_number": "C0805C105K4RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C7",
+          "value": "100n",
+          "manufacturer_part_number": "C0805C104K5RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "NRST",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C8",
+          "value": "100n",
+          "manufacturer_part_number": "C0805C104K5RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "ADC0",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "D1",
+          "value": "Green LED",
+          "manufacturer_part_number": "LTST-C170KGKT",
+          "package": "0805",
+          "symbol": "BoardFactory:LED",
+          "footprint": "BoardFactory:LED_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "K",
+              "electrical_type": "passive",
+              "net": "LED",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "A",
+              "electrical_type": "passive",
+              "net": "LED_A",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "H1",
+          "value": "MountingHole",
+          "manufacturer_part_number": null,
+          "package": "NPTH 2.7 mm",
+          "symbol": "BoardFactory:MountingHole",
+          "footprint": "BoardFactory:MountingHole_2.7mm_M2.5",
+          "pins": [
+            {
+              "number": "mount-1",
+              "name": "NPTH mounting hole",
+              "electrical_type": "passive",
+              "net": null,
+              "no_connect": true
+            }
+          ]
+        },
+        {
+          "reference": "H2",
+          "value": "MountingHole",
+          "manufacturer_part_number": null,
+          "package": "NPTH 2.7 mm",
+          "symbol": "BoardFactory:MountingHole",
+          "footprint": "BoardFactory:MountingHole_2.7mm_M2.5",
+          "pins": [
+            {
+              "number": "mount-1",
+              "name": "NPTH mounting hole",
+              "electrical_type": "passive",
+              "net": null,
+              "no_connect": true
+            }
+          ]
+        },
+        {
+          "reference": "H3",
+          "value": "MountingHole",
+          "manufacturer_part_number": null,
+          "package": "NPTH 2.7 mm",
+          "symbol": "BoardFactory:MountingHole",
+          "footprint": "BoardFactory:MountingHole_2.7mm_M2.5",
+          "pins": [
+            {
+              "number": "mount-1",
+              "name": "NPTH mounting hole",
+              "electrical_type": "passive",
+              "net": null,
+              "no_connect": true
+            }
+          ]
+        },
+        {
+          "reference": "H4",
+          "value": "MountingHole",
+          "manufacturer_part_number": null,
+          "package": "NPTH 2.7 mm",
+          "symbol": "BoardFactory:MountingHole",
+          "footprint": "BoardFactory:MountingHole_2.7mm_M2.5",
+          "pins": [
+            {
+              "number": "mount-1",
+              "name": "NPTH mounting hole",
+              "electrical_type": "passive",
+              "net": null,
+              "no_connect": true
+            }
+          ]
+        },
+        {
+          "reference": "J1",
+          "value": "Conn_01x02",
+          "manufacturer_part_number": "TSW-102-07-G-S",
+          "package": "1x2 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x02",
+          "footprint": "BoardFactory:PinHeader_1x02_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "5V",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J2",
+          "value": "Conn_01x04",
+          "manufacturer_part_number": "TSW-104-07-G-S",
+          "package": "1x4 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x04",
+          "footprint": "BoardFactory:PinHeader_1x04_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "UART_TX",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "UART_RX",
+              "no_connect": false
+            },
+            {
+              "number": "4",
+              "name": "Pin_4",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J3",
+          "value": "Conn_01x04",
+          "manufacturer_part_number": "TSW-104-07-G-S",
+          "package": "1x4 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x04",
+          "footprint": "BoardFactory:PinHeader_1x04_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "I2C_SCL",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "I2C_SDA",
+              "no_connect": false
+            },
+            {
+              "number": "4",
+              "name": "Pin_4",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J4",
+          "value": "Conn_01x05",
+          "manufacturer_part_number": "TSW-105-07-G-S",
+          "package": "1x5 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x05",
+          "footprint": "BoardFactory:PinHeader_1x05_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "SWDIO",
+              "no_connect": false
+            },
+            {
+              "number": "4",
+              "name": "Pin_4",
+              "electrical_type": "passive",
+              "net": "SWCLK",
+              "no_connect": false
+            },
+            {
+              "number": "5",
+              "name": "Pin_5",
+              "electrical_type": "passive",
+              "net": "NRST",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J5",
+          "value": "Conn_01x03",
+          "manufacturer_part_number": "TSW-103-07-G-S",
+          "package": "1x3 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x03",
+          "footprint": "BoardFactory:PinHeader_1x03_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "CONTROL_OUT",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J6",
+          "value": "Conn_01x03",
+          "manufacturer_part_number": "TSW-103-07-G-S",
+          "package": "1x3 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x03",
+          "footprint": "BoardFactory:PinHeader_1x03_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "SENSOR0",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R1",
+          "value": "10000",
+          "manufacturer_part_number": "RC0805FR-0710KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "NRST",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R2",
+          "value": "10000",
+          "manufacturer_part_number": "RC0805FR-0710KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "BOOT0",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R3",
+          "value": "4700",
+          "manufacturer_part_number": "RC0805FR-074K7L",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "I2C_SCL",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R4",
+          "value": "4700",
+          "manufacturer_part_number": "RC0805FR-074K7L",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "I2C_SDA",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R5",
+          "value": "1000",
+          "manufacturer_part_number": "RC0805FR-071KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "LED_A",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R6",
+          "value": "330",
+          "manufacturer_part_number": "RC0805FR-07330RL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "CONTROL",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "CONTROL_OUT",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R7",
+          "value": "10000",
+          "manufacturer_part_number": "RC0805FR-0710KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "CONTROL",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R8",
+          "value": "10000",
+          "manufacturer_part_number": "RC0805FR-0710KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "SENSOR0",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "ADC0",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "U1",
+          "value": "STM32F030K6Tx",
+          "manufacturer_part_number": "STM32F030K6T6TR",
+          "package": "LQFP32",
+          "symbol": "BoardFactory:STM32F030K6Tx",
+          "footprint": "BoardFactory:LQFP-32_7x7mm_P0.8mm",
+          "pins": [
+            {
+              "number": "1",
+              "name": "VDD",
+              "electrical_type": "power",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "PF0",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "3",
+              "name": "PF1",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "4",
+              "name": "NRST",
+              "electrical_type": "input",
+              "net": "NRST",
+              "no_connect": false
+            },
+            {
+              "number": "5",
+              "name": "VDDA",
+              "electrical_type": "power",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "6",
+              "name": "PA0",
+              "electrical_type": "bidirectional",
+              "net": "ADC0",
+              "no_connect": false
+            },
+            {
+              "number": "7",
+              "name": "PA1",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "8",
+              "name": "PA2",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "9",
+              "name": "PA3",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "10",
+              "name": "PA4",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "11",
+              "name": "PA5",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "12",
+              "name": "PA6",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "13",
+              "name": "PA7",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "14",
+              "name": "PB0",
+              "electrical_type": "bidirectional",
+              "net": "CONTROL",
+              "no_connect": false
+            },
+            {
+              "number": "15",
+              "name": "PB1",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "16",
+              "name": "VSS",
+              "electrical_type": "power",
+              "net": "GND",
+              "no_connect": false
+            },
+            {
+              "number": "17",
+              "name": "VDD",
+              "electrical_type": "power",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "18",
+              "name": "PA8",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "19",
+              "name": "PA9",
+              "electrical_type": "bidirectional",
+              "net": "UART_TX",
+              "no_connect": false
+            },
+            {
+              "number": "20",
+              "name": "PA10",
+              "electrical_type": "bidirectional",
+              "net": "UART_RX",
+              "no_connect": false
+            },
+            {
+              "number": "21",
+              "name": "PA11",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "22",
+              "name": "PA12",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "23",
+              "name": "PA13",
+              "electrical_type": "bidirectional",
+              "net": "SWDIO",
+              "no_connect": false
+            },
+            {
+              "number": "24",
+              "name": "PA14",
+              "electrical_type": "bidirectional",
+              "net": "SWCLK",
+              "no_connect": false
+            },
+            {
+              "number": "25",
+              "name": "PA15",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "26",
+              "name": "PB3",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "27",
+              "name": "PB4",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "28",
+              "name": "PB5",
+              "electrical_type": "bidirectional",
+              "net": "LED",
+              "no_connect": false
+            },
+            {
+              "number": "29",
+              "name": "PB6",
+              "electrical_type": "bidirectional",
+              "net": "I2C_SCL",
+              "no_connect": false
+            },
+            {
+              "number": "30",
+              "name": "PB7",
+              "electrical_type": "bidirectional",
+              "net": "I2C_SDA",
+              "no_connect": false
+            },
+            {
+              "number": "31",
+              "name": "BOOT0",
+              "electrical_type": "input",
+              "net": "BOOT0",
+              "no_connect": false
+            },
+            {
+              "number": "32",
+              "name": "VSS",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "U2",
+          "value": "MCP1700x-330xxTT",
+          "manufacturer_part_number": "MCP1700T-3302E/TT",
+          "package": "SOT-23",
+          "symbol": "BoardFactory:MCP1700x-330xxTT",
+          "footprint": "BoardFactory:SOT-23",
+          "pins": [
+            {
+              "number": "1",
+              "name": "GND",
+              "electrical_type": "power",
+              "net": "GND",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "VO",
+              "electrical_type": "power",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "VI",
+              "electrical_type": "power",
+              "net": "5V",
+              "no_connect": false
+            }
+          ]
+        }
+      ],
+      "native_pad_net_sha256": "78ec811ad1f06d1ff0af0b6da8c56eee0959cace517cfcd75c5fc8a8511caa6a",
+      "model_placements": [
+        {
+          "x_mm": 40.0,
+          "y_mm": 27.5,
+          "reference": "U1",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 16.0,
+          "y_mm": 41.0,
+          "reference": "U2",
+          "rotation_deg": 180.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 4.0,
+          "y_mm": 42.0,
+          "reference": "J1",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 12.0,
+          "y_mm": 41.0,
+          "reference": "C1",
+          "rotation_deg": 180.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 20.0,
+          "y_mm": 41.95,
+          "reference": "C2",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 32.85,
+          "y_mm": 31.8,
+          "reference": "C3",
+          "rotation_deg": 180.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 47.3,
+          "y_mm": 24.7,
+          "reference": "C4",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 33.55,
+          "y_mm": 28.05,
+          "reference": "C5",
+          "rotation_deg": 270.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 33.55,
+          "y_mm": 24.4,
+          "reference": "C6",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 28.5,
+          "y_mm": 34.1,
+          "reference": "R1",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 32.3,
+          "y_mm": 34.4,
+          "reference": "C7",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 38.2,
+          "y_mm": 34.7,
+          "reference": "R2",
+          "rotation_deg": 270.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 76.0,
+          "y_mm": 28.77,
+          "reference": "J2",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 25.0,
+          "y_mm": 51.0,
+          "reference": "J3",
+          "rotation_deg": 270.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 40.8,
+          "y_mm": 34.7,
+          "reference": "R3",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 35.2,
+          "y_mm": 34.8,
+          "reference": "R4",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 44.0,
+          "y_mm": 51.0,
+          "reference": "J4",
+          "rotation_deg": 270.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 44.1,
+          "y_mm": 39.3,
+          "reference": "R5",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 44.1,
+          "y_mm": 35.5,
+          "reference": "D1",
+          "rotation_deg": 270.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 44.2,
+          "y_mm": 20.3,
+          "reference": "R6",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 41.2,
+          "y_mm": 20.3,
+          "reference": "R7",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 54.0,
+          "y_mm": 4.0,
+          "reference": "J5",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 4.0,
+          "y_mm": 28.77,
+          "reference": "J6",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 25.4,
+          "y_mm": 26.4,
+          "reference": "R8",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 30.6,
+          "y_mm": 26.4,
+          "reference": "C8",
+          "rotation_deg": 180.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 4.0,
+          "y_mm": 4.0,
+          "reference": "H1",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 76.0,
+          "y_mm": 4.0,
+          "reference": "H2",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 4.0,
+          "y_mm": 51.0,
+          "reference": "H3",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 76.0,
+          "y_mm": 51.0,
+          "reference": "H4",
+          "rotation_deg": 0.0,
+          "side": "top"
+        }
+      ],
+      "native_schematic": {
+        "native_schematic_sha256": "501f9f88901d6c185861a7c054cdf06c7a15e1a623da3f171f629d2c3f079632",
+        "paper": "A3",
+        "functional_sections": [
+          "01 / REGULATED POWER",
+          "02 / RESET + BOOT",
+          "03 / STM32F030K6",
+          "04 / ANALOG INPUTS",
+          "05 / UART + I2C",
+          "06 / LOCAL DECOUPLING",
+          "07 / ACTIVE-LOW LED",
+          "08 / SWD DEBUG",
+          "09 / LOGIC OUTPUT"
+        ],
+        "wire_count": 73,
+        "visible_wire_count": 73,
+        "wire_widths_mm": [0.1524],
+        "minimum_visible_property_font_mm": 1.0,
+        "minimum_label_and_note_font_mm": 1.0
+      },
+      "native_schematic_svg": {
+        "sha256": "9ba66eb6c059aee92c5144daa5e009afcce833a9737961820b099470936f36d4",
+        "bytes": 752291,
+        "view_box": [0.0, 0.0, 419.989, 297.0022],
+        "minimum_native_text_font_size_mm": 1.3333,
+        "has_bound_region_index": false
+      },
+      "native_schematic_connectivity": {
+        "reader": "native kicad-cli schematic netlist export",
+        "source_schematic_sha256": "501f9f88901d6c185861a7c054cdf06c7a15e1a623da3f171f629d2c3f079632",
+        "exported_netlist_sha256": "c0da11c09db2e7c22f95dcbeb2972bdc636ee9f7cf974206f6d250c90f30ff14",
+        "connected_pins_verified": 74,
+        "connected_pin_net_sha256": "045c809526f50259c14ef46039375bf4d7900372b8c8606bac2e22a9fd0237dd"
+      }
+    },
+    {
+      "case": "dual",
+      "design_revision": "p3-963d5a86e030c151517e",
+      "archive_path": "/Users/ahmadreza/Documents/Codex/2026-12-08/https-github-com-ahmadreza-s-board/work/design-studio-native-final-01/project-2-review.zip",
+      "archive_sha256": "5203810272ece123b58e770d0cdfd9be34929a495f8070fe9c9ff89573b15810",
+      "native_pcb_sha256": "213745a04bbf48b48804bf03296ecfc2b9d3cea752e31e672076c94fee50e4fc",
+      "dimensions_mm": [90.0, 65.0],
+      "board_area_mm2": 5850.0,
+      "nonmount_component_count": 28,
+      "courtyard_box_area_sum_mm2": 496.03190000000046,
+      "courtyard_box_area_fraction": 0.08479177777777785,
+      "median_nearest_component_origin_mm": 3.799999999999997,
+      "connector_to_mcu_origins_mm": {
+        "J6": 41.01966482725086,
+        "J7": 42.32316150761897,
+        "J3": 32.20636583037583,
+        "J5": 31.752952618614856,
+        "J1": 45.40099117860754,
+        "J2": 41.01966482725086,
+        "J4": 28.77933286231632
+      },
+      "track_length_mm": 853.1803461193483,
+      "via_count": 20,
+      "decoupler_to_mcu_power_pad_mm": {
+        "C3": 2.520044642461698,
+        "C4": 2.174999999999983,
+        "C5": 2.2749999999999773,
+        "C6": 2.870213406699909
+      },
+      "electrical_identity_sha256": "6296de759324662c51c0fb813a631b4b56a754613bbc8651f5b2c7e1a5b2526a",
+      "electrical_identity": [
+        {
+          "reference": "C1",
+          "value": "4.7u",
+          "manufacturer_part_number": "C0805C475K8PACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "5V",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C2",
+          "value": "4.7u",
+          "manufacturer_part_number": "C0805C475K8PACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C3",
+          "value": "100n",
+          "manufacturer_part_number": "C0805C104K5RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C4",
+          "value": "100n",
+          "manufacturer_part_number": "C0805C104K5RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C5",
+          "value": "10n",
+          "manufacturer_part_number": "C0805C103K1RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C6",
+          "value": "1u",
+          "manufacturer_part_number": "C0805C105K4RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C7",
+          "value": "100n",
+          "manufacturer_part_number": "C0805C104K5RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "NRST",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C8",
+          "value": "100n",
+          "manufacturer_part_number": "C0805C104K5RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "ADC0",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "C9",
+          "value": "100n",
+          "manufacturer_part_number": "C0805C104K5RACTU",
+          "package": "0805",
+          "symbol": "BoardFactory:C",
+          "footprint": "BoardFactory:C_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "ADC1",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "D1",
+          "value": "Green LED",
+          "manufacturer_part_number": "LTST-C170KGKT",
+          "package": "0805",
+          "symbol": "BoardFactory:LED",
+          "footprint": "BoardFactory:LED_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "K",
+              "electrical_type": "passive",
+              "net": "LED",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "A",
+              "electrical_type": "passive",
+              "net": "LED_A",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "H1",
+          "value": "MountingHole",
+          "manufacturer_part_number": null,
+          "package": "NPTH 2.7 mm",
+          "symbol": "BoardFactory:MountingHole",
+          "footprint": "BoardFactory:MountingHole_2.7mm_M2.5",
+          "pins": [
+            {
+              "number": "mount-1",
+              "name": "NPTH mounting hole",
+              "electrical_type": "passive",
+              "net": null,
+              "no_connect": true
+            }
+          ]
+        },
+        {
+          "reference": "H2",
+          "value": "MountingHole",
+          "manufacturer_part_number": null,
+          "package": "NPTH 2.7 mm",
+          "symbol": "BoardFactory:MountingHole",
+          "footprint": "BoardFactory:MountingHole_2.7mm_M2.5",
+          "pins": [
+            {
+              "number": "mount-1",
+              "name": "NPTH mounting hole",
+              "electrical_type": "passive",
+              "net": null,
+              "no_connect": true
+            }
+          ]
+        },
+        {
+          "reference": "H3",
+          "value": "MountingHole",
+          "manufacturer_part_number": null,
+          "package": "NPTH 2.7 mm",
+          "symbol": "BoardFactory:MountingHole",
+          "footprint": "BoardFactory:MountingHole_2.7mm_M2.5",
+          "pins": [
+            {
+              "number": "mount-1",
+              "name": "NPTH mounting hole",
+              "electrical_type": "passive",
+              "net": null,
+              "no_connect": true
+            }
+          ]
+        },
+        {
+          "reference": "H4",
+          "value": "MountingHole",
+          "manufacturer_part_number": null,
+          "package": "NPTH 2.7 mm",
+          "symbol": "BoardFactory:MountingHole",
+          "footprint": "BoardFactory:MountingHole_2.7mm_M2.5",
+          "pins": [
+            {
+              "number": "mount-1",
+              "name": "NPTH mounting hole",
+              "electrical_type": "passive",
+              "net": null,
+              "no_connect": true
+            }
+          ]
+        },
+        {
+          "reference": "J1",
+          "value": "Conn_01x02",
+          "manufacturer_part_number": "TSW-102-07-G-S",
+          "package": "1x2 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x02",
+          "footprint": "BoardFactory:PinHeader_1x02_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "5V",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J2",
+          "value": "Conn_01x04",
+          "manufacturer_part_number": "TSW-104-07-G-S",
+          "package": "1x4 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x04",
+          "footprint": "BoardFactory:PinHeader_1x04_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "UART_TX",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "UART_RX",
+              "no_connect": false
+            },
+            {
+              "number": "4",
+              "name": "Pin_4",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J3",
+          "value": "Conn_01x04",
+          "manufacturer_part_number": "TSW-104-07-G-S",
+          "package": "1x4 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x04",
+          "footprint": "BoardFactory:PinHeader_1x04_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "I2C_SCL",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "I2C_SDA",
+              "no_connect": false
+            },
+            {
+              "number": "4",
+              "name": "Pin_4",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J4",
+          "value": "Conn_01x05",
+          "manufacturer_part_number": "TSW-105-07-G-S",
+          "package": "1x5 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x05",
+          "footprint": "BoardFactory:PinHeader_1x05_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "SWDIO",
+              "no_connect": false
+            },
+            {
+              "number": "4",
+              "name": "Pin_4",
+              "electrical_type": "passive",
+              "net": "SWCLK",
+              "no_connect": false
+            },
+            {
+              "number": "5",
+              "name": "Pin_5",
+              "electrical_type": "passive",
+              "net": "NRST",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J5",
+          "value": "Conn_01x03",
+          "manufacturer_part_number": "TSW-103-07-G-S",
+          "package": "1x3 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x03",
+          "footprint": "BoardFactory:PinHeader_1x03_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "CONTROL_OUT",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J6",
+          "value": "Conn_01x03",
+          "manufacturer_part_number": "TSW-103-07-G-S",
+          "package": "1x3 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x03",
+          "footprint": "BoardFactory:PinHeader_1x03_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "SENSOR0",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "J7",
+          "value": "Conn_01x03",
+          "manufacturer_part_number": "TSW-103-07-G-S",
+          "package": "1x3 2.54 mm THT",
+          "symbol": "BoardFactory:Conn_01x03",
+          "footprint": "BoardFactory:PinHeader_1x03_P2.54mm_Vertical",
+          "pins": [
+            {
+              "number": "1",
+              "name": "Pin_1",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "Pin_2",
+              "electrical_type": "passive",
+              "net": "SENSOR1",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "Pin_3",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R1",
+          "value": "10000",
+          "manufacturer_part_number": "RC0805FR-0710KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "NRST",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R2",
+          "value": "10000",
+          "manufacturer_part_number": "RC0805FR-0710KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "BOOT0",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R3",
+          "value": "4700",
+          "manufacturer_part_number": "RC0805FR-074K7L",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "I2C_SCL",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R4",
+          "value": "4700",
+          "manufacturer_part_number": "RC0805FR-074K7L",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "I2C_SDA",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R5",
+          "value": "1000",
+          "manufacturer_part_number": "RC0805FR-071KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "LED_A",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R6",
+          "value": "330",
+          "manufacturer_part_number": "RC0805FR-07330RL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "CONTROL",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "CONTROL_OUT",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R7",
+          "value": "10000",
+          "manufacturer_part_number": "RC0805FR-0710KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "CONTROL",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R8",
+          "value": "1000",
+          "manufacturer_part_number": "RC0805FR-071KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "SENSOR0",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "ADC0",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "R9",
+          "value": "1000",
+          "manufacturer_part_number": "RC0805FR-071KL",
+          "package": "0805",
+          "symbol": "BoardFactory:R",
+          "footprint": "BoardFactory:R_0805_2012Metric",
+          "pins": [
+            {
+              "number": "1",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "SENSOR1",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "",
+              "electrical_type": "passive",
+              "net": "ADC1",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "U1",
+          "value": "STM32F030K6Tx",
+          "manufacturer_part_number": "STM32F030K6T6TR",
+          "package": "LQFP32",
+          "symbol": "BoardFactory:STM32F030K6Tx",
+          "footprint": "BoardFactory:LQFP-32_7x7mm_P0.8mm",
+          "pins": [
+            {
+              "number": "1",
+              "name": "VDD",
+              "electrical_type": "power",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "PF0",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "3",
+              "name": "PF1",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "4",
+              "name": "NRST",
+              "electrical_type": "input",
+              "net": "NRST",
+              "no_connect": false
+            },
+            {
+              "number": "5",
+              "name": "VDDA",
+              "electrical_type": "power",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "6",
+              "name": "PA0",
+              "electrical_type": "bidirectional",
+              "net": "ADC0",
+              "no_connect": false
+            },
+            {
+              "number": "7",
+              "name": "PA1",
+              "electrical_type": "bidirectional",
+              "net": "ADC1",
+              "no_connect": false
+            },
+            {
+              "number": "8",
+              "name": "PA2",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "9",
+              "name": "PA3",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "10",
+              "name": "PA4",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "11",
+              "name": "PA5",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "12",
+              "name": "PA6",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "13",
+              "name": "PA7",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "14",
+              "name": "PB0",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "15",
+              "name": "PB1",
+              "electrical_type": "bidirectional",
+              "net": "CONTROL",
+              "no_connect": false
+            },
+            {
+              "number": "16",
+              "name": "VSS",
+              "electrical_type": "power",
+              "net": "GND",
+              "no_connect": false
+            },
+            {
+              "number": "17",
+              "name": "VDD",
+              "electrical_type": "power",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "18",
+              "name": "PA8",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "19",
+              "name": "PA9",
+              "electrical_type": "bidirectional",
+              "net": "UART_TX",
+              "no_connect": false
+            },
+            {
+              "number": "20",
+              "name": "PA10",
+              "electrical_type": "bidirectional",
+              "net": "UART_RX",
+              "no_connect": false
+            },
+            {
+              "number": "21",
+              "name": "PA11",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "22",
+              "name": "PA12",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "23",
+              "name": "PA13",
+              "electrical_type": "bidirectional",
+              "net": "SWDIO",
+              "no_connect": false
+            },
+            {
+              "number": "24",
+              "name": "PA14",
+              "electrical_type": "bidirectional",
+              "net": "SWCLK",
+              "no_connect": false
+            },
+            {
+              "number": "25",
+              "name": "PA15",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "26",
+              "name": "PB3",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "27",
+              "name": "PB4",
+              "electrical_type": "bidirectional",
+              "net": null,
+              "no_connect": true
+            },
+            {
+              "number": "28",
+              "name": "PB5",
+              "electrical_type": "bidirectional",
+              "net": "LED",
+              "no_connect": false
+            },
+            {
+              "number": "29",
+              "name": "PB6",
+              "electrical_type": "bidirectional",
+              "net": "I2C_SCL",
+              "no_connect": false
+            },
+            {
+              "number": "30",
+              "name": "PB7",
+              "electrical_type": "bidirectional",
+              "net": "I2C_SDA",
+              "no_connect": false
+            },
+            {
+              "number": "31",
+              "name": "BOOT0",
+              "electrical_type": "input",
+              "net": "BOOT0",
+              "no_connect": false
+            },
+            {
+              "number": "32",
+              "name": "VSS",
+              "electrical_type": "passive",
+              "net": "GND",
+              "no_connect": false
+            }
+          ]
+        },
+        {
+          "reference": "U2",
+          "value": "MCP1700x-330xxTT",
+          "manufacturer_part_number": "MCP1700T-3302E/TT",
+          "package": "SOT-23",
+          "symbol": "BoardFactory:MCP1700x-330xxTT",
+          "footprint": "BoardFactory:SOT-23",
+          "pins": [
+            {
+              "number": "1",
+              "name": "GND",
+              "electrical_type": "power",
+              "net": "GND",
+              "no_connect": false
+            },
+            {
+              "number": "2",
+              "name": "VO",
+              "electrical_type": "power",
+              "net": "3V3",
+              "no_connect": false
+            },
+            {
+              "number": "3",
+              "name": "VI",
+              "electrical_type": "power",
+              "net": "5V",
+              "no_connect": false
+            }
+          ]
+        }
+      ],
+      "native_pad_net_sha256": "69b78630d3d5f96b6f1882ea09844842ac359d664fdcdf69fb1fc3d3fe8acc98",
+      "model_placements": [
+        {
+          "x_mm": 45.0,
+          "y_mm": 32.5,
+          "reference": "U1",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 16.0,
+          "y_mm": 51.0,
+          "reference": "U2",
+          "rotation_deg": 180.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 4.0,
+          "y_mm": 52.0,
+          "reference": "J1",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 12.0,
+          "y_mm": 51.0,
+          "reference": "C1",
+          "rotation_deg": 180.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 20.0,
+          "y_mm": 51.95,
+          "reference": "C2",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 37.85,
+          "y_mm": 36.8,
+          "reference": "C3",
+          "rotation_deg": 180.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 52.3,
+          "y_mm": 29.7,
+          "reference": "C4",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 38.55,
+          "y_mm": 33.05,
+          "reference": "C5",
+          "rotation_deg": 270.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 38.55,
+          "y_mm": 29.4,
+          "reference": "C6",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 33.5,
+          "y_mm": 39.1,
+          "reference": "R1",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 37.3,
+          "y_mm": 39.4,
+          "reference": "C7",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 43.2,
+          "y_mm": 39.7,
+          "reference": "R2",
+          "rotation_deg": 270.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 86.0,
+          "y_mm": 33.77,
+          "reference": "J2",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 30.0,
+          "y_mm": 61.0,
+          "reference": "J3",
+          "rotation_deg": 270.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 45.8,
+          "y_mm": 39.7,
+          "reference": "R3",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 40.2,
+          "y_mm": 39.8,
+          "reference": "R4",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 49.0,
+          "y_mm": 61.0,
+          "reference": "J4",
+          "rotation_deg": 270.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 49.1,
+          "y_mm": 44.3,
+          "reference": "R5",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 49.1,
+          "y_mm": 40.5,
+          "reference": "D1",
+          "rotation_deg": 270.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 49.2,
+          "y_mm": 25.3,
+          "reference": "R6",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 46.2,
+          "y_mm": 25.3,
+          "reference": "R7",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 59.0,
+          "y_mm": 4.0,
+          "reference": "J5",
+          "rotation_deg": 90.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 4.0,
+          "y_mm": 33.77,
+          "reference": "J6",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 30.4,
+          "y_mm": 31.4,
+          "reference": "R8",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 35.6,
+          "y_mm": 31.4,
+          "reference": "C8",
+          "rotation_deg": 180.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 4.0,
+          "y_mm": 22.000000000000004,
+          "reference": "J7",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 30.4,
+          "y_mm": 29.15,
+          "reference": "R9",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 35.6,
+          "y_mm": 29.15,
+          "reference": "C9",
+          "rotation_deg": 180.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 4.0,
+          "y_mm": 4.0,
+          "reference": "H1",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 86.0,
+          "y_mm": 4.0,
+          "reference": "H2",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 4.0,
+          "y_mm": 61.0,
+          "reference": "H3",
+          "rotation_deg": 0.0,
+          "side": "top"
+        },
+        {
+          "x_mm": 86.0,
+          "y_mm": 61.0,
+          "reference": "H4",
+          "rotation_deg": 0.0,
+          "side": "top"
+        }
+      ],
+      "native_schematic": {
+        "native_schematic_sha256": "e3bf159bc5ceffac24632e9889541dc44cfdf5b9dd4adbac64114afd176512ed",
+        "paper": "A3",
+        "functional_sections": [
+          "01 / REGULATED POWER",
+          "02 / RESET + BOOT",
+          "03 / STM32F030K6",
+          "04 / ANALOG INPUTS",
+          "05 / UART + I2C",
+          "06 / LOCAL DECOUPLING",
+          "07 / ACTIVE-LOW LED",
+          "08 / SWD DEBUG",
+          "09 / LOGIC OUTPUT"
+        ],
+        "wire_count": 80,
+        "visible_wire_count": 80,
+        "wire_widths_mm": [0.1524],
+        "minimum_visible_property_font_mm": 1.0,
+        "minimum_label_and_note_font_mm": 1.0
+      },
+      "native_schematic_svg": {
+        "sha256": "13ad734d65118bc272d2f2d605f8df6cdea3255445e17e70242c069931553063",
+        "bytes": 785098,
+        "view_box": [0.0, 0.0, 419.989, 297.0022],
+        "minimum_native_text_font_size_mm": 1.3333,
+        "has_bound_region_index": false
+      },
+      "native_schematic_connectivity": {
+        "reader": "native kicad-cli schematic netlist export",
+        "source_schematic_sha256": "e3bf159bc5ceffac24632e9889541dc44cfdf5b9dd4adbac64114afd176512ed",
+        "exported_netlist_sha256": "12144f5e1f611f28da4a2c4007e18c2beb6dc8ebc335cf85f2cd310e2fe5911a",
+        "connected_pins_verified": 82,
+        "connected_pin_net_sha256": "cd26cb72d7ea5688aa4889d1c81c30d0448e89889dbf801670f7a19abb1bc9a1"
+      }
+    }
+  ]
+}

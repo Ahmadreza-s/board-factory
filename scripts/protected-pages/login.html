@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f5f7fa" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Board Factory · Private preview</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        background: #f5f7fa;
+        color: #17243a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      main {
+        width: min(100%, 420px);
+        padding: clamp(24px, 6vw, 40px);
+        background: #fff;
+        border: 1px solid #dbe2ea;
+        border-radius: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 32px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        background: #1764d9;
+        color: white;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+        margin: 0 0 12px;
+      }
+      p {
+        color: #57687e;
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0 0 28px;
+      }
+      form,
+      label {
+        display: grid;
+        gap: 8px;
+      }
+      form {
+        gap: 18px;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      input,
+      button {
+        font: inherit;
+        border-radius: 8px;
+        min-height: 44px;
+        padding: 11px 12px;
+      }
+      input {
+        width: 100%;
+        color: #17243a;
+        background: #fff;
+        border: 1px solid #899bb3;
+        font-size: 16px;
+      }
+      button {
+        color: #fff;
+        background: #1764d9;
+        border: 0;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      button:hover:enabled {
+        background: #1253b8;
+      }
+      button:disabled {
+        background: #60728b;
+        cursor: wait;
+      }
+      :focus-visible {
+        outline: 3px solid #1764d9;
+        outline-offset: 3px;
+      }
+      #feedback {
+        margin: 0;
+        color: #a32c22;
+        min-height: 1.5em;
+      }
+      footer {
+        border-top: 1px solid #e4eaf1;
+        margin-top: 24px;
+        padding-top: 20px;
+        color: #57687e;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      @media (max-width: 420px) {
+        body {
+          padding: 16px;
+        }
+        main {
+          padding: 24px;
+        }
+      }
+    </style>
+    <script defer src="__SITE_BASE__gate-login.js"></script>
+  </head>
+  <body data-base="__SITE_BASE__">
+    <main>
+      <div class="brand"><span class="mark" aria-hidden="true">BF</span>Board Factory</div>
+      <h1>Open your design studio</h1>
+      <p>Sign in to explore the private board designs and engineering results.</p>
+      <form method="post" action="#" data-protected-login>
+        <label
+          >Username<input
+            id="username"
+            autocomplete="username"
+            required
+            maxlength="128"
+            autocapitalize="none"
+            spellcheck="false"
+        /></label>
+        <label
+          >Password<input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            maxlength="256"
+        /></label>
+        <button type="submit" disabled>Open design studio</button>
+        <p id="feedback" role="alert"></p>
+      </form>
+      <footer>
+        Private preview · Your sign-in unlocks this browser tab. Sign out when you finish on a
+        shared computer.
+      </footer>
+      <noscript><p>JavaScript is required to unlock this preview.</p></noscript>
+    </main>
+  </body>
+</html>

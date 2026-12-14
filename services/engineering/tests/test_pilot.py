@@ -85,7 +85,7 @@ def test_ambiguous_adc_range_is_never_invented_and_answers_are_traceable():
         ("5 V supply", "24 V supply"),
         ("0 to 3.0 V", "0 to 5 V"),
         ("1 analog input", "3 analog inputs"),
-        ("80 x 55 mm", "40 x 30 mm"),
+        ("60 x 40 mm", "50 x 35 mm"),
         ("100 kHz", "400 kHz"),
         ("9600 baud", "230400 baud"),
     ],

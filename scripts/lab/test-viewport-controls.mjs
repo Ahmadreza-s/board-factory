@@ -39,7 +39,11 @@ await build({
   format: 'esm',
   platform: 'browser',
   jsx: 'automatic',
-  define: { 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_BASE_PATH': '""' },
+  define: {
+    'process.env.NODE_ENV': '"production"',
+    'process.env.NEXT_PUBLIC_BASE_PATH': '""',
+    'process.env.NEXT_PUBLIC_LAB_PREVIEW': '"0"',
+  },
   outfile: resolve(output, 'client.js'),
 });
 await writeFile(

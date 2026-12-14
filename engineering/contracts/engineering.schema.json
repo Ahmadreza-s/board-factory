@@ -1322,13 +1322,13 @@
         },
         "width_mm": {
           "maximum": 100,
-          "minimum": 80,
+          "minimum": 60,
           "title": "Width Mm",
           "type": "number"
         },
         "height_mm": {
           "maximum": 75,
-          "minimum": 55,
+          "minimum": 40,
           "title": "Height Mm",
           "type": "number"
         },

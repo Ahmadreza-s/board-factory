@@ -263,8 +263,8 @@ class PilotSpec(Contract):
     cutoff_hz: Positive
     cutoff_tolerance_pct: Positive
     uart_baud: Literal[9600, 115200]
-    width_mm: Finite = Field(ge=80, le=100)
-    height_mm: Finite = Field(ge=55, le=75)
+    width_mm: Finite = Field(ge=60, le=100)
+    height_mm: Finite = Field(ge=40, le=75)
     sample_rate_hz: int = Field(ge=1, le=100)
     sensor_current_ma: Finite = Field(gt=0, le=20)
     pin_assignments: dict[str, str]

@@ -381,7 +381,54 @@ export type Sha2563 = string | null;
 export type Bytes1 = number | null;
 export type MediaType1 = string | null;
 export type InspectionOnly = true;
+export type SchemaVersion1 = 1;
+export type DesignRevision7 = string;
+export type PreviewSha256 = string;
+export type SchematicSha256 = string;
+export type Paper = string;
+/**
+ * @minItems 4
+ * @maxItems 4
+ */
+export type ViewBox = [number, number, number, number];
+export type DefaultRegionId = string | null;
+/**
+ * @minItems 1
+ * @maxItems 32
+ */
+export type Regions = [SchematicRegion, ...SchematicRegion[]];
+export type Id16 = string;
+export type Title11 = string;
+/**
+ * @minItems 4
+ * @maxItems 4
+ */
+export type Bounds = [number, number, number, number];
+/**
+ * @maxItems 256
+ */
+export type References = string[];
+export type RunId4 = string;
+export type ProjectId4 = string;
+export type ProjectVersion2 = number;
+export type IndexSha256 = string;
 export type Previews = LabPreview[];
+export type SchemaVersion2 = 1;
+export type DesignRevision8 = string;
+export type PreviewSha2561 = string;
+export type SchematicSha2561 = string;
+export type Paper1 = string;
+/**
+ * @minItems 4
+ * @maxItems 4
+ */
+export type ViewBox1 = [number, number, number, number];
+export type DefaultRegionId1 = string | null;
+/**
+ * @minItems 1
+ * @maxItems 32
+ */
+export type Regions1 = [SchematicRegion, ...SchematicRegion[]];
 
 export interface LabContracts {
   project: Project;
@@ -401,6 +448,8 @@ export interface LabContracts {
   skills: Skills;
   deliverables: DeliverableList;
   previews: LabPreviews;
+  schematic_layout: NativeSchematicLayout;
+  schematic_regions: SchematicRegions;
 }
 export interface Project {
   id: Id;
@@ -868,4 +917,35 @@ export interface LabPreview {
   bytes: Bytes1;
   media_type: MediaType1;
   inspection_only: InspectionOnly;
+  regions?: SchematicRegions | null;
+}
+export interface SchematicRegions {
+  schema_version?: SchemaVersion1;
+  design_revision: DesignRevision7;
+  preview_sha256: PreviewSha256;
+  schematic_sha256: SchematicSha256;
+  paper: Paper;
+  view_box: ViewBox;
+  default_region_id?: DefaultRegionId;
+  regions: Regions;
+  run_id: RunId4;
+  project_id: ProjectId4;
+  project_version: ProjectVersion2;
+  index_sha256: IndexSha256;
+}
+export interface SchematicRegion {
+  id: Id16;
+  title: Title11;
+  bounds: Bounds;
+  references?: References;
+}
+export interface NativeSchematicLayout {
+  schema_version?: SchemaVersion2;
+  design_revision: DesignRevision8;
+  preview_sha256: PreviewSha2561;
+  schematic_sha256: SchematicSha2561;
+  paper: Paper1;
+  view_box: ViewBox1;
+  default_region_id?: DefaultRegionId1;
+  regions: Regions1;
 }

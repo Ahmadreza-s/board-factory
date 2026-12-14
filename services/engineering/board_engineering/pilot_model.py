@@ -120,6 +120,7 @@ def synthesize(spec: PilotSpec, request_hash: str, root=ROOT):
         )
     }
     cx, cy = spec.width_mm / 2, spec.height_mm / 2
+    compact = spec.width_mm < 80 or spec.height_mm < 55
     choices, placements, net_assignments = {}, {}, {}
 
     def add(ref, key, nets, x, y, rotation=0):
@@ -158,10 +159,19 @@ def synthesize(spec: PilotSpec, request_hash: str, root=ROOT):
     # Place by the actual controlled pad geometry, not an arbitrary symbol grid.
     # LQFP32: VDD1 is west/north, VDD17 east/south, VDDA5 west;
     # PB5/6/7/BOOT0 are north and PB0/1 south. Coordinates use Y up.
-    add("U2", "ldo", {"1": "GND", "2": "3V3", "3": "5V"}, 16, spec.height_mm - 14, 180)
-    add("J1", "header2", {"1": "5V", "2": "GND"}, 4, spec.height_mm - 13)
-    add("C1", "c4u7", {"1": "5V", "2": "GND"}, 12, spec.height_mm - 14, 180)
-    add("C2", "c4u7", {"1": "3V3", "2": "GND"}, 20, spec.height_mm - 13.05)
+    power_x = 12.5 if compact else 16
+    power_y = spec.height_mm - (10 if compact else 14)
+    add("U2", "ldo", {"1": "GND", "2": "3V3", "3": "5V"}, power_x, power_y, 180)
+    add(
+        "J1",
+        "header2",
+        {"1": "5V", "2": "GND"},
+        12 if compact else 4,
+        spec.height_mm - (4 if compact else 13),
+        270 if compact else 0,
+    )
+    add("C1", "c4u7", {"1": "5V", "2": "GND"}, power_x - 4, power_y, 180)
+    add("C2", "c4u7", {"1": "3V3", "2": "GND"}, power_x + 4, power_y + 0.95)
     add("C3", "c100n", {"1": "3V3", "2": "GND"}, cx - 7.15, cy + 4.3, 180)
     add("C4", "c100n", {"1": "3V3", "2": "GND"}, cx + 7.3, cy - 2.8)
     add("C5", "c10n", {"1": "3V3", "2": "GND"}, cx - 6.45, cy + 0.55, 270)
@@ -180,7 +190,7 @@ def synthesize(spec: PilotSpec, request_hash: str, root=ROOT):
         "J3",
         "header4",
         {"1": "3V3", "2": "I2C_SCL", "3": "I2C_SDA", "4": "GND"},
-        cx - 15,
+        cx - (7 if compact else 15),
         spec.height_mm - 4,
         270,
     )
@@ -190,7 +200,7 @@ def synthesize(spec: PilotSpec, request_hash: str, root=ROOT):
         "J4",
         "header5",
         {"1": "3V3", "2": "GND", "3": "SWDIO", "4": "SWCLK", "5": "NRST"},
-        cx + 4,
+        cx + (8 if compact else 4),
         spec.height_mm - 4,
         270,
     )
@@ -214,7 +224,7 @@ def synthesize(spec: PilotSpec, request_hash: str, root=ROOT):
             "header3",
             {"1": "3V3", "2": f"SENSOR{index}", "3": "GND"},
             4,
-            cy + 1.27 - slot * 11.77,
+            cy + 4 - slot * 9 if compact else cy + 1.27 - slot * 11.77,
         )
         add(
             f"R{8 + index}",
@@ -252,7 +262,7 @@ def synthesize(spec: PilotSpec, request_hash: str, root=ROOT):
             "id": "pilot-profile",
             "title": "Reviewed sensor/control family and declared assumptions",
             "locator": "engineering/pilot-profile.json",
-            "revision": "1.1.0",
+            "revision": "1.2.0",
             "kind": "assumption",
         },
         {

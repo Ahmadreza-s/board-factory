@@ -100,7 +100,7 @@ export const NativeScene = forwardRef<NativeSceneApi, Props>(function NativeScen
         model = new THREE.Mesh(
           geometry,
           new THREE.MeshStandardMaterial({
-            color: '#9cb8d0',
+            color: '#bdc9d8',
             roughness: 0.7,
             metalness: 0.12,
           }),
@@ -156,7 +156,7 @@ export const NativeScene = forwardRef<NativeSceneApi, Props>(function NativeScen
       model.position.sub(center);
       model.updateMatrixWorld(true);
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#101b2b');
+      scene.background = new THREE.Color('#f4f7fb');
       scene.add(model);
       const span = Math.max(size.x, size.y, size.z);
       const radius = size.length() / 2;
@@ -187,14 +187,14 @@ export const NativeScene = forwardRef<NativeSceneApi, Props>(function NativeScen
       canvas.setAttribute('role', 'img');
       canvas.tabIndex = 0;
       host.replaceChildren(canvas);
-      scene.add(new THREE.HemisphereLight('#eff6ff', '#32445a', 2.5));
-      const key = new THREE.DirectionalLight('#ffffff', 3);
+      scene.add(new THREE.HemisphereLight('#ffffff', '#d8e3ef', 2.5));
+      const key = new THREE.DirectionalLight('#ffffff', 2.6);
       key.position.set(span, span * 1.8, span * 0.6);
       scene.add(key);
-      const fill = new THREE.DirectionalLight('#a7c7ff', 1.4);
+      const fill = new THREE.DirectionalLight('#e2ebf8', 1.2);
       fill.position.set(-span, span * 0.6, -span);
       scene.add(fill);
-      const grid = new THREE.GridHelper(span * 1.7, 20, '#40516b', '#27364b');
+      const grid = new THREE.GridHelper(span * 1.7, 20, '#b9c7d8', '#dce4ef');
       grid.position.y = -size.y / 2 - Math.max(0.2, span / 350);
       scene.add(grid);
       disposers.push(() => {
@@ -215,7 +215,7 @@ export const NativeScene = forwardRef<NativeSceneApi, Props>(function NativeScen
       const render = () => renderer.render(scene, camera);
       controls.addEventListener('change', render);
       disposers.push(() => controls.removeEventListener('change', render));
-      const highlight = new THREE.Box3Helper(new THREE.Box3(), '#8cd6ff');
+      const highlight = new THREE.Box3Helper(new THREE.Box3(), '#256fb6');
       highlight.visible = false;
       scene.add(highlight);
       disposers.push(() => {

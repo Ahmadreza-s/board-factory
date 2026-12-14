@@ -278,7 +278,15 @@ def test_foreign_engine_history_and_legacy_routes_are_not_application_data(clien
         reviewer="Fixture operator",
     )
     assert client.get("/projects").json() == []
-    for suffix in ("", "/events", "/deliverables", "/brief", "/plan", "/previews"):
+    for suffix in (
+        "",
+        "/events",
+        "/deliverables",
+        "/brief",
+        "/plan",
+        "/previews",
+        "/previews/schematic/regions",
+    ):
         assert client.get(f"/runs/{record['id']}" + suffix).status_code == 404
     for path in ("/runs", "/intake", "/fixtures/stm32f030k6-reference", "/catalog"):
         assert client.get(path).status_code == 404

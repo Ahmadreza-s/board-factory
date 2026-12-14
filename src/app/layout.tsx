@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Board Factory — Electronics Studio',
   description:
     'Turn a supported electronics brief into a reviewed, revision-bound board design and engineering deliverables.',
-  icons: { icon: '/assets/mark.svg' },
+  icons: { icon: (process.env.NEXT_PUBLIC_BASE_PATH || '') + '/assets/mark.svg' },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f5f7fa' };
 export default function Layout({ children }: { children: React.ReactNode }) {

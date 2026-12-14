@@ -9,11 +9,12 @@ They are engineering layout criteria, not EMC/ESD or physical qualification.
 import heapq
 import itertools
 import math
+import sys
 from collections import Counter, defaultdict
 
-from .config import file_hash
+from .config import ROOT, file_hash
 
-POLICY_ID = "stm32-layout-v2"
+POLICY_ID = "stm32-layout-v3"
 LIMITS = {
     "courtyard_gap_mm": 0.25,
     "component_to_edge_mm": 1.0,
@@ -129,10 +130,14 @@ def schematic_composition(path):
 
 def measure_layout(design, measured, pcb, schematic):
     """Return evidence and every failure, including for before/after comparisons."""
+    sys.path.insert(0, str(ROOT / "scripts/engineering"))
+    from pilot_board import connector_label
+
     failures = []
     fps = {f["reference"]: f for f in measured["footprints"]}
     components = [f for ref, f in fps.items() if not ref.startswith("H")]
     geometry = design.geometry
+    compact = geometry.width_mm < 80 or geometry.height_mm < 55
     origin = geometry.kicad_origin
     board_bounds = [
         origin.x_mm,
@@ -293,7 +298,7 @@ def measure_layout(design, measured, pcb, schematic):
             anchor_edge <= LIMITS["header_anchor_to_edge_mm"] and marker,
             "Header lacks edge access or its rectangular pin-1 marker: " + ref,
         )
-        labels = [p["number"] + " " + p["net"] for p in fp["pads"]]
+        labels = [connector_label(p["number"], p["net"], compact) for p in fp["pads"]]
         expected_labels.update(labels)
         headers.append(
             {
@@ -301,6 +306,16 @@ def measure_layout(design, measured, pcb, schematic):
                 "anchor_edge_distance_mm": round(anchor_edge, 6),
                 "pin1_rectangular": marker,
                 "pin_labels": labels,
+                "pin_map": [
+                    {
+                        "pad": p["number"],
+                        "net": p["net"],
+                        "printed_label": connector_label(
+                            p["number"], p["net"], compact
+                        ),
+                    }
+                    for p in fp["pads"]
+                ],
             }
         )
     printed_labels = Counter(t["text"] for t in measured["silkscreen"])
@@ -357,8 +372,8 @@ def measure_layout(design, measured, pcb, schematic):
     )
     composition = schematic_composition(schematic)
     require(
-        composition["paper"] == "A3" and len(composition["functional_sections"]) >= 9,
-        "Native schematic lacks the functional A3 drawing composition",
+        composition["paper"] == "A4" and len(composition["functional_sections"]) >= 9,
+        "Native schematic lacks the functional A4 drawing composition",
     )
     require(
         composition["physical_symbol_count"] == len(design.parts),
@@ -373,6 +388,21 @@ def measure_layout(design, measured, pcb, schematic):
         "status": "passed" if not failures else "failed",
         "failures": failures,
         "limits": LIMITS,
+        "layout_class": "compact" if compact else "legacy",
+        "density": {
+            "board_area_mm2": round(geometry.width_mm * geometry.height_mm, 6),
+            "courtyard_bbox_area_mm2": round(
+                sum(
+                    (f["courtyard_mm"][2] - f["courtyard_mm"][0])
+                    * (f["courtyard_mm"][3] - f["courtyard_mm"][1])
+                    for f in components
+                ),
+                6,
+            ),
+            "component_count": len(components),
+            "board_dimensions_mm": [geometry.width_mm, geometry.height_mm],
+            "scope": "Native courtyard bounding-box area, excluding mounts; not package-body or copper area",
+        },
         "placement": {
             "courtyard_overlap_count": len(overlaps),
             "courtyard_overlaps": overlaps,

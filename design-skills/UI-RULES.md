@@ -1,6 +1,6 @@
 # Board Factory interface rules
 
-The product is an engineering design studio. Use shared tokens in `src/app/globals.css`: quiet light-neutral application chrome, a dark navy technical canvas, readable raised surfaces and restrained blue/cyan selection accents. Use Geist for reading/controls and monospace only for identifiers, coordinates, units and measured values.
+The product is an engineering design studio. Use shared tokens in `src/app/globals.css`: quiet light-neutral application chrome and technical canvases, readable raised surfaces and restrained blue/cyan selection accents. The user's latest preference requires board, enclosure and system-model backgrounds to match the light application theme. Preserve actual component/package materials. Use Geist for reading/controls and monospace only for identifiers, coordinates, units and measured values.
 
 - Give the design canvas the largest useful area. Keep the project library, technical brief, engineering review, execution and release as distinct purposeful surfaces. A long form must not squeeze the board into a narrow illustration column.
 - Make project identity, current brief/run revision, saved/unsaved state and next action clear. Preserve edits when navigating or explicitly ask before discarding them. Keep historical run identity separate from the current draft.
@@ -14,4 +14,4 @@ The product is an engineering design studio. Use shared tokens in `src/app/globa
 - Support keyboard navigation, visible focus, mobile inspector disclosure, safe-area insets and reduced motion. Never use decorative continuous animations over technical work.
 - Run actual custom-control keyboard tests, the production build, project workflow tests and desktop/mobile native browser acceptance. Inspect the rendered PCB, assembly and popup bounds rather than relying only on pass flags.
 
-The adjacent Baseline UI, Fixing Accessibility and Fixing Motion Performance guides come from [UI Skills](https://www.ui-skills.com/). Their license is included. The current product-specific design direction above supersedes the previous all-dark application shell.
+The adjacent Baseline UI, Fixing Accessibility and Fixing Motion Performance guides come from [UI Skills](https://www.ui-skills.com/). Their license is included. The current product-specific light design direction above supersedes the previous dark technical-canvas treatment.

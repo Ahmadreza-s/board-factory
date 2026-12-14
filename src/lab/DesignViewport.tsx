@@ -34,6 +34,7 @@ import type { LabRun } from './contracts.generated';
 import type { EngineeringDesign } from './engine-contracts.generated';
 import { FunctionalModel } from './FunctionalModel';
 import { NativeScene, type NativeMeshInfo, type NativeSceneApi } from './NativeScene';
+import { NativeSvg, type NativeSvgApi } from './NativeSvg';
 import {
   checkPreviewList,
   checkedPreviewBytes,
@@ -46,6 +47,7 @@ import {
   functionalGroups,
   isCurrentModel,
   partConnections,
+  type SvgNavigation,
 } from './viewport-geometry';
 import { LabSelect, SearchSelect } from './ui/Select';
 import { cn } from './ui/cn';
@@ -89,6 +91,7 @@ export function DesignViewport({
   const [netName, setNetName] = useState('');
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [svgChoice, setSvgChoice] = useState<{ key: string; regionId: string | null } | null>(null);
   const [tool, setTool] = useState<'inspect' | 'pan'>('inspect');
   const [expanded, setExpanded] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
@@ -103,6 +106,7 @@ export function DesignViewport({
   );
   const expandButton = useRef<HTMLButtonElement>(null);
   const scene = useRef<NativeSceneApi>(null);
+  const svg = useRef<NativeSvgApi>(null);
   const drag = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
   const pattern = useId().replace(/:/g, '');
   const runKey = run ? run.id + ':' + run.status + ':' + (run.attempts.at(-1)?.id ?? '') : '';
@@ -123,6 +127,11 @@ export function DesignViewport({
   const currentError =
     error && (error.key === assetKey || error.key === fileKey) ? error.message : '';
   const is3d = view === 'assembly' || view === 'mechanical';
+  const isSvg = view === 'pcb' || view === 'schematic';
+  const regions = view === 'schematic' ? (descriptor?.regions ?? null) : null;
+  const svgRegionId = svgChoice?.key === assetKey ? svgChoice.regionId : undefined;
+  const activeArea =
+    svgRegionId ?? (zoom !== 1 || pan.x !== 0 || pan.y !== 0 ? 'custom' : 'overview');
   const runId = run?.id,
     projectId = run?.project_id,
     projectVersion = run?.project_version,
@@ -155,6 +164,14 @@ export function DesignViewport({
     setReference(next);
     setInspectorOpen(true);
   }, []);
+  const navigateSvg = useCallback(
+    (navigation: SvgNavigation) => {
+      setZoom(navigation.zoom);
+      setPan(navigation.pan);
+      setSvgChoice({ key: assetKey, regionId: navigation.regionId });
+    },
+    [assetKey],
+  );
 
   useEffect(() => {
     if (!runId || !projectId || !projectVersion || !runRevision) return;
@@ -217,23 +234,30 @@ export function DesignViewport({
     setViewChoice({ context, view: next });
     setZoom(1);
     setPan({ x: 0, y: 0 });
+    setSvgChoice(null);
   }
   function highlightNet(next: string) {
     setNetName(next);
     selectView('system');
   }
   function reset() {
+    if (isSvg) {
+      svg.current?.fit();
+      return;
+    }
     setZoom(1);
     setPan({ x: 0, y: 0 });
     scene.current?.reset();
   }
   function changeZoom(amount: number) {
     if (is3d) scene.current?.zoomBy(amount);
+    else if (isSvg) svg.current?.zoomBy(amount);
     else setZoom((value) => clampZoom(value * amount));
   }
   function pointerDown(event: PointerEvent<HTMLDivElement>) {
     if (
       is3d ||
+      isSvg ||
       !hasContent ||
       (view === 'system' && tool !== 'pan') ||
       event.button !== 0 ||
@@ -256,7 +280,7 @@ export function DesignViewport({
     if (event.defaultPrevented) return;
     if (
       !(event.target instanceof Element) ||
-      !event.target.matches('.dv-canvas,.dv-model-scroll,canvas')
+      !event.target.matches('.dv-canvas,.dv-model-scroll,.dv-svg-surface,canvas')
     )
       return;
     if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -267,10 +291,17 @@ export function DesignViewport({
     }
     if (
       !is3d &&
-      tool === 'pan' &&
+      (tool === 'pan' || isSvg) &&
       ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)
     ) {
       event.preventDefault();
+      if (isSvg) {
+        svg.current?.panBy({
+          x: event.key === 'ArrowLeft' ? 32 : event.key === 'ArrowRight' ? -32 : 0,
+          y: event.key === 'ArrowUp' ? 32 : event.key === 'ArrowDown' ? -32 : 0,
+        });
+        return;
+      }
       setPan((previous) => ({
         x: previous.x + (event.key === 'ArrowLeft' ? 32 : event.key === 'ArrowRight' ? -32 : 0),
         y: previous.y + (event.key === 'ArrowUp' ? 32 : event.key === 'ArrowDown' ? -32 : 0),
@@ -365,30 +396,31 @@ export function DesignViewport({
             Checking and loading native bytes…
           </div>
         )}
-      {asset && !currentError && (view === 'pcb' || view === 'schematic') && (
-        <div
-          className="dv-transform"
-          style={{ transform: `translate(${pan.x}px,${pan.y}px) scale(${zoom})` }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- Verified native SVG is intentionally isolated in a blob image. */}
-          <img
-            src={asset.url}
-            alt={
-              view === 'pcb'
-                ? pcbSide === 'bottom'
-                  ? 'Native PCB bottom preview'
-                  : 'Native PCB preview'
-                : 'Native schematic preview'
-            }
-            onError={() =>
-              setError({
-                key: assetKey,
-                message:
-                  'The checked native SVG could not be rendered. Its bytes remain in the review package.',
-              })
-            }
-          />
-        </div>
+      {asset && !currentError && isSvg && (
+        <NativeSvg
+          key={asset.key}
+          ref={svg}
+          url={asset.url}
+          regions={regions}
+          zoom={zoom}
+          pan={pan}
+          regionId={svgRegionId}
+          onNavigate={navigateSvg}
+          alt={
+            view === 'pcb'
+              ? pcbSide === 'bottom'
+                ? 'Native PCB bottom preview'
+                : 'Native PCB preview'
+              : 'Native schematic preview'
+          }
+          onError={() =>
+            setError({
+              key: assetKey,
+              message:
+                'The checked native SVG could not be rendered. Its bytes remain in the review package.',
+            })
+          }
+        />
       )}
       {asset && !currentError && (view === 'assembly' || view === 'mechanical') && (
         <NativeScene
@@ -458,7 +490,16 @@ export function DesignViewport({
       </header>
       <Tabs.List className="dv-tabs" aria-label="Design views" activateOnFocus>
         {views.map(({ id, label, icon: Icon, detail }) => (
-          <Tabs.Tab key={id} value={id} title={detail}>
+          <Tabs.Tab
+            key={id}
+            value={id}
+            title={detail}
+            onClick={() => {
+              // Base UI emits no value change for the selected tab. Remember
+              // its explicit activation before native preview metadata arrives.
+              if (view === id) setViewChoice({ context, view: id });
+            }}
+          >
             <Icon size={17} />
             <span>{label}</span>
           </Tabs.Tab>
@@ -552,6 +593,36 @@ export function DesignViewport({
                   ]}
                 />
               )}
+              {view === 'schematic' && regions && (
+                <LabSelect
+                  className="dv-schematic-area"
+                  label="Schematic area"
+                  ariaLabel="Schematic area"
+                  labelHidden
+                  size="sm"
+                  variant="light"
+                  value={activeArea}
+                  disabled={!asset}
+                  onValueChange={(value) =>
+                    svg.current?.focusRegion(value === 'overview' ? null : value)
+                  }
+                  options={[
+                    {
+                      value: 'overview',
+                      label: 'Sheet overview',
+                      description: regions.paper + ' · complete native sheet',
+                    },
+                    ...(activeArea === 'custom'
+                      ? [{ value: 'custom', label: 'Custom view', disabled: true }]
+                      : []),
+                    ...regions.regions.map((region) => ({
+                      value: region.id,
+                      label: region.title,
+                      description: region.references.join(', '),
+                    })),
+                  ]}
+                />
+              )}
             </div>
             <div className="dv-zoom-tools">
               <button
@@ -640,7 +711,7 @@ export function DesignViewport({
                 <ShieldCheck size={15} />
                 <span>
                   {view === 'pcb' && pcbSide === 'bottom' ? 'Mirrored rear view · ' : ''}Exact KiCad
-                  SVG · drag to pan · + / − to zoom · 0 to fit
+                  SVG · wheel to zoom · drag to pan · 0 fits sheet
                 </span>
               </>
             )}
@@ -687,7 +758,10 @@ export function DesignViewport({
                   label="Component"
                   ariaLabel="Inspect component"
                   value={selected.reference}
-                  onValueChange={selectReference}
+                  onValueChange={(value) => {
+                    selectReference(value);
+                    if (view === 'schematic') svg.current?.focusReference(value);
+                  }}
                   placeholder="Search reference, part or MPN…"
                   variant="light"
                   options={design.parts.map((part) => ({

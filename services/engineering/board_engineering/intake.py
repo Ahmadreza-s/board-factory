@@ -27,12 +27,12 @@ DEFAULTS = {
     "adc_channels": 1,
     "cutoff_tolerance_pct": 5.0,
     "uart_baud": 9600,
-    "width_mm": 80.0,
-    "height_mm": 55.0,
+    "width_mm": 60.0,
+    "height_mm": 40.0,
     "sample_rate_hz": 10,
     "sensor_current_ma": 20.0,
 }
-EXAMPLE_PROMPT = "Design an STM32F030K6 sensor and control board with a regulated 5 V supply, 1 analog input from 0 to 3.0 V, a nominal filter cutoff of 160 Hz, I2C at 100 kHz, UART at 9600 baud, SWD and one logic control output. Board size 80 x 55 mm."
+EXAMPLE_PROMPT = "Design an STM32F030K6 sensor and control board with a regulated 5 V supply, 1 analog input from 0 to 3.0 V, a nominal filter cutoff of 160 Hz, I2C at 100 kHz, UART at 9600 baud, SWD and one logic control output. Board size 60 x 40 mm."
 
 
 def normalized(text):

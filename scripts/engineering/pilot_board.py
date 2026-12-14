@@ -6,6 +6,24 @@ for the actual board. All measurements below come from pcbnew's native objects.
 
 import math
 
+COMPACT_PIN_ALIASES = {
+    "UART_TX": "TX",
+    "UART_RX": "RX",
+    "I2C_SCL": "SCL",
+    "I2C_SDA": "SDA",
+    "SWDIO": "DIO",
+    "SWCLK": "CLK",
+    "NRST": "RST",
+    "CONTROL_OUT": "OUT",
+    "SENSOR0": "IN0",
+    "SENSOR1": "IN1",
+}
+
+
+def connector_label(number, net, compact):
+    """Printed connector aliases never rename an electrical net or pad."""
+    return COMPACT_PIN_ALIASES.get(net, net) if compact else number + " " + net
+
 
 def _bbox(item, pcb):
     box = item.GetBoundingBox()
@@ -60,6 +78,7 @@ def add_annotations(board, design, point):
     geometry = design["geometry"]
     width, height = geometry["width_mm"], geometry["height_mm"]
     cx, cy = width / 2, height / 2
+    compact = width < 80 or height < 55
     origin = point(0, height)
     limits = [
         pcb.ToMM(origin.x) + 0.6,
@@ -101,6 +120,51 @@ def add_annotations(board, design, point):
             continue
         fp = footprints[ref]
         placement = placements[ref]
+        if compact:
+            px, py = placement["x_mm"], placement["y_mm"]
+            references = {
+                "J1": ((11, height - 1.3), 0),
+                "J3": ((px + 1, height - 1.3), 0),
+                "J4": ((px + 1, height - 1.3), 0),
+                "J2": ((px, py + 3), 0),
+                "J5": ((px - 2.54, 1.3), 0),
+                "J6": ((1.3, py - 2.54), 90),
+                "J7": ((1.3, py - 2.54), 90),
+            }
+            ref_position, ref_angle = references[ref]
+            configure(fp.Reference(), ref, ref_position, angle=ref_angle)
+            reserved.append(_bbox(fp.Reference(), pcb))
+            for pad in fp.Pads():
+                number = pad.GetNumber()
+                pin = next(p for p in part["pins"] if p["number"] == number)
+                label = connector_label(number, pin["net"], True)
+                x = pcb.ToMM(pad.GetPosition().x) - geometry["kicad_origin"]["x_mm"]
+                y = geometry["kicad_origin"]["y_mm"] - pcb.ToMM(pad.GetPosition().y)
+                if ref == "J1":
+                    position, angle = (
+                        ((10.5 if number == "1" else 16.5), height - 7.1),
+                        0,
+                    )
+                elif ref in ("J3", "J4"):
+                    position, angle = (x, height - 8.0), 90
+                elif ref == "J5":
+                    position, angle = (x, 10.5), 90
+                elif ref == "J2":
+                    position, angle = (width - 10, y), 0
+                else:
+                    position, angle = (9, y), 0
+                text(label, position, angle=angle)
+            title, position = {
+                "J1": ("5V IN", (16.5, height - 1.3)),
+                "J3": ("I2C", (px + 6, height - 1.3)),
+                "J4": ("SWD", (px + 7, height - 1.3)),
+                "J2": ("UART", (width - 10, py + 3)),
+                "J5": ("OUT", (px - 2.54, 15)),
+                "J6": ("AIN0", (8.5, py + 3 if py >= cy else py - 9)),
+                "J7": ("AIN1", (8.5, py + 3 if py >= cy else py - 9)),
+            }[ref]
+            text(title, position)
+            continue
         if ref in ("J3", "J4"):
             ref_position = (
                 placement["x_mm"] + 1.27 * (len(part["pins"]) - 1),
@@ -137,10 +201,15 @@ def add_annotations(board, design, point):
             text(names[ref], (width - 10, placement["y_mm"] + 3.0), 0.9)
         else:
             text(names[ref], (11, placement["y_mm"] + 3.0), 0.9)
-    text("ONYXUN", (23, 8), 1.5)
-    text("STM32 SENSOR / CONTROL", (27, 5), 1.0)
-    text("LAYOUT v2  /  " + design["revision"][:11], (27, 2.3), 0.8)
-    text("5V > 3V3", (16, height - 8.0), 0.9)
+    if compact:
+        text("ONYXUN | STM32F030", (23, 6.5), 0.9)
+        text("SENSOR / CONTROL", (23, 4.3), 0.8)
+        text("v3 / " + design["revision"][:11], (23, 2.1), 0.8)
+    else:
+        text("ONYXUN", (23, 8), 1.5)
+        text("STM32 SENSOR / CONTROL", (27, 5), 1.0)
+        text("LAYOUT v3  /  " + design["revision"][:11], (27, 2.3), 0.8)
+        text("5V > 3V3", (16, height - 8.0), 0.9)
 
     def available(box):
         return (

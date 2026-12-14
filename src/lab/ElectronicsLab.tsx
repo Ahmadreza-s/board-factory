@@ -15,6 +15,8 @@ import {
   FolderOpen,
   Layers3,
   LoaderCircle,
+  LockKeyhole,
+  LogOut,
   Network,
   Play,
   Plus,
@@ -224,6 +226,7 @@ export function ElectronicsLab() {
   const [settings, setSettings] = useState(false);
   const [starting, setStarting] = useState('');
   const [templateError, setTemplateError] = useState('');
+  const [signingOut, setSigningOut] = useState(false);
   const refresh = useCallback(async () => {
     try {
       const [items, caps, library] = await Promise.all([
@@ -265,7 +268,7 @@ export function ElectronicsLab() {
     }
   }
   return (
-    <div className="app-shell">
+    <div className={cn('app-shell', api.isReadOnlyPreview && 'is-preview')}>
       <a className="skip-link" href="#lab-main">
         Skip to project
       </a>
@@ -291,6 +294,7 @@ export function ElectronicsLab() {
             className="rail-action rail-create"
             aria-label="New project"
             title="New project"
+            disabled={api.isReadOnlyPreview}
             onClick={() => setCreating(true)}
           >
             <Plus size={21} />
@@ -306,8 +310,12 @@ export function ElectronicsLab() {
               connectionError
                 ? 'Service offline'
                 : loading
-                  ? 'Connecting to lab'
-                  : 'Local lab connected'
+                  ? api.isReadOnlyPreview
+                    ? 'Loading protected snapshot'
+                    : 'Connecting to lab'
+                  : api.isReadOnlyPreview
+                    ? 'Protected snapshot loaded'
+                    : 'Local lab connected'
             }
           />
           <span className="rail-version">BF</span>
@@ -345,12 +353,23 @@ export function ElectronicsLab() {
                   connectionError ? 'offline' : loading ? 'loading' : 'online',
                 )}
               />
-              {loading ? 'Connecting' : connectionError ? 'Service offline' : 'Local lab connected'}
+              {api.isReadOnlyPreview
+                ? loading
+                  ? 'Loading snapshot'
+                  : connectionError
+                    ? 'Preview unavailable'
+                    : 'Snapshot loaded'
+                : loading
+                  ? 'Connecting'
+                  : connectionError
+                    ? 'Service offline'
+                    : 'Local lab connected'}
             </span>
             <button
               className="icon-button mobile-create"
               aria-label="New project"
               title="New project"
+              disabled={api.isReadOnlyPreview}
               onClick={() => setCreating(true)}
             >
               <Plus size={19} />
@@ -363,8 +382,35 @@ export function ElectronicsLab() {
             >
               <Settings2 size={19} />
             </button>
+            {api.isReadOnlyPreview && (
+              <button
+                className="icon-button"
+                aria-label="Sign out of preview"
+                title="Sign out of preview"
+                disabled={signingOut}
+                onClick={() => {
+                  setSigningOut(true);
+                  void api.signOutPreview().catch((reason) => {
+                    setConnectionError(message(reason));
+                    setSigningOut(false);
+                  });
+                }}
+              >
+                <LogOut size={18} />
+              </button>
+            )}
           </div>
         </header>
+        {api.isReadOnlyPreview && (
+          <div className="preview-banner" role="note">
+            <LockKeyhole size={17} />
+            <strong>Protected design preview</strong>
+            <span>
+              Read-only snapshot · inspect recorded designs and evidence. Editing, tool runs,
+              approvals and native ZIP downloads require the local application.
+            </span>
+          </div>
+        )}
         <main id="lab-main" className={cn('app-main', selected && 'project-main')}>
           {selected ? (
             <ProjectWorkspace
@@ -457,9 +503,18 @@ function Dashboard({
         <div>
           <p className="eyebrow">Engineering workspace</p>
           <h1>Your projects</h1>
-          <p>Create a board from a reviewed brief, or continue a design you own.</p>
+          <p>
+            {api.isReadOnlyPreview
+              ? 'Inspect the captured projects, source briefs and recorded native evidence.'
+              : 'Create a board from a reviewed brief, or continue a design you own.'}
+          </p>
         </div>
-        <button className="button button-primary" aria-label="Blank project" onClick={onCreate}>
+        <button
+          className="button button-primary"
+          aria-label="Blank project"
+          onClick={onCreate}
+          disabled={api.isReadOnlyPreview}
+        >
           <Plus size={17} />
           Blank project
         </button>
@@ -468,19 +523,23 @@ function Dashboard({
         <div className="connection-card">
           <ErrorNotice>{error}</ErrorNotice>
           <p>
-            Start the local lab to load projects, inspect reviewed templates and run native tools.
+            {api.isReadOnlyPreview
+              ? 'Refresh this protected preview or sign in again to reload the encrypted snapshot.'
+              : 'Start the local lab to load projects, inspect reviewed templates and run native tools.'}
           </p>
           <button className="button" onClick={() => void onRetry()}>
             <RefreshCw size={16} />
             Retry connection
           </button>
-          <details>
-            <summary>Starting the local lab</summary>
-            <p>
-              From the project folder, run <code>npm run dev</code>. The application, API and worker
-              run together.
-            </p>
-          </details>
+          {!api.isReadOnlyPreview && (
+            <details>
+              <summary>Starting the local lab</summary>
+              <p>
+                From the project folder, run <code>npm run dev</code>. The application, API and
+                worker run together.
+              </p>
+            </details>
+          )}
         </div>
       )}
       {!error && (
@@ -494,7 +553,9 @@ function Dashboard({
                   : projects.length +
                     ' project' +
                     (projects.length === 1 ? '' : 's') +
-                    ' · stored in your local lab'}
+                    (api.isReadOnlyPreview
+                      ? ' · captured source and native evidence'
+                      : ' · stored in your local lab')}
               </p>
             </div>
           </div>
@@ -613,7 +674,7 @@ function Dashboard({
                   outputs together.
                 </p>
               </div>
-              <button className="button" onClick={onCreate}>
+              <button className="button" onClick={onCreate} disabled={api.isReadOnlyPreview}>
                 Create a blank project
                 <ArrowRight size={15} />
               </button>
@@ -685,12 +746,16 @@ function Dashboard({
                 </details>
                 <button
                   className="button"
-                  disabled={!!starting}
+                  disabled={api.isReadOnlyPreview || !!starting}
                   onClick={() => void onStart(template)}
                 >
                   {starting === template.id ? <LoaderCircle size={16} /> : <Plus size={16} />}
                   <span>
-                    {starting === template.id ? 'Creating project…' : 'Start ' + template.name}
+                    {api.isReadOnlyPreview
+                      ? 'Create in the local application'
+                      : starting === template.id
+                        ? 'Creating project…'
+                        : 'Start ' + template.name}
                   </span>
                   <ArrowRight size={15} />
                 </button>
@@ -753,7 +818,7 @@ function CreateProject({
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Environmental sensor controller"
             required
-            disabled={busy}
+            disabled={api.isReadOnlyPreview || busy}
           />
         </label>
         <div className="field">
@@ -767,13 +832,13 @@ function CreateProject({
             onChange={(e) => setBrief(e.target.value)}
             placeholder="Describe power, sensors, interfaces, input range and board dimensions…"
             required
-            disabled={busy}
+            disabled={api.isReadOnlyPreview || busy}
           />
         </div>
         <button
           className="text-button"
           type="button"
-          disabled={busy}
+          disabled={api.isReadOnlyPreview || busy}
           onClick={() => {
             setTitle('STM32 sensor and control');
             setBrief(exampleBrief);
@@ -784,13 +849,18 @@ function CreateProject({
         </button>
         {error && <ErrorNotice>{error}</ErrorNotice>}
         <footer className="modal-actions">
-          <button className="button" type="button" onClick={onClose} disabled={busy}>
+          <button
+            className="button"
+            type="button"
+            onClick={onClose}
+            disabled={api.isReadOnlyPreview || busy}
+          >
             Cancel
           </button>
           <button
             className="button button-primary"
             type="submit"
-            disabled={busy || !title.trim() || !brief.trim()}
+            disabled={api.isReadOnlyPreview || busy || !title.trim() || !brief.trim()}
           >
             {busy ? <LoaderCircle size={16} className="spin" /> : <Plus size={16} />}
             {busy ? 'Creating project…' : 'Create project'}
@@ -813,22 +883,34 @@ function CapabilitiesDialog({
   onClose: () => void;
 }) {
   return (
-    <Modal title="Lab capabilities" onClose={onClose}>
+    <Modal
+      title={api.isReadOnlyPreview ? 'Recorded lab capabilities' : 'Lab capabilities'}
+      onClose={onClose}
+    >
       <div className="capabilities-content">
         {error && <ErrorNotice>{error}</ErrorNotice>}
         {value ? (
           <>
             <p className="muted">
-              The open-source STM32 toolchain is the default execution path. Optional integrations
-              keep their own readiness and verification states.
+              {api.isReadOnlyPreview
+                ? 'These tool and provider states were captured with the projects. This protected preview runs no engineering worker or live provider lookup.'
+                : 'The open-source STM32 toolchain is the default execution path. Optional integrations keep their own readiness and verification states.'}
             </p>
             <div className="capability-row">
               <span>
-                <strong>Local engineering worker</strong>
+                <strong>
+                  {api.isReadOnlyPreview ? 'Worker at capture time' : 'Local engineering worker'}
+                </strong>
                 <small>Persistent native design runs</small>
               </span>
               <Badge tone={value.execution.worker_connected ? 'green' : 'amber'}>
-                {value.execution.worker_connected ? 'Connected' : 'Waiting for worker'}
+                {api.isReadOnlyPreview
+                  ? value.execution.worker_connected
+                    ? 'Recorded connected'
+                    : 'Recorded offline'
+                  : value.execution.worker_connected
+                    ? 'Connected'
+                    : 'Waiting for worker'}
               </Badge>
             </div>
             <div className="capability-tools">
@@ -1046,18 +1128,20 @@ function ProjectWorkspace({
       .then((value) => {
         syncProject(value, true);
         try {
-          const stored = readProjectDrafts(window.localStorage, id);
-          const selected = selectProjectDrafts(stored.drafts, value.version);
-          setStaleDrafts(selected.conflicts);
-          if (stored.issues.length)
-            setDraftWarning(stored.issues.map((issue) => issue.message).join(' '));
-          if (selected.current) {
-            setTitle(selected.current.title);
-            setBrief(selected.current.brief);
-            setAnswers(selected.current.answers);
-            setDocuments(selected.current.documents);
-            setDraftStatus('Restored local edits from this device.');
-            setTab('Requirements');
+          if (!api.isReadOnlyPreview) {
+            const stored = readProjectDrafts(window.localStorage, id);
+            const selected = selectProjectDrafts(stored.drafts, value.version);
+            setStaleDrafts(selected.conflicts);
+            if (stored.issues.length)
+              setDraftWarning(stored.issues.map((issue) => issue.message).join(' '));
+            if (selected.current) {
+              setTitle(selected.current.title);
+              setBrief(selected.current.brief);
+              setAnswers(selected.current.answers);
+              setDocuments(selected.current.documents);
+              setDraftStatus('Restored local edits from this device.');
+              setTab('Requirements');
+            }
           }
         } catch (reason) {
           setDraftWarning(message(reason));
@@ -1088,7 +1172,7 @@ function ProjectWorkspace({
         setPollError('');
         setRun(fresh);
         setEvents(log);
-        if (activeRun(fresh)) timer = setTimeout(poll, 1500);
+        if (activeRun(fresh) && !api.isReadOnlyPreview) timer = setTimeout(poll, 1500);
         else {
           const next = await api.getProject(id, controller.signal);
           if (!controller.signal.aborted) syncProject(next);
@@ -1145,7 +1229,7 @@ function ProjectWorkspace({
       },
     );
   useEffect(() => {
-    if (!project || loading || editorBaseVersion === null) return;
+    if (api.isReadOnlyPreview || !project || loading || editorBaseVersion === null) return;
     const currentProject = project;
     const editorValues = { title, brief, answers, documents };
     const changed = !sameEditorDraft(editorValues, {
@@ -1418,6 +1502,7 @@ function ProjectWorkspace({
     plan.assessment.status === 'ready' &&
     !!plan.input_hash;
   const canGenerate =
+    !api.isReadOnlyPreview &&
     currentPlan &&
     reviewer.trim().length > 0 &&
     Object.values(consent).every(Boolean) &&
@@ -1449,7 +1534,13 @@ function ProjectWorkspace({
           <h1 dir="auto">{project.title}</h1>
           <div className="project-identifiers">
             <span>Brief v{project.version}</span>
-            <span>{dirty || editorHasRawChanges ? 'Unsaved edits' : 'Saved revision'}</span>
+            <span>
+              {api.isReadOnlyPreview
+                ? 'Read-only captured revision'
+                : dirty || editorHasRawChanges
+                  ? 'Unsaved edits'
+                  : 'Saved revision'}
+            </span>
           </div>
         </div>
         <div className="project-heading-state">
@@ -1518,7 +1609,7 @@ function ProjectWorkspace({
           </div>
           <button
             className="button button-small"
-            disabled={busy}
+            disabled={api.isReadOnlyPreview || busy}
             onClick={() => void loadSavedRevision()}
           >
             Load latest saved revision
@@ -1637,14 +1728,18 @@ function ProjectWorkspace({
             <div className="design-context-actions">
               <button className="button button-small" onClick={() => setTab('Requirements')}>
                 <SlidersHorizontal size={15} />
-                Edit brief
+                {api.isReadOnlyPreview ? 'Read brief' : 'Edit brief'}
               </button>
               <button
                 className="button button-primary button-small"
                 onClick={() => setTab(activeRun(run) ? 'Execution' : 'Agent plan')}
               >
                 {activeRun(run) ? <Activity size={15} /> : <ShieldCheck size={15} />}{' '}
-                {activeRun(run) ? 'Follow execution' : 'Review & generate'}
+                {api.isReadOnlyPreview
+                  ? 'Read agent plan'
+                  : activeRun(run)
+                    ? 'Follow execution'
+                    : 'Review & generate'}
               </button>
             </div>
           </div>
@@ -1660,10 +1755,11 @@ function ProjectWorkspace({
           <div className="workflow-page-heading">
             <div>
               <p className="eyebrow">Technical brief</p>
-              <h2>Define the board</h2>
+              <h2>{api.isReadOnlyPreview ? 'Captured technical brief' : 'Define the board'}</h2>
               <p>
-                Describe the behavior and electrical boundaries. A saved change creates a reviewed
-                source revision.
+                {api.isReadOnlyPreview
+                  ? 'Inspect the exact source brief and electrical boundaries recorded for this project revision.'
+                  : 'Describe the behavior and electrical boundaries. A saved change creates a reviewed source revision.'}
               </p>
             </div>
             <Badge>English / فارسی</Badge>
@@ -1678,6 +1774,7 @@ function ProjectWorkspace({
                   dir="auto"
                   maxLength={120}
                   disabled={busy}
+                  readOnly={api.isReadOnlyPreview}
                 />
               </label>
               <div className="field">
@@ -1694,6 +1791,7 @@ function ProjectWorkspace({
                   maxLength={12000}
                   dir="auto"
                   disabled={busy}
+                  readOnly={api.isReadOnlyPreview}
                 />
               </div>
               <p className="field-hint" id="design-brief-hint">
@@ -1715,7 +1813,7 @@ function ProjectWorkspace({
                     type="file"
                     aria-label="Add source document"
                     accept=".txt,.md,.json,text/plain,text/markdown,application/json"
-                    disabled={busy || documents.length >= 5}
+                    disabled={api.isReadOnlyPreview || busy || documents.length >= 5}
                     onChange={(event) => {
                       const file = event.target.files?.[0];
                       event.target.value = '';
@@ -1738,7 +1836,7 @@ function ProjectWorkspace({
                     <button
                       className="icon-button"
                       aria-label={'Remove source ' + source.title}
-                      disabled={busy}
+                      disabled={api.isReadOnlyPreview || busy}
                       onClick={() =>
                         setDocuments(documents.filter((item) => item.id !== source.id))
                       }
@@ -1750,16 +1848,22 @@ function ProjectWorkspace({
               </details>
               <div className="brief-actions">
                 <span className="small muted">
-                  {dirty || editorHasRawChanges
-                    ? draftStatus || 'Changes are ready to save.'
-                    : 'The saved brief is up to date.'}
+                  {api.isReadOnlyPreview
+                    ? 'This captured brief is read-only. Editing and validation run in the local application.'
+                    : dirty || editorHasRawChanges
+                      ? draftStatus || 'Changes are ready to save.'
+                      : 'The saved brief is up to date.'}
                 </span>
                 <div className="button-row">
                   <button
                     className="button"
                     onClick={() => void save()}
                     disabled={
-                      busy || (!dirty && !editorHasRawChanges) || !title.trim() || !brief.trim()
+                      api.isReadOnlyPreview ||
+                      busy ||
+                      (!dirty && !editorHasRawChanges) ||
+                      !title.trim() ||
+                      !brief.trim()
                     }
                   >
                     Save brief
@@ -1767,7 +1871,7 @@ function ProjectWorkspace({
                   <button
                     className="button button-primary"
                     onClick={() => void assess()}
-                    disabled={busy || !brief.trim() || !title.trim()}
+                    disabled={api.isReadOnlyPreview || busy || !brief.trim() || !title.trim()}
                     aria-busy={busy}
                   >
                     <ShieldCheck size={16} />
@@ -1824,7 +1928,7 @@ function ProjectWorkspace({
                         onChange={(event) =>
                           setAnswers({ ...answers, [question.field]: event.target.value })
                         }
-                        disabled={busy}
+                        disabled={api.isReadOnlyPreview || busy}
                         inputMode={question.field === 'pin_assignments' ? 'text' : 'decimal'}
                       />
                     </div>
@@ -1854,7 +1958,7 @@ function ProjectWorkspace({
                   <RequirementSummary assessment={assessment} />
                   <button
                     className="button button-primary wide-button"
-                    disabled={busy}
+                    disabled={api.isReadOnlyPreview || busy}
                     onClick={() => void preparePlan()}
                   >
                     Prepare agent plan
@@ -1914,7 +2018,7 @@ function ProjectWorkspace({
                     disabled: !capabilities?.planning.openai,
                   },
                 ]}
-                disabled={busy}
+                disabled={api.isReadOnlyPreview || busy}
               />
             </div>
           </div>
@@ -1933,7 +2037,7 @@ function ProjectWorkspace({
               </p>
               <button
                 className="button button-primary"
-                disabled={busy || !brief.trim()}
+                disabled={api.isReadOnlyPreview || busy || !brief.trim()}
                 onClick={() => void preparePlan()}
               >
                 Prepare agent plan
@@ -1952,7 +2056,11 @@ function ProjectWorkspace({
                     ? 'AI-assisted planning'
                     : 'Local engineering rules'}
                 </span>
-                <button className="text-button" onClick={() => void preparePlan()} disabled={busy}>
+                <button
+                  className="text-button"
+                  onClick={() => void preparePlan()}
+                  disabled={api.isReadOnlyPreview || busy}
+                >
                   <RefreshCw size={14} />
                   Refresh agent plan
                 </button>
@@ -2051,7 +2159,7 @@ function ProjectWorkspace({
                       </div>
                     </details>
                   )}
-                  <LibraryCandidates />
+                  {!api.isReadOnlyPreview && <LibraryCandidates />}
                 </div>
                 <aside className="generation-review panel-card">
                   <div className="panel-title">
@@ -2068,7 +2176,7 @@ function ProjectWorkspace({
                       value={reviewer}
                       onChange={(event) => setReviewer(event.target.value)}
                       maxLength={80}
-                      disabled={busy}
+                      disabled={api.isReadOnlyPreview || busy}
                       autoComplete="name"
                     />
                   </label>
@@ -2086,7 +2194,7 @@ function ProjectWorkspace({
                         onChange={(event) =>
                           setConsent({ ...consent, [key]: event.target.checked })
                         }
-                        disabled={busy || !currentPlan}
+                        disabled={api.isReadOnlyPreview || busy || !currentPlan}
                       />
                       <span>{label}</span>
                     </label>
@@ -2104,15 +2212,17 @@ function ProjectWorkspace({
                     Generate design
                   </button>
                   <p className="generation-hint">
-                    {activeRun(run)
-                      ? 'A native run is already active. Follow it in Execution.'
-                      : !currentPlan
-                        ? 'Refresh the plan after saving brief or planning-mode changes.'
-                        : !reviewer.trim()
-                          ? 'Add your name to record this review.'
-                          : !Object.values(consent).every(Boolean)
-                            ? 'Review and accept all three scope items to continue.'
-                            : 'Generation records this exact source revision and review.'}
+                    {api.isReadOnlyPreview
+                      ? api.previewReadOnlyMessage
+                      : activeRun(run)
+                        ? 'A native run is already active. Follow it in Execution.'
+                        : !currentPlan
+                          ? 'Refresh the plan after saving brief or planning-mode changes.'
+                          : !reviewer.trim()
+                            ? 'Add your name to record this review.'
+                            : !Object.values(consent).every(Boolean)
+                              ? 'Review and accept all three scope items to continue.'
+                              : 'Generation records this exact source revision and review.'}
                   </p>
                 </aside>
               </div>
@@ -2182,7 +2292,7 @@ function ProjectWorkspace({
                   {activeRun(run) && (
                     <button
                       className="button"
-                      disabled={busy || run.status === 'cancelling'}
+                      disabled={api.isReadOnlyPreview || busy || run.status === 'cancelling'}
                       onClick={() => void control('cancel')}
                     >
                       <Square size={14} />
@@ -2192,7 +2302,7 @@ function ProjectWorkspace({
                   {['failed', 'cancelled'].includes(run.status) && run.attempts.length < 3 && (
                     <button
                       className="button"
-                      disabled={busy}
+                      disabled={api.isReadOnlyPreview || busy}
                       onClick={() => void control('resume')}
                     >
                       <RefreshCw size={15} />
@@ -2345,11 +2455,16 @@ function ProjectWorkspace({
                   <div>
                     <div className="panel-title">
                       <FileCheck2 size={20} />
-                      <h3>Approve this package for export</h3>
+                      <h3>
+                        {api.isReadOnlyPreview
+                          ? 'Recorded package · export approval pending'
+                          : 'Approve this package for export'}
+                      </h3>
                     </div>
                     <p>
-                      Inspect the design and recorded evidence, then authorize this exact package.
-                      Physical qualification remains separate.
+                      {api.isReadOnlyPreview
+                        ? 'Inspect the design and its exact recorded package digest. Approval and native package downloads are available only in the local application.'
+                        : 'Inspect the design and recorded evidence, then authorize this exact package. Physical qualification remains separate.'}
                     </p>
                     <div className="review-digest">
                       <span>Review ZIP SHA-256</span>
@@ -2363,12 +2478,14 @@ function ProjectWorkspace({
                         value={exportReviewer}
                         onChange={(event) => setExportReviewer(event.target.value)}
                         maxLength={80}
-                        disabled={busy}
+                        disabled={api.isReadOnlyPreview || busy}
                       />
                     </label>
                     <button
                       className="button button-primary"
-                      disabled={busy || !exportReviewer.trim() || !reviewArtifact}
+                      disabled={
+                        api.isReadOnlyPreview || busy || !exportReviewer.trim() || !reviewArtifact
+                      }
                       onClick={() => void approve()}
                     >
                       <FileCheck2 size={16} />
@@ -2410,15 +2527,17 @@ function ProjectWorkspace({
                             : ''
                       }
                     >
-                      {role
-                        ? ({
-                            available: 'Ready to download',
-                            partial: 'Native verification pending',
-                            awaiting_approval: 'Export review required',
-                            pending_run: 'Waiting for execution',
-                            unavailable: 'Unavailable',
-                          }[role.status] ?? human(role.status))
-                        : 'Awaiting native run'}
+                      {api.isReadOnlyPreview && available
+                        ? 'Available in local application'
+                        : role
+                          ? ({
+                              available: 'Ready to download',
+                              partial: 'Native verification pending',
+                              awaiting_approval: 'Export review required',
+                              pending_run: 'Waiting for execution',
+                              unavailable: 'Unavailable',
+                            }[role.status] ?? human(role.status))
+                          : 'Awaiting native run'}
                     </Badge>
                   </div>
                   <h3>{detail.title}</h3>
@@ -2426,7 +2545,7 @@ function ProjectWorkspace({
                   {role && <p className="deliverable-detail">{role.detail}</p>}
                   <button
                     className="button"
-                    disabled={!available || busy}
+                    disabled={api.isReadOnlyPreview || !available || busy}
                     onClick={() =>
                       void perform(async () => {
                         await api.downloadRole(role!);
@@ -2456,7 +2575,7 @@ function ProjectWorkspace({
               </div>
               <button
                 className="button"
-                disabled={busy || !capabilities?.sourcing.mouser}
+                disabled={api.isReadOnlyPreview || busy || !capabilities?.sourcing.mouser}
                 onClick={() =>
                   void perform(async () => setSupplier(await api.getSupplier(run.id, 1)))
                 }

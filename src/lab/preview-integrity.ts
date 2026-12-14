@@ -1,4 +1,20 @@
 import type { LabRun } from './contracts.generated';
+import type { SvgBox } from './viewport-geometry';
+
+export type SchematicRegionIndex = {
+  schema_version: 1;
+  run_id: string;
+  project_id: string;
+  project_version: number;
+  design_revision: string;
+  index_sha256: string;
+  preview_sha256: string;
+  schematic_sha256: string;
+  paper: string;
+  view_box: SvgBox;
+  default_region_id?: string | null;
+  regions: { id: string; title: string; bounds: SvgBox; references: string[] }[];
+};
 
 export type NativeKind = 'schematic' | 'pcb' | 'pcb_back' | 'mechanical' | 'assembly';
 export type Preview = {
@@ -10,6 +26,7 @@ export type Preview = {
   bytes: number | null;
   media_type: string | null;
   inspection_only: true;
+  regions?: SchematicRegionIndex | null;
 };
 export type PreviewList = {
   run_id: string;
@@ -69,10 +86,73 @@ export function checkPreviewList(
       [item.download_path, item.sha256, item.bytes, item.media_type].some((field) => field !== null)
     )
       throw Error('An unavailable inspection file contains unexpected data.');
+    if (item.regions != null) {
+      if (item.kind !== 'schematic' || !item.available)
+        throw Error('Focus metadata has no native schematic.');
+      checkSchematicRegions(item.regions, run, item.sha256!);
+    }
   }
   if (new Set(result.previews.map((item) => item.kind)).size !== kinds.length)
     throw Error('The inspection file list contains duplicate views.');
   return result;
+}
+
+export function checkSchematicRegions(
+  value: unknown,
+  run: Pick<LabRun, 'id' | 'project_id' | 'project_version' | 'design_revision'>,
+  previewSha256: string,
+): SchematicRegionIndex {
+  const index = value as SchematicRegionIndex;
+  const box = (value: unknown): value is SvgBox =>
+    Array.isArray(value) &&
+    value.length === 4 &&
+    value.every((number) => typeof number === 'number' && Number.isFinite(number)) &&
+    value[2] > 0 &&
+    value[3] > 0;
+  if (
+    !index ||
+    typeof index !== 'object' ||
+    index.schema_version !== 1 ||
+    index.run_id !== run.id ||
+    index.project_id !== run.project_id ||
+    index.project_version !== run.project_version ||
+    index.design_revision !== run.design_revision ||
+    index.preview_sha256 !== previewSha256 ||
+    !/^[a-f0-9]{64}$/.test(index.index_sha256) ||
+    !/^[a-f0-9]{64}$/.test(index.schematic_sha256) ||
+    typeof index.paper !== 'string' ||
+    !box(index.view_box) ||
+    !Array.isArray(index.regions) ||
+    !index.regions.length ||
+    index.regions.length > 40
+  )
+    throw Error('Schematic focus metadata differs from this native source.');
+  for (const region of index.regions) {
+    if (
+      !region ||
+      typeof region.id !== 'string' ||
+      !/^[a-z0-9][a-z0-9_-]{0,79}$/.test(region.id) ||
+      typeof region.title !== 'string' ||
+      !region.title.trim() ||
+      !box(region.bounds) ||
+      region.bounds[0] < index.view_box[0] ||
+      region.bounds[1] < index.view_box[1] ||
+      region.bounds[0] + region.bounds[2] > index.view_box[0] + index.view_box[2] + 1e-7 ||
+      region.bounds[1] + region.bounds[3] > index.view_box[1] + index.view_box[3] + 1e-7 ||
+      !Array.isArray(region.references) ||
+      !region.references.every(
+        (reference) => typeof reference === 'string' && /^[A-Za-z]+\d+$/.test(reference),
+      )
+    )
+      throw Error('Schematic focus bounds are invalid.');
+  }
+  if (
+    new Set(index.regions.map((region) => region.id)).size !== index.regions.length ||
+    (index.default_region_id != null &&
+      !index.regions.some((region) => region.id === index.default_region_id))
+  )
+    throw Error('Schematic focus identifiers are invalid.');
+  return index;
 }
 
 export async function checkedPreviewBytes(response: Response, item: Preview): Promise<ArrayBuffer> {

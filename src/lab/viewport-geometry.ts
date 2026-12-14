@@ -52,6 +52,86 @@ export function clampZoom(value: number) {
   return Math.round(Math.max(0.5, Math.min(6, value)) * 100) / 100;
 }
 
+export type SvgBox = [number, number, number, number];
+export type SvgViewport = { width: number; height: number };
+export type SvgNavigation = {
+  zoom: number;
+  pan: { x: number; y: number };
+  regionId: string | null;
+};
+
+export function fitSvgSheet(viewBox: SvgBox, viewport: SvgViewport, padding = 24) {
+  const scale = Math.min(
+    Math.max(1, viewport.width - padding * 2) / viewBox[2],
+    Math.max(1, viewport.height - padding * 2) / viewBox[3],
+  );
+  return { width: viewBox[2] * scale, height: viewBox[3] * scale, scale };
+}
+
+export function clampSvgZoom(zoom: number, fit: { width: number; height: number }) {
+  const maximum = Math.min(32, 12288 / fit.width, 12288 / fit.height);
+  return Math.max(0.25, Math.min(maximum, Number.isFinite(zoom) ? zoom : 1));
+}
+
+export function svgRenderRect(
+  fit: { width: number; height: number },
+  viewport: SvgViewport,
+  navigation: Pick<SvgNavigation, 'zoom' | 'pan'>,
+) {
+  const width = fit.width * navigation.zoom,
+    height = fit.height * navigation.zoom;
+  return {
+    x: (viewport.width - width) / 2 + navigation.pan.x,
+    y: (viewport.height - height) / 2 + navigation.pan.y,
+    width,
+    height,
+  };
+}
+
+export function zoomSvgAt(
+  navigation: SvgNavigation,
+  requestedZoom: number,
+  anchor: { x: number; y: number },
+  viewport: SvgViewport,
+  fit: { width: number; height: number },
+): SvgNavigation {
+  const zoom = clampSvgZoom(requestedZoom, fit);
+  const ratio = zoom / navigation.zoom;
+  return {
+    zoom,
+    pan: {
+      x: (anchor.x - viewport.width / 2) * (1 - ratio) + navigation.pan.x * ratio,
+      y: (anchor.y - viewport.height / 2) * (1 - ratio) + navigation.pan.y * ratio,
+    },
+    regionId: null,
+  };
+}
+
+export function focusSvgRegion(
+  viewBox: SvgBox,
+  bounds: SvgBox,
+  viewport: SvgViewport,
+  regionId: string,
+  padding = 24,
+): SvgNavigation {
+  const fit = fitSvgSheet(viewBox, viewport, padding);
+  const zoom = clampSvgZoom(
+    Math.min(
+      Math.max(1, viewport.width - padding * 2) / (bounds[2] * fit.scale),
+      Math.max(1, viewport.height - padding * 2) / (bounds[3] * fit.scale),
+    ),
+    fit,
+  );
+  return {
+    zoom,
+    pan: {
+      x: (viewBox[2] / 2 - (bounds[0] + bounds[2] / 2 - viewBox[0])) * fit.scale * zoom,
+      y: (viewBox[3] / 2 - (bounds[1] + bounds[3] / 2 - viewBox[1])) * fit.scale * zoom,
+    },
+    regionId,
+  };
+}
+
 export function fitPerspectiveDistance(radius: number, verticalFovDegrees: number, aspect: number) {
   const verticalHalfFov = (verticalFovDegrees * Math.PI) / 360;
   const horizontalHalfFov = Math.atan(Math.tan(verticalHalfFov) * aspect);

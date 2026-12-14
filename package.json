@@ -53,7 +53,11 @@
     "engineering:pir:verify": "node scripts/engineering/service.mjs pir-verify",
     "engineering:package:verify": "node scripts/engineering/service.mjs package-verify",
     "test:controls": "node scripts/lab/test-controls.mjs",
-    "test:viewport": "node scripts/lab/test-viewport-controls.mjs"
+    "test:viewport": "node scripts/lab/test-viewport-controls.mjs",
+    "preview:capture": "node scripts/lab/capture-preview.mjs",
+    "preview:protect": "node scripts/protected-pages/build.mjs",
+    "test:protected-pages:unit": "node --test scripts/protected-pages/unit.test.mjs",
+    "test:protected-pages": "node scripts/protected-pages/test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

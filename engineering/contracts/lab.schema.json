@@ -1215,6 +1215,17 @@
           "const": true,
           "title": "Inspection Only",
           "type": "boolean"
+        },
+        "regions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SchematicRegions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -1407,6 +1418,83 @@
       "title": "LabRun",
       "type": "object"
     },
+    "NativeSchematicLayout": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "design_revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Design Revision",
+          "type": "string"
+        },
+        "preview_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Preview Sha256",
+          "type": "string"
+        },
+        "schematic_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Schematic Sha256",
+          "type": "string"
+        },
+        "paper": {
+          "maxLength": 20,
+          "minLength": 1,
+          "title": "Paper",
+          "type": "string"
+        },
+        "view_box": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "View Box",
+          "type": "array"
+        },
+        "default_region_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Region Id"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/SchematicRegion"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Regions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "design_revision",
+        "preview_sha256",
+        "schematic_sha256",
+        "paper",
+        "view_box",
+        "regions"
+      ],
+      "title": "NativeSchematicLayout",
+      "type": "object"
+    },
     "Net": {
       "additionalProperties": false,
       "properties": {
@@ -1571,13 +1659,13 @@
         },
         "width_mm": {
           "maximum": 100,
-          "minimum": 80,
+          "minimum": 60,
           "title": "Width Mm",
           "type": "number"
         },
         "height_mm": {
           "maximum": 75,
-          "minimum": 55,
+          "minimum": 40,
           "title": "Height Mm",
           "type": "number"
         },
@@ -2575,6 +2663,153 @@
       "title": "RunReview",
       "type": "object"
     },
+    "SchematicRegion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^\\S(?:[^\\r\\n]*\\S)?$",
+          "title": "Title",
+          "type": "string"
+        },
+        "bounds": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Bounds",
+          "type": "array"
+        },
+        "references": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "maxItems": 256,
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": ["id", "title", "bounds"],
+      "title": "SchematicRegion",
+      "type": "object"
+    },
+    "SchematicRegions": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "design_revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Design Revision",
+          "type": "string"
+        },
+        "preview_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Preview Sha256",
+          "type": "string"
+        },
+        "schematic_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Schematic Sha256",
+          "type": "string"
+        },
+        "paper": {
+          "maxLength": 20,
+          "minLength": 1,
+          "title": "Paper",
+          "type": "string"
+        },
+        "view_box": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "View Box",
+          "type": "array"
+        },
+        "default_region_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Region Id"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/SchematicRegion"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Regions",
+          "type": "array"
+        },
+        "run_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "project_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "project_version": {
+          "minimum": 1,
+          "title": "Project Version",
+          "type": "integer"
+        },
+        "index_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Index Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "design_revision",
+        "preview_sha256",
+        "schematic_sha256",
+        "paper",
+        "view_box",
+        "regions",
+        "run_id",
+        "project_id",
+        "project_version",
+        "index_sha256"
+      ],
+      "title": "SchematicRegions",
+      "type": "object"
+    },
     "SkillManifest": {
       "additionalProperties": false,
       "properties": {
@@ -2897,6 +3132,12 @@
     },
     "previews": {
       "$ref": "#/$defs/LabPreviews"
+    },
+    "schematic_layout": {
+      "$ref": "#/$defs/NativeSchematicLayout"
+    },
+    "schematic_regions": {
+      "$ref": "#/$defs/SchematicRegions"
     }
   },
   "required": [
@@ -2916,7 +3157,9 @@
     "capabilities",
     "skills",
     "deliverables",
-    "previews"
+    "previews",
+    "schematic_layout",
+    "schematic_regions"
   ],
   "title": "LabContracts",
   "type": "object",

@@ -74,7 +74,36 @@ def geometry_from_controlled_footprints(design):
     return result
 
 
-@pytest.mark.parametrize("width,height", [(80, 55), (85, 60), (90, 65), (100, 75)])
+def test_compact_defaults_keep_exact_electronics_and_honor_legacy_dimensions():
+    compact = pilot()
+    legacy = pilot(width_mm=80.0, height_mm=55.0)
+    assert (compact.geometry.width_mm, compact.geometry.height_mm) == (60, 40)
+    assert compact.parts == legacy.parts
+    assert compact.nets == legacy.nets
+    assert compact.firmware == legacy.firmware
+    assert compact.geometry.width_mm * compact.geometry.height_mm == 2400
+    assert legacy.geometry.width_mm * legacy.geometry.height_mm == 4400
+    no_dimensions = EXAMPLE_PROMPT.replace(" Board size 60 x 40 mm.", "")
+    implicit = assess(PromptRequest(prompt=no_dimensions))
+    assert implicit.status == "ready"
+    assert (implicit.spec.width_mm, implicit.spec.height_mm) == (60, 40)
+    assert any("width_mm=60" in decision for decision in implicit.decisions)
+    assert not any(f.field == "width_mm" for f in implicit.facts)
+    explicit = assess(
+        PromptRequest(prompt=EXAMPLE_PROMPT.replace("60 x 40", "90 x 65"))
+    )
+    assert explicit.status == "ready"
+    assert (explicit.spec.width_mm, explicit.spec.height_mm) == (90, 65)
+    too_small = assess(
+        PromptRequest(prompt=EXAMPLE_PROMPT.replace("60 x 40", "50 x 35"))
+    )
+    assert too_small.status == "unsupported" and too_small.design is None
+
+
+@pytest.mark.parametrize(
+    "width,height",
+    [(60, 40), (65, 45), (60, 75), (100, 40), (80, 55), (85, 60), (90, 65), (100, 75)],
+)
 @pytest.mark.parametrize(
     "channels,pins",
     [
@@ -165,7 +194,7 @@ def test_schematic_is_a_wired_functional_drawing_with_visible_electrical_grid(tm
     path = tmp_path / "sensor-control.kicad_sch"
     source = loads(path.read_text())
     composition = schematic_composition(path)
-    assert composition["paper"] == "A3"
+    assert composition["paper"] == "A4"
     assert len(composition["functional_sections"]) == 9
     assert composition["physical_symbol_count"] == len(design.parts)
     title = child(source, "title_block")

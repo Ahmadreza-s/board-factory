@@ -391,6 +391,14 @@ def export_design(out, design, root=ROOT):
         out=out,
         name="schematic-svg",
     )
+    from pilot_schematic import write_layout_index
+
+    write_layout_index(
+        design.model_dump(mode="json"),
+        folder / "sensor-control.kicad_sch",
+        out / "preview/schematic/sensor-control.svg",
+        out / "preview/schematic/layout.json",
+    )
     native(
         [
             require("kicad-cli"),

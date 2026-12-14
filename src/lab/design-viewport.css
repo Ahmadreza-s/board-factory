@@ -1,6 +1,6 @@
 .dv-root {
-  --dv-bg: #101b2b;
-  --dv-text: #e2eaf5;
+  --dv-bg: #f4f7fb;
+  --dv-text: #1c2b42;
   --dv-ink: #1c2b42;
   --dv-muted: #607087;
   --dv-line: #dbe2ec;
@@ -105,8 +105,9 @@
 }
 .dv-canvas:focus-visible,
 .dv-model-scroll:focus-visible,
+.dv-svg-surface:focus-visible,
 .dv-native-scene canvas:focus-visible {
-  outline: 2px solid #8ec5ff;
+  outline: 2px solid #2b6dbd;
   outline-offset: -4px;
 }
 .dv-tabs {
@@ -285,7 +286,7 @@
   overflow: hidden;
   isolation: isolate;
   background-color: var(--dv-bg);
-  background-image: radial-gradient(#5b73922b 0.7px, transparent 0.7px);
+  background-image: radial-gradient(#7d93af33 0.7px, transparent 0.7px);
   background-size: 20px 20px;
   touch-action: pan-y;
   color: var(--dv-text);
@@ -299,31 +300,39 @@
 .dv-canvas[data-zoomed] {
   touch-action: none;
 }
-.dv-transform {
+.dv-svg-surface {
   position: absolute;
   inset: 0;
   display: block;
   min-width: 0;
   min-height: 0;
   background: #fff;
-  transform-origin: center;
-  will-change: transform;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
 }
-.dv-transform > img {
+.dv-canvas[data-zoomed] .dv-svg-surface {
+  touch-action: none;
+}
+.dv-svg-surface:active {
+  cursor: grabbing;
+}
+.dv-native-svg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
+  max-width: none;
+  max-height: none;
   min-width: 0;
   min-height: 0;
   box-sizing: border-box;
   object-fit: contain;
   display: block;
-  padding: 26px;
+  transform: none;
   user-select: none;
   -webkit-user-drag: none;
+}
+.dv-schematic-area {
+  width: 230px;
+  margin-left: 9px;
 }
 .dv-canvas-caption {
   min-height: 49px;
@@ -385,7 +394,7 @@
   position: absolute;
   bottom: 17px;
   left: 20px;
-  color: #9eb0c6;
+  color: #4f657f;
   font-size: 10px;
   pointer-events: none;
 }
@@ -629,7 +638,7 @@
   inset: 0;
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: #3e536f transparent;
+  scrollbar-color: #c5cfdd transparent;
 }
 .dv-model-sheet {
   min-height: 100%;
@@ -643,18 +652,18 @@
   z-index: 1;
 }
 .dv-model-intro > span {
-  color: #8197b4;
+  color: #61718a;
   font: 10px var(--mono, ui-monospace, monospace);
 }
 .dv-model-intro h3 {
   margin: 7px 0 6px;
-  color: #e3edf9;
+  color: #233b59;
   font-size: 20px;
   font-weight: 500;
 }
 .dv-model-intro p {
   margin: 0;
-  color: #91a5bf;
+  color: #607087;
   font-size: 12px;
   line-height: 1.7;
 }
@@ -672,7 +681,7 @@
   overflow: visible;
 }
 .dv-model-net {
-  stroke: #6fc8b1;
+  stroke: #187b68;
   stroke-width: 2px;
   stroke-dasharray: 5px 5px;
 }
@@ -680,46 +689,46 @@
   position: relative;
   min-width: 0;
   padding: 14px;
-  background: #162538;
-  border: 1px solid #31445e;
+  background: #ffffff;
+  border: 1px solid #d6dfeb;
   border-radius: 9px;
-  box-shadow: 0 6px 15px #02081219;
+  box-shadow: 0 6px 15px #1b3a6008;
 }
 .dv-function-card.is-connected {
-  border-color: #4d9c8c;
-  box-shadow: 0 0 0 1px #52b39d22;
+  border-color: #3c8b76;
+  box-shadow: 0 0 0 1px #328b7420;
 }
 .dv-function-card > header {
   display: flex;
   align-items: center;
   gap: 9px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #2b3c54;
+  border-bottom: 1px solid #e3e9f1;
 }
 .dv-function-icon {
   display: grid;
   place-items: center;
   height: 32px;
   min-width: 32px;
-  border: 1px solid #355375;
+  border: 1px solid #cedced;
   border-radius: 7px;
-  color: #91b8e8;
-  background: #1c3653;
+  color: #34669d;
+  background: #edf3fa;
 }
 .dv-function-card h4 {
-  color: #dbe8f8;
+  color: #263c59;
   font-size: 13px;
   font-weight: 550;
   margin: 0 0 4px;
 }
 .dv-function-card header p {
   margin: 0;
-  color: #8197b3;
+  color: #63728b;
   font-size: 10px;
   line-height: 1.5;
 }
 .dv-function-count {
-  color: #8297b3;
+  color: #63728b;
   margin-left: auto;
   font: 11px var(--mono, ui-monospace, monospace);
   align-self: flex-start;
@@ -735,12 +744,12 @@
   padding: 2px 0;
   border: 0;
   background: transparent;
-  color: #99b9df;
+  color: #35669d;
   font-size: 10px;
   cursor: pointer;
 }
 .dv-function-expand:hover {
-  color: #d2e6ff;
+  color: #184e8c;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -756,17 +765,17 @@
   min-width: 36px;
   min-height: 29px;
   padding: 4px 6px;
-  color: #95b5dd;
-  background: #1b304a;
-  border: 1px solid #375271;
+  color: #365f93;
+  background: #f3f7fc;
+  border: 1px solid #c7d7eb;
   border-radius: 5px;
   font: 11px var(--mono, ui-monospace, monospace);
   cursor: pointer;
 }
 .dv-function-part.is-selected > button {
-  color: #dcedff;
-  border-color: #72a7e4;
-  background: #2b5583;
+  color: #134f96;
+  border-color: #5c8fcf;
+  background: #e3edfb;
 }
 .dv-function-part > span {
   min-width: 0;
@@ -774,20 +783,20 @@
   gap: 2px;
 }
 .dv-function-part strong {
-  color: #c0d2e8;
+  color: #344c6b;
   font-size: 11px;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
 .dv-function-part small {
-  color: #7890af;
+  color: #65748a;
   font: 9px/1.5 var(--mono, ui-monospace, monospace);
   overflow-wrap: anywhere;
 }
 .dv-function-controller .dv-function-icon {
-  color: #a3e0ce;
-  background: #21453f;
-  border-color: #3f7065;
+  color: #276f5d;
+  background: #edf7f1;
+  border-color: #c8e1d5;
 }
 .dv-controller-facts {
   display: flex;
@@ -796,9 +805,9 @@
   margin-top: 9px;
 }
 .dv-controller-facts span {
-  color: #9cb2cd;
-  border: 1px solid #314966;
-  background: #1c3048;
+  color: #4d6787;
+  border: 1px solid #d5e0ee;
+  background: #f1f5fa;
   border-radius: 4px;
   padding: 4px 5px;
   font: 9px var(--mono, ui-monospace, monospace);
@@ -815,11 +824,11 @@
   gap: 8px 16px;
   flex-wrap: wrap;
   margin-top: 22px;
-  color: #8299b6;
+  color: #607087;
   font: 10px/1.6 var(--mono, ui-monospace, monospace);
 }
 .dv-model-summary strong {
-  color: #729982;
+  color: #38745a;
   font-weight: 400;
   margin-left: auto;
 }
@@ -833,7 +842,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: #8ea4bf;
+  color: #61718a;
   pointer-events: none;
 }
 .dv-empty-icon {
@@ -841,18 +850,18 @@
   place-items: center;
   height: 80px;
   width: 80px;
-  color: #89b3e2;
-  background: #1a2d44;
-  border: 1px solid #385375;
+  color: #426f9f;
+  background: #ecf2fa;
+  border: 1px solid #cfdbeb;
   border-radius: 18px;
   margin-bottom: 25px;
 }
 .dv-empty-kicker {
-  color: #728caa;
+  color: #607087;
   font: 10px var(--mono, ui-monospace, monospace);
 }
 .dv-empty h3 {
-  color: #dbe8f7;
+  color: #273e5c;
   font-size: 23px;
   font-weight: 500;
   margin: 12px 0 10px;
@@ -865,9 +874,9 @@
 }
 .dv-empty-path {
   padding: 9px 12px;
-  border: 1px solid #304963;
+  border: 1px solid #cddaea;
   border-radius: 5px;
-  color: #8ca7c8;
+  color: #4f6e94;
   font: 11px var(--mono, ui-monospace, monospace);
 }
 .dv-error {
@@ -875,10 +884,10 @@
 }
 .dv-error button {
   padding: 8px 13px;
-  border: 1px solid #5f88b5;
+  border: 1px solid #b8cce4;
   border-radius: 6px;
-  background: #224164;
-  color: #d4e7ff;
+  background: #edf3fc;
+  color: #284f82;
   font-size: 12px;
   cursor: pointer;
 }
@@ -889,8 +898,8 @@
 .dv-loading > span {
   width: 23px;
   height: 23px;
-  border: 1px solid #365573;
-  border-top-color: #93bff2;
+  border: 1px solid #cbd7e6;
+  border-top-color: #3d78be;
   border-radius: 50%;
   animation: dv-spin 1s linear infinite;
 }
@@ -905,10 +914,10 @@
   height: fit-content;
   text-align: center;
   padding: 19px;
-  background: #1b2b40;
-  border: 1px solid #425d7c;
+  background: #ffffff;
+  border: 1px solid #cbd7e6;
   border-radius: 9px;
-  color: #bfd0e5;
+  color: #4a607d;
   font-size: 12px;
   line-height: 1.8;
 }
@@ -918,7 +927,7 @@
 .dv-scene-error a {
   display: inline-block;
   margin-top: 12px;
-  color: #a2caff;
+  color: #245f9f;
   text-underline-offset: 3px;
 }
 .dv-bottom-bar {
@@ -1029,6 +1038,13 @@
   .dv-toolbar:has(.dv-pcb-side) .dv-tool-hint {
     display: none;
   }
+  .dv-toolbar:has(.dv-schematic-area) .dv-tool-hint {
+    display: none;
+  }
+  .dv-schematic-area {
+    width: 160px;
+    margin-left: 0;
+  }
   .dv-pcb-side {
     width: 144px;
     margin-left: 0;
@@ -1138,9 +1154,6 @@
   .dv-canvas-caption {
     padding: 10px 12px;
     font-size: 10px;
-  }
-  .dv-transform > img {
-    padding: 16px;
   }
   .dv-empty {
     inset: 18px;

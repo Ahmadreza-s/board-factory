@@ -6,6 +6,7 @@ import {
   checkAssemblyGlb,
   checkPreviewList,
   checkedPreviewBytes,
+  checkSchematicRegions,
   type Preview,
 } from '../src/lab/preview-integrity';
 import {
@@ -13,6 +14,11 @@ import {
   connectedReferences,
   displayDesignTitle,
   fitPerspectiveDistance,
+  fitSvgSheet,
+  focusSvgRegion,
+  svgRenderRect,
+  zoomSvgAt,
+  clampSvgZoom,
   functionalGroups,
   functionalNetSegments,
   isCurrentModel,
@@ -304,6 +310,87 @@ test('zoom remains bounded and can return to exact fit', () => {
   assert.equal(clampZoom(100), 6);
   assert.equal(clampZoom(-1), 0.5);
   assert.equal(clampZoom(1), 1);
+});
+
+test('native SVG zoom changes rendering dimensions and preserves the cursor source point', () => {
+  const viewport = { width: 1006, height: 544 };
+  const fit = fitSvgSheet([0, 0, 297, 210], viewport);
+  const before = { zoom: 1, pan: { x: 0, y: 0 }, regionId: null };
+  const anchor = { x: 680, y: 220 };
+  const after = zoomSvgAt(before, 8, anchor, viewport, fit);
+  const oldRect = svgRenderRect(fit, viewport, before),
+    nextRect = svgRenderRect(fit, viewport, after);
+  assert.equal(nextRect.width, oldRect.width * 8);
+  assert.equal(nextRect.height, oldRect.height * 8);
+  assert(
+    Math.abs((anchor.x - oldRect.x) / oldRect.width - (anchor.x - nextRect.x) / nextRect.width) <
+      1e-9,
+  );
+  assert(
+    Math.abs((anchor.y - oldRect.y) / oldRect.height - (anchor.y - nextRect.y) / nextRect.height) <
+      1e-9,
+  );
+  assert(clampSvgZoom(1000, fit) * Math.max(fit.width, fit.height) <= 12288 + 1e-7);
+});
+
+test('source region focusing maps exact SVG coordinates into the visible viewport', () => {
+  const box: [number, number, number, number] = [12, 8, 297, 210];
+  const region: [number, number, number, number] = [26, 22, 75, 44];
+  for (const viewport of [
+    { width: 1006, height: 544 },
+    { width: 662, height: 520 },
+    { width: 360, height: 450 },
+  ]) {
+    const padding = viewport.width <= 500 ? 16 : 24;
+    const fit = fitSvgSheet(box, viewport, padding);
+    const focused = focusSvgRegion(box, region, viewport, 'power', padding);
+    const rect = svgRenderRect(fit, viewport, focused);
+    const x = rect.x + (region[0] - box[0]) * fit.scale * focused.zoom;
+    const y = rect.y + (region[1] - box[1]) * fit.scale * focused.zoom;
+    assert(x >= padding - 1e-7 && y >= padding - 1e-7);
+    assert(x + region[2] * fit.scale * focused.zoom <= viewport.width - padding + 1e-7);
+    assert(y + region[3] * fit.scale * focused.zoom <= viewport.height - padding + 1e-7);
+    assert.equal(focused.regionId, 'power');
+  }
+});
+
+test('schematic focus metadata cannot mix preview hashes, revisions or unbounded regions', () => {
+  const index = {
+    schema_version: 1,
+    run_id: identity.id,
+    project_id: identity.project_id,
+    project_version: identity.project_version,
+    design_revision: identity.design_revision,
+    index_sha256: 'a'.repeat(64),
+    preview_sha256: 'b'.repeat(64),
+    schematic_sha256: 'c'.repeat(64),
+    paper: 'A4',
+    view_box: [0, 0, 297, 210],
+    default_region_id: 'power',
+    regions: [
+      { id: 'power', title: 'Power supply', bounds: [10, 10, 70, 45], references: ['U2', 'J1'] },
+    ],
+  };
+  assert.equal(checkSchematicRegions(index, identity, 'b'.repeat(64)).default_region_id, 'power');
+  assert.throws(() => checkSchematicRegions(index, identity, 'd'.repeat(64)), /native source/);
+  assert.throws(
+    () => checkSchematicRegions({ ...index, design_revision: 'old' }, identity, 'b'.repeat(64)),
+    /native source/,
+  );
+  assert.throws(
+    () =>
+      checkSchematicRegions(
+        { ...index, regions: [{ ...index.regions[0], bounds: [290, 10, 70, 45] }] },
+        identity,
+        'b'.repeat(64),
+      ),
+    /bounds/,
+  );
+  assert.throws(
+    () =>
+      checkSchematicRegions({ ...index, default_region_id: 'unindexed' }, identity, 'b'.repeat(64)),
+    /identifiers/,
+  );
 });
 
 test('native STL fit keeps the whole bounding sphere within both camera axes', () => {

@@ -1,5 +1,7 @@
 # Design Studio rebuild — delivery status
 
+Follow-up corrections and protected publication are tracked in the [compact design status](compact-status.md) on `schematic-compact-preview`; the completed stages below record the prior delivery.
+
 Branch: `design-studio-overhaul`. Updated 2026-12-14. [Active plan](plan.md).
 
 - [x] Stage 1: concrete native/layout diagnosis, independent ownership and shared component/template/assembly contracts.

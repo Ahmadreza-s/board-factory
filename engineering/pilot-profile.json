@@ -1,6 +1,6 @@
 {
   "id": "stm32-sensor-control-v1",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "mcu": "STM32F030K6T6TR",
   "package": "LQFP32",
   "power": {
@@ -28,11 +28,11 @@
   },
   "geometry": {
     "layers": 2,
-    "default_width_mm": 80,
-    "default_height_mm": 55,
-    "minimum_width_mm": 80,
+    "default_width_mm": 60,
+    "default_height_mm": 40,
+    "minimum_width_mm": 60,
     "maximum_width_mm": 100,
-    "minimum_height_mm": 55,
+    "minimum_height_mm": 40,
     "maximum_height_mm": 75,
     "clearance_mm": 0.2,
     "track_width_mm": 0.25,
