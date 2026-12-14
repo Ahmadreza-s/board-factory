@@ -49,7 +49,21 @@ def test_tolerance_stack_exposes_fastener_fit_risk_without_claiming_physical_evi
 ):
     pcb = tmp_path / "board.kicad_pcb"
     pcb.write_text("accepted native fixture")
-    contract = mechanical_contract(pilot(), pcb, ROOT)
+    # Pin this adverse-clearance fixture to the intentionally tight legacy J6
+    # location; product placement improvements must not weaken the regression.
+    design = pilot()
+    placements = [
+        p.model_copy(update={"x_mm": 8.0, "y_mm": 13.0, "rotation_deg": 0.0})
+        if p.reference == "J6"
+        else p
+        for p in design.geometry.placements
+    ]
+    design = design.model_copy(
+        update={
+            "geometry": design.geometry.model_copy(update={"placements": placements})
+        }
+    )
+    contract = mechanical_contract(design, pcb, ROOT)
     board = contract["board"]
     origin_x = origin_y = 7.4
     native = {

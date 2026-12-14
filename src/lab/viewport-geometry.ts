@@ -1,6 +1,19 @@
-import type { EngineeringDesign, Geometry, Net1, Placement } from './engine-contracts.generated';
+import type {
+  EngineeringDesign,
+  Geometry,
+  Net1,
+  Part,
+  Placement,
+} from './engine-contracts.generated';
 
 export const VIEWPORT_PADDING_MM = 5;
+
+export function displayDesignTitle(title: string) {
+  return title.replace(
+    /\b(\d+) analog channel\(s\)/g,
+    (_, count: string) => `${count} analog ${Number(count) === 1 ? 'channel' : 'channels'}`,
+  );
+}
 
 export function modelPoint(
   point: { x_mm: number; y_mm: number },
@@ -50,4 +63,68 @@ export function isCurrentModel(
   run: { design_revision: string } | null,
 ) {
   return Boolean(design && run && design.revision === run.design_revision);
+}
+
+export type FunctionalGroup = {
+  id: string;
+  title: string;
+  detail: string;
+  parts: Part[];
+};
+
+export function functionalGroups(design: {
+  parts: Part[];
+  firmware: Pick<EngineeringDesign['firmware'], 'mcu_reference'>;
+}): FunctionalGroup[] {
+  const definitions = [
+    ['controller', 'Controller', 'MCU and assigned GPIO'],
+    ['power', 'Power & decoupling', 'Supply, regulation and bypass'],
+    ['analog', 'Sensor inputs', 'Sensor interfaces and RC filters'],
+    ['interfaces', 'Communication', 'UART, I²C and pull-ups'],
+    ['outputs', 'Control & indication', 'Logic output and status'],
+    ['debug', 'Startup & debug', 'SWD, reset and boot configuration'],
+    ['mechanical', 'Board mounting', 'Mechanical features from the shared model'],
+    ['support', 'Support parts', 'Other modelled components'],
+  ];
+  const groups = definitions.map(([id, title, detail]) => ({
+    id,
+    title,
+    detail,
+    parts: [] as Part[],
+  }));
+  for (const part of design.parts) {
+    const nets = part.pins.map((pin) => pin.net ?? '');
+    const id =
+      part.reference === design.firmware.mcu_reference
+        ? 'controller'
+        : part.reference.startsWith('H') || part.pins.length === 0
+          ? 'mechanical'
+          : nets.some((net) => /^(ADC|SENSOR)\d+$/.test(net))
+            ? 'analog'
+            : nets.some((net) => /^(UART_|I2C_)/.test(net))
+              ? 'interfaces'
+              : nets.some((net) => /^(CONTROL|LED)/.test(net))
+                ? 'outputs'
+                : nets.some((net) => /^(SWDIO|SWCLK|NRST|BOOT0)$/.test(net))
+                  ? 'debug'
+                  : nets.every((net) => ['3V3', '5V', 'GND'].includes(net))
+                    ? 'power'
+                    : 'support';
+    groups.find((group) => group.id === id)!.parts.push(part);
+  }
+  return groups.filter((group) => group.parts.length);
+}
+
+export function functionalNetSegments(net: Pick<Net1, 'terminals'>, groups: FunctionalGroup[]) {
+  const ids = [
+    ...new Set(
+      connectedReferences(net).flatMap((reference) => {
+        const group = groups.find((item) =>
+          item.parts.some((part) => part.reference === reference),
+        );
+        return group ? [group.id] : [];
+      }),
+    ),
+  ];
+  return ids.slice(1).map((id) => ({ from: ids[0], to: id }));
 }

@@ -122,14 +122,14 @@ def synthesize(spec: PilotSpec, request_hash: str, root=ROOT):
     cx, cy = spec.width_mm / 2, spec.height_mm / 2
     choices, placements, net_assignments = {}, {}, {}
 
-    def add(ref, key, nets, x, y):
+    def add(ref, key, nets, x, y, rotation=0):
         choices[ref] = key
         net_assignments[ref] = nets
         placements[ref] = {
             "reference": ref,
             "x_mm": float(x),
             "y_mm": float(y),
-            "rotation_deg": 0.0,
+            "rotation_deg": float(rotation),
             "side": "top",
         }
 
@@ -155,72 +155,81 @@ def synthesize(spec: PilotSpec, request_hash: str, root=ROOT):
         pad = next(pad for pad, name in data["mcu_pinout"].items() if name == pin)
         mcu_nets[pad] = gpio_nets[role]
     add("U1", "mcu", mcu_nets, cx, cy)
-    add("U2", "ldo", {"1": "GND", "2": "3V3", "3": "5V"}, 16, spec.height_mm - 15)
-    add("J1", "header2", {"1": "5V", "2": "GND"}, 8, spec.height_mm - 10)
-    add("C1", "c4u7", {"1": "5V", "2": "GND"}, 11, spec.height_mm - 17)
-    add("C2", "c4u7", {"1": "3V3", "2": "GND"}, 21, spec.height_mm - 15)
-    add("C3", "c100n", {"1": "3V3", "2": "GND"}, cx - 9, cy + 4)
-    add("C4", "c100n", {"1": "3V3", "2": "GND"}, cx + 9, cy - 4)
-    add("C5", "c10n", {"1": "3V3", "2": "GND"}, cx - 9, cy - 1)
-    add("C6", "c1u", {"1": "3V3", "2": "GND"}, cx - 9, cy + 9)
-    add("R1", "r10k", {"1": "3V3", "2": "NRST"}, cx - 15, cy + 6)
-    add("C7", "c100n", {"1": "NRST", "2": "GND"}, cx - 15, cy + 1)
-    add("R2", "r10k", {"1": "BOOT0", "2": "GND"}, cx + 7, cy + 7)
+    # Place by the actual controlled pad geometry, not an arbitrary symbol grid.
+    # LQFP32: VDD1 is west/north, VDD17 east/south, VDDA5 west;
+    # PB5/6/7/BOOT0 are north and PB0/1 south. Coordinates use Y up.
+    add("U2", "ldo", {"1": "GND", "2": "3V3", "3": "5V"}, 16, spec.height_mm - 14, 180)
+    add("J1", "header2", {"1": "5V", "2": "GND"}, 4, spec.height_mm - 13)
+    add("C1", "c4u7", {"1": "5V", "2": "GND"}, 12, spec.height_mm - 14, 180)
+    add("C2", "c4u7", {"1": "3V3", "2": "GND"}, 20, spec.height_mm - 13.05)
+    add("C3", "c100n", {"1": "3V3", "2": "GND"}, cx - 7.15, cy + 4.3, 180)
+    add("C4", "c100n", {"1": "3V3", "2": "GND"}, cx + 7.3, cy - 2.8)
+    add("C5", "c10n", {"1": "3V3", "2": "GND"}, cx - 6.45, cy + 0.55, 270)
+    add("C6", "c1u", {"1": "3V3", "2": "GND"}, cx - 6.45, cy - 3.1, 90)
+    add("R1", "r10k", {"1": "3V3", "2": "NRST"}, cx - 11.5, cy + 6.6)
+    add("C7", "c100n", {"1": "NRST", "2": "GND"}, cx - 7.7, cy + 6.9)
+    add("R2", "r10k", {"1": "BOOT0", "2": "GND"}, cx - 1.8, cy + 7.2, 270)
     add(
         "J2",
         "header4",
         {"1": "3V3", "2": "UART_TX", "3": "UART_RX", "4": "GND"},
-        spec.width_mm - 8,
-        spec.height_mm - 10,
+        spec.width_mm - 4,
+        cy + 1.27,
     )
     add(
         "J3",
         "header4",
         {"1": "3V3", "2": "I2C_SCL", "3": "I2C_SDA", "4": "GND"},
-        spec.width_mm - 8,
-        spec.height_mm - 26,
+        cx - 15,
+        spec.height_mm - 4,
+        270,
     )
-    add("R3", "r4k7", {"1": "3V3", "2": "I2C_SCL"}, cx - 12, cy + 14)
-    add("R4", "r4k7", {"1": "3V3", "2": "I2C_SDA"}, cx - 6, cy + 15)
+    add("R3", "r4k7", {"1": "3V3", "2": "I2C_SCL"}, cx + 0.8, cy + 7.2, 90)
+    add("R4", "r4k7", {"1": "3V3", "2": "I2C_SDA"}, cx - 4.8, cy + 7.3, 90)
     add(
         "J4",
         "header5",
         {"1": "3V3", "2": "GND", "3": "SWDIO", "4": "SWCLK", "5": "NRST"},
-        cx,
-        spec.height_mm - 8,
+        cx + 4,
+        spec.height_mm - 4,
+        270,
     )
-    add("R5", "r1k", {"1": "3V3", "2": "LED_A"}, cx + 7, cy + 12)
-    add("D1", "led", {"1": "LED", "2": "LED_A"}, cx + 13, cy + 12)
-    add("R6", "r330", {"1": "CONTROL", "2": "CONTROL_OUT"}, cx + 14, cy - 15)
-    add("R7", "r10k", {"1": "CONTROL", "2": "GND"}, cx + 8, cy - 15)
+    add("R5", "r1k", {"1": "3V3", "2": "LED_A"}, cx + 4.1, cy + 11.8, 90)
+    add("D1", "led", {"1": "LED", "2": "LED_A"}, cx + 4.1, cy + 8.0, 270)
+    add("R6", "r330", {"1": "CONTROL", "2": "CONTROL_OUT"}, cx + 4.2, cy - 7.2, 90)
+    add("R7", "r10k", {"1": "CONTROL", "2": "GND"}, cx + 1.2, cy - 7.2, 90)
     add(
         "J5",
         "header3",
         {"1": "3V3", "2": "CONTROL_OUT", "3": "GND"},
-        spec.width_mm - 10,
-        10,
+        cx + 14,
+        4,
+        90,
     )
     for index in range(spec.adc_channels):
+        # Preserve locality to PA0/PA1 when the caller swaps channel roles.
+        slot = int(mapping[f"adc{index}"][-1])
         add(
             f"J{6 + index}",
             "header3",
             {"1": "3V3", "2": f"SENSOR{index}", "3": "GND"},
-            8,
-            13 + index * 12,
+            4,
+            cy + 1.27 - slot * 11.77,
         )
         add(
             f"R{8 + index}",
             resistor_key,
             {"1": f"SENSOR{index}", "2": f"ADC{index}"},
-            cx - 16,
-            cy - 6 - index * 6,
+            cx - 14.6,
+            cy - 1.1 - slot * 2.25,
         )
         add(
             f"C{8 + index}",
             capacitor_key,
             {"1": f"ADC{index}", "2": "GND"},
-            cx - 9,
-            cy - 6 - index * 6,
+            cx - 9.4,
+            cy - 1.1 - slot * 2.25,
+            180,
         )
     for i, (x, y) in enumerate(
         [
@@ -243,7 +252,7 @@ def synthesize(spec: PilotSpec, request_hash: str, root=ROOT):
             "id": "pilot-profile",
             "title": "Reviewed sensor/control family and declared assumptions",
             "locator": "engineering/pilot-profile.json",
-            "revision": "1.0.0",
+            "revision": "1.1.0",
             "kind": "assumption",
         },
         {

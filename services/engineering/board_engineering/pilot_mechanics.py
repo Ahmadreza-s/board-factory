@@ -11,6 +11,41 @@ from .config import digest, file_hash, write_json
 
 PCB_SCREW_ACCESS_RADIUS_MM = 3.0
 FASTENER_NOMINAL_SHAFT_DIAMETER_MM = 2.5
+PREVIEW_HEIGHTS = {
+    "LQFP-32_7x7mm_P0.8mm": (
+        1.6,
+        "integrated",
+        "DS9773 Rev 5 Table 61: LQFP32 maximum overall height A=1.6 mm; courtyard envelope, not manufacturer CAD",
+    ),
+    "SOT-23": (
+        1.12,
+        "integrated",
+        "Microchip DS20001826F p18: SOT-23 maximum overall height A=1.12 mm; courtyard envelope, not manufacturer CAD",
+    ),
+    "R_0805_2012Metric": (
+        0.6,
+        "passive",
+        "Yageo RC_L dimensional table: RC0805 H=0.50+/-0.10 mm; courtyard envelope, not manufacturer CAD",
+    ),
+    "C_0805_2012Metric": (
+        1.6,
+        "capacitor",
+        "Declared 1.6 mm preview envelope for reviewed KEMET 0805 MLCCs; not a measured or supplier CAD dimension",
+    ),
+    "LED_0805_2012Metric": (
+        1.5,
+        "led",
+        "Declared 1.5 mm preview envelope around LTST-C170 package drawing; not a measured or supplier CAD dimension",
+    ),
+    **{
+        f"PinHeader_1x0{count}_P2.54mm_Vertical": (
+            9.0,
+            "connector",
+            "Declared 9 mm above-board preview envelope for Samtec TSW-07 headers (catalog lead/body dimensions); mating plugs excluded",
+        )
+        for count in range(2, 6)
+    },
+}
 
 
 def _codec(root):
@@ -28,6 +63,65 @@ def _world(x, y, placement):
     )
 
 
+def _courtyard_loop(edges):
+    """Resolve the controlled straight-segment courtyard into one closed polygon."""
+    neighbors = {}
+    for first, second in edges:
+        if first == second:
+            raise ValueError("Degenerate component courtyard edge")
+        neighbors.setdefault(first, []).append(second)
+        neighbors.setdefault(second, []).append(first)
+    if not neighbors or any(len(values) != 2 for values in neighbors.values()):
+        raise ValueError("Component courtyard is not a single closed polygon")
+    start, previous, current = min(neighbors), None, min(neighbors)
+    points = []
+    while not points or current != start:
+        if current in points:
+            raise ValueError(
+                "Component courtyard has disconnected/self-repeating loops"
+            )
+        points.append(current)
+        following = next((p for p in sorted(neighbors[current]) if p != previous), None)
+        previous, current = current, following
+    if len(points) != len(neighbors):
+        raise ValueError("Component courtyard has multiple independent loops")
+    return points
+
+
+def package_models(root):
+    """A missing manifest permits explicit envelope fallback; corrupt models fail."""
+    library = root / "engineering/library/v1"
+    manifest = library / "package-models.json"
+    if not manifest.is_file():
+        return {}
+    data = json.loads(manifest.read_text())
+    if data.get("schema_version") != 1 or data.get("units") != "millimetres":
+        raise ValueError("Unsupported generic package-model manifest")
+    result = {}
+    from pathlib import PurePosixPath
+
+    for footprint, item in data["models"].items():
+        relative = PurePosixPath(item["file"])
+        if (
+            relative.is_absolute()
+            or ".." in relative.parts
+            or relative.parts[0] != "models3d"
+            or relative.suffix != ".step"
+        ):
+            raise ValueError("Generic package model escapes its controlled library")
+        path = library / relative
+        if (
+            path.is_symlink()
+            or not path.resolve().is_relative_to(library.resolve())
+            or not path.is_file()
+            or path.stat().st_size != item["bytes"]
+            or file_hash(path) != item["sha256"]
+        ):
+            raise ValueError("Generic package-model integrity failure: " + footprint)
+        result[footprint] = {**item, "path": ("engineering/library/v1/" + item["file"])}
+    return result
+
+
 def mechanical_contract(design, pcb, root):
     """Use actual controlled courtyards, never silently assume component XY size."""
     child, _children, loads = _codec(root)
@@ -37,6 +131,7 @@ def mechanical_contract(design, pcb, root):
     if geometry.component_height_assumption_mm <= 0:
         raise ValueError("A declared component height envelope is required")
     placements = {p.reference: p for p in geometry.placements}
+    available_models = package_models(root)
     envelopes = []
     for part in design.parts:
         if part.reference.startswith("H"):
@@ -53,7 +148,7 @@ def mechanical_contract(design, pcb, root):
                 / (part.footprint.split(":")[-1] + ".kicad_mod")
             ).read_text()
         )
-        points = []
+        points, edges = [], []
         for item in footprint:
             if (
                 not isinstance(item, list)
@@ -62,11 +157,37 @@ def mechanical_contract(design, pcb, root):
                 continue
             if item[0] not in ("fp_rect", "fp_line"):
                 raise ValueError("Unsupported component courtyard primitive")
-            for key in ("start", "end"):
-                point = child(item, key)
-                points.append(_world(float(point[1]), float(point[2]), placement))
+            first, second = child(item, "start"), child(item, "end")
+            a, b = (
+                (float(first[1]), float(first[2])),
+                (float(second[1]), float(second[2])),
+            )
+            local = (
+                [a, (b[0], a[1]), b, (a[0], b[1])] if item[0] == "fp_rect" else [a, b]
+            )
+            edges.extend(
+                zip(local, local[1:] + local[:1]) if item[0] == "fp_rect" else [(a, b)]
+            )
+            points.extend(_world(*point, placement) for point in local)
         if not points:
             raise ValueError("Missing controlled courtyard: " + part.reference)
+        polygon = [_world(*p, placement) for p in _courtyard_loop(edges)]
+        area = (
+            sum(
+                a[0] * b[1] - b[0] * a[1]
+                for a, b in zip(polygon, polygon[1:] + polygon[:1])
+            )
+            / 2
+        )
+        if abs(area) < 1e-6:
+            raise ValueError("Component courtyard has no planar area")
+        if area < 0:
+            polygon.reverse()
+        preview = PREVIEW_HEIGHTS.get(part.footprint.split(":")[-1])
+        if preview is None or preview[0] > geometry.component_height_assumption_mm:
+            raise ValueError(
+                "Component lacks a reviewed preview-height envelope inside the shared fit bound"
+            )
         bounds = [
             min(p[0] for p in points),
             min(p[1] for p in points),
@@ -91,6 +212,31 @@ def mechanical_contract(design, pcb, root):
                 "height_mm": geometry.component_height_assumption_mm,
                 "height_kind": "declared envelope, not a component 3D model",
                 "connector": part.reference.startswith("J"),
+                "mpn": part.manufacturer_part_number,
+                "value": part.value,
+                "rotation_deg": placement.rotation_deg,
+                "position_mm": [placement.x_mm, placement.y_mm, geometry.thickness_mm],
+                "courtyard_polygon_mm": polygon,
+                "preview_height_mm": preview[0],
+                "preview_material": preview[1],
+                "preview_height_source": preview[2],
+                "package_model": available_models.get(part.footprint.split(":")[-1]),
+                "pad_centers_mm": [
+                    {
+                        "number": str(pad[1]),
+                        "point_mm": list(
+                            _world(
+                                *[
+                                    float(v)
+                                    for v in child(pad, "at", [None, 0, 0])[1:3]
+                                ],
+                                placement,
+                            )
+                        ),
+                    }
+                    for pad in _children(footprint, "pad")
+                    if pad[1]
+                ],
             }
         )
     width, height = geometry.width_mm, geometry.height_mm
@@ -155,6 +301,7 @@ def mechanical_contract(design, pcb, root):
             "Bottom solder/pin tail envelope is assumed at most 3.5 mm; the 6 mm standoff height is a prototype assumption",
             "2.2 mm pilots are proposed for M2.5 prototype screws; actual printer/material/pilot fit must be measured",
             "Changing any native output invalidates the package; regenerate CAD/exports from a reviewed input revision",
+            "Board GLB preview uses pinned generic KiCad package models where available, with declared courtyard-prism fallbacks; conservative enclosure checks retain the shared height bound",
         ],
         "engineering_approved": False,
         "physical_testing": "pending",
@@ -677,7 +824,6 @@ def build(out, design, spec, tools, root):
     pcb = out / "electronics/sensor-control.kicad_pcb"
     cam = cam_readback(out, design, root)
     contract = mechanical_contract(design, pcb, root)
-    write_json(folder / "source-contract.json", contract)
     run(
         [
             require("kicad-cli"),
@@ -692,6 +838,10 @@ def build(out, design, spec, tools, root):
         timeout=300,
         log=out / "logs/mechanical-board-step.log",
     )
+    contract["source_board_step_sha256"] = file_hash(folder / "native-board.step")
+    contract.pop("contract_hash")
+    contract["contract_hash"] = digest(contract)
+    write_json(folder / "source-contract.json", contract)
     config = out / "freecad-user"
     config.mkdir(exist_ok=True)
     run(
@@ -702,6 +852,7 @@ def build(out, design, spec, tools, root):
             "FREECAD_USER_HOME": str(config),
             "BOARD_FACTORY_MECHANICAL_CONTRACT": str(folder / "source-contract.json"),
             "BOARD_FACTORY_MECHANICAL_OUT": str(folder),
+            "BOARD_FACTORY_PACKAGE_LIBRARY": str(out / "electronics/lib"),
         },
         log=out / "logs/pilot-freecad.log",
     )
@@ -714,6 +865,8 @@ def build(out, design, spec, tools, root):
         "lid.stl",
         "board.step",
         "board.stl",
+        "board-assembly.glb",
+        "board-assembly.verification.json",
         "assembly.step",
         "component-envelopes.step",
         "verification.json",
@@ -731,6 +884,15 @@ def build(out, design, spec, tools, root):
     ):
         raise ValueError("Mechanical fit/readback did not match the accepted contract")
     result["fit_tolerance_simulation"] = simulate_fit_tolerances(contract, result)
+    sys.path.insert(0, str(root / "scripts/engineering"))
+    from assembly_preview import validate_board_assembly
+
+    result["board_assembly_preview"] = validate_board_assembly(
+        folder / "board-assembly.glb", contract
+    )
+    result["board_assembly_preview"]["sha256"] = file_hash(
+        folder / "board-assembly.glb"
+    )
     result["cam_readback"] = cam
     write_json(folder / "verification.json", result)
     instructions(out, design, contract)
@@ -745,7 +907,7 @@ This package is a reviewable prototype candidate. Read report.json, requirement-
 1. Open electronics/sensor-control.kicad_pro in the pinned KiCad toolchain. Inspect exact MCU/LDO pin 1, LED polarity, connector pin 1, all power/ground pins, BOOT0, NRST and SWD. All surface-mount parts are top-side. Use manufacturing/bom.csv for exact MPN/value/package/quantity and manufacturing/positions.csv for board-origin X-right/Y-up coordinates. Mounting holes are mechanical features and are excluded from placement rows.
 2. Give the board fabricator the accepted native copper/mask/silk/profile Gerbers plus separate PTH/NPTH Excellon files. Specify two copper layers, 1.6 mm board thickness, 0.2 mm minimum clearance, 0.25 mm routing tracks, 0.6/0.3 mm vias and four 2.7 mm NPTH mounting holes. Layer export/readback success does not replace the fabricator's DFM/stack-up/copper weight/finish/tolerance review. The board has no controlled-impedance requirement or qualified high-voltage spacing.
 3. Before population, inspect all parts against the MPN list and manufacturer drawings. Review hand assembly or stencil/reflow limits for the selected parts; no unreviewed temperature recipe is supplied. Inspect solder bridges/opens and clean/inspect the assembly before power. Fit headers vertically and inspect their solder-tail length against the 3.5 mm assumed bottom envelope.
-4. Open mechanical/enclosure.FCStd for the clean assembly and mechanical/parametric-source.FCStd for the native primitive/boolean feature tree and source-contract.json regeneration parameters. Component boxes in component-envelopes.step are courtyard/height envelopes, not actual manufacturer 3D models. Print/machine the separate tray/lid prototype files after reviewing material, shrinkage, tolerances, printer orientation and support needs. Lid and tray STL/STEP exports have a local Z=0 print origin; assembly.step uses the assembled placement.
+4. Open mechanical/enclosure.FCStd for the enclosure assembly and mechanical/parametric-source.FCStd for its native primitive/boolean tree. mechanical/board-assembly.glb is the separate board-only interactive preview: its drilled PCB solid comes from native CAD; each selectable part uses a pinned generic KiCad STEP package where available, with a declared courtyard-prism fallback. Generic package bodies/leads and their semantic display materials are not manufacturer-qualified geometry or materials; copper routing detail remains in the native PCB view. Component boxes in component-envelopes.step retain the conservative shared height bound for fit checking. Print/machine separate tray/lid files after reviewing material, shrinkage, tolerances, printer orientation and support needs. Tray/lid exports have local Z=0; assembly.step uses assembled enclosure placement. GLB is standard metres/Y-up, mapping board millimetres [x,y,z] to [x,z,-y]/1000 at PCB lower-left/bottom.
 5. Review the modeled tolerance margins in mechanical/verification.json, especially any non-positive fastener clearance. Check every opening and screw fit on a sample print. Place the board on its four 6 mm standoffs without forcing holes. Proposed M2.5 board/lid screws use 2.2 mm polymer pilot holes; choose length/torque against actual material and verify no screw reaches copper or components. Fastener fit, strength and thermal behavior are unqualified. The four enclosure-lid bosses are separate from the PCB posts. All J headers have vertical service openings, with 1.5 mm beyond courtyard per side; review mating plug envelopes, wire bend radius and strain relief separately.
 6. Follow bench/BRINGUP.md with current-limited power and calibrated instruments before closing the lid. Keep all development-board evidence distinct from the assembled custom PCB. Record actual serials, temperature, measurement/calibration and evidence hashes. Any part, pin, geometry, native CAD or firmware change invalidates prior package/review evidence and requires a newly accepted revision.
 

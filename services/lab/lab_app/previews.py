@@ -15,6 +15,16 @@ PREVIEWS = {
         "preview/pcb/sensor-control.svg",
         "image/svg+xml",
     ),
+    "pcb_back": (
+        "Native PCB · bottom copper inspection",
+        "preview/pcb/sensor-control-back.svg",
+        "image/svg+xml",
+    ),
+    "assembly": (
+        "Board assembly · inspection only",
+        "mechanical/board-assembly.glb",
+        "model/gltf-binary",
+    ),
     "mechanical": (
         "Enclosure tray · inspection only",
         "mechanical/tray.stl",

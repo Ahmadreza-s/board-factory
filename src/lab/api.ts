@@ -5,6 +5,7 @@ import type {
   LabRun,
   Project,
   ProjectSummary,
+  ProjectTemplate,
   SkillManifest,
   Capabilities,
   Deliverable,
@@ -23,6 +24,7 @@ export type {
   LabRun,
   Project,
   ProjectSummary,
+  ProjectTemplate,
   PromptAssessment,
   PromptRequest,
   RunEvent,
@@ -187,6 +189,24 @@ export async function listProjects(signal?: AbortSignal): Promise<ProjectSummary
   const value = await request('/projects', { signal });
   if (!Array.isArray(value)) throw new Error('The project list is invalid.');
   return value.map((item) => checked<ProjectSummary>('ProjectSummary', item));
+}
+export async function getProjectTemplates(signal?: AbortSignal): Promise<ProjectTemplate[]> {
+  const value = await request('/project-templates', { signal });
+  if (!Array.isArray(value)) throw new Error('The reviewed project template list is invalid.');
+  return value.map((item) => checked<ProjectTemplate>('ProjectTemplate', item));
+}
+export async function createProjectFromTemplate(
+  id: string,
+  title?: string,
+  idempotencyKey: string = crypto.randomUUID(),
+): Promise<Project> {
+  return checked(
+    'Project',
+    await request('/project-templates/' + encodeURIComponent(id) + '/projects', {
+      ...json(title === undefined ? {} : { title }),
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
+    }),
+  );
 }
 export async function createProject(title: string, body: PromptRequest): Promise<Project> {
   return checked('Project', await request('/projects', json({ title, request: body })));

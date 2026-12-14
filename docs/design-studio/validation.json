@@ -1,0 +1,1631 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "branch": "design-studio-overhaul",
+  "baseline_commit": "2f5bf4acc1de26b53089bab031f24d2abec2a462",
+  "status": "passed",
+  "tests": {
+    "native_engine_passed": 216,
+    "native_engine_optional_skips": 4,
+    "lab_api_passed": 54,
+    "tool_support_passed": 50,
+    "typescript_latest_completed_passed": 36,
+    "production_build": "passed",
+    "contracts": "current",
+    "library_lock": "passed",
+    "total_passed": 356,
+    "format_lint_typecheck": "passed",
+    "ruff_checked_python_files": 116,
+    "production_build_id": "siT2iuRk6MUm338eYiuJS",
+    "browser": "passed"
+  },
+  "native_acceptance": {
+    "schema_version": 1,
+    "status": "passed",
+    "checked_at": "2026-12-14T18:17:06.584715+00:00",
+    "fresh_product_api": true,
+    "project_restart_persistence": true,
+    "actual_worker_crash_recovery": true,
+    "optimistic_revision_conflicts": true,
+    "stale_plan_rejected": true,
+    "unreviewed_generation_rejected": true,
+    "unapproved_export_rejected": true,
+    "wrong_hash_export_rejected": true,
+    "all_role_hashes_verified": true,
+    "graphical_inspection_hashes_verified": true,
+    "archived_project_plan_provenance": true,
+    "cad_assembly_geometry_verified": true,
+    "independent_native_layout_policy": true,
+    "physical_testing": "pending",
+    "engineering_approved": false
+  },
+  "source_match": {
+    "status": "passed",
+    "git_head": "2f5bf4acc1de26b53089bab031f24d2abec2a462",
+    "branch": "design-studio-overhaul",
+    "git_description": "v1.2.0-3-g2f5bf4a-dirty",
+    "working_tree_source_bound_by_hash": true,
+    "cases": [
+      {
+        "case": 1,
+        "captured_files": 176,
+        "source_mismatches": []
+      },
+      {
+        "case": 2,
+        "captured_files": 176,
+        "source_mismatches": []
+      }
+    ]
+  },
+  "integrity": {
+    "status": "passed",
+    "cases": [
+      {
+        "kind": "native_pcb",
+        "rejected": {
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/artifacts/5a2d817ecc624cfa96e4a10bf77ba70c": 409
+        },
+        "restored_hashes": {
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/artifacts/5a2d817ecc624cfa96e4a10bf77ba70c": "213745a04bbf48b48804bf03296ecfc2b9d3cea752e31e672076c94fee50e4fc"
+        }
+      },
+      {
+        "kind": "native_preview",
+        "rejected": {
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/previews/pcb": 409
+        },
+        "restored_hashes": {
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/previews/pcb": "db4a197b027593345253db69b926e26155a8a265c0bdcdad3e5f3218f48b682f"
+        }
+      },
+      {
+        "kind": "native_back_preview",
+        "rejected": {
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/previews/pcb_back": 409
+        },
+        "restored_hashes": {
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/previews/pcb_back": "00f3a07227b1f1dc635ada7a61a3cc66ff55995a59d009468ef38b811622bac6"
+        }
+      },
+      {
+        "kind": "native_assembly",
+        "rejected": {
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/previews/assembly": 409
+        },
+        "restored_hashes": {
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/previews/assembly": "7b01c7a80643de027ad09e55f39ac71510da34fa24d110053e66c3a5cb5373ac"
+        }
+      },
+      {
+        "kind": "review_archive",
+        "rejected": {
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/artifacts/1836c639cd534f08bcdba52a204c4a0e": 409,
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/deliverables/boq-bom": 409,
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/deliverables/design": 409,
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/deliverables/schematic": 409,
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/deliverables/simulate": 409,
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/deliverables/test-debug": 409
+        },
+        "restored_hashes": {
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/artifacts/1836c639cd534f08bcdba52a204c4a0e": "5203810272ece123b58e770d0cdfd9be34929a495f8070fe9c9ff89573b15810",
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/deliverables/boq-bom": "45a059e554684e3574090716d457f4dae863cbba2f848d93d12657f401790a0c",
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/deliverables/design": "f4b4fe08d6e01ac2611d89fe434d2a5f912aec40a71d790a32c45f949cac52c7",
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/deliverables/schematic": "cdbda104750f55801f0010a42d289c629631271465a60c065d1b78f2a65771cc",
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/deliverables/simulate": "a78d1a6b1f5e972a871fba2467b6c534434046ce9ccee7881a00bf6bfd4c86eb",
+          "/runs/214db4851a6d4510b90dbd14bbcc30e7/deliverables/test-debug": "7d19d157a7f6a0f181aa9e7aea07d76076a2f4571a751c2e75c571cf212df414"
+        }
+      }
+    ]
+  },
+  "controls": {
+    "status": "passed",
+    "repeated_header_switches": 10,
+    "options_refresh_interval_ms": 100,
+    "keyboard_selection": true,
+    "home_end_navigation": true,
+    "tab_and_shift_tab_order": true,
+    "searchable_details": true,
+    "disabled_options": true,
+    "empty_results": true,
+    "clear_selection": true,
+    "outside_dismissal": true,
+    "focus_restore": true,
+    "native_modal_portal": true,
+    "expanded_modal_portal": true,
+    "base_ui_dialog_nested_selectors": true,
+    "expanded_dialog_tab_trap": true,
+    "nested_escape_and_parent_focus_restore": true,
+    "field_error_association": true,
+    "responsive_widths": [390, 768],
+    "accessibility_findings": 0,
+    "accessibility_scans": [
+      {
+        "scope": "switcher stress 0",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "switcher stress 1",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "switcher stress 2",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "switcher stress 3",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "switcher stress 4",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "switcher stress 5",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "switcher stress 6",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "switcher stress 7",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "switcher stress 8",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "switcher stress 9",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "open keyboard select",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "open empty search results",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "native modal library dropdown",
+        "excluded_focus_sentinels": 4,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "expanded inspection search",
+        "excluded_focus_sentinels": 6,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "Base UI expanded layer selector",
+        "excluded_focus_sentinels": 6,
+        "actual_ui_findings": 0
+      },
+      {
+        "scope": "mobile closed controls",
+        "excluded_focus_sentinels": 0,
+        "actual_ui_findings": 0
+      }
+    ],
+    "primitive": {
+      "package": "@base-ui/react",
+      "version": "1.9.0"
+    },
+    "browser": {
+      "engine": "Chromium",
+      "version": "159.0.8154.58",
+      "safari_voiceover": "not_tested"
+    },
+    "known_library_focus_sentinel_exclusion": {
+      "selector": "[data-base-ui-focus-guard]",
+      "reason": "Vendor-maintained focus redirection sentinels; directly verified with Tab/ShiftTab, Escape and modal tests.",
+      "upstream": "https://github.com/mui/base-ui/issues/5237"
+    }
+  },
+  "user_project_independent_review": {
+    "status": "passed",
+    "reviewed_at": "2026-12-14T18:29:44.853986+00:00",
+    "scope": "Read-only independent KiCad/GLB inspection of all four saved user-facing projects; producer flags are not accepted as layout evidence. No generation, export authorization or history changes.",
+    "ui_draft_review": {
+      "status": "passed",
+      "material_findings": [],
+      "method": "Read-only review of frozen ElectronicsLab.tsx, project-draft.ts and prompt-state.ts; independently reran eleven draft/prompt-state tests.",
+      "checks": [
+        "Raw-only equivalent numeric edits can be explicitly saved without a PATCH or new brief version",
+        "Drafts are scoped by project and base version; newer server versions require explicit recovery",
+        "Optimistic save conflicts retain raw editor values and require loading/reviewing the latest revision",
+        "Recovery copy is blocked while the current editor has raw unsaved changes",
+        "Cache cleanup removes only accepted base/restored versions",
+        "Navigation/reload are guarded when local persistence fails"
+      ]
+    },
+    "projects": [
+      {
+        "template_id": "sensor-control",
+        "title": "Sensor & Control",
+        "project_id": "ffea69f761834fbcad5c8ebd23b46d88",
+        "project_version": 2,
+        "run_id": "89ac35ebc39e4821b29b1a3ec7008121",
+        "design_revision": "p3-3d1a3acd39fcb3d49cec",
+        "input_hash": "ff0b6f9cfc57134872b40f3cd53cdbdb93f07059e60848f90a494dc036ba3850",
+        "status": "passed",
+        "native_board_reader": "KiCad pcbnew",
+        "native_board_reader_version": "10.0.8",
+        "board_size_mm": [80.05, 55.05],
+        "track_count": 170,
+        "non_45_track_count": 0,
+        "layout_policy": {
+          "policy_id": "stm32-layout-v2",
+          "native_board_sha256": "f868101d1f5f4208826ded26891e482e41c2496282320453f5b29bf2a5471b4c",
+          "pad_locality": {
+            "C3.1->U1.1": {
+              "distance_mm": 2.520044642461698,
+              "maximum_mm": 2.6
+            },
+            "C4.1->U1.17": {
+              "distance_mm": 2.174999999999983,
+              "maximum_mm": 2.6
+            },
+            "C5.1->U1.5": {
+              "distance_mm": 2.2749999999999773,
+              "maximum_mm": 2.6
+            },
+            "C6.1->U1.5": {
+              "distance_mm": 2.870213406699909,
+              "maximum_mm": 3.0
+            },
+            "C1.1->U2.3": {
+              "distance_mm": 2.112499999999997,
+              "maximum_mm": 2.6
+            },
+            "C2.1->U2.2": {
+              "distance_mm": 2.112499999999997,
+              "maximum_mm": 2.6
+            },
+            "R2.1->U1.31": {
+              "distance_mm": 2.1219463353251853,
+              "maximum_mm": 3.2
+            },
+            "R1.2->U1.4": {
+              "distance_mm": 8.91965000714713,
+              "maximum_mm": 9.0
+            },
+            "C7.1->U1.4": {
+              "distance_mm": 7.891491494008019,
+              "maximum_mm": 9.0
+            },
+            "R3.2->U1.29": {
+              "distance_mm": 2.4295382791798175,
+              "maximum_mm": 5.0
+            },
+            "R4.2->U1.30": {
+              "distance_mm": 4.22553620857758,
+              "maximum_mm": 5.0
+            },
+            "R6.1->U1.14": {
+              "distance_mm": 3.6691492542549953,
+              "maximum_mm": 5.5
+            },
+            "R7.1->U1.14": {
+              "distance_mm": 2.112499999999997,
+              "maximum_mm": 5.5
+            },
+            "C8.1->U1.6": {
+              "distance_mm": 4.276169430693761,
+              "maximum_mm": 4.5
+            }
+          },
+          "minimum_courtyard_separation_mm": 0.19999999999998863,
+          "minimum_component_edge_mm": 2.2049999999999983,
+          "minimum_mount_access_mm": 7.204999999999998,
+          "header_edge_distance_mm": {
+            "J4": 4.0,
+            "J5": 4.0,
+            "J2": 4.0,
+            "J6": 4.0,
+            "J3": 4.0,
+            "J1": 4.0
+          },
+          "top_layer_decoupler_route_mm": {
+            "C3": 2.6463203435596427,
+            "C4": 2.175,
+            "C5": 2.275,
+            "C6": 3.7321067811865474
+          },
+          "track_length_mm": 673.8681468619844,
+          "via_count": 19,
+          "geometric_courtyard_stroke_tolerance_mm": 0.06
+        },
+        "filled_ground_zones": [
+          {
+            "net": "GND",
+            "layer": "B.Cu",
+            "filled_vertices": 1456,
+            "filled_area_mm2": 4056.902430851724
+          }
+        ],
+        "assembly": {
+          "sha256": "4bde4c220470b0b8bcad5d09b979d8bc6c29cd671f18c4490dcd12326d02cc10",
+          "meshes": 26,
+          "component_count": 25,
+          "generic_package_models": 25,
+          "declared_envelopes": 0,
+          "board_dimensions_mm": [79.99999811649322, 1.6000003410503172, 54.99999960660935],
+          "native_mounting_holes_verified": 4,
+          "scope": "Native KiCad board solid with generic KiCad package STEP models where available and controlled courtyard-envelope fallbacks; package geometry is not manufacturer-qualified"
+        },
+        "schematic": {
+          "sha256": "c692302e83c99ed19d314b840c8fcba9b249f25bfbbd08402ed53c23f03376a9",
+          "paper": "A3",
+          "functional_sections": 9,
+          "wire_count": 73,
+          "visible_wire_count": 73,
+          "wire_widths_mm": [0.1524]
+        },
+        "preview_kinds": ["schematic", "pcb", "pcb_back", "assembly", "mechanical"],
+        "export_approval": "pending",
+        "history_unchanged": true,
+        "engineering_approved": false,
+        "physical_testing": "pending"
+      },
+      {
+        "template_id": "slow-analog",
+        "title": "Low-bandwidth Monitor",
+        "project_id": "edb16075dfa04b27ad22cf479ccec4b4",
+        "project_version": 1,
+        "run_id": "982d1e4ccb274e04a8a6f3de83273ad3",
+        "design_revision": "p3-fbde496c6ebc205f77f5",
+        "input_hash": "99ae13d9d90d1ddf6288c61a505f53ab9f88984568c224d51d3c8585a670cfa4",
+        "status": "passed",
+        "native_board_reader": "KiCad pcbnew",
+        "native_board_reader_version": "10.0.8",
+        "board_size_mm": [85.05, 60.05],
+        "track_count": 168,
+        "non_45_track_count": 0,
+        "layout_policy": {
+          "policy_id": "stm32-layout-v2",
+          "native_board_sha256": "b00a356394e40f7239bd5263b4fda461e776bab7a9780b22edccfad054f7d2b0",
+          "pad_locality": {
+            "C3.1->U1.1": {
+              "distance_mm": 2.520044642461698,
+              "maximum_mm": 2.6
+            },
+            "C4.1->U1.17": {
+              "distance_mm": 2.174999999999983,
+              "maximum_mm": 2.6
+            },
+            "C5.1->U1.5": {
+              "distance_mm": 2.2749999999999773,
+              "maximum_mm": 2.6
+            },
+            "C6.1->U1.5": {
+              "distance_mm": 2.870213406699909,
+              "maximum_mm": 3.0
+            },
+            "C1.1->U2.3": {
+              "distance_mm": 2.112499999999997,
+              "maximum_mm": 2.6
+            },
+            "C2.1->U2.2": {
+              "distance_mm": 2.112499999999997,
+              "maximum_mm": 2.6
+            },
+            "R2.1->U1.31": {
+              "distance_mm": 2.1219463353251924,
+              "maximum_mm": 3.2
+            },
+            "R1.2->U1.4": {
+              "distance_mm": 8.919650007147135,
+              "maximum_mm": 9.0
+            },
+            "C7.1->U1.4": {
+              "distance_mm": 7.891490670335982,
+              "maximum_mm": 9.0
+            },
+            "R3.2->U1.29": {
+              "distance_mm": 2.4295382791798237,
+              "maximum_mm": 5.0
+            },
+            "R4.2->U1.30": {
+              "distance_mm": 4.22553620857758,
+              "maximum_mm": 5.0
+            },
+            "R6.1->U1.15": {
+              "distance_mm": 3.050025614646529,
+              "maximum_mm": 5.5
+            },
+            "R7.1->U1.15": {
+              "distance_mm": 2.2589059852061144,
+              "maximum_mm": 5.5
+            },
+            "C8.1->U1.6": {
+              "distance_mm": 4.276169430693761,
+              "maximum_mm": 4.5
+            }
+          },
+          "minimum_courtyard_separation_mm": 0.19999999999998863,
+          "minimum_component_edge_mm": 2.2049999999999983,
+          "minimum_mount_access_mm": 7.204999999999998,
+          "header_edge_distance_mm": {
+            "J2": 4.0,
+            "J1": 4.0,
+            "J4": 4.0,
+            "J5": 4.0,
+            "J3": 4.0,
+            "J6": 4.0
+          },
+          "top_layer_decoupler_route_mm": {
+            "C3": 2.6463203435596427,
+            "C4": 2.175,
+            "C5": 2.275,
+            "C6": 3.7321067811865474
+          },
+          "track_length_mm": 732.705678554075,
+          "via_count": 21,
+          "geometric_courtyard_stroke_tolerance_mm": 0.06
+        },
+        "filled_ground_zones": [
+          {
+            "net": "GND",
+            "layer": "B.Cu",
+            "filled_vertices": 1575,
+            "filled_area_mm2": 4699.416549802292
+          }
+        ],
+        "assembly": {
+          "sha256": "9d902e426bd083dce31e57361029a5928eb9efd1ad061922774955c97bdf529e",
+          "meshes": 26,
+          "component_count": 25,
+          "generic_package_models": 25,
+          "declared_envelopes": 0,
+          "board_dimensions_mm": [85.00000079870223, 1.6000003410503172, 60.000002288818365],
+          "native_mounting_holes_verified": 4,
+          "scope": "Native KiCad board solid with generic KiCad package STEP models where available and controlled courtyard-envelope fallbacks; package geometry is not manufacturer-qualified"
+        },
+        "schematic": {
+          "sha256": "fa4cb42a731be65b7fda2a43e693fcd62d4689c6f119706d36bcbf91aeb1a917",
+          "paper": "A3",
+          "functional_sections": 9,
+          "wire_count": 73,
+          "visible_wire_count": 73,
+          "wire_widths_mm": [0.1524]
+        },
+        "preview_kinds": ["schematic", "pcb", "pcb_back", "assembly", "mechanical"],
+        "export_approval": "pending",
+        "history_unchanged": true,
+        "engineering_approved": false,
+        "physical_testing": "pending"
+      },
+      {
+        "template_id": "dual-acquisition",
+        "title": "Dual Acquisition",
+        "project_id": "e4ff349ff5cf4e74988ee94bec08e482",
+        "project_version": 1,
+        "run_id": "bb35b410d8e74665a8ab6fe2c0a5f92c",
+        "design_revision": "p3-74ad16a2afdc485ee577",
+        "input_hash": "df3e9fa349c362e620e2d45d2d62838a55a73647497f9baf1f61bd44ce2ecb65",
+        "status": "passed",
+        "native_board_reader": "KiCad pcbnew",
+        "native_board_reader_version": "10.0.8",
+        "board_size_mm": [90.05, 65.05],
+        "track_count": 203,
+        "non_45_track_count": 0,
+        "layout_policy": {
+          "policy_id": "stm32-layout-v2",
+          "native_board_sha256": "e9da4ed98ec3886dff5b5e6b837f878a8422fde9edd391e8bfa05536e6aacbb2",
+          "pad_locality": {
+            "C3.1->U1.1": {
+              "distance_mm": 2.520044642461698,
+              "maximum_mm": 2.6
+            },
+            "C4.1->U1.17": {
+              "distance_mm": 2.174999999999983,
+              "maximum_mm": 2.6
+            },
+            "C5.1->U1.5": {
+              "distance_mm": 2.2749999999999773,
+              "maximum_mm": 2.6
+            },
+            "C6.1->U1.5": {
+              "distance_mm": 2.870213406699909,
+              "maximum_mm": 3.0
+            },
+            "C1.1->U2.3": {
+              "distance_mm": 2.112499999999997,
+              "maximum_mm": 2.6
+            },
+            "C2.1->U2.2": {
+              "distance_mm": 2.112499999999997,
+              "maximum_mm": 2.6
+            },
+            "R2.1->U1.31": {
+              "distance_mm": 2.1219463353251924,
+              "maximum_mm": 3.2
+            },
+            "R1.2->U1.4": {
+              "distance_mm": 8.919650007147135,
+              "maximum_mm": 9.0
+            },
+            "C7.1->U1.4": {
+              "distance_mm": 7.891490670335982,
+              "maximum_mm": 9.0
+            },
+            "R3.2->U1.29": {
+              "distance_mm": 2.4295382791798237,
+              "maximum_mm": 5.0
+            },
+            "R4.2->U1.30": {
+              "distance_mm": 4.22553620857758,
+              "maximum_mm": 5.0
+            },
+            "R6.1->U1.14": {
+              "distance_mm": 3.6691492542549953,
+              "maximum_mm": 5.5
+            },
+            "R7.1->U1.14": {
+              "distance_mm": 2.112499999999997,
+              "maximum_mm": 5.5
+            },
+            "C8.1->U1.6": {
+              "distance_mm": 4.276169430693761,
+              "maximum_mm": 4.5
+            },
+            "C9.1->U1.7": {
+              "distance_mm": 4.483093240163513,
+              "maximum_mm": 4.5
+            }
+          },
+          "minimum_courtyard_separation_mm": 0.19999999999998863,
+          "minimum_component_edge_mm": 2.2049999999999983,
+          "minimum_mount_access_mm": 7.204999999999998,
+          "header_edge_distance_mm": {
+            "J7": 4.0,
+            "J3": 4.0,
+            "J1": 4.0,
+            "J2": 4.0,
+            "J6": 4.0,
+            "J5": 4.0,
+            "J4": 4.0
+          },
+          "top_layer_decoupler_route_mm": {
+            "C3": 2.6463203435596427,
+            "C4": 2.175,
+            "C5": 2.275,
+            "C6": 3.7321067811865474
+          },
+          "track_length_mm": 873.0290873861785,
+          "via_count": 19,
+          "geometric_courtyard_stroke_tolerance_mm": 0.06
+        },
+        "filled_ground_zones": [
+          {
+            "net": "GND",
+            "layer": "B.Cu",
+            "filled_vertices": 1667,
+            "filled_area_mm2": 5428.42412128401
+          }
+        ],
+        "assembly": {
+          "sha256": "31fee38f4f70fcb5eaf33a762fe805b7a47f3802f5e4d9c2586c26161a23af77",
+          "meshes": 29,
+          "component_count": 28,
+          "generic_package_models": 28,
+          "declared_envelopes": 0,
+          "board_dimensions_mm": [90.00000348091125, 1.6000003410503172, 65.00000497102737],
+          "native_mounting_holes_verified": 4,
+          "scope": "Native KiCad board solid with generic KiCad package STEP models where available and controlled courtyard-envelope fallbacks; package geometry is not manufacturer-qualified"
+        },
+        "schematic": {
+          "sha256": "a23291eee2e82c616f400ccab2ac50b9aeb0eb30042f47a2d0f0b234c7855418",
+          "paper": "A3",
+          "functional_sections": 9,
+          "wire_count": 80,
+          "visible_wire_count": 80,
+          "wire_widths_mm": [0.1524]
+        },
+        "preview_kinds": ["schematic", "pcb", "pcb_back", "assembly", "mechanical"],
+        "export_approval": "pending",
+        "history_unchanged": true,
+        "engineering_approved": false,
+        "physical_testing": "pending"
+      },
+      {
+        "template_id": "i2c-expansion",
+        "title": "I2C Expansion Interface",
+        "project_id": "632f692fe0b14a0ba6fe31d5a254ef03",
+        "project_version": 1,
+        "run_id": "f9b7d11ebc8347609badc69fc7d14c30",
+        "design_revision": "p3-0b5ec4aadbf7a7aff731",
+        "input_hash": "421d6c3876940cfc7c021b5d2da572216e7c1672293f7fadb1982f93bf9f1dc3",
+        "status": "passed",
+        "native_board_reader": "KiCad pcbnew",
+        "native_board_reader_version": "10.0.8",
+        "board_size_mm": [100.05, 75.05],
+        "track_count": 169,
+        "non_45_track_count": 0,
+        "layout_policy": {
+          "policy_id": "stm32-layout-v2",
+          "native_board_sha256": "19a65220afad65fb1c6576f88742e5ded6b58bd6b9931d5b4101adf5caf766d2",
+          "pad_locality": {
+            "C3.1->U1.1": {
+              "distance_mm": 2.520044642461698,
+              "maximum_mm": 2.6
+            },
+            "C4.1->U1.17": {
+              "distance_mm": 2.174999999999983,
+              "maximum_mm": 2.6
+            },
+            "C5.1->U1.5": {
+              "distance_mm": 2.2749999999999773,
+              "maximum_mm": 2.6
+            },
+            "C6.1->U1.5": {
+              "distance_mm": 2.8702127969892546,
+              "maximum_mm": 3.0
+            },
+            "C1.1->U2.3": {
+              "distance_mm": 2.112499999999997,
+              "maximum_mm": 2.6
+            },
+            "C2.1->U2.2": {
+              "distance_mm": 2.112499999999997,
+              "maximum_mm": 2.6
+            },
+            "R2.1->U1.31": {
+              "distance_mm": 2.1219463353251924,
+              "maximum_mm": 3.2
+            },
+            "R1.2->U1.4": {
+              "distance_mm": 8.919650007147139,
+              "maximum_mm": 9.0
+            },
+            "C7.1->U1.4": {
+              "distance_mm": 7.891490670335989,
+              "maximum_mm": 9.0
+            },
+            "R3.2->U1.29": {
+              "distance_mm": 2.4295382791798237,
+              "maximum_mm": 5.0
+            },
+            "R4.2->U1.30": {
+              "distance_mm": 4.22553620857758,
+              "maximum_mm": 5.0
+            },
+            "R6.1->U1.15": {
+              "distance_mm": 3.050025614646529,
+              "maximum_mm": 5.5
+            },
+            "R7.1->U1.15": {
+              "distance_mm": 2.2589059852061144,
+              "maximum_mm": 5.5
+            },
+            "C8.1->U1.6": {
+              "distance_mm": 4.276169430693761,
+              "maximum_mm": 4.5
+            }
+          },
+          "minimum_courtyard_separation_mm": 0.19999900000000537,
+          "minimum_component_edge_mm": 2.2049999999999983,
+          "minimum_mount_access_mm": 7.204999999999998,
+          "header_edge_distance_mm": {
+            "J3": 4.0,
+            "J5": 4.0,
+            "J4": 4.0,
+            "J2": 4.0,
+            "J6": 4.0,
+            "J1": 4.0
+          },
+          "top_layer_decoupler_route_mm": {
+            "C3": 2.6463203435596427,
+            "C4": 2.175,
+            "C5": 2.275,
+            "C6": 3.7321057811865477
+          },
+          "track_length_mm": 850.8434388565988,
+          "via_count": 20,
+          "geometric_courtyard_stroke_tolerance_mm": 0.06
+        },
+        "filled_ground_zones": [
+          {
+            "net": "GND",
+            "layer": "B.Cu",
+            "filled_vertices": 1555,
+            "filled_area_mm2": 7040.446279713164
+          }
+        ],
+        "assembly": {
+          "sha256": "e4df0250733efaf81fcdf7487bc2c2f24c70bb3a1e2866c5e9511fc9c1400185",
+          "meshes": 26,
+          "component_count": 25,
+          "generic_package_models": 25,
+          "declared_envelopes": 0,
+          "board_dimensions_mm": [100.00000139474868, 1.6000003410503172, 75.0000028848648],
+          "native_mounting_holes_verified": 4,
+          "scope": "Native KiCad board solid with generic KiCad package STEP models where available and controlled courtyard-envelope fallbacks; package geometry is not manufacturer-qualified"
+        },
+        "schematic": {
+          "sha256": "1cde24be3c4a7632be0984586875e6b65b5b7fa606fbc4959b947643d6204cc8",
+          "paper": "A3",
+          "functional_sections": 9,
+          "wire_count": 73,
+          "visible_wire_count": 73,
+          "wire_widths_mm": [0.1524]
+        },
+        "preview_kinds": ["schematic", "pcb", "pcb_back", "assembly", "mechanical"],
+        "export_approval": "pending",
+        "history_unchanged": true,
+        "engineering_approved": false,
+        "physical_testing": "pending"
+      }
+    ]
+  },
+  "external_qualification": {
+    "physical_testing": "pending",
+    "engineering_approved": false,
+    "manufacturer_specific_geometry": "not_qualified",
+    "licensed_native_adapters": "pending",
+    "safari_voiceover": "not_tested"
+  },
+  "prepared_projects": [
+    {
+      "template_id": "sensor-control",
+      "title": "Sensor & Control",
+      "project_id": "ffea69f761834fbcad5c8ebd23b46d88",
+      "project_version": 2,
+      "run_id": "89ac35ebc39e4821b29b1a3ec7008121",
+      "design_revision": "p3-3d1a3acd39fcb3d49cec",
+      "input_hash": "ff0b6f9cfc57134872b40f3cd53cdbdb93f07059e60848f90a494dc036ba3850",
+      "url": "http://127.0.0.1:4173/?project=ffea69f761834fbcad5c8ebd23b46d88",
+      "status": "succeeded",
+      "export_approval": "pending_user_review",
+      "native_pcb_sha256": "f868101d1f5f4208826ded26891e482e41c2496282320453f5b29bf2a5471b4c",
+      "trace_length_mm": 673.8681,
+      "via_count": 19,
+      "layout_policy": "stm32-layout-v2",
+      "layout_status": "passed",
+      "assembly_sha256": "4bde4c220470b0b8bcad5d09b979d8bc6c29cd671f18c4490dcd12326d02cc10",
+      "package_models": 25,
+      "envelope_fallbacks": 0,
+      "mounting_holes_open": 4,
+      "available_previews": ["schematic", "pcb", "pcb_back", "assembly", "mechanical"]
+    },
+    {
+      "template_id": "slow-analog",
+      "title": "Low-bandwidth Monitor",
+      "project_id": "edb16075dfa04b27ad22cf479ccec4b4",
+      "project_version": 1,
+      "run_id": "982d1e4ccb274e04a8a6f3de83273ad3",
+      "design_revision": "p3-fbde496c6ebc205f77f5",
+      "input_hash": "99ae13d9d90d1ddf6288c61a505f53ab9f88984568c224d51d3c8585a670cfa4",
+      "url": "http://127.0.0.1:4173/?project=edb16075dfa04b27ad22cf479ccec4b4",
+      "status": "succeeded",
+      "export_approval": "pending_user_review",
+      "native_pcb_sha256": "b00a356394e40f7239bd5263b4fda461e776bab7a9780b22edccfad054f7d2b0",
+      "trace_length_mm": 732.7057,
+      "via_count": 21,
+      "layout_policy": "stm32-layout-v2",
+      "layout_status": "passed",
+      "assembly_sha256": "9d902e426bd083dce31e57361029a5928eb9efd1ad061922774955c97bdf529e",
+      "package_models": 25,
+      "envelope_fallbacks": 0,
+      "mounting_holes_open": 4,
+      "available_previews": ["schematic", "pcb", "pcb_back", "assembly", "mechanical"]
+    },
+    {
+      "template_id": "dual-acquisition",
+      "title": "Dual Acquisition",
+      "project_id": "e4ff349ff5cf4e74988ee94bec08e482",
+      "project_version": 1,
+      "run_id": "bb35b410d8e74665a8ab6fe2c0a5f92c",
+      "design_revision": "p3-74ad16a2afdc485ee577",
+      "input_hash": "df3e9fa349c362e620e2d45d2d62838a55a73647497f9baf1f61bd44ce2ecb65",
+      "url": "http://127.0.0.1:4173/?project=e4ff349ff5cf4e74988ee94bec08e482",
+      "status": "succeeded",
+      "export_approval": "pending_user_review",
+      "native_pcb_sha256": "e9da4ed98ec3886dff5b5e6b837f878a8422fde9edd391e8bfa05536e6aacbb2",
+      "trace_length_mm": 873.0291,
+      "via_count": 19,
+      "layout_policy": "stm32-layout-v2",
+      "layout_status": "passed",
+      "assembly_sha256": "31fee38f4f70fcb5eaf33a762fe805b7a47f3802f5e4d9c2586c26161a23af77",
+      "package_models": 28,
+      "envelope_fallbacks": 0,
+      "mounting_holes_open": 4,
+      "available_previews": ["schematic", "pcb", "pcb_back", "assembly", "mechanical"]
+    },
+    {
+      "template_id": "i2c-expansion",
+      "title": "I2C Expansion Interface",
+      "project_id": "632f692fe0b14a0ba6fe31d5a254ef03",
+      "project_version": 1,
+      "run_id": "f9b7d11ebc8347609badc69fc7d14c30",
+      "design_revision": "p3-0b5ec4aadbf7a7aff731",
+      "input_hash": "421d6c3876940cfc7c021b5d2da572216e7c1672293f7fadb1982f93bf9f1dc3",
+      "url": "http://127.0.0.1:4173/?project=632f692fe0b14a0ba6fe31d5a254ef03",
+      "status": "succeeded",
+      "export_approval": "pending_user_review",
+      "native_pcb_sha256": "19a65220afad65fb1c6576f88742e5ded6b58bd6b9931d5b4101adf5caf766d2",
+      "trace_length_mm": 850.8434,
+      "via_count": 20,
+      "layout_policy": "stm32-layout-v2",
+      "layout_status": "passed",
+      "assembly_sha256": "e4df0250733efaf81fcdf7487bc2c2f24c70bb3a1e2866c5e9511fc9c1400185",
+      "package_models": 25,
+      "envelope_fallbacks": 0,
+      "mounting_holes_open": 4,
+      "available_previews": ["schematic", "pcb", "pcb_back", "assembly", "mechanical"]
+    }
+  ],
+  "actual_viewport_controls": {
+    "status": "passed",
+    "project_id": "632f692fe0b14a0ba6fe31d5a254ef03",
+    "run_id": "f9b7d11ebc8347609badc69fc7d14c30",
+    "native_design_revision": "p3-0b5ec4aadbf7a7aff731",
+    "actual_native_files": true,
+    "base_ui_tab_navigation": true,
+    "expanded_dialog_nested_search": true,
+    "different_component_selection_focus_preserved": true,
+    "different_3d_component_selection_focus_preserved": true,
+    "pointer_and_keyboard_component_selection": true,
+    "neighboring_field_focus_respected": true,
+    "expanded_dialog_layer_select": true,
+    "child_escape_preserves_parent": true,
+    "parent_escape_and_collapse_focus_restore": true,
+    "view_selection_preserved": true,
+    "audits": [
+      {
+        "guard_count": 6,
+        "violations": []
+      }
+    ]
+  },
+  "final_parent_visual_review": {
+    "status": "passed",
+    "build_id": "6SsRhQJW5u4KrbMQk-ALE",
+    "scope": "Read-only parent review of final production UI and four saved projects",
+    "expanded_component_keyboard_focus": {
+      "stable": true,
+      "frames": 30
+    },
+    "screenshots": [
+      {
+        "name": "project-library-desktop",
+        "width": 1440,
+        "height": 1040,
+        "documentWidth": 1440,
+        "documentHeight": 2009
+      },
+      {
+        "name": "native-assembly-desktop",
+        "width": 1440,
+        "height": 1040,
+        "documentWidth": 1440,
+        "documentHeight": 1040
+      },
+      {
+        "name": "component-search-desktop",
+        "width": 1440,
+        "height": 1040,
+        "documentWidth": 1440,
+        "documentHeight": 1040
+      },
+      {
+        "name": "expanded-inspection-desktop",
+        "width": 1440,
+        "height": 1040,
+        "documentWidth": 1440,
+        "documentHeight": 1040
+      },
+      {
+        "name": "native-pcb-top-desktop",
+        "width": 1440,
+        "height": 1040,
+        "documentWidth": 1440,
+        "documentHeight": 1040,
+        "svg": {
+          "image": {
+            "x": 91,
+            "y": 395,
+            "width": 1006,
+            "height": 543
+          },
+          "canvas": {
+            "x": 91,
+            "y": 395,
+            "width": 1006,
+            "height": 543
+          },
+          "naturalWidth": 302,
+          "naturalHeight": 208,
+          "backing": "rgba(0, 0, 0, 0)"
+        }
+      },
+      {
+        "name": "native-pcb-rear-desktop",
+        "width": 1440,
+        "height": 1040,
+        "documentWidth": 1440,
+        "documentHeight": 1040,
+        "svg": {
+          "image": {
+            "x": 91,
+            "y": 395,
+            "width": 1006,
+            "height": 543
+          },
+          "canvas": {
+            "x": 91,
+            "y": 395,
+            "width": 1006,
+            "height": 543
+          },
+          "naturalWidth": 302,
+          "naturalHeight": 208,
+          "backing": "rgba(0, 0, 0, 0)"
+        }
+      },
+      {
+        "name": "native-schematic-desktop",
+        "width": 1440,
+        "height": 1040,
+        "documentWidth": 1440,
+        "documentHeight": 1040,
+        "svg": {
+          "image": {
+            "x": 91,
+            "y": 394,
+            "width": 1006,
+            "height": 544
+          },
+          "canvas": {
+            "x": 91,
+            "y": 394,
+            "width": 1006,
+            "height": 544
+          },
+          "naturalWidth": 1587,
+          "naturalHeight": 1123,
+          "backing": "rgba(0, 0, 0, 0)"
+        }
+      },
+      {
+        "name": "system-model-desktop",
+        "width": 1440,
+        "height": 1040,
+        "documentWidth": 1440,
+        "documentHeight": 1040
+      },
+      {
+        "name": "native-pcb-mobile",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1923,
+        "svg": {
+          "image": {
+            "x": 16,
+            "y": 617.53125,
+            "width": 358,
+            "height": 454
+          },
+          "canvas": {
+            "x": 16,
+            "y": 617.53125,
+            "width": 358,
+            "height": 454
+          },
+          "naturalWidth": 302,
+          "naturalHeight": 208,
+          "backing": "rgba(0, 0, 0, 0)"
+        }
+      },
+      {
+        "name": "project-library-mobile",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 3836
+      }
+    ],
+    "page_errors": [],
+    "attempted_writes": []
+  },
+  "current_source_comparison": {
+    "status": "passed",
+    "checked_at": "2026-12-14T18:37:31.667100+00:00",
+    "source_head": "2f5bf4acc1de26b53089bab031f24d2abec2a462",
+    "branch": "design-studio-overhaul",
+    "cases": [
+      {
+        "kind": "native-acceptance",
+        "run_id": "214db4851a6d4510b90dbd14bbcc30e7",
+        "captured_files": 176,
+        "source_mismatches": []
+      },
+      {
+        "kind": "native-acceptance",
+        "run_id": "61346641af1a49809e6752057e6a6541",
+        "captured_files": 176,
+        "source_mismatches": []
+      },
+      {
+        "kind": "native-acceptance",
+        "run_id": "76412bb44a8445f180473f68f7a263ae",
+        "captured_files": 176,
+        "source_mismatches": []
+      },
+      {
+        "kind": "saved-project",
+        "run_id": "89ac35ebc39e4821b29b1a3ec7008121",
+        "captured_files": 176,
+        "source_mismatches": []
+      },
+      {
+        "kind": "saved-project",
+        "run_id": "982d1e4ccb274e04a8a6f3de83273ad3",
+        "captured_files": 176,
+        "source_mismatches": []
+      },
+      {
+        "kind": "saved-project",
+        "run_id": "bb35b410d8e74665a8ab6fe2c0a5f92c",
+        "captured_files": 176,
+        "source_mismatches": []
+      },
+      {
+        "kind": "saved-project",
+        "run_id": "f9b7d11ebc8347609badc69fc7d14c30",
+        "captured_files": 176,
+        "source_mismatches": []
+      }
+    ]
+  },
+  "native_responsive_pointer_acceptance": {
+    "status": "passed",
+    "responsive": [
+      {
+        "width": 1440,
+        "kind": "top",
+        "pointerFit": true,
+        "pointerSide": true,
+        "contained": true,
+        "image": [1006, 532],
+        "canvas": [1006, 532],
+        "documentWidth": 1440,
+        "viewport": 1440
+      },
+      {
+        "width": 1440,
+        "kind": "bottom",
+        "pointerFit": true,
+        "pointerSide": true,
+        "contained": true,
+        "image": [1006, 532],
+        "canvas": [1006, 532],
+        "documentWidth": 1440,
+        "viewport": 1440
+      },
+      {
+        "width": 1440,
+        "kind": "schematic",
+        "pointerFit": true,
+        "pointerSide": false,
+        "contained": true,
+        "image": [1006, 533],
+        "canvas": [1006, 533],
+        "documentWidth": 1440,
+        "viewport": 1440
+      },
+      {
+        "width": 768,
+        "kind": "top",
+        "pointerFit": true,
+        "pointerSide": true,
+        "contained": true,
+        "image": [662, 520],
+        "canvas": [662, 520],
+        "documentWidth": 768,
+        "viewport": 768
+      },
+      {
+        "width": 768,
+        "kind": "bottom",
+        "pointerFit": true,
+        "pointerSide": true,
+        "contained": true,
+        "image": [662, 520],
+        "canvas": [662, 520],
+        "documentWidth": 768,
+        "viewport": 768
+      },
+      {
+        "width": 768,
+        "kind": "schematic",
+        "pointerFit": true,
+        "pointerSide": false,
+        "contained": true,
+        "image": [662, 520],
+        "canvas": [662, 520],
+        "documentWidth": 768,
+        "viewport": 768
+      },
+      {
+        "width": 390,
+        "kind": "top",
+        "pointerFit": true,
+        "pointerSide": true,
+        "contained": true,
+        "image": [360, 454],
+        "canvas": [360, 454],
+        "documentWidth": 390,
+        "viewport": 390
+      },
+      {
+        "width": 390,
+        "kind": "bottom",
+        "pointerFit": true,
+        "pointerSide": true,
+        "contained": true,
+        "image": [360, 450],
+        "canvas": [360, 450],
+        "documentWidth": 390,
+        "viewport": 390
+      },
+      {
+        "width": 390,
+        "kind": "schematic",
+        "pointerFit": true,
+        "pointerSide": false,
+        "contained": true,
+        "image": [360, 460],
+        "canvas": [360, 460],
+        "documentWidth": 390,
+        "viewport": 390
+      }
+    ]
+  },
+  "browser": {
+    "status": "passed",
+    "tested_at": "2026-12-14T18:51:58.284Z",
+    "outcomes": [
+      {
+        "name": "fresh product journey",
+        "status": "passed",
+        "clarification": true,
+        "version_invalidation": true,
+        "explicit_generation_review": true,
+        "cancel_resume": true,
+        "reload_persistence": true,
+        "unsupported_block": true,
+        "offline_error": true,
+        "responsive_widths": [390, 768],
+        "accessibility_findings": 0,
+        "legacy_routes_removed": true,
+        "graphical_component_and_net_inspection": true,
+        "template_projects": [
+          {
+            "template_id": "sensor-control",
+            "project_id": "5d5be989cfa74167afaf5cdcfea5efca",
+            "design_revision": "p3-3d1a3acd39fcb3d49cec"
+          },
+          {
+            "template_id": "slow-analog",
+            "project_id": "346ebe4e0f8b46fc8772ce240c568159",
+            "design_revision": "p3-fbde496c6ebc205f77f5"
+          },
+          {
+            "template_id": "dual-acquisition",
+            "project_id": "2eb3135bc0e1431f8f4f86d58f945c7f",
+            "design_revision": "p3-74ad16a2afdc485ee577"
+          },
+          {
+            "template_id": "i2c-expansion",
+            "project_id": "1dafcc562fd942ed90f7aa079736daf4",
+            "design_revision": "p3-0b5ec4aadbf7a7aff731"
+          }
+        ],
+        "searchable_historical_runs": true,
+        "planning_keyboard_disabled_and_focus": true,
+        "local_draft_persistence": true,
+        "explicit_concurrent_revision_recovery": true,
+        "raw_answer_normalization_without_version_or_plan_churn": true
+      },
+      {
+        "name": "real native project evidence",
+        "status": "passed",
+        "project_id": "39a0ed44180e49ba9ecf841b6869c583",
+        "run_id": "214db4851a6d4510b90dbd14bbcc30e7",
+        "native_blob_preview": true,
+        "native_board_assembly": {
+          "component_count": 28,
+          "source_pcb_sha256": "213745a04bbf48b48804bf03296ecfc2b9d3cea752e31e672076c94fee50e4fc",
+          "camera_and_component_visibility_verified": true,
+          "expanded_dialog_and_nested_controls": true,
+          "glb_sha256": "7b01c7a80643de027ad09e55f39ac71510da34fa24d110053e66c3a5cb5373ac",
+          "finite_bounds_mm": [90.00000348091126, 65.00000497102738, 11.540000792592764]
+        },
+        "preview_sha256": {
+          "pcb": "db4a197b027593345253db69b926e26155a8a265c0bdcdad3e5f3218f48b682f",
+          "schematic": "13ad734d65118bc272d2f2d605f8df6cdea3255445e17e70242c069931553063",
+          "pcb_back": "00f3a07227b1f1dc635ada7a61a3cc66ff55995a59d009468ef38b811622bac6"
+        },
+        "mechanical_inspection": "native STL rendered",
+        "historical_preview_source_bound": true,
+        "native_responsive_widths": [390, 768],
+        "mobile_inspector_disclosure": true,
+        "exact_export_review": true,
+        "hash_verified_download": "f4b4fe08d6e01ac2611d89fe434d2a5f912aec40a71d790a32c45f949cac52c7",
+        "vendor_native_roles_partial": ["simulate", "schematic"],
+        "physical_testing": "pending"
+      }
+    ],
+    "accessibility": [
+      {
+        "label": "empty project dashboard",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "real tool and integration capabilities",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "four real template projects",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "Inspect component searchable popup",
+        "vendor_focus_guard_count": 4,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "Highlight net searchable popup",
+        "vendor_focus_guard_count": 4,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "expanded design studio",
+        "vendor_focus_guard_count": 2,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "planning mode popup",
+        "vendor_focus_guard_count": 4,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "expanded controlled component selection",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "Design run searchable popup",
+        "vendor_focus_guard_count": 4,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "Switch project searchable popup",
+        "vendor_focus_guard_count": 4,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "Switch project searchable popup",
+        "vendor_focus_guard_count": 4,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "explicit stale local draft recovery",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "project requirements and unsupported state",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "project requirements at 390px",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "project requirements at 768px",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "Inspect component searchable popup",
+        "vendor_focus_guard_count": 6,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "Inspect component searchable popup",
+        "vendor_focus_guard_count": 6,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "expanded actual native assembly and nested controls",
+        "vendor_focus_guard_count": 2,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "Inspect component searchable popup",
+        "vendor_focus_guard_count": 4,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "Highlight net searchable popup",
+        "vendor_focus_guard_count": 4,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "expanded design studio",
+        "vendor_focus_guard_count": 2,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "actual native PCB side selector",
+        "vendor_focus_guard_count": 4,
+        "exact_exclusion": "[data-base-ui-focus-guard]",
+        "findings": []
+      },
+      {
+        "label": "verified native deliverables",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "actual mobile board assembly",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "actual native project at 390px",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      },
+      {
+        "label": "actual native project at 768px",
+        "vendor_focus_guard_count": 0,
+        "exact_exclusion": null,
+        "findings": []
+      }
+    ],
+    "graphics_geometry": [
+      {
+        "label": "native pcb desktop",
+        "image": {
+          "x": 91,
+          "y": 395,
+          "width": 1006,
+          "height": 543
+        },
+        "canvas": {
+          "x": 91,
+          "y": 395,
+          "width": 1006,
+          "height": 543
+        },
+        "object_fit": "contain",
+        "natural_width": 340,
+        "natural_height": 246,
+        "inspection_background": "rgb(255, 255, 255)"
+      },
+      {
+        "label": "native schematic desktop",
+        "image": {
+          "x": 91,
+          "y": 394,
+          "width": 1006,
+          "height": 544
+        },
+        "canvas": {
+          "x": 91,
+          "y": 394,
+          "width": 1006,
+          "height": 544
+        },
+        "object_fit": "contain",
+        "natural_width": 1587,
+        "natural_height": 1123,
+        "inspection_background": "rgb(255, 255, 255)"
+      },
+      {
+        "label": "native mirrored rear copper desktop",
+        "image": {
+          "x": 91,
+          "y": 395,
+          "width": 1006,
+          "height": 543
+        },
+        "canvas": {
+          "x": 91,
+          "y": 395,
+          "width": 1006,
+          "height": 543
+        },
+        "object_fit": "contain",
+        "natural_width": 340,
+        "natural_height": 246,
+        "inspection_background": "rgb(255, 255, 255)"
+      },
+      {
+        "label": "native top copper at 390",
+        "image": {
+          "x": 16,
+          "y": 374.53125,
+          "width": 358,
+          "height": 454
+        },
+        "canvas": {
+          "x": 16,
+          "y": 374.53125,
+          "width": 358,
+          "height": 454
+        },
+        "object_fit": "contain",
+        "natural_width": 340,
+        "natural_height": 246,
+        "inspection_background": "rgb(255, 255, 255)"
+      },
+      {
+        "label": "native top copper at 768",
+        "image": {
+          "x": 85,
+          "y": 309.140625,
+          "width": 662,
+          "height": 520
+        },
+        "canvas": {
+          "x": 85,
+          "y": 309.140625,
+          "width": 662,
+          "height": 520
+        },
+        "object_fit": "contain",
+        "natural_width": 340,
+        "natural_height": 246,
+        "inspection_background": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  "browser_summary": {
+    "status": "passed",
+    "report_id": "623bd06c-20ec-486e-a5ca-e7d1c6dab590",
+    "accessibility_scopes": 26,
+    "actual_ui_findings": 0,
+    "strict_scans": 12,
+    "exact_vendor_focus_guard_exclusion_scans": 14,
+    "svg_geometry_contrast_cases": 5
+  },
+  "final_responsive_parent_review": {
+    "status": "passed",
+    "build_id": "siT2iuRk6MUm338eYiuJS",
+    "views": [
+      {
+        "unobstructed": true,
+        "width": 1440,
+        "documentWidth": 1440,
+        "documentHeight": 1040
+      },
+      {
+        "unobstructed": true,
+        "width": 768,
+        "documentWidth": 768,
+        "documentHeight": 1173
+      },
+      {
+        "unobstructed": true,
+        "width": 390,
+        "documentWidth": 390,
+        "documentHeight": 1261
+      }
+    ],
+    "page_errors": [],
+    "attempted_writes": []
+  },
+  "installed_toolchain": {
+    "ready": true,
+    "checked_at": "2026-12-14T18:54:07.098349+00:00",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "tools": {
+      "kicad-cli": {
+        "available": true,
+        "version_output": "10.0.8"
+      },
+      "ngspice": {
+        "available": true,
+        "version_output": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n******"
+      },
+      "freecadcmd": {
+        "available": true,
+        "version_output": "FreeCAD 26.3.0 Revision: 20261203 (Git shallow)"
+      },
+      "arm-none-eabi-gcc": {
+        "available": true,
+        "version_output": "arm-none-eabi-gcc (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      },
+      "arm-none-eabi-objcopy": {
+        "available": true,
+        "version_output": "GNU objcopy (GNU Binutils) 2.47.20260726\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+      },
+      "arm-none-eabi-objdump": {
+        "available": true,
+        "version_output": "GNU objdump (GNU Binutils) 2.47.20260726\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+      },
+      "arm-none-eabi-nm": {
+        "available": true,
+        "version_output": "GNU nm (GNU Binutils) 2.47.20260726\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+      },
+      "arm-none-eabi-readelf": {
+        "available": true,
+        "version_output": "GNU readelf (GNU Binutils) 2.47.20260726\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+      },
+      "cmake": {
+        "available": true,
+        "version_output": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake)."
+      },
+      "ninja": {
+        "available": true,
+        "version_output": "1.13.2"
+      },
+      "openocd": {
+        "available": true,
+        "version_output": "Open On-Chip Debugger 0.12.0\nLicensed under GNU GPL v2\nFor bug reports, read\n\thttp://openocd.org/doc/doxygen/bugs.html"
+      },
+      "python3.12": {
+        "available": true,
+        "version_output": "Python 3.12.16"
+      }
+    }
+  },
+  "running_environment": {
+    "url": "http://127.0.0.1:4173/",
+    "health": "ready",
+    "native_worker_connected": true,
+    "saved_projects": 4,
+    "prepared_project_exports": "pending_review",
+    "original_store_backup_preserved": true
+  }
+}

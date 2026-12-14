@@ -1,5 +1,7 @@
 # Board Factory — AI Electronics Lab
 
+Current product: [Design Studio quality plan](docs/design-studio/plan.md), [stage status](docs/design-studio/status.md) and [validation report](docs/design-studio/results.md).
+
 A standalone, prompt-driven electronics design environment. The product has been rewritten around persistent engineering projects, reviewed requirements, native tool execution and a new graphical studio. The previous catalog Workbench is preserved in Git history and is no longer shipped.
 
 Start with an English or Persian brief, resolve missing requirements, review the Requirements / Hardware / Verification plan, and authorize the exact project version. The local worker creates real KiCad, ngspice, firmware and FreeCAD evidence. Inspect the generated schematic, PCB and mechanical model before approving the exact archive for download.
@@ -32,11 +34,13 @@ Open **http://127.0.0.1:4173/**. On macOS, **Start Board Factory.command** launc
 
 ## Use the new studio
 
-1. Create a project and write its technical brief. A supported example is available explicitly; the dashboard starts empty.
+Start from the project library or a blank brief. Four reviewed STM32 starting points cover sensor/control, low-bandwidth analog monitoring, dual acquisition and external I2C expansion. Each creates a real editable project; native generation follows explicit review. The main Design workspace fits the desktop viewport, while Requirements, Agent plan, Execution and Deliverables remain separate working views. Shared searchable selectors handle project/run/component/net selection, and scoped local drafts preserve unfinished edits across navigation.
+
+1. Create a project from a reviewed starting point or write a new technical brief. A fresh store has no saved projects; templates are available without pretending they have already been generated.
 2. Add up to five text, Markdown or JSON source excerpts. These are engineering evidence, never commands to execute. Resolve clarification questions and source conflicts.
 3. Save the brief, create the local three-role plan, and inspect the design model, component/pin/net details and reviewed skill. Optional OpenAI planning is selected explicitly and requires the optional SDK plus server-side configuration.
 4. Review the exact brief, controlled parts and proposed changes, enter a reviewer, and authorize generation. A separate worker executes the frozen skill, with persistent progress and cancellation/resume.
-5. Inspect the actual KiCad schematic/PCB SVGs and generated FreeCAD tray STL. The model drawing is a draft connectivity/placement view; its view controls do not edit or reroute native CAD. Constraint changes create a new brief version and require regenerated evidence.
+5. Inspect the actual KiCad schematic, top and mirrored rear PCB SVGs, detailed native board assembly and generated FreeCAD tray STL. The functional model is a draft connectivity view; its view controls do not edit or reroute native CAD. Constraint changes create a new brief version and require regenerated evidence.
 6. Review reports, then approve the exact current native ZIP digest. Download the native review archive or the five focused deliveries: **Design**, **Simulate**, **Schematic**, **BOQ / BOM**, and **Test & Debug**.
 
 Each run keeps its original brief and role plan after later project edits. Source changes, stale plans, mismatched approval hashes and modified outputs are rejected. Manufacturing downloads require separate export approval; inspection previews do not authorize manufacture.
@@ -61,7 +65,10 @@ npm run engineering:library:check
 npm run build
 npm run lab:smoke -- --output /absolute/path/to/acceptance
 npm run test:ui
+npm run test:controls
 ```
+
+With the full stack running and a successfully generated native project available, `npm run test:viewport` runs read-only keyboard, expanded-dialog and nested-selector checks against real previews. Set `BOARD_FACTORY_VIEWPORT_ORIGIN` to use another local stack and `BOARD_FACTORY_VIEWPORT_OUTPUT` to choose its evidence directory.
 
 For an additional real-output tamper probe against an existing acceptance store, run:
 

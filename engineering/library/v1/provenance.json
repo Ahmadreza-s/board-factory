@@ -1,10 +1,10 @@
 {
   "kicad_version": "10.0.8",
-  "library_version": "1.0.0",
+  "library_version": "1.1.0",
   "source": "Official KiCad 10.0.8 application libraries",
   "transformations": [
     "Derived symbols flattened without changing pins",
-    "External 3D model references omitted"
+    "Electrical footprint 3D references remain omitted from native PCB export; detailed standard-package geometry is separately pinned in package-models.json for assembly inspection."
   ],
   "assets": [
     {
@@ -112,5 +112,6 @@
       "name": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
       "source_sha256": "4b62e226ec163657a79acde1229c1fca2b2453ff75fddcbc038fc7484bbc2711"
     }
-  ]
+  ],
+  "assembly_model_source": "Official KiCad 10.0.8 bundled STEP models, preserved byte-for-byte with original attribution/license; generic package geometry is not manufacturer-qualified."
 }

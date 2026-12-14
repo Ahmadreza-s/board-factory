@@ -46,6 +46,7 @@ PILOT_POST = {
     "firmware-reproducible",
     "mechanical-solids-valid",
     "cam-readback-agrees",
+    "layout-quality-valid",
     "review-record-bound",
     "manifest-complete",
 }

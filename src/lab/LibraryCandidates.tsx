@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, LoaderCircle, Search, ShieldCheck } from 'lucide-react';
 import { getLibraryCandidates, getSkills, type CandidateReport, type SkillManifest } from './api';
+import { LabSelect } from './ui/Select';
 
 export function LibraryCandidates() {
   const [query, setQuery] = useState('');
@@ -47,14 +48,17 @@ export function LibraryCandidates() {
             disabled={busy}
           />
         </label>
-        <label className="field">
-          <span>Library type</span>
-          <select value={kind} onChange={(event) => setKind(event.target.value)} disabled={busy}>
-            <option value="">Symbols and footprints</option>
-            <option value="symbol">Symbols</option>
-            <option value="footprint">Footprints</option>
-          </select>
-        </label>
+        <LabSelect
+          label="Library type"
+          value={kind}
+          onValueChange={setKind}
+          disabled={busy}
+          options={[
+            { value: '', label: 'Symbols and footprints' },
+            { value: 'symbol', label: 'Symbols' },
+            { value: 'footprint', label: 'Footprints' },
+          ]}
+        />
         <button className="button" disabled={busy || !query.trim()}>
           {busy ? <LoaderCircle size={15} className="spin" /> : <Search size={15} />}Search library
         </button>

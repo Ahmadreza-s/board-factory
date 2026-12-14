@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "version": 6,
+    "name": "ONYXUN inspection print"
+  },
+  "board": {
+    "f_silks": "rgb(22, 46, 73)",
+    "b_silks": "rgb(22, 46, 73)",
+    "f_fab": "rgb(100, 120, 140)",
+    "b_fab": "rgb(100, 120, 140)",
+    "b_mask": "rgba(104, 120, 142, 0.2)",
+    "edge_cuts": "rgb(22, 46, 73)"
+  }
+}

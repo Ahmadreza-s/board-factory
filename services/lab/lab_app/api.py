@@ -31,12 +31,15 @@ from .models import (
     ProjectCreate,
     ProjectRevision,
     ProjectSummary,
+    ProjectTemplate,
     ProjectUpdate,
     RunApproval,
+    TemplateProjectCreate,
 )
 from .previews import get_preview, list_previews
 from .settings import LabSettings
 from .store import LabStore
+from .templates import reviewed_templates, template_project
 
 KEY_OPTIONS = {"default": None, "max_length": 128, "pattern": r"^[A-Za-z0-9_.:-]+$"}
 
@@ -123,6 +126,38 @@ def create_app(settings=None):
             raise HTTPException(
                 503, "The reviewed STM32 product skill could not be verified"
             ) from error
+
+    @app.get("/project-templates", response_model=list[ProjectTemplate])
+    def templates():
+        try:
+            return reviewed_templates(settings.root)
+        except (OSError, ValueError) as error:
+            raise HTTPException(
+                503, "The curated project templates could not be verified"
+            ) from error
+
+    @app.post(
+        "/project-templates/{template_id}/projects",
+        response_model=Project,
+        status_code=201,
+    )
+    def create_from_template(
+        template_id: str,
+        response: Response,
+        body: TemplateProjectCreate | None = None,
+        idempotency_key: str | None = Header(**KEY_OPTIONS),
+    ):
+        try:
+            project_body = template_project(
+                settings.root, template_id, body.title if body else None
+            )
+        except (OSError, ValueError) as error:
+            raise HTTPException(
+                503, "The curated project template could not be verified"
+            ) from error
+        project, created = store.create(project_body, idempotency_key)
+        response.status_code = 201 if created else 200
+        return project
 
     @app.get("/projects", response_model=list[ProjectSummary])
     def projects(limit: int = Query(default=100, ge=1, le=200)):

@@ -51,15 +51,20 @@
     "engineering:spice:compare": "node scripts/engineering/service.mjs spice-compare",
     "engineering:pir:controller": "node --import tsx scripts/engineering/simulate_pir_controller.ts",
     "engineering:pir:verify": "node scripts/engineering/service.mjs pir-verify",
-    "engineering:package:verify": "node scripts/engineering/service.mjs package-verify"
+    "engineering:package:verify": "node scripts/engineering/service.mjs package-verify",
+    "test:controls": "node scripts/lab/test-controls.mjs",
+    "test:viewport": "node scripts/lab/test-viewport-controls.mjs"
   },
   "dependencies": {
+    "@base-ui/react": "1.9.0",
     "@fontsource-variable/geist": "5.3.0",
     "ajv": "8.20.0",
+    "clsx": "2.1.1",
     "lucide-react": "1.82.0",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3",
     "three": "0.187.0"
   },
   "devDependencies": {

@@ -10,13 +10,16 @@ from .config import ROOT, digest, file_hash, write_json
 from .intake import assess
 from .models import EngineeringDesign, PromptRequest
 from .pilot_evidence import dependency_hashes, native_findings, verify_readback
+from .pilot_layout import measure_layout
 from .pilot_model import check_rules, library
 
 
-def native(command, *, out, name, timeout=300, cwd=None):
+def native(command, *, out, name, timeout=300, cwd=None, env=None):
     from common import run
 
-    return run(command, cwd=cwd, timeout=timeout, log=out / "logs" / (name + ".log"))
+    return run(
+        command, cwd=cwd, timeout=timeout, log=out / "logs" / (name + ".log"), env=env
+    )
 
 
 def preflight(out):
@@ -325,6 +328,37 @@ def export_design(out, design, root=ROOT):
     )
     write_json(out / "verification/readback.json", readback)
     write_json(out / "board-geometry.json", readback["geometry"])
+    layout_readback = out / "verification/native-layout-readback.json"
+    native(
+        [
+            require("kicad-python"),
+            root / "scripts/engineering/pilot_native.py",
+            "inspect",
+            source,
+            layout_readback,
+        ],
+        out=out,
+        name="layout-native-readback",
+    )
+    layout = measure_layout(
+        design,
+        json.loads(layout_readback.read_text()),
+        source,
+        folder / "sensor-control.kicad_sch",
+    )
+    write_json(out / "verification/layout-quality.json", layout)
+    if layout["failures"]:
+        raise ValueError(
+            "Native layout quality failed: " + "; ".join(layout["failures"])
+        )
+    layout_summary = {
+        "status": layout["status"],
+        "policy_id": layout["policy_id"],
+        "evidence": "verification/layout-quality.json",
+        "source_pcb_sha256": layout["source_pcb_sha256"],
+        "minimum_courtyard_gap_mm": layout["placement"]["minimum_courtyard_gap_mm"],
+        **layout["routing"],
+    }
     manufacturing = out / "manufacturing"
     manufacturing.mkdir()
     native(
@@ -415,25 +449,48 @@ def export_design(out, design, root=ROOT):
     )
     pcb_preview = out / "preview/pcb/sensor-control.svg"
     pcb_preview.parent.mkdir(parents=True, exist_ok=True)
-    native(
-        [
-            require("kicad-cli"),
-            "pcb",
-            "export",
-            "svg",
-            "--mode-single",
-            "--page-size-mode",
-            "2",
-            "--exclude-drawing-sheet",
-            "--layers",
-            "F.Cu,B.Cu,Edge.Cuts,F.Silkscreen",
-            "--output",
-            pcb_preview,
-            source,
-        ],
-        out=out,
-        name="pcb-svg",
+    # Use an isolated native KiCad plot theme. It changes plotting colours only;
+    # no source board/SVG objects are hidden, rewritten or illustrated in code.
+    # The official 10.0 colour-settings directory is version-specific.
+    plot_settings = out / "preview/kicad-settings"
+    plot_colors = plot_settings / "10.0/colors"
+    plot_colors.mkdir(parents=True)
+    shutil.copyfile(
+        root / "scripts/engineering/preview-theme.json",
+        plot_colors / "onyxun-inspection.json",
     )
+    for name, layers, target, mirror in [
+        ("pcb-svg", "F.Cu,F.Silkscreen,Edge.Cuts", pcb_preview, False),
+        (
+            "pcb-back-svg",
+            "B.Cu,B.Mask,B.Fab,B.Silkscreen,Edge.Cuts",
+            pcb_preview.with_name("sensor-control-back.svg"),
+            True,
+        ),
+    ]:
+        native(
+            [
+                require("kicad-cli"),
+                "pcb",
+                "export",
+                "svg",
+                "--mode-single",
+                "--page-size-mode",
+                "2",
+                "--exclude-drawing-sheet",
+                "--layers",
+                layers,
+                "--theme",
+                "onyxun-inspection",
+                *(["--mirror"] if mirror else []),
+                "--output",
+                target,
+                source,
+            ],
+            out=out,
+            name=name,
+            env={"KICAD_CONFIG_HOME": str(plot_settings)},
+        )
     if not pcb_preview.is_file() or not list((out / "preview/schematic").glob("*.svg")):
         raise ValueError("Native KiCad preview export is incomplete")
     drill = verify_drill_outputs(manufacturing / "drill", readback["geometry"])
@@ -445,6 +502,7 @@ def export_design(out, design, root=ROOT):
             "drc": drc,
             "pinmap": {k: v for k, v in readback.items() if k != "geometry"},
             "drill_readback": drill,
+            "layout_quality": layout_summary,
         },
     )
     return {
@@ -456,6 +514,7 @@ def export_design(out, design, root=ROOT):
         "pinmap": {k: v for k, v in readback.items() if k != "geometry"},
         "drill_readback": drill,
         "repair_attempts": len(repairs),
+        "layout_quality": layout_summary,
     }
 
 

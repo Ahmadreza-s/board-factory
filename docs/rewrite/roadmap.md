@@ -1,5 +1,7 @@
 # Standalone rewrite delivery status
 
+> This records the completed standalone-product baseline. The user subsequently requested a deeper UI/board quality rebuild; current work is tracked in [Design Studio status](../design-studio/status.md).
+
 Updated 2026-12-14. The [active plan](plan.md) supersedes the historical Workbench-extension approach. Branch: `electronics-lab-rewrite`. All software phases below are implemented and verified; [results](results.md) and [validation.json](validation.json) retain the evidence.
 
 - [x] **Phase 0 — Product reset:** standalone requirement contract, explicit multi-agent ownership, removal of legacy routes/browser source/sample assets, qualified private-engine boundary and OS-metadata-independent source integrity checks.

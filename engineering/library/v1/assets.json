@@ -11,6 +11,17 @@
   "BoardFactory.pretty/R_0805_2012Metric.kicad_mod": "f3cc2521175ad0339473c41bd01fad6417db9751b4c38a8c1207138e8169f3de",
   "BoardFactory.pretty/SOT-23.kicad_mod": "ba60a13eb69c31b79465d09fa64530da75e57c6197113a31475e4e361b7b3091",
   "LICENSE-KiCad.md": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+  "models3d/C_0805_2012Metric.step": "9a669c1a2f1ea25b88b401acef6efeaa80a067bd7da9db6993de719a7fbe155c",
+  "models3d/LED_0805_2012Metric.step": "0aa8b791804f5d72a2fc7d1bf231dd9959207d83df8ad801176fbc459f575b98",
+  "models3d/LICENSE-KiCad-3D.md": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+  "models3d/LQFP-32_7x7mm_P0.8mm.step": "be0e412f1c66fee70039b0e109e0cc7c823161dda97593718afa97569bc61ce3",
+  "models3d/PinHeader_1x02_P2.54mm_Vertical.step": "ea4d0799007ebdd3945072bf255d673d2fe87eb05fda85fd8d7993ad9397da41",
+  "models3d/PinHeader_1x03_P2.54mm_Vertical.step": "b91b4ac5acf1a0d28a676703db972d17b8f11ef26a85b58d60786a69246b921b",
+  "models3d/PinHeader_1x04_P2.54mm_Vertical.step": "a74079b8d06bda78847623b39ee1855ffd1d9a8c1e896b349e4f1dc2056d44d9",
+  "models3d/PinHeader_1x05_P2.54mm_Vertical.step": "f03b716e453f6d4f2a111a227c671d96f92708e72a5a663cd4889296d021f4c3",
+  "models3d/R_0805_2012Metric.step": "ded342cdb394fb45395227beaaa75cc390613cf2581b29cd6d22c12abd6103b2",
+  "models3d/SOT-23.step": "dd5d1711204e1d8d26cd11490923bd84340820baa69538c385a4300ec2539bc0",
+  "package-models.json": "bba105d7b8644a33d2de83915d2dcae9c8b03823161731d21bd43655414eb5ae",
   "parts.json": "897f152cfb6eaa881099b2a8b4747c15f323d2d942b992e481133e7a82738f76",
-  "provenance.json": "603b5d1f8acaf58a822e3407e713f0ce9e77327d463f0f7ee6660d2c613ef6e7"
+  "provenance.json": "29cb5374930f84fef3012858a9749428d5b16895cfb97939d50b14a40bf918ee"
 }

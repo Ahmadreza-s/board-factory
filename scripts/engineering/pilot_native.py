@@ -1,256 +1,18 @@
 """Reviewed headless KiCad Python authoring/DSN/session adapter (KiCad 10.0.8)."""
 
-import copy
 import json
-import math
 import sys
 import uuid
 from pathlib import Path
 
+from pilot_board import add_annotations, add_local_copper, inspect_board
+from pilot_schematic import schematic
 from pilot_sexpr import Atom as A
-from pilot_sexpr import child, children, dumps, loads
+from pilot_sexpr import dumps
 
 
 def identifier(design, value):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, design["revision"] + ":" + value))
-
-
-def schematic(design, library, destination):
-    definitions = children(
-        loads((library / "BoardFactory.kicad_sym").read_text()), "symbol"
-    )
-    symbols = {definition[1]: definition for definition in definitions}
-    cache = []
-    for definition in definitions:
-        node = copy.deepcopy(definition)
-        node[1] = "BoardFactory:" + node[1]
-        cache.append(node)
-    root_id = identifier(design, "schematic")
-    result = [
-        A("kicad_sch"),
-        [A("version"), 20250114],
-        [A("generator"), A("eeschema")],
-        [A("uuid"), root_id],
-        [A("paper"), "A2"],
-        [
-            A("title_block"),
-            [A("title"), design["title"]],
-            [A("rev"), design["revision"]],
-            [
-                A("comment"),
-                1,
-                "Generated engineering draft; physical validation pending",
-            ],
-        ],
-        [A("lib_symbols"), *cache],
-    ]
-    instances = {}
-    for index, part in enumerate(design["parts"]):
-        if part["reference"] == "U1":
-            sx, sy = 80.01, 93.98
-        else:
-            sx = round((165 + ((index - 1) % 7) * 55) / 1.27) * 1.27
-            sy = round((48 + ((index - 1) // 7) * 55) / 1.27) * 1.27
-        name = part["symbol"].split(":")[1]
-        definition = symbols[name]
-        symbol_id = identifier(design, "symbol:" + part["reference"])
-        instances[part["reference"]] = symbol_id
-        properties = [
-            [
-                A("property"),
-                "Reference",
-                part["reference"],
-                [A("at"), sx, sy - 7.62, 0],
-                [A("effects"), [A("font"), [A("size"), 1.27, 1.27]]],
-            ],
-            [
-                A("property"),
-                "Value",
-                part["value"],
-                [A("at"), sx, sy - 5.08, 0],
-                [A("effects"), [A("font"), [A("size"), 1.0, 1.0]]],
-            ],
-        ]
-        for field, value in [
-            ("Footprint", part["footprint"]),
-            ("Datasheet", ""),
-            ("MPN", part["manufacturer_part_number"] or ""),
-        ]:
-            properties.append(
-                [
-                    A("property"),
-                    field,
-                    value,
-                    [A("at"), sx, sy, 0],
-                    [
-                        A("effects"),
-                        [A("font"), [A("size"), 1.0, 1.0]],
-                        [A("hide"), A("yes")],
-                    ],
-                ]
-            )
-        pins = [
-            pin
-            for unit in children(definition, "symbol")
-            for pin in children(unit, "pin")
-        ]
-        node = [
-            A("symbol"),
-            [A("lib_id"), part["symbol"]],
-            [A("at"), sx, sy, 0],
-            [A("unit"), 1],
-            [A("in_bom"), A("no") if part["reference"].startswith("H") else A("yes")],
-            [A("on_board"), A("yes")],
-            [A("dnp"), A("no")],
-            [A("uuid"), symbol_id],
-            *properties,
-        ]
-        connected_positions = {}
-        for pin in pins:
-            number = str(child(pin, "number")[1])
-            at = child(pin, "at")
-            x, y = round(sx + float(at[1]), 6), round(sy - float(at[2]), 6)
-            contract_pin = next(p for p in part["pins"] if p["number"] == number)
-            net = contract_pin["net"]
-            node.append(
-                [
-                    A("pin"),
-                    number,
-                    [
-                        A("uuid"),
-                        identifier(design, f"pin:{part['reference']}:{number}"),
-                    ],
-                ]
-            )
-            if (x, y) in connected_positions:
-                if connected_positions[(x, y)] != net:
-                    raise ValueError("Stacked symbol pins have different nets")
-                continue
-            connected_positions[(x, y)] = net
-            if net is None:
-                result.append(
-                    [
-                        A("no_connect"),
-                        [A("at"), x, y],
-                        [
-                            A("uuid"),
-                            identifier(design, f"nc:{part['reference']}:{number}"),
-                        ],
-                    ]
-                )
-            else:
-                angle = math.radians(float(at[3]))
-                ex, ey = (
-                    round(x - 2.54 * math.cos(angle), 6),
-                    round(y + 2.54 * math.sin(angle), 6),
-                )
-                result.append(
-                    [
-                        A("wire"),
-                        [A("pts"), [A("xy"), x, y], [A("xy"), ex, ey]],
-                        [A("stroke"), [A("width"), 0], [A("type"), A("default")]],
-                        [
-                            A("uuid"),
-                            identifier(design, f"wire:{part['reference']}:{number}"),
-                        ],
-                    ]
-                )
-                result.append(
-                    [
-                        A("global_label"),
-                        net,
-                        [A("shape"), A("bidirectional")],
-                        [A("at"), ex, ey, 0],
-                        [
-                            A("effects"),
-                            [A("font"), [A("size"), 1.0, 1.0]],
-                            [A("justify"), A("left")],
-                        ],
-                        [
-                            A("uuid"),
-                            identifier(design, f"label:{part['reference']}:{number}"),
-                        ],
-                    ]
-                )
-        node.append(
-            [
-                A("instances"),
-                [
-                    A("project"),
-                    "sensor-control",
-                    [
-                        A("path"),
-                        "/" + root_id,
-                        [A("reference"), part["reference"]],
-                        [A("unit"), 1],
-                    ],
-                ],
-            ]
-        )
-        result.append(node)
-    # External source flags are schematic-only and cannot create extra PCB parts.
-    for index, net in enumerate(("5V", "GND")):
-        x, y = 50.8 + index * 25.4, 165.1
-        ref = f"#FLG0{index + 1}"
-        result.append(
-            [
-                A("symbol"),
-                [A("lib_id"), "BoardFactory:PWR_FLAG"],
-                [A("at"), x, y, 0],
-                [A("unit"), 1],
-                [A("in_bom"), A("no")],
-                [A("on_board"), A("no")],
-                [A("uuid"), identifier(design, ref)],
-                [
-                    A("property"),
-                    "Reference",
-                    ref,
-                    [A("at"), x, y, 0],
-                    [
-                        A("effects"),
-                        [A("font"), [A("size"), 1.27, 1.27]],
-                        [A("hide"), A("yes")],
-                    ],
-                ],
-                [
-                    A("property"),
-                    "Value",
-                    "PWR_FLAG",
-                    [A("at"), x, y - 3.81, 0],
-                    [A("effects"), [A("font"), [A("size"), 1.27, 1.27]]],
-                ],
-                [A("pin"), "1", [A("uuid"), identifier(design, ref + ":pin")]],
-                [
-                    A("instances"),
-                    [
-                        A("project"),
-                        "sensor-control",
-                        [
-                            A("path"),
-                            "/" + root_id,
-                            [A("reference"), ref],
-                            [A("unit"), 1],
-                        ],
-                    ],
-                ],
-            ]
-        )
-        result.append(
-            [
-                A("global_label"),
-                net,
-                [A("shape"), A("bidirectional")],
-                [A("at"), x, y, 0],
-                [
-                    A("effects"),
-                    [A("font"), [A("size"), 1.0, 1.0]],
-                    [A("justify"), A("left")],
-                ],
-                [A("uuid"), identifier(design, ref + ":label")],
-            ]
-        )
-    (destination / "sensor-control.kicad_sch").write_text(dumps(result) + "\n")
-    return root_id, instances
 
 
 def generate(model_file, library, destination):
@@ -320,6 +82,8 @@ def generate(model_file, library, destination):
                     ]
                 )
         board.Add(footprint)
+    add_annotations(board, design, point)
+    add_local_copper(board)
     width, height = geometry["width_mm"], geometry["height_mm"]
     corners = [(0, 0), (width, 0), (width, height), (0, height), (0, 0)]
     for start, end in zip(corners, corners[1:]):  # noqa: RUF007 -- KiCad bundles Python 3.9.
@@ -428,6 +192,8 @@ def main():
                 outline.Append(x, y)
             board.Add(zone)
             pcb.SaveBoard(args[2], board)
+        elif mode == "inspect":
+            Path(args[1]).write_text(json.dumps(inspect_board(board), indent=2) + "\n")
         else:
             raise ValueError("Unknown native adapter operation")
 

@@ -10,6 +10,7 @@ from board_engineering.models import (
     Digest,
     ExportReviewRequest,
     Identifier,
+    PilotSpec,
     PromptAssessment,
     PromptRequest,
     Reviewer,
@@ -27,6 +28,29 @@ class ProjectCreate(Contract):
 
 class ProjectUpdate(ProjectCreate):
     version: int = Field(ge=1)
+
+
+class TemplateProjectCreate(Contract):
+    title: str | None = Field(
+        default=None, min_length=1, max_length=120, pattern=r"^\S(?:[^\r\n]*\S)?$"
+    )
+
+
+class ProjectTemplate(Contract):
+    id: Identifier
+    name: str
+    summary: str
+    use_cases: list[str] = Field(min_length=1)
+    constraints: list[str] = Field(min_length=1)
+    capabilities: list[str] = Field(title="SupportedCapabilities", min_length=1)
+    request: PromptRequest
+    spec: PilotSpec
+    request_hash: Digest
+    design_revision: Identifier
+    skill_id: Literal["stm32-sensor-control"] = "stm32-sensor-control"
+    status: Literal["supported"] = "supported"
+    engineering_approved: Literal[False] = False
+    physical_testing: Literal["pending"] = "pending"
 
 
 class PlanRequest(Contract):
@@ -196,7 +220,7 @@ class DeliverableList(Contract):
 
 
 class LabPreview(Contract):
-    kind: Literal["schematic", "pcb", "mechanical"]
+    kind: Literal["schematic", "pcb", "pcb_back", "mechanical", "assembly"]
     title: str
     available: bool
     download_path: str | None
@@ -219,6 +243,8 @@ class LabContracts(Contract):
     summary: ProjectSummary
     create: ProjectCreate
     revise: ProjectUpdate
+    template: ProjectTemplate
+    template_create: TemplateProjectCreate
     revision: ProjectRevision
     plan_request: PlanRequest
     plan: LabPlan

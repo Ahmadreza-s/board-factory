@@ -30,6 +30,8 @@ const oldRoutes = [
   '/design-intelligence/',
 ];
 const outcomes = [];
+const accessibilityEvidence = [];
+const graphicsEvidence = [];
 await mkdir(scratch, { recursive: true });
 if (images) await mkdir(images, { recursive: true });
 
@@ -135,6 +137,28 @@ async function session(data, action) {
       viewport: { width: 1440, height: 1040 },
       reducedMotion: 'reduce',
     });
+    await page.addInitScript(() => {
+      const events = [];
+      window.__labFocusLog = events;
+      const record = (event, element) => {
+        if (!(element instanceof HTMLElement)) return;
+        events.push({
+          time: performance.now(),
+          event,
+          tag: element.tagName,
+          role: element.getAttribute('role'),
+          label: element.getAttribute('aria-label'),
+          id: element.id,
+          expanded: element.getAttribute('aria-expanded'),
+        });
+        if (events.length > 250) events.shift();
+      };
+      document.addEventListener('focusin', (event) => record('focusin', event.target), true);
+      document.addEventListener('focusout', (event) => record('focusout', event.target), true);
+      new MutationObserver((mutations) =>
+        mutations.forEach((item) => record('aria-expanded', item.target)),
+      ).observe(document, { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
+    });
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     const json = async (path) => {
@@ -159,7 +183,24 @@ async function session(data, action) {
         fullPage: true,
       });
       await writeFile(resolve(scratch, sessionName + '-failure.html'), await page.content());
+      await writeFile(
+        resolve(scratch, sessionName + '-focus.json'),
+        JSON.stringify(await page.evaluate(() => window.__labFocusLog ?? []), null, 2) + '\n',
+      );
     }
+    await writeFile(
+      resolve(scratch, sessionName + '-failure.json'),
+      JSON.stringify(
+        {
+          status: 'failed',
+          error: error instanceof Error ? error.stack : String(error),
+          outcomes,
+          accessibility: accessibilityEvidence,
+        },
+        null,
+        2,
+      ) + '\n',
+    );
     console.error('Browser acceptance evidence: ' + scratch);
     throw error;
   } finally {
@@ -178,19 +219,160 @@ function noLegacy(text) {
   );
 }
 
-async function accessibility(page, label) {
+async function accessibility(page, label, popup = false) {
   await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
-  const issues = await page.evaluate(async () => {
-    const result = await window.axe.run(document, {
+  const observed = await page.evaluate(async (popup) => {
+    const guards = [...document.querySelectorAll('[data-base-ui-focus-guard]')];
+    const context = popup ? { exclude: [['[data-base-ui-focus-guard]']] } : document;
+    const result = await window.axe.run(context, {
       runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
     });
-    return result.violations.map((v) => ({
-      id: v.id,
-      impact: v.impact,
-      nodes: v.nodes.map((n) => n.target),
-    }));
+    return {
+      guards: guards.length,
+      excluded: popup ? '[data-base-ui-focus-guard]' : null,
+      issues: result.violations.map((v) => ({
+        id: v.id,
+        impact: v.impact,
+        nodes: v.nodes.map((n) => n.target),
+      })),
+    };
+  }, popup);
+  accessibilityEvidence.push({
+    label,
+    vendor_focus_guard_count: observed.guards,
+    exact_exclusion: observed.excluded,
+    findings: observed.issues,
   });
-  assert.deepEqual(issues, [], `${label}: ${JSON.stringify(issues)}`);
+  assert.deepEqual(observed.issues, [], `${label}: ${JSON.stringify(observed.issues)}`);
+}
+
+async function chooseSearchOption(
+  page,
+  label,
+  query,
+  expected,
+  visibleLabel = label,
+  outsideTarget = null,
+) {
+  const trigger = page.getByRole('combobox', { name: label, exact: true });
+  const idleGuardCount = await page.locator('[data-base-ui-focus-guard]').count();
+  const settled = async () => {
+    await until(
+      async () =>
+        (await trigger.getAttribute('aria-expanded')) === 'false' &&
+        (await page.locator('[data-lab-select-popup]').count()) === 0 &&
+        (await page.locator('[data-base-ui-focus-guard]').count()) === idleGuardCount,
+      label + ' complete popup teardown',
+    );
+    await page.evaluate(
+      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+    );
+  };
+  assert.notEqual(await trigger.evaluate((element) => element.tagName), 'SELECT');
+  await trigger.click();
+  const popup = page.locator('[data-lab-select-popup]').filter({ visible: true });
+  await popup.waitFor();
+  const box = await popup.boundingBox();
+  const viewport = page.viewportSize();
+  assert(
+    box &&
+      viewport &&
+      box.x >= -1 &&
+      box.y >= -1 &&
+      box.x + box.width <= viewport.width + 1 &&
+      box.y + box.height <= viewport.height + 1,
+    label + ' popup escaped the viewport',
+  );
+  const search = popup.getByRole('combobox', { name: 'Search ' + visibleLabel, exact: true });
+  await search.fill('no-such-engineering-option-acceptance');
+  await until(async () => (await popup.getByRole('option').count()) === 0, 'search empty result');
+  await search.fill(query);
+  await popup.getByRole('option', { name: expected }).first().waitFor();
+  await accessibility(page, label + ' searchable popup', true);
+  await search.press('ArrowDown');
+  await search.press('Enter');
+  await until(
+    async () => (await trigger.innerText()).includes(query),
+    label + ' keyboard selection',
+  );
+  await until(
+    () => trigger.evaluate((element) => element === document.activeElement),
+    label + ' focus restoration',
+  );
+  await settled();
+  await trigger.click();
+  await page.getByRole('combobox', { name: 'Search ' + visibleLabel, exact: true }).press('Escape');
+  await until(async () => !(await popup.count()), label + ' Escape dismissal');
+  await until(
+    () => trigger.evaluate((element) => element === document.activeElement),
+    label + ' Escape focus restoration',
+  );
+  await settled();
+  await trigger.click();
+  await popup.waitFor();
+  const outsideSearch = popup.getByRole('combobox', {
+    name: 'Search ' + visibleLabel,
+    exact: true,
+  });
+  await until(
+    () => outsideSearch.evaluate((element) => element === document.activeElement),
+    label + ' mounted before outside dismissal',
+  );
+  if (outsideTarget) await outsideTarget.click();
+  else await page.mouse.click(1, 1);
+  await until(async () => !(await popup.count()), label + ' outside dismissal');
+  await settled();
+}
+
+async function checkFittedNativeImage(page, preview, label) {
+  await page.getByRole('button', { name: 'Fit', exact: true }).click();
+  await until(
+    () => preview.evaluate((image) => image.complete && image.naturalWidth > 0),
+    label + ' image decoded',
+  );
+  const geometry = await preview.evaluate((image) => {
+    const region = image.closest('.dv-canvas');
+    const box = image.getBoundingClientRect(),
+      bounds = region.getBoundingClientRect();
+    let element = image,
+      background = '';
+    while (element) {
+      const color = getComputedStyle(element).backgroundColor;
+      if (color !== 'transparent' && color !== 'rgba(0, 0, 0, 0)') {
+        background = color;
+        break;
+      }
+      element = element.parentElement;
+    }
+    return {
+      image: { x: box.x, y: box.y, width: box.width, height: box.height },
+      canvas: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height },
+      object_fit: getComputedStyle(image).objectFit,
+      natural_width: image.naturalWidth,
+      natural_height: image.naturalHeight,
+      inspection_background: background,
+    };
+  });
+  const { image, canvas } = geometry;
+  assert(
+    image.x >= canvas.x - 1 &&
+      image.y >= canvas.y - 1 &&
+      image.x + image.width <= canvas.x + canvas.width + 1 &&
+      image.y + image.height <= canvas.y + canvas.height + 1,
+    label + ' clips native artwork after Fit: ' + JSON.stringify(geometry),
+  );
+  assert(
+    geometry.object_fit === 'contain' ||
+      Math.abs(image.width / image.height - geometry.natural_width / geometry.natural_height) <
+        0.005,
+    label + ' distorts the native aspect ratio',
+  );
+  const background = geometry.inspection_background.match(/[\d.]+/g)?.map(Number);
+  assert(
+    background && background.slice(0, 3).every((value) => value >= 235),
+    label + ' has insufficient light backing for native dark silkscreen',
+  );
+  graphicsEvidence.push({ label, ...geometry });
 }
 
 async function inspectModel(page) {
@@ -198,30 +380,47 @@ async function inspectModel(page) {
   await viewport.getByRole('tab', { name: 'System model', exact: true }).click();
   const inspector = viewport.getByRole('complementary', { name: 'Component and net inspector' });
   await viewport.getByRole('button', { name: 'Inspect U1', exact: true }).click();
-  assert.equal(await inspector.getByLabel('Inspect component', { exact: true }).inputValue(), 'U1');
-  await inspector.getByLabel('Inspect component', { exact: true }).selectOption('R1');
-  await inspector.getByRole('heading', { name: /^R1 / }).waitFor();
+  assert.match(
+    await inspector.getByRole('combobox', { name: 'Inspect component', exact: true }).innerText(),
+    /^U1\b/,
+  );
+  await chooseSearchOption(page, 'Inspect component', 'R1', /^R1\b/, 'Component');
+  await inspector.getByText('R1', { exact: true }).waitFor();
   await viewport.getByRole('button', { name: 'Inspect U1', exact: true }).focus();
   await page.keyboard.press('Enter');
-  assert.equal(await inspector.getByLabel('Inspect component', { exact: true }).inputValue(), 'U1');
-  const net = inspector.getByLabel('Highlight net');
-  const name = await net.locator('option').nth(1).getAttribute('value');
-  assert(name, 'The accepted model has no inspectable electrical connection');
-  await net.selectOption(name);
+  assert.match(
+    await inspector.getByRole('combobox', { name: 'Inspect component', exact: true }).innerText(),
+    /^U1\b/,
+  );
+  await chooseSearchOption(page, 'Highlight net', '3V3', /^3V3\b/);
   assert(
-    await viewport.locator('svg[role="group"] line').count(),
+    await viewport
+      .getByRole('group', { name: 'Shared functional design model', exact: true })
+      .locator('svg line')
+      .count(),
     'Selecting a net draws no connectivity',
   );
   await viewport.getByRole('button', { name: 'Zoom in', exact: true }).click();
   assert.equal(await viewport.getByLabel('Viewport zoom', { exact: true }).innerText(), '125%');
-  await viewport.getByRole('button', { name: 'Reset view', exact: true }).click();
+  await viewport.getByRole('button', { name: 'Fit', exact: true }).click();
   assert.equal(await viewport.getByLabel('Viewport zoom', { exact: true }).innerText(), '100%');
   await viewport.getByRole('button', { name: 'Expand design viewport', exact: true }).click();
   await page.getByRole('dialog', { name: 'Engineering design viewport', exact: true }).waitFor();
+  await accessibility(page, 'expanded design studio', true);
   await page.keyboard.press('Escape');
-  assert.equal(
-    await page.getByRole('dialog', { name: 'Engineering design viewport', exact: true }).count(),
-    0,
+  await until(
+    async () =>
+      (await page
+        .getByRole('dialog', { name: 'Engineering design viewport', exact: true })
+        .count()) === 0,
+    'expanded design dialog teardown',
+  );
+  await until(
+    () =>
+      page
+        .getByRole('button', { name: 'Expand design viewport', exact: true })
+        .evaluate((element) => element === document.activeElement),
+    'design dialog Escape focus return',
   );
 }
 
@@ -258,6 +457,56 @@ if (!nativeOnly)
     await capabilityDialog.getByRole('button', { name: 'Close dialog', exact: true }).click();
     if (images)
       await page.screenshot({ path: resolve(images, 'lab-dashboard.png'), fullPage: true });
+    const templates = await json('/project-templates');
+    assert.equal(templates.length, 4);
+    const templateProjects = [];
+    for (const template of templates) {
+      await page.getByRole('button', { name: 'Start ' + template.name, exact: true }).click();
+      const templateId = await until(
+        () => new URL(page.url()).searchParams.get('project'),
+        'template project URL',
+      );
+      const created = await until(async () => {
+        const value = await json('/projects/' + templateId);
+        return value.assessment?.status === 'ready' ? value : null;
+      }, 'template requirements are actual persisted data');
+      assert.equal(created.version, 1);
+      assert.deepEqual(created.request, template.request);
+      assert.equal(created.plan, null);
+      assert.deepEqual(created.runs, []);
+      assert.equal(created.assessment.design.revision, template.design_revision);
+      await page.getByRole('heading', { name: created.title, exact: true }).waitFor();
+      await page.getByRole('region', { name: 'Design workspace', exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Inspect U1', exact: true }).waitFor();
+      const viewport = await page
+        .getByRole('region', { name: 'Engineering design viewport', exact: true })
+        .boundingBox();
+      assert(
+        viewport && viewport.width >= 900 && viewport.height >= 500,
+        'The primary desktop design studio is too small to inspect',
+      );
+      templateProjects.push({
+        template_id: template.id,
+        project_id: created.id,
+        design_revision: template.design_revision,
+      });
+      await page.goto(origin + '/');
+      await page.getByRole('heading', { name: 'Your projects', exact: true }).waitFor();
+    }
+    assert.equal(new Set(templateProjects.map((item) => item.project_id)).size, 4);
+    const searchProjects = page.getByRole('searchbox', { name: 'Search projects', exact: true });
+    await searchProjects.fill('Dual Acquisition');
+    const savedProjects = page.getByRole('region', { name: 'Saved projects', exact: true });
+    await savedProjects.getByRole('heading', { name: 'Dual Acquisition', exact: true }).waitFor();
+    assert.equal(await savedProjects.getByRole('heading', { level: 3 }).count(), 1);
+    await searchProjects.fill('');
+    await until(
+      async () => (await savedProjects.getByRole('heading', { level: 3 }).count()) === 4,
+      'all persisted projects after search reset',
+    );
+    await accessibility(page, 'four real template projects');
+    if (images)
+      await page.screenshot({ path: resolve(images, 'lab-template-projects.png'), fullPage: true });
     await page.getByRole('button', { name: 'New project', exact: true }).click();
     const title = 'Browser acceptance ' + randomUUID().slice(0, 8);
     await page.getByLabel('Project name', { exact: true }).fill(title);
@@ -269,6 +518,7 @@ if (!nativeOnly)
     const id = new URL(page.url()).searchParams.get('project');
     assert(id, 'New project is not reflected in its stable URL');
     const project = () => json('/projects/' + id);
+    await tab('Requirements');
     await page.getByRole('button', { name: 'Check requirements', exact: true }).click();
     await until(
       async () => (await project()).assessment?.status === 'needs_clarification',
@@ -285,13 +535,128 @@ if (!nativeOnly)
     assert.equal(revised.request.answers.adc_max_v, 3);
     await page.getByRole('button', { name: 'Check requirements', exact: true }).click();
     await until(async () => (await project()).assessment?.status === 'ready', 'ready assessment');
+    await tab('Design');
     await inspectModel(page);
     if (images)
       await page.screenshot({ path: resolve(images, 'lab-design-model.png'), fullPage: true });
     await tab('Agent plan');
+    const planningMode = page.getByRole('combobox', { name: 'Planning mode', exact: true });
+    await planningMode.click();
+    const planningPopup = page.locator('[data-lab-select-popup]').filter({ visible: true });
+    await planningPopup
+      .getByRole('option', { name: 'Local engineering rules', exact: true })
+      .waitFor();
+    assert.equal(
+      await planningPopup
+        .getByRole('option', { name: 'AI-assisted planning', exact: true })
+        .getAttribute('aria-disabled'),
+      'true',
+    );
+    await accessibility(page, 'planning mode popup', true);
+    await page.keyboard.press('Tab');
+    const prepare = page.getByRole('button', { name: 'Prepare agent plan', exact: true });
+    await until(
+      () => prepare.evaluate((element) => element === document.activeElement),
+      'Tab leaves hidden focus guards for actual plan action',
+    );
+    await page.keyboard.press('Shift+Tab');
+    await until(
+      () => planningMode.evaluate((element) => element === document.activeElement),
+      'Shift+Tab returns to planning mode',
+    );
+    await planningMode.press('ArrowDown');
+    await planningPopup
+      .getByRole('option', { name: 'Local engineering rules', exact: true })
+      .waitFor();
+    await until(
+      () => planningPopup.evaluate((element) => element.contains(document.activeElement)),
+      'planning options receive keyboard focus',
+    );
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    assert.match(await planningMode.innerText(), /Local engineering rules/);
     await page.getByRole('button', { name: 'Prepare agent plan', exact: true }).click();
     const planned = await until(async () => (await project()).plan, 'three-role plan');
     assert.equal(planned.agent_plan.agent_reports.length, 3);
+    const beforeRawNormalization = await project();
+    assert.equal(beforeRawNormalization.request.answers.adc_max_v, 3);
+    const draftKey =
+      'board-factory:editor-draft:v1:' +
+      encodeURIComponent(id) +
+      ':' +
+      beforeRawNormalization.version;
+    const rawAnswers = Object.fromEntries(
+      Object.entries(beforeRawNormalization.request.answers)
+        .filter(([, value]) => value !== null && value !== undefined)
+        .map(([key, value]) => [
+          key,
+          typeof value === 'object'
+            ? Object.entries(value)
+                .map(([role, pin]) => role + '=' + pin)
+                .join(', ')
+            : String(value),
+        ]),
+    );
+    rawAnswers.adc_max_v = '۳٫۰';
+    // Seed only the operator's raw-input cache to reproduce a prior interrupted edit.
+    // The actual project, reviewed plan, approval state and native results are untouched.
+    await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), {
+      key: draftKey,
+      value: {
+        formatVersion: 1,
+        draft: {
+          projectId: id,
+          baseVersion: beforeRawNormalization.version,
+          title: beforeRawNormalization.title,
+          brief: beforeRawNormalization.request.prompt,
+          answers: rawAnswers,
+          documents: beforeRawNormalization.request.documents ?? [],
+          updatedAt: new Date().toISOString(),
+        },
+      },
+    });
+    await page.reload();
+    await page.getByRole('heading', { name: title, exact: true }).waitFor();
+    await tab('Requirements');
+    const normalize = page.getByRole('button', { name: 'Save brief', exact: true });
+    await until(
+      async () => !(await normalize.isDisabled()),
+      'raw-only edit supports explicit normalization',
+    );
+    await normalize.click();
+    await until(
+      () => page.evaluate((key) => localStorage.getItem(key) === null, draftKey),
+      'accepted raw-only cache cleared',
+    );
+    const normalized = await project();
+    assert.equal(normalized.version, beforeRawNormalization.version);
+    assert.deepEqual(normalized.request, beforeRawNormalization.request);
+    assert.equal(normalized.plan.id, planned.id);
+    assert.equal(normalized.plan.input_hash, planned.input_hash);
+    await tab('Agent plan');
+    await page
+      .locator('summary')
+      .filter({ hasText: /^Controlled component selection/ })
+      .click();
+    const controlledParts = page.getByRole('region', {
+      name: 'Controlled component identities',
+      exact: true,
+    });
+    assert.equal(
+      await controlledParts.locator('tbody tr').count(),
+      planned.assessment.design.parts.length,
+    );
+    await controlledParts.focus();
+    await controlledParts.press('PageDown');
+    await until(
+      () => controlledParts.evaluate((element) => element.scrollTop > 0),
+      'keyboard scroll reaches full controlled component evidence',
+    );
+    await accessibility(page, 'expanded controlled component selection');
+    await page
+      .locator('summary')
+      .filter({ hasText: /^Controlled component selection/ })
+      .click();
     const generate = page.getByRole('button', { name: 'Generate design', exact: true });
     assert(await generate.isDisabled(), 'Generation is available without explicit consent');
     await page.getByLabel('Reviewer name', { exact: true }).fill('Browser generation fixture');
@@ -330,9 +695,125 @@ if (!nativeOnly)
     assert.equal(restored.request.answers.adc_max_v, 3);
     assert(restored.runs.some((r) => r.id === queued.id && r.status === 'cancelled'));
     await tab('Requirements');
+    await page.getByRole('textbox', { name: 'Design brief', exact: true }).fill(example);
+    await page.getByRole('button', { name: 'Save brief', exact: true }).click();
+    await until(
+      async () => (await project()).version > restored.version,
+      'second valid brief version',
+    );
+    await tab('Agent plan');
+    await page.getByRole('button', { name: 'Prepare agent plan', exact: true }).click();
+    await until(
+      async () => (await project()).plan?.version > restored.version,
+      'reviewed second version plan',
+    );
     await page
-      .getByRole('textbox', { name: 'Design brief', exact: true })
-      .fill(example + ' Add USB.');
+      .getByLabel('Reviewer name', { exact: true })
+      .fill('Historical run selection fixture');
+    for (const label of [
+      'Approve the technical brief',
+      'Approve the listed parts for this prototype',
+      'Approve the proposed CAD actions',
+    ])
+      await page.getByLabel(label, { exact: true }).check();
+    await page.getByRole('button', { name: 'Generate design', exact: true }).click();
+    const secondRun = await until(
+      async () =>
+        (await project()).runs.find((item) => item.status === 'queued' && item.id !== queued.id),
+      'actual second version run',
+    );
+    await tab('Execution');
+    await page.getByRole('button', { name: 'Cancel run', exact: true }).click();
+    await until(
+      async () => (await json('/runs/' + secondRun.id)).status === 'cancelled',
+      'second run stopped without a worker',
+    );
+    await tab('Design');
+    await chooseSearchOption(
+      page,
+      'Design run',
+      queued.id.slice(0, 8),
+      new RegExp(queued.id.slice(0, 8)),
+    );
+    assert(
+      (await page.getByRole('combobox', { name: 'Design run', exact: true }).innerText()).includes(
+        'Brief v' + queued.project_version,
+      ),
+    );
+    await tab('Requirements');
+    const unsavedBrief = Array(12).fill(example).join('\n') + '\nAdd USB.';
+    await page.getByRole('textbox', { name: 'Design brief', exact: true }).fill(unsavedBrief);
+    const beforeLocalEdits = await project();
+    await chooseSearchOption(page, 'Switch project', templates[0].name, templates[0].name);
+    await until(
+      () => new URL(page.url()).searchParams.get('project') === templateProjects[0].project_id,
+      'switch to a real template project',
+    );
+    await chooseSearchOption(page, 'Switch project', title, title);
+    await until(
+      () => new URL(page.url()).searchParams.get('project') === id,
+      'return to locally edited project',
+    );
+    await page.reload();
+    await page.getByRole('heading', { name: title, exact: true }).waitFor();
+    await tab('Requirements');
+    assert.equal(
+      await page.getByRole('textbox', { name: 'Design brief', exact: true }).inputValue(),
+      unsavedBrief,
+    );
+    assert.equal(
+      (await project()).version,
+      beforeLocalEdits.version,
+      'Local draft silently overwrote the saved brief',
+    );
+    const remoteTitle = title + ' external revision';
+    const remoteEdit = await fetch(origin + '/api/lab/projects/' + id, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        version: beforeLocalEdits.version,
+        title: remoteTitle,
+        request: beforeLocalEdits.request,
+      }),
+    });
+    assert.equal(remoteEdit.status, 200);
+    const remoteProject = await remoteEdit.json();
+    await page.reload();
+    await page.getByRole('heading', { name: remoteTitle, exact: true }).waitFor();
+    await page
+      .locator('summary')
+      .filter({ hasText: /local drafts? from other revisions/ })
+      .click();
+    await page
+      .getByRole('button', { name: 'Review local draft v' + beforeLocalEdits.version, exact: true })
+      .click();
+    const recovery = page.getByRole('dialog', { name: 'Recover local brief', exact: true });
+    await recovery.waitFor();
+    const localBriefText = recovery.getByRole('region', {
+      name: 'Local draft brief text',
+      exact: true,
+    });
+    assert(await localBriefText.evaluate((element) => element.scrollHeight > element.clientHeight));
+    await localBriefText.focus();
+    await localBriefText.press('PageDown');
+    await until(
+      () => localBriefText.evaluate((element) => element.scrollTop > 0),
+      'long draft preview keyboard scroll',
+    );
+    await accessibility(page, 'explicit stale local draft recovery');
+    await recovery
+      .getByRole('button', { name: 'Copy local edits to current brief', exact: true })
+      .click();
+    await tab('Requirements');
+    assert.equal(
+      await page.getByRole('textbox', { name: 'Design brief', exact: true }).inputValue(),
+      unsavedBrief,
+    );
+    assert.equal(
+      (await project()).version,
+      remoteProject.version,
+      'Recovering local edits silently saved over the concurrent revision',
+    );
     await page.getByRole('button', { name: 'Save brief', exact: true }).click();
     await until(
       async () => (await project()).plan === null,
@@ -376,6 +857,12 @@ if (!nativeOnly)
       accessibility_findings: 0,
       legacy_routes_removed: true,
       graphical_component_and_net_inspection: true,
+      template_projects: templateProjects,
+      searchable_historical_runs: true,
+      planning_keyboard_disabled_and_focus: true,
+      local_draft_persistence: true,
+      explicit_concurrent_revision_recovery: true,
+      raw_answer_normalization_without_version_or_plan_churn: true,
     });
   });
 
@@ -408,13 +895,129 @@ if (supplied) {
       }
     }
     assert(project && run, 'The supplied native fixture has no successful Lab project');
-    await page.goto(origin + '/?project=' + encodeURIComponent(project.id));
-    await page.getByRole('heading', { name: project.title, exact: true }).waitFor();
-    await inspectModel(page);
-    await tab('Execution');
     const descriptors = await json('/runs/' + run.id + '/previews');
     assert.equal(descriptors.project_version, run.project_version);
     assert.equal(descriptors.design_revision, run.design_revision);
+    await page.goto(origin + '/?project=' + encodeURIComponent(project.id));
+    await page.getByRole('heading', { name: project.title, exact: true }).waitFor();
+    await page.getByRole('region', { name: 'Design workspace', exact: true }).waitFor();
+    await until(
+      async () =>
+        (await page
+          .getByRole('tab', { name: 'Board 3D', exact: true })
+          .getAttribute('aria-selected')) === 'true',
+      'successful native project defaults to its actual board assembly',
+    );
+    const nativeScene = page.locator(
+      '.dv-native-scene[data-ready="true"][data-native-format="gltf-binary"]',
+    );
+    await nativeScene.waitFor();
+    const componentCount = project.assessment.design.parts.filter(
+      (part) => !part.reference.startsWith('H'),
+    ).length;
+    assert.equal(Number(await nativeScene.getAttribute('data-native-components')), componentCount);
+    assert(Number(await nativeScene.getAttribute('data-native-meshes')) >= componentCount + 1);
+    assert.equal(await nativeScene.getAttribute('data-design-revision'), run.design_revision);
+    const nativePcb = run.artifacts.find(
+      (artifact) =>
+        artifact.attempt_id === run.result.attempt_id &&
+        artifact.path.endsWith('/electronics/sensor-control.kicad_pcb'),
+    );
+    assert.equal(await nativeScene.getAttribute('data-source-pcb-sha256'), nativePcb.sha256);
+    assert(Number(await nativeScene.getAttribute('data-native-packages')) > 0);
+    const sceneBounds = JSON.parse(await nativeScene.getAttribute('data-bounds-mm'));
+    assert(
+      sceneBounds.length === 3 && sceneBounds.every((value) => Number.isFinite(value) && value > 0),
+    );
+    const assemblyBlob = await nativeScene.getAttribute('data-source-url');
+    assert.match(assemblyBlob, /^blob:/);
+    const assemblyDigest = await page.evaluate(async (url) => {
+      const bytes = await (await fetch(url)).arrayBuffer();
+      return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (byte) =>
+        byte.toString(16).padStart(2, '0'),
+      ).join('');
+    }, assemblyBlob);
+    assert.equal(
+      assemblyDigest,
+      descriptors.previews.find((item) => item.kind === 'assembly').sha256,
+    );
+    const assemblyCanvas = page.getByRole('img', {
+      name: 'Native board assembly 3D inspection',
+      exact: true,
+    });
+    const canvasHash = async () =>
+      createHash('sha256')
+        .update(await assemblyCanvas.screenshot())
+        .digest('hex');
+    const isometric = await canvasHash();
+    await page.getByRole('button', { name: 'Top view', exact: true }).click();
+    await page.waitForTimeout(100);
+    assert.notEqual(
+      await canvasHash(),
+      isometric,
+      'Top view did not change actual rendered geometry',
+    );
+    await page.getByRole('button', { name: 'Isometric view', exact: true }).click();
+    await page.getByRole('checkbox', { name: 'Components', exact: true }).uncheck();
+    await page.waitForTimeout(100);
+    assert.notEqual(
+      await canvasHash(),
+      isometric,
+      'Hiding components did not change actual rendered geometry',
+    );
+    await page.getByRole('checkbox', { name: 'Components', exact: true }).check();
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    await page.waitForTimeout(100);
+    const zoomed = await canvasHash();
+    await page.getByRole('button', { name: 'Fit', exact: true }).click();
+    await page.waitForTimeout(100);
+    assert.notEqual(await canvasHash(), zoomed, 'Fit did not restore useful assembly framing');
+    await page.getByRole('button', { name: 'Expand design viewport', exact: true }).click();
+    const expandedStudio = page.getByRole('dialog', {
+      name: 'Engineering design viewport',
+      exact: true,
+    });
+    await expandedStudio.waitFor();
+    await expandedStudio
+      .locator('.dv-native-scene[data-ready="true"][data-native-format="gltf-binary"]')
+      .waitFor();
+    await chooseSearchOption(
+      page,
+      'Inspect component',
+      'R1',
+      /^R1\b/,
+      'Component',
+      expandedStudio.locator('.dv-heading h2'),
+    );
+    assert(
+      await expandedStudio.isVisible(),
+      'Closing a nested selector also closed the studio dialog',
+    );
+    await chooseSearchOption(
+      page,
+      'Inspect component',
+      'U1',
+      /^U1\b/,
+      'Component',
+      expandedStudio.locator('.dv-heading h2'),
+    );
+    await accessibility(page, 'expanded actual native assembly and nested controls', true);
+    await expandedStudio
+      .getByRole('button', { name: 'Collapse design viewport', exact: true })
+      .click();
+    await until(async () => !(await expandedStudio.count()), 'expanded native studio closed');
+    await until(
+      () =>
+        page
+          .getByRole('button', { name: 'Expand design viewport', exact: true })
+          .evaluate((element) => element === document.activeElement),
+      'native studio focus return',
+    );
+    await nativeScene.waitFor();
+    assert.equal(await nativeScene.getAttribute('data-source-pcb-sha256'), nativePcb.sha256);
+    if (images)
+      await page.screenshot({ path: resolve(images, 'lab-native-board-3d.png'), fullPage: true });
+    await inspectModel(page);
     const previewDigests = {};
     for (const kind of ['pcb', 'schematic']) {
       await tab(kind === 'pcb' ? 'Preview PCB' : 'Preview schematic');
@@ -445,13 +1048,67 @@ if (supplied) {
       );
       assert((await page.getByTestId('viewport-source').innerText()).includes(run.design_revision));
       previewDigests[kind] = digest;
+      await checkFittedNativeImage(page, preview, 'native ' + kind + ' desktop');
+      if (images && kind === 'schematic')
+        await page.screenshot({
+          path: resolve(images, 'lab-native-schematic.png'),
+          fullPage: true,
+        });
     }
     await tab('Preview PCB');
     await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
     assert.equal(await page.getByLabel('Viewport zoom', { exact: true }).innerText(), '125%');
-    await page.getByRole('button', { name: 'Reset view', exact: true }).click();
+    await page.getByRole('button', { name: 'Fit', exact: true }).click();
     if (images)
       await page.screenshot({ path: resolve(images, 'lab-native-pcb.png'), fullPage: true });
+    const frontPixels = createHash('sha256')
+      .update(await page.getByRole('img', { name: 'Native PCB preview', exact: true }).screenshot())
+      .digest('hex');
+    const side = page.getByRole('combobox', { name: 'PCB side', exact: true });
+    assert.match(await side.innerText(), /Top · F\.Cu/);
+    await side.click();
+    const sidePopup = page.locator('[data-lab-select-popup]').filter({ visible: true });
+    await sidePopup.getByRole('option', { name: 'Bottom (rear view)', exact: true }).waitFor();
+    await accessibility(page, 'actual native PCB side selector', true);
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    const back = page.getByRole('img', { name: 'Native PCB bottom preview', exact: true });
+    await back.waitFor();
+    await until(
+      () => back.evaluate((image) => image.complete && image.naturalWidth > 0),
+      'real bottom copper SVG',
+    );
+    await checkFittedNativeImage(page, back, 'native mirrored rear copper desktop');
+    assert.match(await page.locator('.dv-canvas-caption').innerText(), /Mirrored rear view/);
+    previewDigests.pcb_back = await back.evaluate(async (image) => {
+      const bytes = await (await fetch(image.src)).arrayBuffer();
+      return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (byte) =>
+        byte.toString(16).padStart(2, '0'),
+      ).join('');
+    });
+    assert.equal(
+      previewDigests.pcb_back,
+      descriptors.previews.find((item) => item.kind === 'pcb_back').sha256,
+    );
+    assert.notEqual(previewDigests.pcb_back, previewDigests.pcb);
+    assert.notEqual(
+      createHash('sha256')
+        .update(await back.screenshot())
+        .digest('hex'),
+      frontPixels,
+      'The two actual copper-side views rendered the same artwork',
+    );
+    if (images)
+      await page.screenshot({ path: resolve(images, 'lab-native-pcb-bottom.png'), fullPage: true });
+    await side.click();
+    await sidePopup.getByRole('option', { name: 'Top · F.Cu', exact: true }).waitFor();
+    await until(
+      () => sidePopup.evaluate((element) => element.contains(document.activeElement)),
+      'PCB side options receive keyboard focus',
+    );
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Enter');
+    await page.getByRole('img', { name: 'Native PCB preview', exact: true }).waitFor();
     await tab('Enclosure tray');
     const mechanical = await until(
       async () => {
@@ -475,7 +1132,13 @@ if (supplied) {
     if (images)
       await page.screenshot({ path: resolve(images, 'lab-native-enclosure.png'), fullPage: true });
     await tab('Deliverables');
-    const downloadLabels = ['Design', 'Simulate', 'Schematic', 'BOQ / BOM', 'Test & Debug'];
+    const downloadLabels = [
+      'KiCad design',
+      'Simulation',
+      'Altium handoff',
+      'FreeCAD & BOM',
+      'Test & debug',
+    ];
     for (const label of downloadLabels)
       assert(
         await page.getByRole('button', { name: 'Download ' + label, exact: true }).isDisabled(),
@@ -500,7 +1163,7 @@ if (supplied) {
       );
     const design = roles.roles.find((r) => r.id === 'design');
     const downloadWait = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Download Design', exact: true }).click();
+    await page.getByRole('button', { name: 'Download KiCad design', exact: true }).click();
     const download = await downloadWait;
     const bytes = await readFile(await download.path());
     const response = await fetch(origin + '/api/lab' + design.download_path);
@@ -514,14 +1177,31 @@ if (supplied) {
     await page.setViewportSize({ width: 390, height: 1000 });
     await page.reload();
     await page.getByRole('heading', { name: project.title, exact: true }).waitFor();
+    await tab('System model');
     await page.getByRole('button', { name: 'Inspect parts & nets', exact: true }).waitFor();
     await page.getByRole('button', { name: 'Inspect U1', exact: true }).click();
     await page.getByRole('button', { name: 'Hide parts & nets', exact: true }).waitFor();
     await page.getByRole('button', { name: 'Hide parts & nets', exact: true }).click();
+    await tab('Board 3D');
+    await page
+      .locator('.dv-native-scene[data-ready="true"][data-native-format="gltf-binary"]')
+      .waitFor();
+    await page.getByRole('button', { name: 'Fit', exact: true }).click();
+    await accessibility(page, 'actual mobile board assembly');
+    if (images)
+      await page.screenshot({
+        path: resolve(images, 'lab-native-board-3d-390.png'),
+        fullPage: true,
+      });
     for (const width of [390, 768]) {
       await page.setViewportSize({ width, height: 1000 });
       await tab('Preview PCB');
       await page.getByRole('img', { name: 'Native PCB preview', exact: true }).waitFor();
+      await checkFittedNativeImage(
+        page,
+        page.getByRole('img', { name: 'Native PCB preview', exact: true }),
+        'native top copper at ' + width,
+      );
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
       );
@@ -541,6 +1221,7 @@ if (supplied) {
       return value.version > project.version ? value : null;
     }, 'revised brief retains historical native inspection');
     assert.equal(revised.plan, null);
+    await tab('Design');
     await tab('Preview PCB');
     await page.getByRole('img', { name: 'Native PCB preview', exact: true }).waitFor();
     assert.match(await page.getByTestId('viewport-source').innerText(), /Historical revision/);
@@ -559,6 +1240,14 @@ if (supplied) {
       project_id: project.id,
       run_id: run.id,
       native_blob_preview: true,
+      native_board_assembly: {
+        component_count: componentCount,
+        source_pcb_sha256: nativePcb.sha256,
+        camera_and_component_visibility_verified: true,
+        expanded_dialog_and_nested_controls: true,
+        glb_sha256: assemblyDigest,
+        finite_bounds_mm: sceneBounds,
+      },
       preview_sha256: previewDigests,
       mechanical_inspection: mechanical,
       historical_preview_source_bound: true,
@@ -576,7 +1265,16 @@ if (supplied) {
 
 await writeFile(
   resolve(scratch, 'acceptance.json'),
-  JSON.stringify({ status: 'passed', tested_at: new Date().toISOString(), outcomes }, null, 2) +
-    '\n',
+  JSON.stringify(
+    {
+      status: 'passed',
+      tested_at: new Date().toISOString(),
+      outcomes,
+      accessibility: accessibilityEvidence,
+      graphics_geometry: graphicsEvidence,
+    },
+    null,
+    2,
+  ) + '\n',
 );
 console.log('Standalone Lab browser acceptance passed: ' + resolve(scratch, 'acceptance.json'));

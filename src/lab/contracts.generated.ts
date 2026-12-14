@@ -261,10 +261,32 @@ export type LatestRunId1 = string | null;
 export type Title5 = string;
 export type Title6 = string;
 export type Version3 = number;
+export type Id10 = string;
+export type Name2 = string;
+export type Summary = string;
+/**
+ * @minItems 1
+ */
+export type UseCases = [string, ...string[]];
+/**
+ * @minItems 1
+ */
+export type Constraints = [string, ...string[]];
+/**
+ * @minItems 1
+ */
+export type SupportedCapabilities = [string, ...string[]];
+export type RequestHash2 = string;
+export type DesignRevision4 = string;
+export type SkillId1 = 'stm32-sensor-control';
+export type Status3 = 'supported';
+export type EngineeringApproved3 = false;
+export type PhysicalTesting1 = 'pending';
+export type Title7 = string | null;
 export type ProjectId2 = string;
 export type Version4 = number;
-export type Title7 = string;
-export type RequestHash2 = string;
+export type Title8 = string;
+export type RequestHash3 = string;
 export type CreatedAt4 = string;
 export type Mode1 = 'local' | 'openai';
 export type TimeoutSeconds1 = number;
@@ -293,11 +315,11 @@ export type Mouser = boolean;
 export type Mode2 = 'local';
 export type WorkerConnected = boolean;
 export type ToolsReady = boolean;
-export type Id10 = string;
+export type Id11 = string;
 export type Label = string;
 export type Available = boolean;
 export type Tools = ToolCapability[];
-export type Id11 = string;
+export type Id12 = string;
 export type Mcu = string;
 export type PowerInputV = number;
 export type AnalogChannels = number[];
@@ -305,9 +327,9 @@ export type MaxAnalogV = number;
 export type Interfaces = string[];
 export type Matlab = 'requires_license';
 export type Altium = 'requires_windows_license';
-export type PhysicalTesting1 = 'pending';
-export type EngineeringApproved3 = false;
-export type Id12 = 'knowledge' | 'semantic-retrieval' | 'ads' | 'ltspice' | 'chilaboard';
+export type PhysicalTesting2 = 'pending';
+export type EngineeringApproved4 = false;
+export type Id13 = 'knowledge' | 'semantic-retrieval' | 'ads' | 'ltspice' | 'chilaboard';
 export type Label1 = string;
 export type State2 =
   | 'available'
@@ -321,9 +343,9 @@ export type Setup = string;
 export type NativeVerified = false;
 export type Integrations = IntegrationCapability[];
 export type AuthenticationConfigured = boolean;
-export type Id13 = 'stm32-reference-verify' | 'stm32-sensor-control';
+export type Id14 = 'stm32-reference-verify' | 'stm32-sensor-control';
 export type Version7 = string;
-export type Title8 = string;
+export type Title9 = string;
 export type Description = string;
 export type Handler = 'fixed-stm32-v1' | 'stm32-pilot-v1';
 export type AllowedTools = string[];
@@ -332,27 +354,27 @@ export type Postconditions = string[];
 export type MaxAttempts = number;
 export type Skills = SkillManifest[];
 export type RunId2 = string;
-export type DesignRevision4 = string;
+export type DesignRevision5 = string;
 export type PackageSha256 = string | null;
-export type EngineeringApproved4 = false;
-export type PhysicalTesting2 = 'pending';
+export type EngineeringApproved5 = false;
+export type PhysicalTesting3 = 'pending';
 /**
  * @minItems 5
  * @maxItems 5
  */
 export type Roles = [Deliverable, Deliverable, Deliverable, Deliverable, Deliverable];
-export type Id14 = 'design' | 'simulate' | 'schematic' | 'boq-bom' | 'test-debug';
+export type Id15 = 'design' | 'simulate' | 'schematic' | 'boq-bom' | 'test-debug';
 export type Label2 = string;
-export type Status3 = 'pending_run' | 'awaiting_approval' | 'available' | 'partial' | 'unavailable';
+export type Status4 = 'pending_run' | 'awaiting_approval' | 'available' | 'partial' | 'unavailable';
 export type Detail = string;
 export type DownloadPath = string | null;
 export type Filename = string | null;
 export type RunId3 = string;
 export type ProjectId3 = string;
 export type ProjectVersion1 = number;
-export type DesignRevision5 = string;
-export type Kind2 = 'schematic' | 'pcb' | 'mechanical';
-export type Title9 = string;
+export type DesignRevision6 = string;
+export type Kind2 = 'schematic' | 'pcb' | 'pcb_back' | 'mechanical' | 'assembly';
+export type Title10 = string;
 export type Available1 = boolean;
 export type DownloadPath1 = string | null;
 export type Sha2563 = string | null;
@@ -366,6 +388,8 @@ export interface LabContracts {
   summary: ProjectSummary;
   create: ProjectCreate;
   revise: ProjectUpdate;
+  template: ProjectTemplate;
+  template_create: TemplateProjectCreate;
   revision: ProjectRevision;
   plan_request: PlanRequest;
   plan: LabPlan;
@@ -696,12 +720,31 @@ export interface ProjectUpdate {
   request: PromptRequest;
   version: Version3;
 }
+export interface ProjectTemplate {
+  id: Id10;
+  name: Name2;
+  summary: Summary;
+  use_cases: UseCases;
+  constraints: Constraints;
+  capabilities: SupportedCapabilities;
+  request: PromptRequest;
+  spec: PilotSpec;
+  request_hash: RequestHash2;
+  design_revision: DesignRevision4;
+  skill_id?: SkillId1;
+  status?: Status3;
+  engineering_approved?: EngineeringApproved3;
+  physical_testing?: PhysicalTesting1;
+}
+export interface TemplateProjectCreate {
+  title?: Title7;
+}
 export interface ProjectRevision {
   project_id: ProjectId2;
   version: Version4;
-  title: Title7;
+  title: Title8;
   request: PromptRequest;
-  request_hash: RequestHash2;
+  request_hash: RequestHash3;
   created_at: CreatedAt4;
 }
 export interface PlanRequest {
@@ -756,12 +799,12 @@ export interface ExecutionCapability {
   tools: Tools;
 }
 export interface ToolCapability {
-  id: Id10;
+  id: Id11;
   label: Label;
   available: Available;
 }
 export interface ProductProfile {
-  id: Id11;
+  id: Id12;
   mcu: Mcu;
   power_input_v: PowerInputV;
   analog_channels: AnalogChannels;
@@ -771,11 +814,11 @@ export interface ProductProfile {
 export interface DeliveryCapability {
   matlab?: Matlab;
   altium?: Altium;
-  physical_testing?: PhysicalTesting1;
-  engineering_approved?: EngineeringApproved3;
+  physical_testing?: PhysicalTesting2;
+  engineering_approved?: EngineeringApproved4;
 }
 export interface IntegrationCapability {
-  id: Id12;
+  id: Id13;
   label: Label1;
   state: State2;
   scope: Scope;
@@ -783,9 +826,9 @@ export interface IntegrationCapability {
   native_verified?: NativeVerified;
 }
 export interface SkillManifest {
-  id: Id13;
+  id: Id14;
   version: Version7;
-  title: Title8;
+  title: Title9;
   description: Description;
   handler: Handler;
   allowed_tools: AllowedTools;
@@ -795,16 +838,16 @@ export interface SkillManifest {
 }
 export interface DeliverableList {
   run_id: RunId2;
-  design_revision: DesignRevision4;
+  design_revision: DesignRevision5;
   package_sha256: PackageSha256;
-  engineering_approved: EngineeringApproved4;
-  physical_testing: PhysicalTesting2;
+  engineering_approved: EngineeringApproved5;
+  physical_testing: PhysicalTesting3;
   roles: Roles;
 }
 export interface Deliverable {
-  id: Id14;
+  id: Id15;
   label: Label2;
-  status: Status3;
+  status: Status4;
   detail: Detail;
   download_path: DownloadPath;
   filename: Filename;
@@ -813,12 +856,12 @@ export interface LabPreviews {
   run_id: RunId3;
   project_id: ProjectId3;
   project_version: ProjectVersion1;
-  design_revision: DesignRevision5;
+  design_revision: DesignRevision6;
   previews: Previews;
 }
 export interface LabPreview {
   kind: Kind2;
-  title: Title9;
+  title: Title10;
   available: Available1;
   download_path: DownloadPath1;
   sha256: Sha2563;

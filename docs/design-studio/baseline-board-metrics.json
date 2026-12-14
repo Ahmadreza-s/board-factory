@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "2f5bf4acc1de26b53089bab031f24d2abec2a462",
+  "reader": "KiCad pcbnew native readback",
+  "cases": [
+    {
+      "case": 1,
+      "dimensions_mm": [80.0, 55.0],
+      "design_revision": "p3-72ddb2251bdee28e89cf",
+      "review_archive_sha256": "a90d733e53e197d0ee8296a5590788a314274c4ef2e287f7b55ac5cd1a467dcb",
+      "reader_version": "10.0.8",
+      "native_board_sha256": "81934395a75dd8fa9fe9d9d3c9d66bdd9abe6af105eb91bd5da3b2d675c73a25",
+      "decoupler_to_mcu_power_pad_mm": {
+        "C3": 5.898357822309507,
+        "C4": 4.056553339967318,
+        "C5": 5.806085169888548,
+        "C6": 8.472934851631976
+      },
+      "track_count": 207,
+      "track_length_mm": 791.5692748937659,
+      "non_45_track_count": 0,
+      "via_count": 25,
+      "zones": [
+        {
+          "net": "GND",
+          "layer": "B.Cu"
+        }
+      ],
+      "visible_reference_count": 25,
+      "component_count": 25,
+      "native_schematic": {
+        "native_schematic_sha256": "220cc512cb104318f50620ea00bfcfd466012d742dbed967301d2de8966d0941",
+        "paper": "A2",
+        "functional_sections": [],
+        "wire_count": 73,
+        "visible_wire_count": 0,
+        "wire_widths_mm": [0.0]
+      }
+    },
+    {
+      "case": 2,
+      "dimensions_mm": [90.0, 65.0],
+      "design_revision": "p3-f45ee55383023bd67fd3",
+      "review_archive_sha256": "08266a1dea0c9923b8d694179aa036a8328c7b08ba9cab6ac0afb1ba52c6884d",
+      "reader_version": "10.0.8",
+      "native_board_sha256": "bda85e7a334c33506d1abc5a79cd2ab35c0ff57286422b200c1fac5887050947",
+      "decoupler_to_mcu_power_pad_mm": {
+        "C3": 5.898357822309507,
+        "C4": 4.056553339967318,
+        "C5": 5.806085169888548,
+        "C6": 8.472934851631976
+      },
+      "track_count": 208,
+      "track_length_mm": 973.7038346911748,
+      "non_45_track_count": 0,
+      "via_count": 26,
+      "zones": [
+        {
+          "net": "GND",
+          "layer": "B.Cu"
+        }
+      ],
+      "visible_reference_count": 28,
+      "component_count": 28,
+      "native_schematic": {
+        "native_schematic_sha256": "8669419bfd4bb8246c1a414f0f123fae6676c26e705f42942eb6b22abe15cc3e",
+        "paper": "A2",
+        "functional_sections": [],
+        "wire_count": 81,
+        "visible_wire_count": 0,
+        "wire_widths_mm": [0.0]
+      }
+    }
+  ]
+}

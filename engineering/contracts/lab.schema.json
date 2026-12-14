@@ -1153,7 +1153,7 @@
       "additionalProperties": false,
       "properties": {
         "kind": {
-          "enum": ["schematic", "pcb", "mechanical"],
+          "enum": ["schematic", "pcb", "pcb_back", "mechanical", "assembly"],
           "title": "Kind",
           "type": "string"
         },
@@ -2001,6 +2001,106 @@
       "title": "ProjectSummary",
       "type": "object"
     },
+    "ProjectTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "use_cases": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Use Cases",
+          "type": "array"
+        },
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Constraints",
+          "type": "array"
+        },
+        "capabilities": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "SupportedCapabilities",
+          "type": "array"
+        },
+        "request": {
+          "$ref": "#/$defs/PromptRequest"
+        },
+        "spec": {
+          "$ref": "#/$defs/PilotSpec"
+        },
+        "request_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Request Hash",
+          "type": "string"
+        },
+        "design_revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Design Revision",
+          "type": "string"
+        },
+        "skill_id": {
+          "const": "stm32-sensor-control",
+          "default": "stm32-sensor-control",
+          "title": "Skill Id",
+          "type": "string"
+        },
+        "status": {
+          "const": "supported",
+          "default": "supported",
+          "title": "Status",
+          "type": "string"
+        },
+        "engineering_approved": {
+          "const": false,
+          "default": false,
+          "title": "Engineering Approved",
+          "type": "boolean"
+        },
+        "physical_testing": {
+          "const": "pending",
+          "default": "pending",
+          "title": "Physical Testing",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "summary",
+        "use_cases",
+        "constraints",
+        "capabilities",
+        "request",
+        "spec",
+        "request_hash",
+        "design_revision"
+      ],
+      "title": "ProjectTemplate",
+      "type": "object"
+    },
     "ProjectUpdate": {
       "additionalProperties": false,
       "properties": {
@@ -2676,6 +2776,28 @@
       "title": "SourcingCapability",
       "type": "object"
     },
+    "TemplateProjectCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^\\S(?:[^\\r\\n]*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "title": "TemplateProjectCreate",
+      "type": "object"
+    },
     "Terminal": {
       "additionalProperties": false,
       "properties": {
@@ -2733,6 +2855,12 @@
     "revise": {
       "$ref": "#/$defs/ProjectUpdate"
     },
+    "template": {
+      "$ref": "#/$defs/ProjectTemplate"
+    },
+    "template_create": {
+      "$ref": "#/$defs/TemplateProjectCreate"
+    },
     "revision": {
       "$ref": "#/$defs/ProjectRevision"
     },
@@ -2776,6 +2904,8 @@
     "summary",
     "create",
     "revise",
+    "template",
+    "template_create",
     "revision",
     "plan_request",
     "plan",

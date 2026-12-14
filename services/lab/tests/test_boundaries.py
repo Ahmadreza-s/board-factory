@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import struct
 import time
 
 import pytest
@@ -198,7 +199,7 @@ def test_unverified_skill_metadata_fails_closed(client, monkeypatch):
     assert "could not be verified" in response.json()["detail"]
 
 
-def published_preview(client, app):
+def published_preview(client, app, assembly=True, pcb_back=True):
     value, _plan, run = accepted(client)
     engine = app.state.lab.engine
     job = engine.claim("lab-preview-test")
@@ -211,14 +212,35 @@ def published_preview(client, app):
         / "outputs"
     )
     files = []
-    for relative, data in [
+    assets = [
         (
             "preview/pcb/sensor-control.svg",
             b'<svg xmlns="http://www.w3.org/2000/svg"/>',
         ),
         ("mechanical/tray.stl", b"solid tray\nendsolid tray\n"),
         ("mechanical/private-native.step", b"private"),
-    ]:
+    ]
+    if pcb_back:
+        assets.append(
+            (
+                "preview/pcb/sensor-control-back.svg",
+                b'<svg xmlns="http://www.w3.org/2000/svg"><title>Back copper fixture</title></svg>',
+            )
+        )
+    if assembly:
+        # A minimal self-contained GLB fixture checks delivery integrity only;
+        # actual assembly geometry is verified by the native acceptance suite.
+        scene = json.dumps({"asset": {"version": "2.0"}, "scenes": [{}], "scene": 0})
+        payload = scene.encode() + b" " * (-len(scene.encode()) % 4)
+        assets.append(
+            (
+                "mechanical/board-assembly.glb",
+                struct.pack("<4sII", b"glTF", 2, 20 + len(payload))
+                + struct.pack("<I4s", len(payload), b"JSON")
+                + payload,
+            )
+        )
+    for relative, data in assets:
         path = base / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
@@ -266,6 +288,108 @@ def test_preview_limit_is_independent_of_package_release(client, app, monkeypatc
     result = client.get(f"/runs/{run_id}/previews").json()
     assert all(not p["available"] for p in result["previews"])
     assert client.get(f"/runs/{run_id}/previews/mechanical").status_code == 409
+
+
+def test_assembly_inspection_is_project_bound_and_does_not_release_native_glb(
+    client, app
+):
+    project, run_id, files = published_preview(client, app)
+    manifest = client.get(f"/runs/{run_id}/previews").json()
+    assert len(manifest["previews"]) == 5
+    assert manifest["project_id"] == project["id"]
+    assert manifest["project_version"] == project["version"]
+    item = next(p for p in manifest["previews"] if p["kind"] == "assembly")
+    assert item["available"] and item["inspection_only"]
+    assert item["media_type"] == "model/gltf-binary"
+    assert item["download_path"] == f"/runs/{run_id}/previews/assembly"
+    response = client.get(item["download_path"])
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "model/gltf-binary"
+    assert response.headers["etag"] == '"' + item["sha256"] + '"'
+    assert response.headers["x-lab-preview"] == "inspection-only"
+    assert response.content == files[-1].read_bytes()
+    assert len(response.content) == item["bytes"]
+    assert hashlib.sha256(response.content).hexdigest() == item["sha256"]
+    record = client.get(f"/runs/{run_id}").json()
+    assert record["design_revision"] == manifest["design_revision"]
+    artifact = next(
+        a for a in record["artifacts"] if a["path"].endswith("/board-assembly.glb")
+    )
+    assert artifact["export_locked"]
+    assert client.get(f"/runs/{run_id}/artifacts/{artifact['id']}").status_code == 409
+    files[-1].write_bytes(response.content[:-1] + b"X")
+    assert client.get(item["download_path"]).status_code == 409
+
+
+def test_historical_run_without_assembly_keeps_honest_unavailable_metadata(client, app):
+    _project, run_id, _files = published_preview(client, app, assembly=False)
+    result = client.get(f"/runs/{run_id}/previews").json()
+    item = next(p for p in result["previews"] if p["kind"] == "assembly")
+    assert not item["available"] and item["inspection_only"]
+    assert all(
+        item[field] is None
+        for field in ("download_path", "sha256", "bytes", "media_type")
+    )
+    assert client.get(f"/runs/{run_id}/previews/assembly").status_code == 404
+
+
+def test_assembly_size_bound_cannot_be_bypassed_by_native_artifact_route(
+    client, app, monkeypatch
+):
+    _project, run_id, _files = published_preview(client, app)
+    from lab_app import previews
+
+    monkeypatch.setattr(previews, "MAX_PREVIEW_BYTES", 4)
+    result = client.get(f"/runs/{run_id}/previews").json()
+    item = next(p for p in result["previews"] if p["kind"] == "assembly")
+    assert not item["available"] and item["download_path"] is None
+    assert client.get(f"/runs/{run_id}/previews/assembly").status_code == 409
+
+
+def test_back_copper_inspection_is_distinct_bounded_and_hash_checked(client, app):
+    project, run_id, files = published_preview(client, app)
+    manifest = client.get(f"/runs/{run_id}/previews").json()
+    assert len(manifest["previews"]) == 5
+    assert manifest["project_id"] == project["id"]
+    assert manifest["project_version"] == project["version"]
+    item = next(p for p in manifest["previews"] if p["kind"] == "pcb_back")
+    assert item["available"] and item["inspection_only"]
+    assert item["media_type"] == "image/svg+xml"
+    assert item["download_path"] == f"/runs/{run_id}/previews/pcb_back"
+    response = client.get(item["download_path"])
+    source = next(p for p in files if p.name == "sensor-control-back.svg")
+    assert response.status_code == 200 and response.content == source.read_bytes()
+    assert response.headers["content-type"] == "image/svg+xml"
+    assert response.headers["etag"] == '"' + item["sha256"] + '"'
+    assert response.headers["x-lab-preview"] == "inspection-only"
+    assert len(response.content) == item["bytes"]
+    assert hashlib.sha256(response.content).hexdigest() == item["sha256"]
+    assert response.content != client.get(f"/runs/{run_id}/previews/pcb").content
+    source.write_bytes(response.content[:-1] + b"X")
+    assert client.get(item["download_path"]).status_code == 409
+
+
+def test_historical_run_without_back_copper_stays_explicitly_unavailable(client, app):
+    _project, run_id, _files = published_preview(client, app, pcb_back=False)
+    result = client.get(f"/runs/{run_id}/previews").json()
+    item = next(p for p in result["previews"] if p["kind"] == "pcb_back")
+    assert not item["available"] and item["inspection_only"]
+    assert all(
+        item[field] is None
+        for field in ("download_path", "sha256", "bytes", "media_type")
+    )
+    assert client.get(f"/runs/{run_id}/previews/pcb_back").status_code == 404
+
+
+def test_back_copper_inspection_enforces_the_same_size_bound(client, app, monkeypatch):
+    _project, run_id, _files = published_preview(client, app)
+    from lab_app import previews
+
+    monkeypatch.setattr(previews, "MAX_PREVIEW_BYTES", 4)
+    result = client.get(f"/runs/{run_id}/previews").json()
+    item = next(p for p in result["previews"] if p["kind"] == "pcb_back")
+    assert not item["available"] and item["download_path"] is None
+    assert client.get(f"/runs/{run_id}/previews/pcb_back").status_code == 409
 
 
 def test_external_candidates_are_read_only_source_bound_and_never_promote_parts(

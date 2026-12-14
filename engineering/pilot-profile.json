@@ -1,6 +1,6 @@
 {
   "id": "stm32-sensor-control-v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mcu": "STM32F030K6T6TR",
   "package": "LQFP32",
   "power": {

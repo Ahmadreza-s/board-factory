@@ -24,3 +24,6 @@ engineering/reference-stm32/hardware/
 engineering/library/v1/BoardFactory.kicad_sym
 engineering/library/v1/BoardFactory.pretty/
 engineering/library/v1/LICENSE-KiCad.md
+
+# Pinned native package models and upstream attribution are preserved byte-for-byte.
+engineering/library/v1/models3d/

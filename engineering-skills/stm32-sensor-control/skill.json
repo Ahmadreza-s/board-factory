@@ -1,6 +1,6 @@
 {
   "id": "stm32-sensor-control",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "STM32 sensor/control synthesis",
   "description": "Convert supported Persian/English requirements into a two-layer STM32 pilot with tested functional firmware, native checks and revision-bound bench records.",
   "handler": "stm32-pilot-v1",
@@ -38,6 +38,7 @@
     "firmware-reproducible",
     "mechanical-solids-valid",
     "cam-readback-agrees",
+    "layout-quality-valid",
     "review-record-bound",
     "manifest-complete"
   ],
