@@ -1,0 +1,5 @@
+# Optional local experiment tracking. Install in a separate environment.
+mlflow-skinny==3.18.1
+alembic==1.20.1
+sqlalchemy==2.1.10
+sqlparse==0.6.1

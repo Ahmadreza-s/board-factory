@@ -470,6 +470,124 @@ def measurement(output, name):
     return float(match[1])
 
 
+# ST DS9773 Rev 5, ADC electrical characteristics. Use the specified maximum
+# switch resistance, sample capacitance and clock as the modeled corner.
+ADC_SWITCH_OHM = 1000
+ADC_HOLD_F = 8e-12
+ADC_CLOCK_HZ = 14_000_000
+ADC_SAMPLE_CYCLES = 239.5
+ADC_VDDA_V = 3.3
+ADC_SAMPLE_S = ADC_SAMPLE_CYCLES / ADC_CLOCK_HZ
+ADC_HALF_LSB_V = ADC_VDDA_V / (2 * 4096)
+ADC_PIN_PARASITIC_F = 10e-12
+
+
+def adc_retained_fraction(series_ohm, filter_f):
+    # Two-capacitor linear solution for an initially settled filter followed by
+    # a hold capacitor connected with its initial voltage at the opposite rail.
+    input_rate = 1 / (series_ohm * filter_f)
+    switch_rate = 1 / (ADC_SWITCH_OHM * filter_f)
+    hold_rate = 1 / (ADC_SWITCH_OHM * ADC_HOLD_F)
+    rate_sum = input_rate + switch_rate + hold_rate
+    rate_product = input_rate * hold_rate
+    fast = (rate_sum + math.sqrt(rate_sum**2 - 4 * rate_product)) / 2
+    slow = rate_product / fast
+    slow_weight = (fast - hold_rate) / (fast - slow)
+    return slow_weight * math.exp(-slow * ADC_SAMPLE_S) + (1 - slow_weight) * math.exp(
+        -fast * ADC_SAMPLE_S
+    )
+
+
+def simulate_adc_sample(out, folder, executable, stem, r, c, rs, spec):
+    item = stem + "-sample-hold"
+    total_r = r + rs
+    total_c = c + ADC_PIN_PARASITIC_F
+    low, high = spec.adc_min_v, spec.adc_max_v
+    deck = f"""Board Factory sample-and-hold settling: {stem}
+* Time zero closes an ideal ADC switch. The source/filter is already settled.
+* The hold capacitor starts at the opposite reference rail in each direction.
+VHIGH high 0 {high:.16g}
+VLOW low 0 {low:.16g}
+RFHI high adc_hi {total_r:.16g}
+RFLO low adc_lo {total_r:.16g}
+CFHI adc_hi 0 {total_c:.16g} IC={high:.16g}
+CFLO adc_lo 0 {total_c:.16g} IC={low:.16g}
+RSHI adc_hi hold_hi {ADC_SWITCH_OHM}
+RSLO adc_lo hold_lo {ADC_SWITCH_OHM}
+CSHI hold_hi 0 {ADC_HOLD_F} IC=0
+CSLO hold_lo 0 {ADC_HOLD_F} IC={ADC_VDDA_V}
+.control
+set noaskquit
+tran 10n {ADC_SAMPLE_S * 1.01:.16g} uic
+let rise_error = v(high) - v(hold_hi)
+let fall_error = v(hold_lo) - v(low)
+meas tran rise_v FIND rise_error AT={ADC_SAMPLE_S:.16g}
+meas tran fall_v FIND fall_error AT={ADC_SAMPLE_S:.16g}
+quit
+.endc
+.end
+"""
+    (folder / (item + ".cir")).write_text(deck)
+    response = native([executable, "-b", item + ".cir"], out=out, name=item, cwd=folder)
+    result = [measurement(response["output"], key) for key in ("rise_v", "fall_v")]
+    fraction = adc_retained_fraction(total_r, total_c)
+    expected = [high * fraction, (ADC_VDDA_V - low) * fraction]
+    # Allow for ngspice transient interpolation and printed measurement precision.
+    if any(
+        not math.isclose(value, model, abs_tol=1e-8, rel_tol=0.005)
+        for value, model in zip(result, expected, strict=True)
+    ):
+        raise ValueError(
+            f"ADC settling simulation disagrees with linear analysis: {stem}"
+        )
+    return {
+        "rise_error_v": abs(result[0]),
+        "fall_error_v": abs(result[1]),
+        "analytical_rise_error_v": expected[0],
+        "analytical_fall_error_v": expected[1],
+        "max_error_v": max(map(abs, result)),
+        "deck": f"simulation/{item}.cir",
+    }
+
+
+def simulate_i2c_rise(out, folder, executable, pull_max, load_pf):
+    stem = "i2c" if load_pf == 100 else f"i2c-{load_pf}pf"
+    waveform = "i2c-rise" if load_pf == 100 else f"{stem}-rise"
+    deck = f"""Board Factory I2C rise model at worst pull-up tolerance, {load_pf} pF bus
+VSUPPLY supply 0 3.3
+RPULL supply bus {pull_max:.12g}
+CBUS bus 0 {load_pf}p IC=0
+.control
+set noaskquit
+tran 1n 5u uic
+meas tran t30 when v(bus)=0.99 rise=1
+meas tran t70 when v(bus)=2.31 rise=1
+let rise = t70-t30
+print rise
+wrdata {waveform}.tsv v(bus)
+quit
+.endc
+.end
+"""
+    (folder / (stem + ".cir")).write_text(deck)
+    response = native(
+        [executable, "-b", stem + ".cir"],
+        out=out,
+        name=stem + "-simulation",
+        cwd=folder,
+    )
+    rise = measurement(response["output"], "rise")
+    expected = math.log(0.7 / 0.3) * pull_max * load_pf * 1e-12
+    if not math.isclose(rise, expected, rel_tol=0.005):
+        raise ValueError(f"I2C rise disagrees with RC calculation at {load_pf} pF")
+    return {
+        "capacitance_pf": load_pf,
+        "rise_s": rise,
+        "within_declared_bus_capacitance": load_pf <= 100,
+        "below_rise_limit": rise < 1e-6,
+    }
+
+
 def simulate(out, design, spec, root=ROOT):
     from common import require
 
@@ -478,9 +596,11 @@ def simulate(out, design, spec, root=ROOT):
     data, _ = library(root)
     parts = {p.reference: p for p in design.parts}
     by_mpn = {p["mpn"]: p for p in data["parts"].values() if p["mpn"]}
+    executable = require("ngspice")
     nominal = []
     maximum = []
     envelopes = []
+    settling = []
     for index in range(spec.adc_channels):
         resistor = by_mpn[parts[f"R{8 + index}"].manufacturer_part_number]["nominal"]
         capacitor = by_mpn[parts[f"C{8 + index}"].manufacturer_part_number]["nominal"]
@@ -503,7 +623,7 @@ RSOURCE source sensor {rs if rs else 1e-6:.12g}
 RFILTER sensor adc {r:.12g}
 CFILTER adc 0 {c:.12g}
 RLOAD adc 0 1G
-CLOAD adc 0 10p
+CLOAD adc 0 {ADC_PIN_PARASITIC_F:.12g}
 .control
 set noaskquit
 op
@@ -518,7 +638,7 @@ quit
 """
             (folder / (stem + ".cir")).write_text(deck)
             response = native(
-                [require("ngspice"), "-b", stem + ".cir"],
+                [executable, "-b", stem + ".cir"],
                 out=out,
                 name=stem,
                 cwd=folder,
@@ -531,7 +651,7 @@ quit
                 raise ValueError("ngspice reported a simulation failure")
             cutoff = measurement(response["output"], "cutoff")
             voltage = measurement(response["output"], "v(adc)")
-            expected = 1 / (2 * math.pi * (r + rs) * (c + 1e-11))
+            expected = 1 / (2 * math.pi * (r + rs) * (c + ADC_PIN_PARASITIC_F))
             if (
                 abs(cutoff / expected - 1) > 0.003
                 or not 0 <= voltage <= spec.adc_max_v + 1e-8
@@ -547,6 +667,9 @@ quit
                     "source_ohm": rs,
                     "cutoff_hz": cutoff,
                     "adc_v": voltage,
+                    "sample_hold": simulate_adc_sample(
+                        out, folder, executable, stem, r, c, rs, spec
+                    ),
                 }
             )
             if label == "nominal":
@@ -564,43 +687,46 @@ quit
                 "cases": observations,
             }
         )
+        worst = max(observations, key=lambda case: case["sample_hold"]["max_error_v"])
+        worst_error = worst["sample_hold"]["max_error_v"]
+        settling.append(
+            {
+                "channel": index,
+                "worst_case": worst["case"],
+                "worst_error_v": worst_error,
+                "above_half_lsb": worst_error > ADC_HALF_LSB_V,
+            }
+        )
     pull_part = by_mpn[parts["R3"].manufacturer_part_number]
     pull_max = pull_part["nominal"] * (1 + pull_part["tolerance"])
-    deck = f"""Board Factory I2C rise model at worst pull-up tolerance, 100 pF bus
-VSUPPLY supply 0 3.3
-RPULL supply bus {pull_max:.12g}
-CBUS bus 0 100p IC=0
-.control
-set noaskquit
-tran 1n 5u uic
-meas tran t30 when v(bus)=0.99 rise=1
-meas tran t70 when v(bus)=2.31 rise=1
-let rise = t70-t30
-print rise
-wrdata i2c-rise.tsv v(bus)
-quit
-.endc
-.end
-"""
-    (folder / "i2c.cir").write_text(deck)
-    response = native(
-        [require("ngspice"), "-b", "i2c.cir"],
-        out=out,
-        name="i2c-simulation",
-        cwd=folder,
-    )
-    rise = measurement(response["output"], "rise")
-    if not 0 < rise < 1e-6 or abs(rise / (0.84729786 * pull_max * 100e-12) - 1) > 0.005:
-        raise ValueError(
-            "I2C model violates rise-time limits or independent calculation"
-        )
+    i2c_loads = {
+        pf: simulate_i2c_rise(out, folder, executable, pull_max, pf)
+        for pf in (50, 100, 200, 400)
+    }
+    declared_bus = i2c_loads[100]
+    if not declared_bus["below_rise_limit"]:
+        raise ValueError("The declared 100 pF I2C model violates the rise-time limit")
     result = {
         "status": "passed",
         "cutoff_hz": nominal,
         "maximum_adc_v": max(maximum),
-        "i2c_rise_s": rise,
+        "i2c_rise_s": declared_bus["rise_s"],
+        "i2c_bus_loads": list(i2c_loads.values()),
         "tolerance_envelopes": envelopes,
-        "model_scope": "Passive sensor RC/static input and I2C pull-up RC only; no ADC switching, regulator, firmware, transmission-line or physical accuracy simulation",
+        "adc_sample_hold": {
+            "kind": "behavioral_model",
+            "clock_hz": ADC_CLOCK_HZ,
+            "sample_cycles": ADC_SAMPLE_CYCLES,
+            "sample_s": ADC_SAMPLE_S,
+            "switch_ohm": ADC_SWITCH_OHM,
+            "sample_capacitance_f": ADC_HOLD_F,
+            "assumed_pin_parasitic_f": ADC_PIN_PARASITIC_F,
+            "half_lsb_v": ADC_HALF_LSB_V,
+            "channels": settling,
+            "reference": "STMicroelectronics DS9773 Rev 5, ADC characteristics",
+            "scope": "One sampling window, initially settled input, and prior hold voltage at the opposite rail. Half an LSB is an advisory settling benchmark. The model omits switch charge injection, ADC conversion errors, noise, supply variation and physical accuracy.",
+        },
+        "model_scope": "Passive sensor RC, bounded ADC sample-and-hold, and I2C pull-up RC. Regulator dynamics, firmware execution, transmission-line behavior, and physical accuracy require separate evidence.",
     }
     write_json(folder / "verification.json", result)
     return result

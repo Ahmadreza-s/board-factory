@@ -290,12 +290,7 @@ export function Workbench({ p, edit, initial, go, showSpecs }: Props) {
   return (
     <div className="wb-shell">
       <header className="wb-heading">
-        <div>
-          <div className="wb-kicker">
-            <Box size={13} /> Assembly studio
-          </div>
-          <h1>{p.kind === 'neo' ? 'Microinverter workbench' : p.title}</h1>
-        </div>
+        <h1>{p.kind === 'neo' ? 'Microinverter workbench' : p.title}</h1>
         <button className="wb-action" onClick={() => go('simulation')}>
           <Activity size={15} /> Run simulation <ArrowUpRight size={13} />
         </button>

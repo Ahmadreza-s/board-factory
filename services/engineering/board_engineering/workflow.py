@@ -197,7 +197,7 @@ class Execution:
             f"# STM32 engineering review package\n\nOpen electronics/{native_project}.kicad_pro in the pinned KiCad toolchain. The electronics folder contains the native schematic, PCB and local libraries. manufacturing contains native plot/drill/BOM/placement exports; simulation contains actual decks and numerical evidence; firmware contains source, its generated hardware contract and built images.\n\n"
             + f"Design revision: {result['design_revision']}\n\nAccepted input hash: {result['input_hash']}\n\n"
             + (
-                "Read firmware/source/README.md for the BF3 protocol, firmware/verification.json for host/target evidence and bench/BRINGUP.md for the pending physical test fixture. Development-board observations and custom-PCB measurements use separate records.\n\n"
+                "Read firmware/source/README.md for the BF3 protocol and firmware/verification.json for host and target evidence. The analog, shadow-register and tolerance models are recorded in simulation/verification.json, firmware/register-simulation/results.json and mechanical/verification.json. Use bench/BRINGUP.md for the pending physical test fixture. Development-board observations and custom-PCB measurements use separate records.\n\n"
                 if self.job["request"]["skill_id"] == "stm32-sensor-control"
                 else ""
             )

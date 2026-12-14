@@ -116,6 +116,10 @@ export function createViewer(container: HTMLElement, opts: ViewerOptions = {}): 
   });
   container.append(canvas);
   const ctx = canvas.getContext('2d');
+  const stageStyle = container.ownerDocument.defaultView?.getComputedStyle?.(container);
+  const accent = stageStyle?.getPropertyValue('--accent').trim() || '#83b5ff';
+  const focus = stageStyle?.getPropertyValue('--focus').trim() || '#aacdff';
+  const ink = stageStyle?.getPropertyValue('--ink').trim() || '#e9f1ff';
   let state: ViewerState = { mode: 'pcb', variant: 2500 },
     model = makeModel(state),
     mechanical = mechanicalScene(null);
@@ -293,7 +297,7 @@ export function createViewer(container: HTMLElement, opts: ViewerOptions = {}): 
       ctx.save();
       ctx.lineWidth = 0.7;
       for (let k = -26; k <= 26; k++) {
-        ctx.strokeStyle = k === 0 ? 'rgba(154,176,166,.26)' : 'rgba(140,163,157,.12)';
+        ctx.strokeStyle = k === 0 ? 'rgba(151,183,226,.26)' : 'rgba(117,147,189,.16)';
         shape([project(k, floor, -26), project(k, floor, 26)], false);
         ctx.stroke();
         shape([project(-26, floor, k), project(26, floor, k)], false);
@@ -307,11 +311,11 @@ export function createViewer(container: HTMLElement, opts: ViewerOptions = {}): 
         4,
       ).map(([x, z]) => project(x + 0.22, -0.45 - 1.55 * progress, z + 0.23));
       ctx.save();
-      ctx.shadowColor = 'rgba(24,50,36,.32)';
+      ctx.shadowColor = 'rgba(9,17,36,.38)';
       ctx.shadowBlur = Math.min(27, scale * 0.55);
       ctx.shadowOffsetY = scale * 0.2;
       shape(footprint, true);
-      ctx.fillStyle = 'rgba(40,65,50,.05)';
+      ctx.fillStyle = 'rgba(42,65,107,.10)';
       ctx.fill();
       ctx.restore();
     }
@@ -502,7 +506,7 @@ export function createViewer(container: HTMLElement, opts: ViewerOptions = {}): 
               rounded(wx + 0.17, dz + 0.17, 0.07).map(([x, z]) => local([x, 0.025, z])),
               true,
             );
-            ctx.strokeStyle = '#d7e996';
+            ctx.strokeStyle = focus;
             ctx.lineWidth = 1.35;
             ctx.stroke();
           }
@@ -516,7 +520,7 @@ export function createViewer(container: HTMLElement, opts: ViewerOptions = {}): 
           rounded(zw, zd, 0.11, 4).map(([x, z]) => project(zx + x, 0.052, zz + z)),
           true,
         );
-        ctx.strokeStyle = '#c3ec78';
+        ctx.strokeStyle = accent;
         ctx.lineWidth = 1.3;
         ctx.stroke();
       }
@@ -579,9 +583,11 @@ export function createViewer(container: HTMLElement, opts: ViewerOptions = {}): 
         ].map(([dx, dy]) => boardToScreen(projection!, ghost.x + dx, ghost.y + dy, 0.07));
         shape(box, true);
         ctx.save();
-        ctx.fillStyle = 'rgba(116,204,156,.26)';
+        ctx.fillStyle = accent;
+        ctx.globalAlpha = 0.26;
         ctx.fill();
-        ctx.strokeStyle = '#c2f98a';
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = focus;
         ctx.lineWidth = 2;
         ctx.setLineDash([5, 4]);
         ctx.stroke();
@@ -590,8 +596,8 @@ export function createViewer(container: HTMLElement, opts: ViewerOptions = {}): 
         ctx.save();
         ctx.font = 'bold 12px ui-monospace, monospace';
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#efffda';
-        ctx.shadowColor = '#102820';
+        ctx.fillStyle = ink;
+        ctx.shadowColor = '#101e35';
         ctx.shadowBlur = 3;
         ctx.fillText(
           det.id + '  ' + ghost.x.toFixed(1) + ', ' + ghost.y.toFixed(1) + ' mm',

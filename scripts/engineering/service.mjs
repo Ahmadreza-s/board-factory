@@ -35,8 +35,14 @@ if (mode === 'setup') {
     sync(python, ['scripts/engineering/evaluate_pilot.py', ...process.argv.slice(3)]);
   } else if (mode === 'package-verify') {
     sync(python, ['scripts/engineering/verify_review_package.py', ...process.argv.slice(3)]);
+  } else if (mode === 'altium-handoff') {
+    sync(python, ['scripts/engineering/altium_handoff.py', ...process.argv.slice(3)]);
+  } else if (mode === 'spice-compare') {
+    sync(python, ['scripts/engineering/compare_spice_traces.py', ...process.argv.slice(3)]);
   } else if (mode === 'firmware') {
     sync(python, ['scripts/engineering/check_pilot_firmware.py', ...process.argv.slice(3)]);
+  } else if (mode === 'pir-verify') {
+    sync(python, ['scripts/engineering/run_pir_virtual.py', ...process.argv.slice(3)]);
   } else if (mode === 'bench-validate') {
     sync(python, ['scripts/engineering/validate_bench_record.py', ...process.argv.slice(3)]);
   } else if (mode === 'pilot-smoke') {

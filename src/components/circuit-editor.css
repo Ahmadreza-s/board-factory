@@ -1,10 +1,5 @@
 .ce {
-  --ce-panel: #161d21;
-  --ce-line: #334047;
-  --ce-text: #e4ebe7;
-  --ce-sub: #aab8b5;
-  --ce-green: #c3f476;
-  color: var(--ce-text);
+  color: var(--ink);
   min-width: 0;
 }
 .ce-head,
@@ -42,27 +37,27 @@
 .ce-head p,
 .ce-bottom p,
 .ce-help {
-  color: var(--ce-sub);
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.5;
   margin: 5px 0;
 }
 .ce-crumb {
   font-size: 12px;
-  color: #a2b5a6;
+  color: var(--muted);
   gap: 7px;
 }
 .ce-studio {
-  border: 1px solid var(--ce-line);
-  background: var(--ce-panel);
+  border: 1px solid var(--line);
+  background: var(--panel);
   border-radius: 12px;
   overflow: hidden;
 }
 .ce-tabs {
-  border-bottom: 1px solid var(--ce-line);
+  border-bottom: 1px solid var(--line);
   gap: 3px;
   padding: 6px 10px;
-  background: #192125;
+  background: var(--panel2);
 }
 .ce-tabs button,
 .ce-tools button,
@@ -71,7 +66,7 @@
 .ce-inspect button,
 .ce-notice button {
   background: transparent;
-  color: var(--ce-sub);
+  color: var(--muted);
   border: 0;
   cursor: pointer;
 }
@@ -87,22 +82,23 @@
 }
 .ce-tabs button[aria-pressed='true'],
 .ce-tools button.active {
-  background: #2b3936;
-  color: var(--ce-green);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .ce-stat {
   margin-left: auto;
   font:
     12px ui-monospace,
     monospace;
-  color: #acbab7;
+  color: var(--muted);
 }
 .ce-stat i {
   display: inline-block;
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: #84968a;
+  background: var(--muted);
   margin: 3px 4px;
 }
 .ce-columns {
@@ -115,14 +111,14 @@
   min-width: 0;
 }
 .ce-library {
-  border-right: 1px solid var(--ce-line);
+  border-right: 1px solid var(--line);
 }
 .ce-inspect {
-  border-left: 1px solid var(--ce-line);
+  border-left: 1px solid var(--line);
 }
 .ce h2,
 .ce h3 {
-  color: #e6ede8;
+  color: var(--ink);
 }
 .ce-library h2,
 .ce-inspect h2,
@@ -135,22 +131,22 @@
 .ce-library h2 svg,
 .ce-inspect h2 svg,
 .ce-bottom h2 svg {
-  color: #a8b8af;
+  color: var(--muted);
 }
 .ce-search {
   display: flex;
   align-items: center;
   gap: 5px;
-  border: 1px solid var(--ce-line);
+  border: 1px solid color-mix(in srgb, var(--muted) 55%, var(--line));
   border-radius: 5px;
-  background: #111619;
+  background: var(--bg);
   padding: 4px 6px;
-  color: #a7b4b1;
+  color: var(--muted);
 }
 .ce-search input {
   width: 100%;
   min-width: 0;
-  color: var(--ce-text);
+  color: var(--ink);
   background: transparent;
   border: 0;
   outline: none;
@@ -167,7 +163,7 @@
   letter-spacing: 0.065em;
   text-transform: uppercase;
   margin: 0 0 4px;
-  color: #97a8a4;
+  color: var(--muted);
   font-weight: 500;
 }
 .ce-family button,
@@ -191,7 +187,7 @@
 .ce-family button > svg:first-child {
   width: 23px;
   height: 19px;
-  color: #b8cfb8;
+  color: var(--accent-strong);
   flex-shrink: 0;
 }
 .ce-family button > svg:first-child g {
@@ -201,14 +197,15 @@
 }
 .ce-family button > svg:last-child {
   margin-left: auto;
-  color: #779185;
+  color: var(--muted);
 }
 .ce-family button:hover,
 .ce-tools button:hover,
+.ce-tabs button:not([aria-pressed='true']):hover,
 .ce-link:hover,
 .ce-file-actions button:hover {
-  background: #26322f;
-  color: #e7f9e6;
+  background: var(--accent-soft);
+  color: var(--ink);
 }
 .ce-preset,
 .ce-field,
@@ -218,10 +215,10 @@
   flex-direction: column;
   gap: 4px;
   font-size: 12px;
-  color: #b7c4be;
+  color: var(--muted);
 }
 .ce-preset {
-  border-top: 1px solid var(--ce-line);
+  border-top: 1px solid var(--line);
   padding-top: 11px;
   margin-top: 13px;
 }
@@ -231,9 +228,9 @@
 .ce-ruleform input {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid var(--ce-line);
-  background: #10171a;
-  color: #ebf2ed;
+  border: 1px solid color-mix(in srgb, var(--muted) 55%, var(--line));
+  background: var(--bg);
+  color: var(--ink);
   padding: 6px 7px;
   font: inherit;
   border-radius: 4px;
@@ -247,13 +244,14 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  background: #101719;
+  background: var(--bg);
 }
 .ce-tools {
   justify-content: space-between;
   min-height: 40px;
   padding: 3px 8px;
-  border-bottom: 1px solid #2e3a3e;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
 }
 .ce-tools > div {
   gap: 2px;
@@ -273,7 +271,7 @@
 }
 .ce-tools > div > span:empty {
   height: 16px;
-  border-left: 1px solid var(--ce-line);
+  border-left: 1px solid var(--line);
   margin: 0 5px;
 }
 .ce-sheet-scroll,
@@ -284,8 +282,8 @@
   flex: 1;
   display: grid;
   align-content: center;
-  background-color: #11191c;
-  background-image: radial-gradient(#364447 1px, transparent 1px);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
   background-size: 16px 16px;
 }
 .ce-sheet,
@@ -311,7 +309,7 @@
 .ce-val,
 .ce-ref {
   paint-order: stroke;
-  stroke: #11191c;
+  stroke: var(--bg);
   stroke-width: 3px;
 }
 .ce-symbol {
@@ -323,39 +321,39 @@
   stroke-width: 1.5;
 }
 .ce-symbol.chosen .ce-hit {
-  fill: #7aac7130;
-  stroke: #94bf7c88;
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+  stroke: var(--accent);
   stroke-dasharray: 4 5;
 }
 .ce-mark {
   fill: none;
-  stroke: #e0e8db;
+  stroke: var(--ink);
   stroke-width: 2.1;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 .ce-ref {
   font-weight: 700;
-  fill: #dae8d7;
+  fill: var(--ink);
   font-size: 13px;
 }
 .ce-val {
-  fill: #acbcb4;
+  fill: var(--muted);
   font-size: 11px;
 }
 .ce-pin {
   cursor: crosshair;
 }
 .ce-contact {
-  fill: #102024;
-  stroke: #9ab8ac;
+  fill: var(--bg);
+  stroke: var(--muted);
   stroke-width: 1.5;
 }
 .ce-pin:hover .ce-contact,
 .ce-pin.first .ce-contact,
 .ce-pin:focus .ce-contact {
-  fill: #c3f476;
-  stroke: #def9bd;
+  fill: var(--accent);
+  stroke: var(--focus);
   stroke-width: 2.2;
 }
 .ce-status {
@@ -363,8 +361,8 @@
   gap: 9px;
   padding: 8px;
   font-size: 11px;
-  color: #a6b6b0;
-  border-top: 1px solid var(--ce-line);
+  color: var(--muted);
+  border-top: 1px solid var(--line);
 }
 .ce-status > span {
   display: flex;
@@ -373,11 +371,11 @@
 }
 .ce-status .good,
 .ce-ok {
-  color: #b6dd96 !important;
+  color: var(--success, #a6deb7) !important;
 }
 .ce-status .bad,
 .ce-warning {
-  color: #efbd83 !important;
+  color: var(--warning) !important;
 }
 .ce-inspect .ce-field,
 .ce-pinfield {
@@ -386,12 +384,12 @@
 .ce-part-heading {
   align-items: flex-start;
   flex-direction: column;
-  border-bottom: 1px solid var(--ce-line);
+  border-bottom: 1px solid var(--line);
   padding: 8px 0 13px;
   margin-bottom: 13px;
 }
 .ce-part-heading small {
-  color: #b5c6ba;
+  color: var(--muted);
   font-size: 12px;
 }
 .ce-part-heading strong {
@@ -403,7 +401,7 @@
 .ce-part-heading span,
 .ce-mono {
   font-size: 12px;
-  color: #a7b7b2;
+  color: var(--muted);
 }
 .ce-mono {
   display: block;
@@ -426,7 +424,7 @@
 .ce-file-actions button,
 .ce-switch {
   font-size: 12px;
-  color: #c5d7c9 !important;
+  color: var(--accent-strong) !important;
   padding: 5px 3px;
   min-height: 28px;
   border-radius: 4px;
@@ -436,7 +434,7 @@
 }
 .ce-keyvals {
   margin: 11px 0;
-  border-top: 1px solid var(--ce-line);
+  border-top: 1px solid var(--line);
   padding-top: 6px;
   font-size: 12px;
 }
@@ -447,12 +445,12 @@
   margin: 5px 0;
 }
 .ce-keyvals dt {
-  color: #a5b4af;
+  color: var(--muted);
 }
 .ce-keyvals dd {
   margin: 0;
   font-size: 11px;
-  color: #d1e0d6;
+  color: var(--ink);
 }
 .ce-boardzone {
   padding: 9px 12px;
@@ -471,7 +469,7 @@
 }
 .ce-issue p,
 .ce-error {
-  color: #f2af96;
+  color: var(--error);
   font-size: 13px;
 }
 .ce-issue h3,
@@ -493,14 +491,14 @@
   min-height: 170px;
 }
 .ce-bode text {
-  fill: #adbbb6;
+  fill: var(--muted);
   font:
     10px ui-monospace,
     monospace;
 }
 .ce-analysis input[type='range'] {
   width: 100%;
-  accent-color: #bce68c;
+  accent-color: var(--accent);
 }
 .ce-values,
 .ce-dc,
@@ -512,14 +510,14 @@
 .ce-values {
   grid-template-columns: repeat(3, 1fr);
   font-size: 12px;
-  color: #bfd2c4;
+  color: var(--muted);
 }
 .ce-dc {
   grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
 }
 .ce-dc span {
   padding: 6px;
-  border: 1px solid var(--ce-line);
+  border: 1px solid var(--line);
   border-radius: 4px;
   display: flex;
   flex-direction: column;
@@ -527,7 +525,7 @@
 }
 .ce-dc i {
   font-size: 11px;
-  color: #a1afa9;
+  color: var(--muted);
   font-style: normal;
 }
 .ce-dc b {
@@ -540,8 +538,8 @@
   grid-template-columns: 1fr 1fr;
 }
 .ce-bottom section {
-  border: 1px solid var(--ce-line);
-  background: var(--ce-panel);
+  border: 1px solid var(--line);
+  background: var(--panel);
   border-radius: 8px;
   padding: 14px;
 }
@@ -557,16 +555,16 @@
   flex-wrap: wrap;
 }
 .ce-file-actions button {
-  border: 1px solid #394740;
+  border: 1px solid var(--line);
   padding: 4px 7px;
 }
 .ce-notice {
   margin: 8px 0;
   padding: 7px 10px;
-  background: #24362c;
+  background: var(--accent-soft);
   gap: 8px;
   justify-content: space-between;
-  color: #e1eddc;
+  color: var(--ink);
   font-size: 13px;
   border-radius: 5px;
 }
@@ -576,24 +574,25 @@
 }
 .ce-mode {
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted);
 }
 .ce-switch i {
   width: 8px;
   height: 8px;
-  border: 1px solid #92a394;
+  border: 1px solid var(--muted);
   border-radius: 50%;
 }
 .ce-switch.on i {
-  background: #c3f476;
+  background: var(--accent);
 }
 .ce button:focus-visible,
 .ce [role='button']:focus-visible {
-  outline: 2px solid var(--ce-green);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
-.ce:focus-within .ce-search:focus-within {
-  outline: 1px solid var(--ce-green);
+.ce-search:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 @media (max-width: 1100px) {
   .ce-columns {
@@ -617,7 +616,7 @@
   .ce-inspect {
     grid-column: 1/-1;
     border-left: 0;
-    border-top: 1px solid var(--ce-line);
+    border-top: 1px solid var(--line);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     align-items: start;
@@ -656,7 +655,7 @@
     gap: 8px;
     padding: 7px 9px;
     border: 0;
-    border-bottom: 1px solid var(--ce-line);
+    border-bottom: 1px solid var(--line);
     align-items: center;
   }
   .ce-library h2,
@@ -672,7 +671,7 @@
   }
   .ce-family button {
     white-space: nowrap;
-    border: 1px solid var(--ce-line);
+    border: 1px solid var(--line);
     min-height: 31px;
     font-size: 12px;
   }
@@ -723,9 +722,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: #23302a;
-  color: #d8e8ce;
-  border: 1px solid #455647;
+  background: var(--accent-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
   padding: 7px;
   border-radius: 5px;
   margin-top: 9px;
@@ -745,13 +744,13 @@
   font:
     12px ui-monospace,
     monospace;
-  color: #dbe8dc;
+  color: var(--ink);
 }
 .ce-source-spec a {
-  color: #b7d996;
+  color: var(--accent);
 }
 .ce-source-spec span {
-  color: #a9b9b0;
+  color: var(--muted);
 }
 .ce-catalog-tools {
   display: grid;
@@ -767,15 +766,15 @@
 .ce-catalog-tools select {
   width: 100%;
   min-width: 0;
-  border: 1px solid #3e4c50;
-  background: #131b1f;
-  color: #e9f1e8;
+  border: 1px solid color-mix(in srgb, var(--muted) 55%, var(--line));
+  background: var(--bg);
+  color: var(--ink);
   padding: 8px;
   border-radius: 5px;
 }
 .ce-catalog > p {
   margin: 10px 0;
-  color: #a7b9ad;
+  color: var(--muted);
   font-size: 12px;
 }
 .ce-catalog-list {
@@ -788,7 +787,7 @@
   gap: 12px;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #384347;
+  border-top: 1px solid var(--line);
   padding: 9px 5px;
 }
 .ce-catalog-list > div > div {
@@ -803,17 +802,17 @@
   font:
     12px ui-monospace,
     monospace;
-  color: #d7e8c6;
+  color: var(--accent-strong);
 }
 .ce-catalog-list small {
   font-size: 11px;
-  color: #acb9b4;
+  color: var(--muted);
 }
 .ce-catalog-list .btn {
   flex-shrink: 0;
 }
 .ce-catalog-tools input:focus-visible {
-  outline: 2px solid #c3f476;
+  outline: 2px solid var(--focus);
 }
 @media (max-width: 540px) {
   .ce-library .ce-browse {

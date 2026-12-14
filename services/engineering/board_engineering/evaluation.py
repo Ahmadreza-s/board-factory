@@ -25,6 +25,10 @@ from .models import (
 from .review import validate_review_zip
 
 
+NOMINAL_ADC_REFERENCE_MV = 3300
+ADC_MAX_CODE = 4095
+
+
 class BenchmarkCase(Contract):
     id: Identifier
     split: Literal["development", "held_out"]
@@ -43,7 +47,7 @@ class IntakeBenchmark(Contract):
 
 class PhysicalSample(Contract):
     channel: int = Field(ge=0, le=1)
-    raw: int = Field(ge=0, le=4095)
+    raw: int = Field(ge=0, le=ADC_MAX_CODE)
     measured_mv: Finite = Field(ge=0, le=3000)
     instrument_id: str = Field(min_length=1)
     evidence_path: str = Field(min_length=1)
@@ -417,10 +421,19 @@ def evaluate_physical(dataset_path=None, *, design=None, firmware_hash=None):
 
 def fit_residual_channel(train, heldout, channel):
     """Pure numerical fit; callers validate physical identities before using real data."""
+    result, _ = _fit_residual_channel(
+        [(s.raw, s.measured_mv) for s in train],
+        [(s.raw, s.measured_mv) for s in heldout],
+        channel,
+    )
+    return result
+
+
+def _fit_residual_channel(train, heldout, channel):
     if len(train) < 2 or not heldout:
         raise ValueError("Residual evaluation needs training and held-out samples")
-    x = [s.raw * 3300 / 4095 for s in train]
-    y = [s.measured_mv for s in train]
+    x = [raw * NOMINAL_ADC_REFERENCE_MV / ADC_MAX_CODE for raw, _ in train]
+    y = [input_mv for _, input_mv in train]
     mean_x, mean_y = statistics.mean(x), statistics.mean(y)
     denominator = sum((value - mean_x) ** 2 for value in x)
     if denominator <= 0:
@@ -430,9 +443,11 @@ def fit_residual_channel(train, heldout, channel):
         / denominator
     )
     offset = mean_y - gain * mean_x
-    before = [s.raw * 3300 / 4095 - s.measured_mv for s in heldout]
-    after = [gain * s.raw * 3300 / 4095 + offset - s.measured_mv for s in heldout]
-    return {
+    heldout_x = [raw * NOMINAL_ADC_REFERENCE_MV / ADC_MAX_CODE for raw, _ in heldout]
+    heldout_y = [input_mv for _, input_mv in heldout]
+    before = [a - b for a, b in zip(heldout_x, heldout_y, strict=True)]
+    after = [gain * a + offset - b for a, b in zip(heldout_x, heldout_y, strict=True)]
+    result = {
         "channel": channel,
         "gain": gain,
         "offset_mv": offset,
@@ -442,4 +457,147 @@ def fit_residual_channel(train, heldout, channel):
         "fitted_held_out_mae_mv": statistics.mean(abs(v) for v in after),
         "nominal_held_out_max_abs_mv": max(abs(v) for v in before),
         "fitted_held_out_max_abs_mv": max(abs(v) for v in after),
+    }
+    nominal_calibration = [a - b for a, b in zip(x, y, strict=True)]
+    fitted_calibration = [gain * a + offset - b for a, b in zip(x, y, strict=True)]
+    calibration = {
+        "nominal_calibration_mae_mv": statistics.mean(
+            abs(v) for v in nominal_calibration
+        ),
+        "nominal_calibration_max_abs_mv": max(abs(v) for v in nominal_calibration),
+        "fitted_calibration_mae_mv": statistics.mean(
+            abs(v) for v in fitted_calibration
+        ),
+        "fitted_calibration_max_abs_mv": max(abs(v) for v in fitted_calibration),
+    }
+    return result, calibration
+
+
+def evaluate_simulated_feedback(design):
+    """Run the residual fit on an explicitly modeled, deterministic ADC population."""
+    adc = next((r for r in design.requirements if r.id == "REQ-ADC"), None)
+    signals = {
+        s.role: s.adc_channel
+        for s in design.firmware.signals
+        if s.adc_channel is not None
+    }
+    if (
+        design.firmware.part_number != "STM32F030K6T6TR"
+        or adc is None
+        or adc.unit != "V"
+        or adc.minimum != 0
+        or adc.maximum is None
+        or not 0 < adc.maximum <= 3
+        or set(signals) not in ({"adc0"}, {"adc0", "adc1"})
+        or len(set(signals.values())) != len(signals)
+    ):
+        raise ValueError("ADC simulation requires a supported STM32 pilot design")
+    input_max_mv = adc.maximum * 1000
+    channels = [
+        {"logical_channel": i, "physical_adc_channel": signals[f"adc{i}"]}
+        for i in range(len(signals))
+    ]
+    calibration_levels = (0, 0.15, 0.30, 0.45, 0.60, 0.75, 0.90, 1)
+    holdout_levels = (0, 0.06, 0.22, 0.38, 0.54, 0.70, 0.86, 0.98, 1)
+
+    def observe(
+        unit_id, reference_mv, gain_error_pct, offset_mv, nonlinearity_mv, levels
+    ):
+        observations = []
+        for channel in range(len(channels)):
+            channel_gain = 1 + (gain_error_pct + channel * 0.07) / 100
+            channel_offset = offset_mv + channel * 1.25
+            samples = []
+            for fraction in levels:
+                input_mv = fraction * input_max_mv
+                transfer_mv = (
+                    channel_gain * input_mv
+                    + channel_offset
+                    + nonlinearity_mv * 4 * fraction * (1 - fraction)
+                )
+                code = math.floor(transfer_mv * ADC_MAX_CODE / reference_mv + 0.5)
+                samples.append(
+                    {
+                        "channel": channel,
+                        "modeled_input_mv": input_mv,
+                        "raw_code": min(ADC_MAX_CODE, max(0, code)),
+                        "clipped": not 0 <= code <= ADC_MAX_CODE,
+                    }
+                )
+            if len({s["raw_code"] for s in samples}) < 2:
+                raise ValueError(
+                    "Modeled input range has no usable within-unit ADC code span"
+                )
+            observations.extend(samples)
+        return {
+            "virtual_unit_id": unit_id,
+            "model": {
+                "reference_mv": reference_mv,
+                "base_gain_error_pct": gain_error_pct,
+                "base_offset_mv": offset_mv,
+                "midscale_nonlinearity_mv": nonlinearity_mv,
+            },
+            "observations": observations,
+        }
+
+    calibration_units = [
+        observe("sim-cal-01", 3235, 0.25, 3.0, 0.6, calibration_levels),
+        observe("sim-cal-02", 3245, -0.15, 4.0, 0.8, calibration_levels),
+    ]
+    holdouts = {
+        "similar_reference": [
+            observe("sim-near-01", 3240, 0.10, 3.4, 0.9, holdout_levels),
+            observe("sim-near-02", 3248, -0.25, 4.1, 0.5, holdout_levels),
+        ],
+        "shifted_reference": [
+            observe("sim-shift-01", 3355, 0.0, -3.0, 0.95, holdout_levels),
+            observe("sim-shift-02", 3360, -0.10, -3.7, 1.1, holdout_levels),
+        ],
+    }
+
+    def points(units, channel):
+        return [
+            (s["raw_code"], s["modeled_input_mv"])
+            for unit in units
+            for s in unit["observations"]
+            if s["channel"] == channel
+        ]
+
+    results = []
+    for name, units in holdouts.items():
+        channel_results = []
+        for channel in range(len(channels)):
+            transfer, calibration = _fit_residual_channel(
+                points(calibration_units, channel), points(units, channel), channel
+            )
+            channel_results.append({**transfer, **calibration})
+        results.append(
+            {"scenario": name, "held_out_units": units, "channels": channel_results}
+        )
+    return {
+        "status": "simulated",
+        "model_id": "stm32-adc-transfer-v1",
+        "design_revision": design.revision,
+        "design_digest": digest(design.model_dump(mode="json")),
+        "nominal_reference_mv": NOMINAL_ADC_REFERENCE_MV,
+        "adc_max_code": ADC_MAX_CODE,
+        "input_max_mv": input_max_mv,
+        "channel_mapping": channels,
+        "gain_error_pct_per_logical_channel": 0.07,
+        "offset_mv_per_logical_channel": 1.25,
+        "transfer_model": (
+            "Affine ADC input plus parabolic residual with its stated midscale peak, "
+            "rounded to the nearest 12-bit code and clamped to range"
+        ),
+        "scope": "Static DC transfer model with illustrative unit offsets and reference shifts",
+        "unmodeled": [
+            "firmware execution",
+            "noise",
+            "settling",
+            "production tolerances",
+        ],
+        "physical_evidence": False,
+        "coefficients_applied": False,
+        "calibration_units": calibration_units,
+        "scenarios": results,
     }

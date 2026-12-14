@@ -5,8 +5,17 @@ import type {
   PromptAssessment,
   PromptRequest,
   PromptAnswers,
+  RunReviewPlan,
 } from '@/lib/engineering-service/contracts.generated';
-import { assessPrompt, createPromptRun } from '@/lib/engineering-service/client';
+import {
+  type AgentPlanMode,
+  assessPrompt,
+  createPromptRun,
+  planEngineeringAgents,
+  planPromptRun,
+  readEngineeringDocuments,
+  staticEngineering,
+} from '@/lib/engineering-service/client';
 import { saveFile } from './ui';
 import './engineering-runs.css';
 
@@ -25,11 +34,25 @@ const labels: Record<string, string> = {
   sample_rate_hz: 'Nominal sampling rate (Hz)',
   sensor_current_ma: 'External sensor current (mA)',
 };
+const reviews = {
+  brief: 'Approve the technical brief',
+  parts: 'Approve the listed parts for this prototype',
+  changes: 'Approve the proposed CAD actions',
+};
+const emptyReview = { brief: false, parts: false, changes: false };
 
 export function PromptDesign({ onCreated }: { onCreated: (id: string) => void }) {
   const [prompt, setPrompt] = useState(example);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [documents, setDocuments] = useState<NonNullable<PromptRequest['documents']>>([]);
   const [assessment, setAssessment] = useState<PromptAssessment | null>(null);
+  const [plan, setPlan] = useState<RunReviewPlan | null>(null);
+  const [agentMode, setAgentMode] = useState<AgentPlanMode>('local');
+  const [agentPlan, setAgentPlan] = useState<Awaited<
+    ReturnType<typeof planEngineeringAgents>
+  > | null>(null);
+  const [approved, setApproved] = useState(emptyReview);
+  const [reviewer, setReviewer] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   function body(): PromptRequest {
@@ -50,11 +73,30 @@ export function PromptDesign({ onCreated }: { onCreated: (id: string) => void })
         supplied[field] = value;
       }
     }
-    return { prompt, answers: supplied as PromptAnswers, documents: [] };
+    return { prompt, answers: supplied as PromptAnswers, documents };
+  }
+  function setSources(sources: NonNullable<PromptRequest['documents']>) {
+    setDocuments(sources);
+    setAnswers({});
+    setAssessment(null);
+    setPlan(null);
+    setAgentPlan(null);
+  }
+  async function importSources(file: File) {
+    setBusy(true);
+    setError('');
+    try {
+      setSources(await readEngineeringDocuments(file));
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Source documents could not be loaded.');
+    } finally {
+      setBusy(false);
+    }
   }
   async function check() {
     setBusy(true);
     setError('');
+    setPlan(null);
     try {
       setAssessment(await assessPrompt(body()));
     } catch (e) {
@@ -63,15 +105,47 @@ export function PromptDesign({ onCreated }: { onCreated: (id: string) => void })
       setBusy(false);
     }
   }
-  async function generate() {
+  async function review() {
     if (!assessment) return;
     setBusy(true);
     setError('');
+    setApproved(emptyReview);
     try {
-      const run = await createPromptRun(body(), assessment, crypto.randomUUID());
+      setPlan(await planPromptRun(body(), assessment));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not prepare the review plan.');
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function consultAgents() {
+    setBusy(true);
+    setError('');
+    setAgentPlan(null);
+    try {
+      setAgentPlan(await planEngineeringAgents(body(), agentMode));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not prepare the agent plan.');
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function generate() {
+    if (!assessment || !plan || !Object.values(approved).every(Boolean)) return;
+    setBusy(true);
+    setError('');
+    try {
+      const run = await createPromptRun(
+        body(),
+        assessment,
+        { ...approved, reviewer: reviewer.trim(), input_hash: plan.input_hash },
+        crypto.randomUUID(),
+      );
+      setPlan(null);
       onCreated(run.id);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not create the design run.');
+      setPlan(null);
     } finally {
       setBusy(false);
     }
@@ -90,7 +164,9 @@ export function PromptDesign({ onCreated }: { onCreated: (id: string) => void })
         one logic output
       </p>
       <p className="small muted">
-        Generated boards have separate design runs. Open their downloaded native project in KiCad.
+        {staticEngineering
+          ? 'Check requirements and download the draft here. Use the local engineering workbench to run KiCad, build firmware, and review manufacturing files.'
+          : 'Generated boards have separate design runs. Open their downloaded native project in KiCad.'}
       </p>
       <label className="field pd-prompt">
         <span>Board requirements</span>
@@ -99,13 +175,44 @@ export function PromptDesign({ onCreated }: { onCreated: (id: string) => void })
           maxLength={12000}
           dir="auto"
           value={prompt}
+          disabled={busy}
           onChange={(e) => {
             setPrompt(e.target.value);
             setAssessment(null);
+            setPlan(null);
+            setAgentPlan(null);
             setAnswers({});
           }}
         />
       </label>
+      <details>
+        <summary>Source documents</summary>
+        <label className="field">
+          <span>Load source documents from JSON</span>
+          <input
+            type="file"
+            accept=".json,application/json"
+            disabled={busy}
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              event.target.value = '';
+              if (file) void importSources(file);
+            }}
+          />
+        </label>
+        {documents.length > 0 && (
+          <>
+            <ul>
+              {documents.map((document) => (
+                <li key={document.id}>{document.title}</li>
+              ))}
+            </ul>
+            <button type="button" className="btn" disabled={busy} onClick={() => setSources([])}>
+              Remove source documents
+            </button>
+          </>
+        )}
+      </details>
       <div className="er-actions">
         <button className="btn" disabled={busy || !prompt.trim()} onClick={check}>
           <SearchCheck size={15} />
@@ -120,6 +227,50 @@ export function PromptDesign({ onCreated }: { onCreated: (id: string) => void })
         <p className="error" role="alert">
           {error}
         </p>
+      )}
+      {!staticEngineering && (
+        <details>
+          <summary>Engineering agents</summary>
+          <label className="field">
+            <span>Agent planning mode</span>
+            <select
+              disabled={busy}
+              value={agentMode}
+              onChange={(e) => {
+                setAgentMode(e.target.value === 'openai' ? 'openai' : 'local');
+                setAgentPlan(null);
+              }}
+            >
+              <option value="local">Local engineering rules</option>
+              <option value="openai">OpenAI (send normalized engineering facts)</option>
+            </select>
+          </label>
+          <button className="btn" disabled={busy || !prompt.trim()} onClick={consultAgents}>
+            Run engineering agents
+          </button>
+          {agentPlan && (
+            <div className="pd-assessment">
+              <p role="status">
+                Agent plan ready · {agentPlan.mode} ·{' '}
+                {agentPlan.assessment_status.replaceAll('_', ' ')}
+              </p>
+              {agentPlan.agent_reports.map((report) => (
+                <details key={report.role} open>
+                  <summary>
+                    {report.role[0].toUpperCase() + report.role.slice(1)} agent · {report.outcome}
+                  </summary>
+                  <ul>
+                    {report.observations.map((item) => (
+                      <li key={item.evidence_id}>
+                        {item.observation} · <code>{item.evidence_id}</code>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          )}
+        </details>
       )}
       {assessment && (
         <div className="pd-assessment">
@@ -145,9 +296,11 @@ export function PromptDesign({ onCreated }: { onCreated: (id: string) => void })
                 type={question.field === 'pin_assignments' ? 'text' : 'number'}
                 step="any"
                 value={answers[question.field] || ''}
-                onChange={(e) =>
-                  setAnswers((value) => ({ ...value, [question.field]: e.target.value }))
-                }
+                disabled={busy}
+                onChange={(e) => {
+                  setAnswers((value) => ({ ...value, [question.field]: e.target.value }));
+                  setAgentPlan(null);
+                }}
               />
             </label>
           ))}
@@ -181,25 +334,79 @@ export function PromptDesign({ onCreated }: { onCreated: (id: string) => void })
             </ul>
           </details>
           {assessment.status === 'ready' && assessment.design && (
-            <div className="er-actions">
-              <button className="btn primary" disabled={busy} onClick={generate}>
-                <Play size={15} />
-                Generate STM32 design
-              </button>
-              <button
-                className="btn"
-                onClick={() =>
-                  saveFile(
-                    'stm32-design-draft.json',
-                    JSON.stringify(assessment.design, null, 2),
-                    'application/json',
-                  )
-                }
-              >
-                <FileJson size={15} />
-                Download draft model
-              </button>
-            </div>
+            <>
+              <div className="er-actions">
+                {!staticEngineering && !plan && (
+                  <button className="btn primary" disabled={busy} onClick={review}>
+                    Review before generating
+                  </button>
+                )}
+                <button
+                  className="btn"
+                  onClick={() =>
+                    saveFile(
+                      'stm32-design-draft.json',
+                      JSON.stringify(assessment.design, null, 2),
+                      'application/json',
+                    )
+                  }
+                >
+                  <FileJson size={15} />
+                  Download draft model
+                </button>
+              </div>
+              {plan && (
+                <fieldset className="er-review" disabled={busy}>
+                  <legend>Generation review</legend>
+                  <p>
+                    Design revision <code>{plan.design_revision}</code>
+                  </p>
+                  <details>
+                    <summary>Proposed parts and footprints</summary>
+                    <ul>
+                      {assessment.design.parts.map((part) => (
+                        <li key={part.reference}>
+                          {part.reference} · {part.manufacturer_part_number || part.value} ·{' '}
+                          {part.footprint}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                  <ul>
+                    {plan.actions.map((action) => (
+                      <li key={action}>{action}</li>
+                    ))}
+                  </ul>
+                  <label className="field">
+                    <span>Generation reviewer</span>
+                    <input
+                      value={reviewer}
+                      maxLength={80}
+                      onChange={(e) => setReviewer(e.target.value)}
+                    />
+                  </label>
+                  {(Object.keys(reviews) as (keyof typeof reviews)[]).map((key) => (
+                    <div key={key}>
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={approved[key]}
+                          onChange={(e) => setApproved({ ...approved, [key]: e.target.checked })}
+                        />{' '}
+                        {reviews[key]}
+                      </label>
+                    </div>
+                  ))}
+                  <button
+                    className="btn primary"
+                    disabled={!reviewer.trim() || !Object.values(approved).every(Boolean)}
+                    onClick={generate}
+                  >
+                    <Play size={15} /> Generate STM32 design
+                  </button>
+                </fieldset>
+              )}
+            </>
           )}
         </div>
       )}

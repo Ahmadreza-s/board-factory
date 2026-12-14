@@ -1,0 +1,12 @@
+Board Factory low-voltage RC reference
+Vreference drive 0 PWL(0 0 1m 0 1.000001m 1 16m 1)
+Rplant drive out 2k
+Cplant out 0 1u
+.control
+set wr_singlescale
+set wr_vecnames
+tran 10u 16m 0 10u
+wrdata trace.dat v(out)
+quit
+.endc
+.end

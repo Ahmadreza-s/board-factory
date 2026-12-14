@@ -140,14 +140,14 @@ export function RemoteBench({ p, edit }: { p: Project; edit: EditProject }) {
               role="img"
               aria-label={'NEC pulse train for ' + chosen.label}
             >
-              <g stroke="#354147" strokeDasharray="4 5">
+              <g stroke="var(--line)" strokeDasharray="4 5">
                 {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
                   <path key={i} d={'M' + i * 100 + ' 5v94'} />
                 ))}
               </g>
               <path
                 d={path}
-                stroke="var(--lime)"
+                stroke="var(--accent)"
                 strokeWidth="2"
                 vectorEffect="non-scaling-stroke"
                 fill="none"

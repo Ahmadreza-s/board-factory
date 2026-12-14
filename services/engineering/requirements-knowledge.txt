@@ -1,0 +1,5 @@
+# Optional local conversion and retrieval environment.
+markitdown[docx,pdf]==0.1.10
+docling-slim[format-pdf,format-office,format-web]==2.158.0
+faiss-cpu==1.16.1
+sentence-transformers==6.3.0

@@ -49,6 +49,20 @@ def execute(stage, inputs, out, fingerprint):
         from .pilot_runner import execute as execute_pilot
 
         result = execute_pilot(stage, inputs, out, bundle, common.TOOLS)
+        if stage == "validate":
+            from .agent_planning import plan_engineering
+            from .models import PromptRequest
+
+            request = PromptRequest.model_validate(bundle["request"]["prompt_request"])
+            plan = plan_engineering(request, inputs)
+            if (
+                plan.assessment_status != "ready"
+                or plan.design_revision != bundle["request"]["design"]["revision"]
+            ):
+                raise ValueError("Planning evidence disagrees with the approved draft")
+            write_json(
+                out / "verification" / "agent-plan.json", plan.model_dump(mode="json")
+            )
         write_json(out / f"stage-{stage}.json", result)
         return
     contract = common.read_json(common.REFERENCE / "reference.json")

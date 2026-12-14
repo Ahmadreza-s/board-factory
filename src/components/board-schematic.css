@@ -1,4 +1,5 @@
 .bs {
+  --bs-control-line: color-mix(in srgb, var(--muted) 55%, var(--line));
   min-width: 0;
   color: var(--ink);
 }
@@ -13,7 +14,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--cyan);
+  color: var(--accent);
   font: 600 0.75rem var(--mono);
   letter-spacing: 0.07em;
 }
@@ -46,9 +47,9 @@
   appearance: none;
   width: 100%;
   padding: 12px 36px 12px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--bs-control-line);
   border-radius: 8px;
-  background: var(--paper);
+  background: var(--panel);
   font-size: 0.875rem;
 }
 .bs-board-select svg {
@@ -58,9 +59,9 @@
   pointer-events: none;
 }
 .bs-provenance {
-  border: 1px solid #3b5841;
-  border-left: 3px solid var(--lime);
-  background: #16221c;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-strong);
+  background: var(--accent-soft);
   padding: 13px 16px;
   border-radius: 8px;
   display: flex;
@@ -71,13 +72,13 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: var(--lime);
+  color: var(--accent-strong);
   white-space: nowrap;
   font-size: 0.875rem;
   font-weight: 600;
 }
 .bs-provenance p {
-  color: #c1cdc6;
+  color: var(--ink);
   font-size: 0.875rem;
   line-height: 1.55;
 }
@@ -128,15 +129,15 @@
   min-height: 40px;
 }
 .bs-sections button[aria-pressed='true'] {
-  color: var(--lime);
-  background: #24332a;
-  border-color: #627c4b;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: var(--accent);
 }
 .bs-sections small {
   font: 0.75rem var(--mono);
   border-radius: 4px;
   padding: 2px 5px;
-  background: #0f1717;
+  background: var(--bg);
   color: var(--muted);
 }
 .bs-workspace {
@@ -150,7 +151,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
-  background: #111a1c;
+  background: var(--bg);
 }
 .bs-toolbar {
   min-height: 66px;
@@ -161,7 +162,7 @@
   gap: 12px;
   padding: 12px;
   border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--panel);
 }
 .bs-toolbar > label {
   display: flex;
@@ -175,9 +176,9 @@
 .bs-toolbar select {
   max-width: 230px;
   padding: 7px 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--bs-control-line);
   border-radius: 6px;
-  background: var(--deep);
+  background: var(--bg);
   font-size: 0.875rem;
 }
 .bs-zoom {
@@ -191,9 +192,9 @@
   height: 32px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid var(--bs-control-line);
   border-radius: 5px;
-  background: var(--deep);
+  background: var(--bg);
 }
 .bs-zoom output {
   font: 0.8rem var(--mono);
@@ -208,7 +209,7 @@
   touch-action: none;
   cursor: grab;
   scrollbar-width: thin;
-  scrollbar-color: #52645e #111a1c;
+  scrollbar-color: var(--bs-control-line) var(--bg);
 }
 .bs-viewport:active {
   cursor: grabbing;
@@ -219,6 +220,17 @@
 .bs-viewport svg {
   display: block;
   max-width: none;
+}
+.bs-symbol {
+  cursor: pointer;
+}
+.bs-hit:focus {
+  outline: none;
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+.bs-symbol:hover > .bs-hit {
+  stroke: var(--accent);
 }
 .bs-sheet-status {
   display: flex;
@@ -237,7 +249,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 17px;
-  background: var(--paper);
+  background: var(--panel);
   min-width: 0;
 }
 .bs-inspector-title {
@@ -258,7 +270,7 @@
 }
 .bs-part-title b {
   font: 600 1.2rem var(--mono);
-  color: var(--lime);
+  color: var(--accent-strong);
 }
 .bs-part-title > span {
   font-size: 1rem;
@@ -293,7 +305,7 @@
   gap: 7px;
   align-items: center;
   min-height: 39px;
-  border-bottom: 1px solid #2c383b;
+  border-bottom: 1px solid var(--line);
   font-size: 0.875rem;
 }
 .bs-pin-list code {
@@ -305,14 +317,14 @@
 }
 .bs-pin-list button {
   font: 0.8rem var(--mono);
-  color: var(--cyan);
+  color: var(--accent);
   text-align: right;
   max-width: 100px;
   overflow-wrap: anywhere;
   padding: 5px 3px;
 }
 .bs-pin-list button.active {
-  background: #213b3b;
+  background: var(--accent-soft);
   border-radius: 4px;
 }
 .bs-pin-list small {
@@ -337,7 +349,7 @@
   margin-top: 18px;
 }
 .bs-net-detail h3 {
-  color: var(--cyan);
+  color: var(--accent);
   overflow-wrap: anywhere;
 }
 .bs-net-detail > button {
@@ -360,14 +372,14 @@
   border-radius: 10px;
   padding: 14px;
   margin-top: 16px;
-  background: var(--paper);
+  background: var(--panel);
 }
 .bs-search {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--line);
-  background: var(--deep);
+  border: 1px solid var(--bs-control-line);
+  background: var(--bg);
   border-radius: 7px;
   padding: 9px 12px;
   max-width: 520px;
@@ -382,7 +394,7 @@
   font-size: 0.875rem;
 }
 .bs-search:focus-within {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .bs-component-list {
@@ -416,8 +428,8 @@
   white-space: nowrap;
 }
 .bs-component-list button[aria-pressed='true'] {
-  border-color: #627c4b;
-  background: #24332a;
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .bs-source {
   border: 1px solid var(--line);
@@ -462,12 +474,12 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   font-size: 0.875rem;
-  background: var(--deep);
+  background: var(--bg);
 }
 .circuit-mode-switch button[aria-pressed='true'] {
-  border-color: #627c4b;
-  color: var(--lime);
-  background: #24332a;
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: var(--accent-soft);
 }
 @media (max-width: 1120px) {
   .bs-workspace {

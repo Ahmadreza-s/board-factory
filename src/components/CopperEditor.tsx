@@ -118,7 +118,7 @@ export function CopperEditor({
     <div className="cu-editor">
       <div className="cu-viewport">
         <div className="cu-toolbar">
-          <span>
+          <span className="cu-title">
             <ScanLine size={16} /> Signal board
           </span>
           <div className="seg">
@@ -126,6 +126,7 @@ export function CopperEditor({
               <button
                 key={s}
                 className={s === side ? 'on' : ''}
+                aria-pressed={s === side}
                 onClick={() => {
                   setSide(s);
                   select('');
@@ -146,8 +147,8 @@ export function CopperEditor({
               width={board.width}
               height={board.height}
               rx="0.6"
-              fill="#142622"
-              stroke="#53685b"
+              fill="var(--panel2)"
+              stroke="var(--muted)"
               strokeWidth=".24"
             />
             {tracks.map((track, i) => (
@@ -159,7 +160,11 @@ export function CopperEditor({
                     d={path(s)}
                     fill="none"
                     stroke={
-                      trackKey(track) === id ? '#e0ff84' : side === 'F' ? '#df9b6a' : '#66cbd0'
+                      trackKey(track) === id
+                        ? 'var(--accent-strong)'
+                        : side === 'F'
+                          ? '#df9b6a'
+                          : '#66cbd0'
                     }
                     strokeWidth={s.width}
                     strokeLinecap="round"
@@ -174,8 +179,8 @@ export function CopperEditor({
                 cx={v.at[0]}
                 cy={v.at[1]}
                 r={v.diameter / 2}
-                fill="#879e8b"
-                stroke="#09201a"
+                fill="var(--muted)"
+                stroke="var(--bg)"
                 strokeWidth={v.drill / 2}
                 pointerEvents="none"
               />

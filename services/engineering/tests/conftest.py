@@ -32,7 +32,9 @@ def request_model(registry):
 @pytest.fixture
 def accepted(store, registry, request_model):
     return store.create(
-        request_model.model_dump(mode="json"), registry.bundle(request_model)
+        request_model.model_dump(mode="json"),
+        registry.bundle(request_model),
+        reviewer="Test operator",
     )[0]
 
 
@@ -42,7 +44,19 @@ def client(settings):
         yield client
 
 
-def output_file(store, job, name="evidence.txt", text="recorded evidence"):
+def approved_payload(client, payload):
+    plan = client.post("/reviews/plan", json=payload).raise_for_status().json()
+    return {
+        "run": payload,
+        "input_hash": plan["input_hash"],
+        "reviewer": "Test operator",
+        "brief": True,
+        "parts": True,
+        "changes": True,
+    }
+
+
+def output_file(store, job, name="logs/evidence.txt", text="recorded evidence"):
     path: Path = (
         store.settings.data
         / "runs"

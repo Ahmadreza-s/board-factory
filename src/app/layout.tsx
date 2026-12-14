@@ -12,9 +12,9 @@ export const metadata: Metadata = {
   title: 'Board Factory — Electronics Workbench',
   description:
     'An interactive engineering workbench for catalog analysis, 3D PCB placement, circuit simulation and prototype fabrication.',
-  icons: { icon: sitePath('/assets/mark.svg?v=board-factory') },
+  icons: { icon: sitePath('/assets/mark.svg?v=navy') },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0c1013' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0a1020' };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr">

@@ -1,0 +1,16 @@
+Board Factory ideal SI reflection fixtures with matched and mismatched loads
+Vstep drive 0 PWL(0 0 1n 0 1.02n 1 8n 1)
+Rmatch_source drive match_near 50
+Tmatch match_near 0 match_far 0 Z0=50 TD=2n
+Rmatch_term match_far 0 50
+Rmismatch_source drive mismatch_near 50
+Tmismatch mismatch_near 0 mismatch_far 0 Z0=50 TD=2n
+Rmismatch_term mismatch_far 0 100
+.control
+set wr_singlescale
+set wr_vecnames
+tran 5p 8n 0 5p
+wrdata trace.dat v(match_near) v(match_far) v(mismatch_near) v(mismatch_far)
+quit
+.endc
+.end

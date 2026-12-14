@@ -1,0 +1,15 @@
+Board Factory lumped PDN driving-point impedance
+Itest 0 rail AC 1
+Rfeed rail feed 50m
+Lfeed feed 0 10n
+Rdec rail esl 20m
+Ldec esl cap 0.5n
+Cdec cap 0 100n
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 20 1k 100Meg
+wrdata trace.dat v(rail)
+quit
+.endc
+.end

@@ -751,7 +751,7 @@ function netDiagram(c: Circuit) {
       left = mid - 19,
       right = mid + 19;
     if (a === b) {
-      paths += '<circle cx="' + a + '" cy="' + y + '" r="4" fill="#b75234"/>';
+      paths += '<circle cx="' + a + '" cy="' + y + '" r="4" fill="var(--error)"/>';
       return;
     }
     const ends = [a, b].sort((l, r) => l - r);

@@ -8,6 +8,12 @@ Board Factory is an English-language electronics workbench built with Next.js 16
 
 The [English implementation plan](docs/engineering/plan.md) and [phased roadmap](docs/engineering/roadmap.md) describe the STM32 engineering execution path. Phase 0 uses a fixed, source-pinned [STM32F030K6 reference](engineering/reference-stm32/README.md) to exercise actual KiCad checks and manufacturing exports, ngspice simulation, Arm firmware compilation and headless FreeCAD geometry.
 
+The [Altium and ChilaBoard roadmap](docs/engineering/roadmap.md#reel-inspired-work) captures the two video workflows, the local ChilaBoard lookup command, and the Windows handoff and review phases.
+
+The [hardware-free PIR mirror controller](docs/engineering/pir-virtual.md) runs in **Simulation**. Its engineering runner builds the two-layer KiCad carrier and STM32 firmware, checks the controller against ngspice input and load models, and packages the CAD handoff and local MCP evidence.
+
+The [ONYXUN engineering integrations](docs/engineering/onyxun-integrations.md) add advisory agent planning, mandatory companion review, supplier lookup, specialty simulator references, and local document and evaluation tools.
+
 On Apple Silicon macOS with Homebrew installed, run:
 
 ```sh
@@ -71,6 +77,12 @@ Use Node.js 22 or newer. Run `npm ci` followed by `npm run dev`, then open the U
 The public site runs under `/board-factory/`. All seven workspaces, PDF import, the local feedback model and fabrication exports run in the browser. The optional hosted language-model integration requires the Node server described below. Project data is stored in the browser for this origin. Earlier browser workspaces are copied into the new namespace automatically. Project, circuit and feedback imports validate the document kind, version and payload independently of the original product name. Use a project JSON export to transfer a design from another installation.
 
 `npm run build:pages` builds the Pages version into `out/`, including `.nojekyll`. To publish an update, commit the contents of `out/` to the root of `gh-pages` and push that branch. Source and verification records live on `main`. Run `npm run test:pages` to exercise the published site in Chromium. Set `BOARD_FACTORY_PAGES_URL` to test a different deployment URL with a trailing slash.
+
+The separate [protected Pages preview](docs/engineering/protected-pages.md) uses an encrypted static export and a shared operator login.
+
+The [customer delivery plan](docs/engineering/customer-delivery-plan.md) covers the five Fabrication downloads and the verified sample build.
+
+On Pages, **Fabrication → Check requirements** loads a pinned Python WebAssembly runtime on demand. It runs the same STM32 intake rules and controlled library as the local service and can export a draft model. Native tool runs use the local engineering service.
 
 ## Start the built app
 

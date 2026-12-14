@@ -1,9 +1,12 @@
 .pw-lab {
-  color: #213d32;
+  color: var(--ink);
   display: grid;
   gap: 0.8rem;
   min-width: 0;
-  --pw-line: #d5ded6;
+  --pw-line: var(--line);
+  --pw-control-line: color-mix(in srgb, var(--muted) 55%, var(--pw-line));
+  --pw-pulse: var(--copper);
+  --pw-response: var(--accent);
 }
 .pw-lab h3,
 .pw-lab h4,
@@ -18,7 +21,7 @@
 }
 .pw-lab p {
   font-size: 0.96rem;
-  color: #50655a;
+  color: var(--muted);
   line-height: 1.85;
   margin-top: 0.4rem;
 }
@@ -27,11 +30,11 @@
   padding: clamp(0.85rem, 2vw, 1.4rem);
   border: 1px solid var(--pw-line);
   border-radius: 15px;
-  background: #fff;
+  background: var(--panel);
   min-width: 0;
 }
 .pw-main {
-  background: #eff5ee;
+  background: var(--panel2);
 }
 .pw-columns,
 .pw-toplevel {
@@ -48,7 +51,7 @@
 .pw-toplevel > div {
   display: grid;
   gap: 0.15rem;
-  background: #fff;
+  background: var(--panel);
   border-radius: 9px;
   padding: 0.6rem 0.8rem;
   border: 1px solid var(--pw-line);
@@ -56,11 +59,11 @@
 .pw-toplevel span,
 .pw-inputs label {
   font-size: 0.87rem;
-  color: #50655a;
+  color: var(--muted);
 }
 .pw-toplevel b {
   font-size: 1rem;
-  color: #15553d;
+  color: var(--accent-strong);
 }
 .pw-lab svg {
   width: 100%;
@@ -72,7 +75,7 @@
   font:
     13px ui-monospace,
     monospace;
-  fill: #54685e;
+  fill: var(--muted);
 }
 .pw-mid {
   text-anchor: middle;
@@ -81,7 +84,7 @@
   text-anchor: end;
 }
 .pw-grid path {
-  stroke: #dbe4dd;
+  stroke: var(--pw-line);
   fill: none;
   stroke-width: 1;
   stroke-dasharray: 3 4;
@@ -93,11 +96,12 @@
   stroke-linecap: round;
 }
 .pw-pwm {
-  stroke: #b15c26;
+  stroke: var(--pw-pulse);
+  stroke-dasharray: 4 2;
   stroke-width: 1.6;
 }
 .pw-filter {
-  stroke: #087553;
+  stroke: var(--pw-response);
   stroke-width: 2.5;
 }
 .pw-legend,
@@ -113,16 +117,17 @@
   display: inline-flex;
   gap: 0.35rem;
   align-items: center;
-  color: #416452;
+  color: var(--muted);
 }
 .pw-legend span::before {
   content: '';
   width: 14px;
   height: 2px;
-  background: #087553;
+  background: var(--pw-response);
 }
 .pw-legend span + span::before {
-  background: #b15c26;
+  background: none;
+  border-top: 2px dashed var(--pw-pulse);
 }
 .pw-inputs {
   margin-top: 0.65rem;
@@ -136,9 +141,9 @@
   width: 100%;
   box-sizing: border-box;
   margin-top: 0.3rem;
-  background: #fbfdfa;
-  border: 1px solid #beccbf;
-  color: #213d32;
+  background: var(--bg);
+  border: 1px solid var(--pw-control-line);
+  color: var(--ink);
   border-radius: 7px;
   padding: 0.4rem 0.5rem;
   font:
@@ -146,7 +151,11 @@
     monospace;
 }
 .pw-inputs input:invalid {
-  border-color: #a44832;
+  border-color: var(--error);
+}
+.pw-lab :is(input, button, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 .pw-box details {
   margin-top: 0.9rem;
@@ -156,11 +165,11 @@
 .pw-box summary {
   font-size: 0.9rem;
   cursor: pointer;
-  color: #24583f;
+  color: var(--accent-strong);
 }
 .pw-box code {
   display: block;
-  background: #f1f6f1;
+  background: var(--bg);
   margin-top: 0.5rem;
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
@@ -173,15 +182,15 @@
 }
 .pw-actions button {
   padding: 0.45rem 0.7rem;
-  border: 1px solid #c1d1c3;
+  border: 1px solid var(--pw-control-line);
   border-radius: 8px;
-  background: #eff5ee;
-  color: #24533b;
+  background: var(--panel2);
+  color: var(--ink);
   font: inherit;
   font-size: 0.9rem;
 }
 .pw-actions button:hover {
-  background: #dfece1;
+  background: var(--accent-soft);
 }
 @media (max-width: 850px) {
   .pw-columns {

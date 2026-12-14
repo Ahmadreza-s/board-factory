@@ -57,6 +57,27 @@ try {
   };
   await page.goto(origin, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  const chrome = await page.evaluate(() => {
+    const root = getComputedStyle(document.documentElement);
+    const selected = document.querySelector('.nav-item[aria-current="page"]');
+    const primary = document.querySelector('.top-import');
+    return {
+      canvas: root.backgroundColor,
+      accent: root.getPropertyValue('--accent').trim(),
+      themeColor: document.querySelector('meta[name="theme-color"]').content,
+      navigation: getComputedStyle(selected.querySelector('.nav-highlight')).backgroundColor,
+      primary: getComputedStyle(primary).backgroundColor,
+      primaryText: getComputedStyle(primary).color,
+    };
+  });
+  assert.deepEqual(chrome, {
+    canvas: 'rgb(10, 16, 32)',
+    accent: '#83b5ff',
+    themeColor: '#0a1020',
+    navigation: 'rgb(33, 54, 86)',
+    primary: 'rgb(131, 181, 255)',
+    primaryText: 'rgb(16, 30, 53)',
+  });
   await page.waitForFunction(
     () => document.querySelector('.board-factory-cad-canvas')?.dataset.mode === 'pcb',
   );
@@ -68,6 +89,20 @@ try {
     .first()
     .getAttribute('data-renderer');
   await shot('workbench');
+  await page.keyboard.press('Tab');
+  const skipFocus = await page.getByRole('link', { name: 'Skip to workspace' }).evaluate((link) => {
+    const style = getComputedStyle(link);
+    return {
+      visible: link.matches(':focus-visible'),
+      width: style.outlineWidth,
+      style: style.outlineStyle,
+      color: style.outlineColor,
+    };
+  });
+  assert(
+    skipFocus.visible && skipFocus.style === 'solid' && Number.parseFloat(skipFocus.width) >= 2,
+  );
+  assert([chrome.primary, 'rgb(170, 205, 255)'].includes(skipFocus.color));
   assert.equal(await page.locator('iframe').count(), 0);
   assert.equal(await page.getByRole('link', { name: /Arduino/ }).count(), 0);
   await text('button', 'Exploded').click();
@@ -208,12 +243,14 @@ try {
         available: document.documentElement.clientWidth,
         actual: document.documentElement.scrollWidth,
         mode: getComputedStyle(document.documentElement).colorScheme,
+        canvas: getComputedStyle(document.documentElement).backgroundColor,
       }));
       assert(
         dimensions.actual <= dimensions.available + 2,
         route + ' overflowed at ' + width + ' px: ' + JSON.stringify(dimensions),
       );
       assert.equal(dimensions.mode, 'dark');
+      assert.equal(dimensions.canvas, chrome.canvas);
       if (images && width === 390 && route === '/')
         await m.screenshot({ path: resolve(images, 'mobile-workbench.png') });
     }
@@ -228,7 +265,7 @@ try {
   console.log(
     'Browser checks passed. Renderer: ' +
       renderer +
-      '. Workbench, trace editing, circuit, thermal, training, remote, downloads, persistence and 14 responsive route checks.',
+      '. Navy theme, Workbench, trace editing, circuit, thermal, training, remote, downloads, persistence and 14 responsive route checks.',
   );
 } finally {
   await browser?.close();

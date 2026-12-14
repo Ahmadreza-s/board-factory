@@ -37,6 +37,8 @@ import { CatalogImport, Projects, Specs } from './Catalog';
 import { Fabrication } from './Fabrication';
 import { Modal } from './ui';
 import { RemoteBench } from './RemoteBench';
+import { PirControllerBench } from './PirControllerBench';
+import { SpecialtySimulators } from './SpecialtySimulators';
 const LearningLab = dynamic(() => import('./LearningLab').then((m) => m.LearningLab), {
   loading: () => (
     <p className="lab-loading" aria-busy="true">
@@ -186,12 +188,7 @@ export default function Studio({ initialSection = 'design' }: { initialSection?:
               onClick={(e) => nav(e, 'design')}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- Render the small local SVG directly on the static host. */}
-              <img
-                src={sitePath('/assets/mark.svg?v=board-factory')}
-                alt=""
-                width="34"
-                height="34"
-              />
+              <img src={sitePath('/assets/mark.svg?v=navy')} alt="" width="34" height="34" />
               <span className="brand-name">
                 Board{' '}
                 <span>
@@ -233,6 +230,7 @@ export default function Studio({ initialSection = 'design' }: { initialSection?:
                     >
                       {section === d.id && (
                         <motion.span
+                          aria-hidden="true"
                           layoutId="nav-cursor"
                           className="nav-highlight"
                           transition={{ type: 'spring', duration: 0.27, bounce: 0 }}
@@ -240,7 +238,6 @@ export default function Studio({ initialSection = 'design' }: { initialSection?:
                       )}
                       <d.icon size={18} />
                       <span>{d.label}</span>
-                      {section === d.id && <i className="nav-led" />}
                     </a>
                   ))}
               </div>
@@ -273,7 +270,7 @@ export default function Studio({ initialSection = 'design' }: { initialSection?:
               <b>{current.label}</b>
             </div>
             <div className="top-end">
-              <span className="save">
+              <span className="save" data-saved={saved}>
                 <i />
                 {saved ? 'Saved locally' : 'Session only'}
               </span>
@@ -319,11 +316,18 @@ export default function Studio({ initialSection = 'design' }: { initialSection?:
                 }
               />
             ) : section === 'simulation' ? (
-              project.exampleId === 'tv-remote' ? (
-                <RemoteBench p={project} edit={edit} />
-              ) : (
-                <Simulation p={project} edit={edit} />
-              )
+              <>
+                <a className="btn" href="#pir-controller">
+                  PIR controller simulation
+                </a>
+                {project.exampleId === 'tv-remote' ? (
+                  <RemoteBench p={project} edit={edit} />
+                ) : (
+                  <Simulation p={project} edit={edit} />
+                )}
+                <PirControllerBench />
+                <SpecialtySimulators />
+              </>
             ) : section === 'mechanics' ? (
               <Mechanical p={project} edit={edit} />
             ) : section === 'guide' ? (
@@ -334,7 +338,7 @@ export default function Studio({ initialSection = 'design' }: { initialSection?:
               <LearningLab p={project} edit={edit} />
             )}
           </main>
-          <footer className="studio-status">
+          <footer className="studio-status" data-saved={saved}>
             <span>
               <i />
               {saved ? 'Workspace saved on this device' : 'Storage unavailable'}

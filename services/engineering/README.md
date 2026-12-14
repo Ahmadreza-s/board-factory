@@ -58,9 +58,11 @@ Board size 80 x 55 mm.
 
 Supported nominal cutoffs from the reviewed R/C combinations are approximately 159.155, 338.628, 1591.549, 3386.275 and 15915.494 Hz (some combinations coincide). Intake reports exact available choices when a requested target cannot meet its nominal tolerance. Component/source tolerance sweeps are reported separately. This profile does not qualify anti-alias filtering or absolute analog accuracy.
 
+Each pilot also runs a sample-and-hold transient in ngspice for both input directions at every modeled RC/source corner. It uses the ADC switch and hold-capacitance bounds from [ST DS9773 Rev 5](https://www.st.com/resource/en/datasheet/stm32f030k6.pdf#page=67), a settled input filter, the opposite rail on the hold capacitor, and a 239.5-cycle aperture at 14 MHz. The verifier compares ngspice with an independent two-capacitor solution and reports whether the worst error exceeds half an LSB. This advisory exposes sensitivity to the accepted RC selection. The I2C model also sweeps 50, 100, 200 and 400 pF and flags loads outside the supported 100 pF envelope. See `simulation/verification.json` and the archived decks and logs.
+
 `POST /intake` accepts `PromptRequest`: `prompt`, optional strict numeric `answers`, optional `pin_assignments` within answers, and up to five uniquely identified source-text documents. It returns `ready`, `needs_clarification` or `unsupported`, source spans, questions, decisions, normalized specification and an optional shared design. `GET /pilot-profile` returns the reviewed envelope and an example. Text documents are requirement evidence and cannot replace device pin tables, install a skill or select executable arguments.
 
-When ready, submit `RunCreate` with `skill_id: "stm32-sensor-control"`, the returned `design`, and the same `prompt_request`. The API independently regenerates and validates the expected model. Worker stages are validation, tool preflight, synthesis, engineering rules, native design/routing, analog simulation, functional firmware verification and mechanics/CAM. Every output remains tied to the accepted prompt/input hash and complete model revision.
+When ready, use that `RunCreate` with `skill_id: "stm32-sensor-control"`, the returned `design`, and the same `prompt_request` to request a review plan. The API independently regenerates and validates the expected model. Worker stages cover validation, tool preflight, synthesis, engineering rules, native design and routing, analog simulation, firmware, and mechanics with CAM readback. Every output is bound to the accepted input hash and design revision.
 
 Native authoring uses the pinned KiCad 10.0.8 bundled Python adapter. The SHA-256-verified Freerouting 2.6.0 native CLI needs no Java installation. The unrouted board is checked first, then at most three routing attempts use 32/64/128 passes. Each starts from the same unrouted baseline, keeps its candidate and findings, and reruns native checks without reducing clearances. Netlist/model readback, manufacturing exports and numerical/build checks use the accepted candidate. Exhaustion fails the run. Dependency hashes record which outputs a geometry, pin, requirement or component change invalidates.
 
@@ -76,13 +78,20 @@ The companion exposes OpenAPI at `http://127.0.0.1:8765/docs`. Routes below are 
 
 - `GET /health`, `/contracts`, `/skills` and `/fixtures/stm32f030k6-reference` describe capabilities and the current fixture.
 - `GET /pilot-profile` and `POST /intake` expose the supported family and source-backed requirements assessment.
-- `POST /runs` accepts `RunCreate`. `Idempotency-Key` returns the original run for identical inputs (200); reuse with different inputs returns 409. New acceptance returns 202 only after the input snapshot and database record exist.
+- `POST /agent-plans?mode=local` provides advisory requirements, hardware, and verification reports. Select `mode=openai` explicitly to rank normalized facts using the configured provider.
+- `GET /specialty-simulators` detects Simulink, Simscape Electrical, and ADS executables. Native evidence comes from the specialty reference runner.
+- `POST /reviews/plan` validates both the reference and the pilot request and returns its input hash, design revision, and proposed actions. `POST /reviews/runs` records generation approval before queueing work. `Idempotency-Key` returns an existing run for identical inputs and reviewer (200). A new accepted run returns 202.
+- `POST /runs` returns 409 for valid unreviewed requests. Use the reviewed generation endpoint.
 - `GET /runs` lists recent runs; `GET /runs/{id}` returns status, attempts, results and artifact records.
 - `GET /runs/{id}/events?after=SEQUENCE&limit=200` provides a persisted cursor-based event log.
 - `POST /runs/{id}/cancel` cancels queued work immediately or requests bounded cancellation of running work. A cancellation racing publication wins.
 - `POST /runs/{id}/resume` queues a fresh isolated attempt with the original inputs. Only failed/cancelled runs with remaining attempts can resume. Success cannot be resumed or changed in place.
 - `GET /runs/{id}/checkpoints` shows checkpoint identity, completed stages and input binding for each attempt.
 - `GET /runs/{id}/artifacts` lists evidence; `GET /runs/{id}/artifacts/{artifact_id}` verifies bytes and SHA-256 before sending an attachment. Paths are not supplied by clients.
+- `POST /runs/{id}/export-review` records export approval against the current successful attempt, input hash, exact review ZIP, and its SHA-256. A changed package fails the integrity check.
+- `POST /runs/{id}/supplier-bom?boards=1` requests transient Mouser observations for a successful reviewed STM32 pilot. Only manufacturer part numbers reach the supplier. Results stay outside the run record and release package.
+
+Both execution buttons in Fabrication use the reviewed path. Readable reports and native SVG previews are available while native files, firmware, and manufacturing downloads await export approval. A historical run created without a generation record keeps its evidence and requires a new reviewed run for export. Operator names are local workflow annotations. Physical testing and engineering approval have their own acceptance records.
 
 Example using the installed environment:
 
@@ -91,14 +100,19 @@ import httpx
 
 api = httpx.Client(base_url="http://127.0.0.1:8765")
 design = api.get("/fixtures/stm32f030k6-reference").raise_for_status().json()
+draft = {"skill_id": "stm32-reference-verify", "design": design, "timeout_seconds": 900}
+plan = api.post("/reviews/plan", json=draft).raise_for_status().json()
 run = (
     api.post(
-        "/runs",
+        "/reviews/runs",
         headers={"Idempotency-Key": "my-reference-check"},
         json={
-            "skill_id": "stm32-reference-verify",
-            "design": design,
-            "timeout_seconds": 900,
+            "run": draft,
+            "input_hash": plan["input_hash"],
+            "reviewer": input("Operator name after reviewing the plan: "),
+            "brief": True,
+            "parts": True,
+            "changes": True,
         },
     )
     .raise_for_status()
@@ -138,7 +152,7 @@ The real-tool smoke command creates a new directory under `dist/engineering/phas
 
 To additionally exercise successful progress and an actual package download in Chromium, point `BOARD_FACTORY_ENGINEERING_TEST_DATA` at a completed smoke directory before running `test:engineering-ui`. Browser tests add their own queued/cancelled runs to that test queue. `BOARD_FACTORY_SCREENSHOTS` saves optional screenshots. Tests start their own loopback API and web server on temporary ports.
 
-The pilot smoke command creates `dist/engineering/phase-3-smoke/{id}/`. It exercises actual HTTP intake and two independent prompt-generated boards, verifies every ZIP payload hash, host-test and target/rebuild evidence, distinct empty physical records and 11 executable requirement passes, and checks that deliberate opens and a power short fail native KiCad checks. The browser test additionally exercises clarification, unsupported USB, a reserved SWD conflict, draft download, native preview and synthesis-run acceptance. Native reports retain KiCad's default disabled editor/style checks; explicitly excluded findings or disabled required checks are rejected.
+The pilot smoke command creates `dist/engineering/phase-3-smoke/{id}/`. It exercises actual HTTP intake and two independent prompt-generated boards, verifies every ZIP payload hash, host-test and target/rebuild evidence, distinct empty physical records and 11 executable requirement passes, and checks that deliberate opens and a power short fail native KiCad checks. It also runs an analog-only 3386 Hz design to verify that an ADC settling warning is reported for a supported filter choice. The browser test additionally exercises clarification, unsupported USB, a reserved SWD conflict, draft download, native preview and synthesis-run acceptance. Native reports retain KiCad's default disabled editor/style checks, and explicitly excluded findings or disabled required checks are rejected.
 
 ## Evaluation and prototype package integrity
 

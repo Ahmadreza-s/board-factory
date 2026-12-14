@@ -362,7 +362,7 @@ export function createSurfaceRenderer(
   ground.receiveShadow = true;
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
-  const floor = new THREE.GridHelper(52, 52, 0x687775, 0x53615f);
+  const floor = new THREE.GridHelper(52, 52, 0x7591be, 0x536f99);
   floor.material.transparent = true;
   floor.material.opacity = 0.22;
   floor.material.depthWrite = false;

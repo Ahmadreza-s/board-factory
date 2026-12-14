@@ -32,6 +32,7 @@ const service = spawn(
       ...process.env,
       PYTHONPATH: resolve('services/engineering'),
       BOARD_FACTORY_ENGINEERING_DATA: data,
+      BOARD_FACTORY_MOUSER_API_KEY: '',
       LANGSMITH_TRACING: 'false',
     },
     stdio: ['ignore', 'ignore', 'pipe'],
@@ -76,11 +77,11 @@ try {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(origin + '/fabrication/');
   await page.getByRole('heading', { name: 'Engineering execution' }).waitFor();
-  const runButton = page.getByRole('button', { name: 'Run STM32 reference', exact: true });
+  const runButton = page.getByRole('button', { name: 'Review STM32 reference', exact: true });
   await runButton.waitFor();
   await page.waitForFunction(() => !document.querySelector('.er-heading button').disabled);
   const history = await (await fetch(origin + '/api/engineering/runs')).json();
-  const successful = history.find((run) => run.status === 'succeeded');
+  const successful = history.find((run) => run.status === 'succeeded' && run.review);
   const images = process.env.BOARD_FACTORY_SCREENSHOTS;
   if (images) await mkdir(images, { recursive: true });
   if (successful) {
@@ -92,21 +93,53 @@ try {
         ? 8
         : 7,
     );
+    const artifact = successful.artifacts.find((item) => item.path.endsWith('/review.zip'));
+    const packageLink = page.getByRole('link', {
+      name:
+        successful.skill_id === 'stm32-sensor-control'
+          ? 'Download design package'
+          : 'Download reference package',
+    });
+    if (artifact.export_locked) {
+      const approve = page.getByRole('button', { name: 'Approve this package for export' });
+      await approve.waitFor();
+      assert(await approve.isDisabled());
+      assert.equal(await packageLink.count(), 0);
+      await page.getByLabel('Export reviewer').fill('Browser export test');
+      await approve.click();
+      await page.getByText('Package export approved by Browser export test.').waitFor();
+    }
     const downloadWait = page.waitForEvent('download');
-    await page
-      .getByRole('link', {
-        name:
-          successful.skill_id === 'stm32-sensor-control'
-            ? 'Download design package'
-            : 'Download reference package',
-      })
-      .click();
+    await packageLink.click();
     const download = await downloadWait;
     assert.equal(download.suggestedFilename(), 'review.zip');
     const content = await readFile(await download.path());
-    const artifact = successful.artifacts.find((item) => item.path.endsWith('/review.zip'));
     assert.equal(createHash('sha256').update(content).digest('hex'), artifact.sha256);
+    if (successful.artifacts.some((file) => file.path.includes('/preview/schematic/'))) {
+      await page.getByRole('button', { name: 'Preview schematic', exact: true }).click();
+      await page.getByRole('dialog', { name: 'Native schematic preview' }).waitFor();
+      await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
+    }
     if (successful.skill_id === 'stm32-sensor-control') {
+      await page.getByText('Customer deliverables for this run', { exact: true }).click();
+      const roleDownload = page.getByRole('link', { name: 'Download Design · KiCad' });
+      await roleDownload.waitFor();
+      await page.getByRole('link', { name: 'Download Simulate · MATLAB / Simulink' }).waitFor();
+      await page.getByRole('link', { name: 'Download Schematic · Altium' }).waitFor();
+      await page.getByRole('link', { name: 'Download BOQ / BOM · FreeCAD' }).waitFor();
+      await page.getByRole('link', { name: 'Download Test & Debug' }).waitFor();
+      const roleWait = page.waitForEvent('download');
+      await roleDownload.click();
+      const roleFile = await roleWait;
+      assert.equal(roleFile.suggestedFilename(), 'board-factory-design.zip');
+      assert(
+        (await readFile(await roleFile.path())).includes(
+          Buffer.from('electronics/sensor-control.kicad_pro'),
+        ),
+      );
+      await page.getByText('Supplier availability and pricing', { exact: true }).click();
+      await page.getByRole('button', { name: 'Check with Mouser' }).click();
+      await page.getByText(/Set BOARD_FACTORY_MOUSER_API_KEY/).waitFor();
       await page.getByRole('button', { name: 'Preview PCB', exact: true }).click();
       await page
         .getByRole('img', { name: 'Native PCB preview from the checked run artifact' })
@@ -125,6 +158,26 @@ try {
   }
   const prompt = page.getByLabel('Board requirements');
   const initialPrompt = await prompt.inputValue();
+  await page.getByText('Source documents', { exact: true }).click();
+  await page.getByLabel('Load source documents from JSON').setInputFiles({
+    name: 'test-source.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({
+        documents: [
+          { id: 'editor-source', title: 'Reviewed attachment', text: 'Pilot board wiring notes.' },
+        ],
+      }),
+    ),
+  });
+  await page.getByText('Reviewed attachment', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Remove source documents' }).click();
+  await page.getByText('Engineering agents', { exact: true }).click();
+  await page.getByRole('button', { name: 'Run engineering agents' }).click();
+  await page.getByText('Agent plan ready · local · ready', { exact: true }).waitFor();
+  await page.getByText('Requirements agent · ready', { exact: true }).waitFor();
+  await page.getByText('Hardware agent · planned', { exact: true }).waitFor();
+  await page.getByText('Verification agent · planned', { exact: true }).waitFor();
   await prompt.fill('STM32 board with 5 V supply and nominal filter cutoff 160 Hz');
   await page.getByRole('button', { name: 'Check requirements', exact: true }).click();
   await page.getByText('Resolve these requirements before generation', { exact: true }).waitFor();
@@ -133,7 +186,16 @@ try {
   await page.getByLabel('Maximum sensor voltage (V)').fill('3');
   await page.getByRole('button', { name: 'Recheck with answers', exact: true }).click();
   await page.getByText('Requirements ready for supported synthesis', { exact: true }).waitFor();
-  await page.getByRole('button', { name: 'Generate STM32 design' }).click();
+  await page.getByRole('button', { name: 'Review before generating', exact: true }).click();
+  const generate = page.getByRole('button', { name: 'Generate STM32 design', exact: true });
+  await generate.waitFor();
+  assert(await generate.isDisabled());
+  await page.getByLabel('Generation reviewer').fill('Browser review test');
+  await page.getByLabel('Approve the technical brief').check();
+  await page.getByLabel('Approve the listed parts for this prototype').check();
+  assert(await generate.isDisabled());
+  await page.getByLabel('Approve the proposed CAD actions').check();
+  await generate.click();
   await page
     .locator('.er-status strong')
     .filter({ hasText: /^queued$/ })
@@ -141,6 +203,7 @@ try {
   const promptRun = await page.getByLabel('Engineering run history').inputValue();
   const acceptedPrompt = await (await fetch(origin + '/api/engineering/runs/' + promptRun)).json();
   assert.equal(acceptedPrompt.skill_id, 'stm32-sensor-control');
+  assert.equal(acceptedPrompt.review.reviewer, 'Browser review test');
   await page.getByRole('button', { name: 'Cancel run', exact: true }).click();
   await page
     .locator('.er-status strong')
@@ -163,6 +226,11 @@ try {
   assert.deepEqual(draft.geometry.copper_layers, ['F.Cu', 'B.Cu']);
   assert.equal(draft.firmware.part_number, 'STM32F030K6T6TR');
   await runButton.click();
+  const referenceApproval = page.getByRole('button', { name: 'Approve and run STM32 reference' });
+  await referenceApproval.waitFor();
+  assert(await referenceApproval.isDisabled());
+  await page.getByLabel('Reference reviewer').fill('Browser reference operator');
+  await referenceApproval.click();
   await page
     .locator('.er-status strong')
     .filter({ hasText: /^queued$/ })
@@ -225,9 +293,50 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   if (images)
     await page.screenshot({ path: resolve(images, 'engineering-mobile.png'), fullPage: true });
+
+  await page.goto(origin + '/simulation/');
+  await page.getByRole('link', { name: 'PIR controller simulation' }).click();
+  const pir = page.getByRole('region', { name: 'PIR mirror controller simulation' });
+  await pir.getByLabel('PIR scenario', { exact: true }).selectOption('restart');
+  await pir.getByRole('status').getByText('Output on for 1100 of 3400 ms.').waitFor();
+  await pir.getByText('Edit timing and input states', { exact: true }).click();
+  const scenarioInput = pir.getByLabel('PIR scenario JSON');
+  const scenario = JSON.parse(await scenarioInput.inputValue());
+  await scenarioInput.fill('{}');
+  const exportTrace = pir.getByRole('button', { name: 'Export PIR trace' });
+  assert(await exportTrace.isDisabled());
+  await pir.getByRole('button', { name: 'Run PIR simulation' }).click();
+  await pir
+    .getByRole('alert')
+    .getByText(/Duration must be a whole number/)
+    .waitFor();
+  scenario.timing.hold_ms = 900;
+  await scenarioInput.fill(JSON.stringify(scenario));
+  await pir.getByRole('button', { name: 'Run PIR simulation' }).click();
+  await pir.getByRole('status').getByText('Output on for 1200 of 3400 ms.').waitFor();
+  const traceWait = page.waitForEvent('download');
+  await exportTrace.click();
+  const traceFile = await traceWait;
+  assert.equal(traceFile.suggestedFilename(), 'pir-controller-trace.json');
+  const trace = JSON.parse(await readFile(await traceFile.path(), 'utf8'));
+  assert.deepEqual(trace.relay_transitions, [
+    { at_ms: 0, output: false },
+    { at_ms: 750, output: true },
+    { at_ms: 1050, output: false },
+    { at_ms: 2230, output: true },
+    { at_ms: 3130, output: false },
+  ]);
+  const bounds = await pir.boundingBox();
+  assert(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 392);
+  await page.getByRole('button', { name: 'Check local simulators' }).click();
+  const simulatorInventory = page.getByRole('list', { name: 'Specialty simulator availability' });
+  await simulatorInventory.getByText('Simulink', { exact: true }).waitFor();
+  await simulatorInventory.getByText('Simscape Electrical', { exact: true }).waitFor();
+  await simulatorInventory.getByText('Keysight ADS', { exact: true }).waitFor();
+  if (images) await pir.screenshot({ path: resolve(images, 'pir-simulation-mobile.png') });
   assert.deepEqual(errors, []);
   console.log(
-    'Engineering UI passed: prompt clarification, unsupported request and pin conflict, generated draft, accepted synthesis, persisted history, cancel/resume, events, accessible panels, 390/768px layout' +
+    'Engineering UI passed: prompt clarification, unsupported request and pin conflict, generated draft, accepted synthesis, persisted history, cancel/resume, events, accessible panels, 390/768px layout, PIR simulation and trace download' +
       (successful ? ', real success progress and hash-verified artifact download.' : '.'),
   );
 } finally {

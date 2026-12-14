@@ -163,7 +163,15 @@ export type Path = string;
 export type Bytes = number;
 export type Sha256 = string;
 export type MediaType = string;
+export type ExportLocked = boolean;
 export type Artifacts = Artifact[];
+export type Reviewer = string;
+export type ApprovedAt = string;
+export type Reviewer1 = string;
+export type InputHash3 = string;
+export type ArtifactId = string;
+export type Sha2561 = string;
+export type ApprovedAt1 = string;
 export type Sequence = number;
 export type RunId1 = string;
 export type AttemptId2 = string | null;
@@ -205,9 +213,21 @@ export type Message1 = string;
 export type Questions = IntakeQuestion[];
 export type Unsupported = string[];
 export type Decisions = string[];
+export type InputHash4 = string;
+export type DesignRevision2 = string;
+export type Actions = string[];
+export type InputHash5 = string;
+export type Reviewer2 = string;
+export type Brief = true;
+export type Parts1 = true;
+export type Changes = true;
+export type Reviewer3 = string;
+export type InputHash6 = string;
+export type ArtifactId1 = string;
+export type Sha2562 = string;
 export type SchemaVersion1 = 1;
 export type BoardKind = 'development_board' | 'custom_pcb';
-export type DesignRevision2 = string;
+export type DesignRevision3 = string;
 export type FirmwareSha256 = string;
 export type Target = 'STM32F030K6T6TR';
 export type UnitSerial = string | null;
@@ -244,7 +264,7 @@ export type Notes = string[];
 export type SchemaVersion2 = 1;
 export type BoardKind1 = 'development_board' | 'custom_pcb';
 export type UnitSerial1 = string;
-export type DesignRevision3 = string;
+export type DesignRevision4 = string;
 export type FirmwareSha2561 = string;
 export type Id9 = string;
 export type Observed1 = number;
@@ -263,7 +283,7 @@ export type Calibrations1 = BenchCalibrationObservation[];
  */
 export type RawFiles = [BenchRawFile, ...BenchRawFile[]];
 export type Path1 = string;
-export type Sha2561 = string;
+export type Sha2563 = string;
 
 export interface ContractBundle {
   design: EngineeringDesign;
@@ -274,6 +294,9 @@ export interface ContractBundle {
   output: SkillOutput;
   prompt_request: PromptRequest;
   assessment: PromptAssessment;
+  review_plan: RunReviewPlan;
+  reviewed_create: ReviewedRunCreate;
+  export_review_request: ExportReviewRequest;
   bench: BenchRecord;
   bench_evidence: BenchEvidenceManifest;
 }
@@ -440,6 +463,7 @@ export interface RunRecord {
   engineering_approved: EngineeringApproved1;
   attempts: Attempts;
   artifacts: Artifacts;
+  review?: RunReview | null;
 }
 export interface SkillOutput {
   run_id: RunId;
@@ -478,6 +502,19 @@ export interface Artifact {
   bytes: Bytes;
   sha256: Sha256;
   media_type: MediaType;
+  export_locked?: ExportLocked;
+}
+export interface RunReview {
+  reviewer: Reviewer;
+  approved_at: ApprovedAt;
+  export?: ExportReview | null;
+}
+export interface ExportReview {
+  reviewer: Reviewer1;
+  input_hash: InputHash3;
+  artifact_id: ArtifactId;
+  sha256: Sha2561;
+  approved_at: ApprovedAt1;
 }
 export interface RunEvent {
   sequence: Sequence;
@@ -538,10 +575,29 @@ export interface IntakeQuestion {
   field: Field1;
   message: Message1;
 }
+export interface RunReviewPlan {
+  input_hash: InputHash4;
+  design_revision: DesignRevision2;
+  actions: Actions;
+}
+export interface ReviewedRunCreate {
+  run: RunCreate;
+  input_hash: InputHash5;
+  reviewer: Reviewer2;
+  brief: Brief;
+  parts: Parts1;
+  changes: Changes;
+}
+export interface ExportReviewRequest {
+  reviewer: Reviewer3;
+  input_hash: InputHash6;
+  artifact_id: ArtifactId1;
+  sha256: Sha2562;
+}
 export interface BenchRecord {
   schema_version: SchemaVersion1;
   board_kind: BoardKind;
-  design_revision: DesignRevision2;
+  design_revision: DesignRevision3;
   firmware_sha256: FirmwareSha256;
   target: Target;
   unit_serial?: UnitSerial;
@@ -587,7 +643,7 @@ export interface BenchEvidenceManifest {
 export interface BenchEvidenceIdentity {
   board_kind: BoardKind1;
   unit_serial: UnitSerial1;
-  design_revision: DesignRevision3;
+  design_revision: DesignRevision4;
   firmware_sha256: FirmwareSha2561;
 }
 export interface BenchObservation {
@@ -606,5 +662,5 @@ export interface BenchCalibrationObservation {
 }
 export interface BenchRawFile {
   path: Path1;
-  sha256: Sha2561;
+  sha256: Sha2563;
 }

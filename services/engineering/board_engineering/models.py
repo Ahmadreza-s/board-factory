@@ -321,6 +321,43 @@ class RunCreate(Contract):
     prompt_request: PromptRequest | None = None
 
 
+Reviewer = Annotated[
+    str, Field(min_length=1, max_length=80, pattern=r"^\S(?:[^\r\n]*\S)?$")
+]
+
+
+class RunReviewPlan(Contract):
+    input_hash: Digest
+    design_revision: Identifier
+    actions: list[str]
+
+
+class ReviewedRunCreate(Contract):
+    run: RunCreate
+    input_hash: Digest
+    reviewer: Reviewer
+    brief: Literal[True]
+    parts: Literal[True]
+    changes: Literal[True]
+
+
+class ExportReviewRequest(Contract):
+    reviewer: Reviewer
+    input_hash: Digest
+    artifact_id: Identifier
+    sha256: Digest
+
+
+class ExportReview(ExportReviewRequest):
+    approved_at: str
+
+
+class RunReview(Contract):
+    reviewer: Reviewer
+    approved_at: str
+    export: ExportReview | None = None
+
+
 class Artifact(Contract):
     id: Identifier
     attempt_id: Identifier
@@ -328,6 +365,7 @@ class Artifact(Contract):
     bytes: int = Field(ge=0)
     sha256: Digest
     media_type: str
+    export_locked: bool = False
 
 
 class Attempt(Contract):
@@ -372,6 +410,7 @@ class RunRecord(Contract):
     engineering_approved: Literal[False]
     attempts: list[Attempt]
     artifacts: list[Artifact]
+    review: RunReview | None = None
 
 
 class RunEvent(Contract):
@@ -581,5 +620,8 @@ class ContractBundle(Contract):
     output: SkillOutput
     prompt_request: PromptRequest
     assessment: PromptAssessment
+    review_plan: RunReviewPlan
+    reviewed_create: ReviewedRunCreate
+    export_review_request: ExportReviewRequest
     bench: BenchRecord
     bench_evidence: BenchEvidenceManifest

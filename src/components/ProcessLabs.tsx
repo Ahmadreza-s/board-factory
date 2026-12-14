@@ -321,12 +321,12 @@ export function Simulation({ p, edit }: { p: Project; edit: EditProject }) {
                 role="img"
                 aria-label="AC power in watts versus peak incident irradiance in watts per square meter"
               >
-                <g stroke="#334046" strokeDasharray="3 4">
+                <g stroke="var(--line)" strokeDasharray="3 4">
                   {[25, 66, 108, 150].map((y) => (
                     <path key={y} d={'M40 ' + y + 'h492'} />
                   ))}
                 </g>
-                <g fill="#a0adb0" fontFamily="monospace" fontSize={10}>
+                <g fill="var(--muted)" fontFamily="monospace" fontSize={10}>
                   {[0, 400, 800, 1200].map((v, i) => (
                     <text key={v} x={40 + i * 164} y={170} textAnchor="middle">
                       {v}
@@ -338,14 +338,14 @@ export function Simulation({ p, edit }: { p: Project; edit: EditProject }) {
                     </text>
                   ))}
                 </g>
-                <path d={'M' + pts.join(' L') + ' L532 150 L40 150Z'} fill="#274139" />
-                <path d={'M' + pts.join(' L')} stroke="#b6eb80" strokeWidth={3} fill="none" />
+                <path d={'M' + pts.join(' L') + ' L532 150 L40 150Z'} fill="var(--accent-soft)" />
+                <path d={'M' + pts.join(' L')} stroke="var(--accent)" strokeWidth={3} fill="none" />
                 <circle
                   cx={40 + (Math.max(...c.irradiance) / 1200) * 492}
                   cy={150 - (r.acW / c.variant) * 125}
                   r={5}
-                  fill="#bcf188"
-                  stroke="#131c18"
+                  fill="var(--accent-strong)"
+                  stroke="var(--deep)"
                   strokeWidth={2}
                 />
               </svg>

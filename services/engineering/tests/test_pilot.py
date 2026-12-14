@@ -19,6 +19,7 @@ from board_engineering.pilot_evidence import (
 from board_engineering.pilot_model import check_rules, library
 from board_engineering.pilot_runner import export_design, measurement
 from board_engineering.registry import Registry
+from conftest import approved_payload
 from pydantic import ValidationError
 
 PERSIAN = "یک برد STM32F030K6 با تغذیه ۵ ولت، ۲ ورودی آنالوگ از ۰ تا ۳٫۰ ولت، فیلتر با فرکانس قطع ۱۶۰۰ هرتز، I2C با فرکانس ۱۰۰ کیلوهرتز، سریال ۱۱۵۲۰۰ baud و SWD. ابعاد ۹۰ x ۶۵ میلی‌متر. control=PB1"
@@ -224,12 +225,14 @@ def test_distinct_prompt_inputs_are_frozen_separately_and_idempotent(client):
             "design": assessment["design"],
             "prompt_request": request,
         }
+        reviewed = approved_payload(client, payload)
+        assert client.post("/runs", json=payload).status_code == 409
         first = client.post(
-            "/runs", json=payload, headers={"Idempotency-Key": f"p2-{index}"}
+            "/reviews/runs", json=reviewed, headers={"Idempotency-Key": f"p2-{index}"}
         )
         assert first.status_code == 202
         replay = client.post(
-            "/runs", json=payload, headers={"Idempotency-Key": f"p2-{index}"}
+            "/reviews/runs", json=reviewed, headers={"Idempotency-Key": f"p2-{index}"}
         )
         assert replay.status_code == 200 and replay.json()["id"] == first.json()["id"]
         ids.append(first.json()["id"])

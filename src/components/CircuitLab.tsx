@@ -245,8 +245,8 @@ function LayerBoard({
         width={board.width}
         height={h}
         rx=".45"
-        fill="#153f39"
-        stroke="#80b99c"
+        fill="var(--panel2)"
+        stroke="var(--muted)"
         strokeWidth=".15"
       />
       {board.holes.map((v, i) => (
@@ -255,8 +255,8 @@ function LayerBoard({
           cx={v.at[0]}
           cy={h - v.at[1]}
           r={v.diameter / 2}
-          fill="#152028"
-          stroke="#87a6a2"
+          fill="var(--bg)"
+          stroke="var(--muted)"
           strokeWidth=".16"
         />
       ))}
@@ -280,7 +280,7 @@ function LayerBoard({
       {board.vias.map((v, i) => (
         <g key={i}>
           <circle r={v.diameter / 2} cx={v.at[0]} cy={h - v.at[1]} fill="#d6bb88" />
-          <circle r={v.drill / 2} cx={v.at[0]} cy={h - v.at[1]} fill="#111e22" />
+          <circle r={v.drill / 2} cx={v.at[0]} cy={h - v.at[1]} fill="var(--bg)" />
         </g>
       ))}
       {board.parts.map((p) => (
@@ -314,9 +314,9 @@ function LayerBoard({
             width={p.body[0] + 0.4}
             height={p.body[1] + 0.4}
             rx=".22"
-            fill={p.ref === selected ? '#407264' : '#223b39'}
-            stroke={p.ref === selected ? '#c3f476' : '#abc2b2'}
-            strokeWidth=".12"
+            fill={p.ref === selected ? 'var(--accent-soft)' : 'var(--panel)'}
+            stroke={p.ref === selected ? 'var(--accent-strong)' : 'var(--muted)'}
+            strokeWidth={p.ref === selected ? '.18' : '.12'}
           />
           {p.pads.map((q) => (
             <g key={q.pin}>
@@ -326,16 +326,16 @@ function LayerBoard({
                 width={q.size[0]}
                 height={q.size[1]}
                 rx={q.shape === 'circle' ? q.size[0] / 2 : 0.12}
-                fill={net === q.net ? '#d5f9a2' : '#ccac76'}
+                fill={net === q.net ? 'var(--accent-strong)' : '#ccac76'}
               />
-              {q.thru && <circle cx={q.at[0]} cy={h - q.at[1]} r={q.drill / 2} fill="#15292a" />}
+              {q.thru && <circle cx={q.at[0]} cy={h - q.at[1]} r={q.drill / 2} fill="var(--bg)" />}
             </g>
           ))}
           <text
             x={p.label[0]}
             y={h - p.label[1] + 0.32}
             fontSize=".95"
-            fill="#e1ede3"
+            fill="var(--ink)"
             textAnchor="middle"
           >
             {p.ref}
@@ -343,7 +343,14 @@ function LayerBoard({
         </g>
       ))}
       {ghost && (
-        <circle cx={ghost.x} cy={ghost.y} r="1.35" fill="none" stroke="#c3f476" strokeWidth=".2" />
+        <circle
+          cx={ghost.x}
+          cy={ghost.y}
+          r="1.35"
+          fill="none"
+          stroke="var(--focus)"
+          strokeWidth=".2"
+        />
       )}
     </svg>
   );
@@ -768,7 +775,7 @@ function CircuitEditor({
                 >
                   {[...connections].map(([net, pts], i) => {
                     const sorted = [...pts].sort((a, b) => a.x - b.x),
-                      tone = net === '0' ? '#a5b8a8' : colors[i % colors.length];
+                      tone = net === '0' ? 'var(--muted)' : colors[i % colors.length];
                     const picked =
                       inspect === net ||
                       (wire && c.parts.find((v) => v.id === wire.ref)?.[wire.key] === net);
@@ -776,7 +783,7 @@ function CircuitEditor({
                       <g
                         key={net}
                         className="ce-net"
-                        stroke={picked ? '#c3f476' : tone}
+                        stroke={picked ? 'var(--accent-strong)' : tone}
                         strokeWidth={picked ? 2.5 : 1.65}
                         fill="none"
                       >
@@ -807,7 +814,7 @@ function CircuitEditor({
                           x={sorted[0].x + 6}
                           y={sorted[0].y - 5}
                           stroke="none"
-                          fill={tone}
+                          fill={picked ? 'var(--accent-strong)' : tone}
                           fontSize="10"
                         >
                           {net === '0' ? 'GND' : net}
@@ -1395,7 +1402,7 @@ function Bode({
         const yy = 24 + i * 40.25;
         return (
           <g key={i}>
-            <path d={'M48 ' + yy + 'h500'} stroke="#334043" strokeDasharray="3 5" />
+            <path d={'M48 ' + yy + 'h500'} stroke="var(--line)" strokeDasharray="3 5" />
             <text x="40" y={yy + 4} textAnchor="end">
               {Number((high - ((high - low) * i) / 4).toFixed(1))}
             </text>
@@ -1405,13 +1412,13 @@ function Bode({
       <path
         d={'M' + valid.map((s) => x(s.hz) + ' ' + y(s.db!)).join('L')}
         fill="none"
-        stroke="#c3f476"
+        stroke="var(--accent)"
         strokeWidth="2.5"
       />
       {cursor.db !== null && (
         <g>
-          <path d={'M' + x(cursor.hz) + ' 24V186'} stroke="#748f84" strokeDasharray="3 3" />
-          <circle cx={x(cursor.hz)} cy={y(cursor.db)} r={4} fill="#c3f476" />
+          <path d={'M' + x(cursor.hz) + ' 24V186'} stroke="var(--muted)" strokeDasharray="3 3" />
+          <circle cx={x(cursor.hz)} cy={y(cursor.db)} r={4} fill="var(--accent-strong)" />
         </g>
       )}
       <text x="48" y="207">

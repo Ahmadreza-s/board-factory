@@ -19,7 +19,8 @@ import './tracker-bench.css';
 type XY = { x: number; y: number };
 type Series = { points: XY[]; label: string; color: string; dash?: string };
 const fmt = (n: number, digits = 2) => n.toLocaleString('en-US', { maximumFractionDigits: digits });
-const colors = ['#c3f476', '#72d4d3', '#eca983'];
+const curveColor = 'var(--accent)';
+const referenceColor = 'var(--tk-reference)';
 function Plot({
   series,
   xMax,
@@ -95,7 +96,7 @@ function Plot({
             x2={sx(cursor)}
             y1={top}
             y2={bottom}
-            stroke="#9aa7a8"
+            stroke="var(--muted)"
             strokeDasharray="3 5"
           />
         )}
@@ -104,8 +105,8 @@ function Plot({
             cx={sx(mark.x)}
             cy={sy(mark.y)}
             r={4.5}
-            fill="#f2f6ef"
-            stroke="#17201b"
+            fill="var(--ink)"
+            stroke="var(--bg)"
             strokeWidth={1.5}
           />
         )}
@@ -223,18 +224,18 @@ export function TrackerBench({
       return { x, y: currentAt(curve, x) * (plotPower ? x : 1) };
     });
   const curveSeries: Series[] = [
-    { points: rawPoints, label: plotPower ? 'Module P–V' : 'Module I–V', color: colors[0] },
+    { points: rawPoints, label: plotPower ? 'Module P–V' : 'Module I–V', color: curveColor },
   ];
   const history: Series[] = [
     {
       points: run.frames.map((f) => ({ x: f.t, y: f.channels[channel].w })),
       label: 'Tracked DC',
-      color: colors[0],
+      color: curveColor,
     },
     {
       points: run.frames.map((f) => ({ x: f.t, y: f.channels[channel].allowedW })),
       label: 'Admissible maximum',
-      color: colors[1],
+      color: referenceColor,
       dash: '7 4',
     },
   ];

@@ -41,6 +41,12 @@
     "engineering:firmware": "node scripts/engineering/service.mjs firmware",
     "engineering:bench:validate": "node scripts/engineering/service.mjs bench-validate",
     "engineering:evaluate": "node scripts/engineering/service.mjs evaluation",
+    "engineering:chilaboard": "python3 scripts/engineering/search_chilaboard.py",
+    "engineering:parts:propose": "python3 scripts/engineering/propose_sourced_parts.py",
+    "engineering:altium:handoff": "node scripts/engineering/service.mjs altium-handoff",
+    "engineering:spice:compare": "node scripts/engineering/service.mjs spice-compare",
+    "engineering:pir:controller": "node --import tsx scripts/engineering/simulate_pir_controller.ts",
+    "engineering:pir:verify": "node scripts/engineering/service.mjs pir-verify",
     "engineering:package:verify": "node scripts/engineering/service.mjs package-verify"
   },
   "dependencies": {

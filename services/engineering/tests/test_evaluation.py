@@ -12,11 +12,13 @@ from board_engineering.evaluation import (
     PhysicalDataset,
     evaluate_intake,
     evaluate_physical,
+    evaluate_simulated_feedback,
     fit_residual_channel,
     load_benchmark,
 )
 from board_engineering.intake import EXAMPLE_PROMPT, assess
-from board_engineering.models import PromptRequest
+from board_engineering.models import PromptAnswers, PromptRequest
+from pydantic import ValidationError
 from board_engineering.review import (
     BASELINE_PATH,
     REVIEW_PATH,
@@ -327,7 +329,9 @@ def test_real_deadline_failure_resume_retains_frozen_revision_and_quarantines_pa
 
     request = request_model.model_copy(update={"timeout_seconds": 1})
     accepted, _ = store.create(
-        request.model_dump(mode="json"), registry.bundle(request)
+        request.model_dump(mode="json"),
+        registry.bundle(request),
+        reviewer="Test operator",
     )
     assert work_one(
         store, "deadline-fixture", threading.Event(), executor=ExpiredExecution
@@ -377,6 +381,63 @@ def test_heldout_residual_math_uses_training_only_and_does_not_apply_coefficient
         evaluate_physical()["status"] == "pending"
         and not evaluate_physical()["coefficients_applied"]
     )
+
+
+def test_virtual_adc_population_exposes_transfer_failure_without_training_leakage():
+    design = assess(
+        PromptRequest(
+            prompt=EXAMPLE_PROMPT,
+            answers=PromptAnswers(
+                adc_channels=2, pin_assignments={"adc0": "PA1", "adc1": "PA0"}
+            ),
+        )
+    ).design
+    result = evaluate_simulated_feedback(design)
+    assert result == evaluate_simulated_feedback(design)
+    assert result["design_revision"] == design.revision
+    assert result["channel_mapping"] == [
+        {"logical_channel": 0, "physical_adc_channel": 1},
+        {"logical_channel": 1, "physical_adc_channel": 0},
+    ]
+    calibration_ids = {unit["virtual_unit_id"] for unit in result["calibration_units"]}
+    similar, shifted = result["scenarios"]
+    similar_ids = {unit["virtual_unit_id"] for unit in similar["held_out_units"]}
+    shifted_ids = {unit["virtual_unit_id"] for unit in shifted["held_out_units"]}
+    assert len(calibration_ids | similar_ids | shifted_ids) == 6
+    for near, far in zip(similar["channels"], shifted["channels"], strict=True):
+        assert near["fitted_calibration_mae_mv"] < near["nominal_calibration_mae_mv"]
+        assert near["gain"] == far["gain"] and near["offset_mv"] == far["offset_mv"]
+        assert near["fitted_held_out_mae_mv"] < near["nominal_held_out_mae_mv"]
+        assert far["fitted_held_out_mae_mv"] > far["nominal_held_out_mae_mv"]
+        assert near["calibration_points"] == 16 and near["held_out_points"] == 18
+
+
+def test_simulated_feedback_cannot_substitute_for_measured_data(tmp_path):
+    design = pilot()
+    result = evaluate_simulated_feedback(design)
+    assert result["status"] == "simulated"
+    assert not result["physical_evidence"] and not result["coefficients_applied"]
+    path = tmp_path / "modeled.json"
+    write_json(path, result)
+    with pytest.raises(ValidationError):
+        evaluate_physical(path, design=design, firmware_hash="a" * 64)
+    assert evaluate_physical()["custom_pcb_units"] == 0
+
+
+def test_simulation_respects_declared_adc_input_maximum_and_code_span():
+    design = pilot()
+    adc = next(r for r in design.requirements if r.id == "REQ-ADC")
+    adc.maximum = 1.8
+    result = evaluate_simulated_feedback(design)
+    assert result["input_max_mv"] == 1800
+    assert all(
+        0 <= obs["modeled_input_mv"] <= 1800 and 0 <= obs["raw_code"] <= 4095
+        for unit in result["calibration_units"]
+        for obs in unit["observations"]
+    )
+    adc.maximum = 0.00005
+    with pytest.raises(ValueError, match="within-unit ADC code span"):
+        evaluate_simulated_feedback(design)
 
 
 def physical_dataset_fixture(design):

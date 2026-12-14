@@ -26,13 +26,16 @@ import { layoutStudy, type DrawPart, type StudyLayout } from '@/lib/schematic/st
 import { saveFile } from './ui';
 import './board-schematic.css';
 const palette = {
-  ink: '#e5ede8',
-  muted: '#a9bab5',
-  green: '#c3f476',
-  cyan: '#72d4d3',
-  line: '#566b64',
-  surface: '#111a1c',
-  panel: '#172225',
+  // The downloaded SVG also uses this palette when opened outside Board Factory.
+  ink: 'var(--ink, #e9f1ff)',
+  muted: 'var(--muted, #a0afc8)',
+  accent: 'var(--accent, #83b5ff)',
+  selected: 'var(--accent-soft, #213656)',
+  cyan: 'var(--cyan, #78d5da)',
+  line: '#667b9e',
+  sectionBorder: 'var(--line, #2a3a57)',
+  surface: 'var(--bg, #0a1020)',
+  panel: 'var(--panel, #121b31)',
 };
 const short = (s: string, n = 18) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 function activate(e: React.KeyboardEvent, fn: () => void) {
@@ -69,15 +72,15 @@ function PartGlyph({
           width={width - 6}
           height={height - 4}
           rx={8}
-          fill={active ? '#24362d' : 'transparent'}
-          stroke={highlight ? palette.green : 'transparent'}
+          fill={active ? palette.selected : 'transparent'}
+          stroke={highlight ? palette.accent : 'transparent'}
           strokeWidth={1.4}
         />
         <text
           x={x + width / 2}
           y={y + 24}
           textAnchor="middle"
-          fill={highlight ? palette.green : palette.ink}
+          fill={highlight ? palette.accent : palette.ink}
           fontSize={16}
           fontWeight={650}
         >
@@ -315,11 +318,6 @@ function SchematicDrawing({
         {study.source +
           '. Matching named nets are electrically connected. NC pins are unconnected.'}
       </desc>
-      <style>
-        {
-          '.bs-symbol{cursor:pointer}.bs-hit:focus{outline:none;stroke:#c3f476;stroke-width:3}.bs-symbol:hover>.bs-hit{stroke:#c3f476}'
-        }
-      </style>
       {layout.sections.map((s) => (
         <g key={s.section.id}>
           <rect
@@ -329,7 +327,7 @@ function SchematicDrawing({
             height={s.height}
             rx={12}
             fill={palette.panel}
-            stroke="#30423d"
+            stroke={palette.sectionBorder}
           />
           <text x={s.x + 20} y={s.y + 29} fill={palette.ink} fontSize={18} fontWeight={650}>
             {s.section.title}

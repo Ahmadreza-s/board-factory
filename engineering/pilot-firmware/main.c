@@ -10,13 +10,19 @@
 #include "bf_i2c.h"
 #include "bf_adc.h"
 
-#define SYST_CSR (*(volatile uint32_t *)0xE000E010U)
-#define SYST_RVR (*(volatile uint32_t *)0xE000E014U)
-#define SYST_CVR (*(volatile uint32_t *)0xE000E018U)
-#define IWDG_KR (*(volatile uint32_t *)0x40003000U)
-#define IWDG_PR (*(volatile uint32_t *)0x40003004U)
-#define IWDG_RLR (*(volatile uint32_t *)0x40003008U)
-#define IWDG_SR (*(volatile uint32_t *)0x4000300CU)
+#define SYST_CSR MMIO32(0xE000E010U)
+#define SYST_RVR MMIO32(0xE000E014U)
+#define SYST_CVR MMIO32(0xE000E018U)
+#define IWDG_KR MMIO32(0x40003000U)
+#define IWDG_PR MMIO32(0x40003004U)
+#define IWDG_RLR MMIO32(0x40003008U)
+#define IWDG_SR MMIO32(0x4000300CU)
+
+#ifndef BF_DISABLE_INTERRUPTS
+#define BF_DISABLE_INTERRUPTS() __asm__ volatile("cpsid i" ::: "memory")
+#define BF_ENABLE_INTERRUPTS() __asm__ volatile("cpsie i" ::: "memory")
+#define BF_HALT() do { for (;;) {} } while (0)
+#endif
 
 volatile uint16_t last_adc_samples[BF_ADC_COUNT];
 static volatile uint32_t milliseconds, output_deadline;
@@ -29,22 +35,22 @@ static void output_low(void) {
     output_enabled = 0;
 }
 void Fault_Handler(void) {
-    __asm__ volatile("cpsid i" ::: "memory");
+    BF_DISABLE_INTERRUPTS();
     RCC_AHBENR |= (1U << 17) | (1U << 18);
     output_low(); /* External R7 also pulls the control low while reset/high impedance. */
-    for (;;) {} /* Stop watchdog service; reset returns to a low output. */
+    BF_HALT(); /* Stop watchdog service; reset returns to a low output. */
 }
 void SysTick_Handler(void) {
     ++milliseconds;
     if (output_enabled && (int32_t)(milliseconds - output_deadline) >= 0) output_low();
 }
 static void outputs(void) {
-    __asm__ volatile("cpsid i" ::: "memory");
+    BF_DISABLE_INTERRUPTS();
     if (bf_output(&app, milliseconds)) {
         output_deadline = app.lease_deadline; output_enabled = 1;
         GPIO_BSRR(BF_CONTROL_PORT) = 1U << BF_CONTROL_PIN;
     } else output_low();
-    __asm__ volatile("cpsie i" ::: "memory");
+    BF_ENABLE_INTERRUPTS();
 }
 static void configure_pin(uint32_t port, uint32_t pin, uint32_t mode, uint32_t af) {
     GPIO_MODER(port) = (GPIO_MODER(port) & ~(3U << (2U * pin))) | (mode << (2U * pin));
@@ -121,7 +127,7 @@ static bool acquire(void) {
     GPIO_ODR(BF_LED_PORT) ^= 1U << BF_LED_PIN;
     return true;
 }
-int main(void) {
+static void initialize(void) {
     RCC_CR |= RCC_CR_HSION;
     bounded_ready(&RCC_CR, RCC_CR_HSIRDY, RCC_CR_HSIRDY);
     RCC_CFGR = 0; bounded_ready(&RCC_CFGR, RCC_CFGR_SWS, 0);
@@ -159,11 +165,15 @@ int main(void) {
     RCC_CSR |= RCC_CSR_LSION; bounded_ready(&RCC_CSR, RCC_CSR_LSIRDY, RCC_CSR_LSIRDY);
     IWDG_KR = 0x5555U; IWDG_PR = 3U; IWDG_RLR = 624U;
     bounded_ready(&IWDG_SR, 3U, 0); IWDG_KR = 0xAAAAU; IWDG_KR = 0xCCCCU;
+}
+static void step(uint32_t *serviced_at) {
+    serial_poll();
+    if (bf_tick(&app, milliseconds)) (void)acquire();
+    outputs();
+    if (milliseconds != *serviced_at) { *serviced_at = milliseconds; IWDG_KR = 0xAAAAU; }
+}
+int main(void) {
+    initialize();
     uint32_t serviced_at = milliseconds;
-    for (;;) {
-        serial_poll();
-        if (bf_tick(&app, milliseconds)) (void)acquire();
-        outputs();
-        if (milliseconds != serviced_at) { serviced_at = milliseconds; IWDG_KR = 0xAAAAU; }
-    }
+    for (;;) step(&serviced_at);
 }

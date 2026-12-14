@@ -1,8 +1,9 @@
 .cl-lab {
-  --cl-ink: #203d33;
-  --cl-muted: #51685e;
-  --cl-line: #d7e2d8;
-  --cl-accent: #157b5d;
+  --cl-ink: var(--ink);
+  --cl-muted: var(--muted);
+  --cl-line: var(--line);
+  --cl-accent: var(--accent);
+  --cl-control-line: color-mix(in srgb, var(--muted) 55%, var(--cl-line));
   display: grid;
   gap: 1rem;
   width: 100%;
@@ -56,7 +57,7 @@
 .cl-card,
 .cl-foot {
   padding: clamp(1rem, 2vw, 1.6rem);
-  background: #fff;
+  background: var(--panel);
   border: 1px solid var(--cl-line);
   border-radius: 18px;
   min-width: 0;
@@ -76,8 +77,8 @@
   max-height: 32rem;
   overflow: auto;
   margin-top: 1rem;
-  background-color: #f5f9f4;
-  background-image: radial-gradient(#c7d8c9 1px, transparent 1px);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--cl-line) 1px, transparent 1px);
   background-size: 14px 14px;
   border: 1px solid var(--cl-line);
   border-radius: 12px;
@@ -99,45 +100,45 @@
 .cl-lab .cl-schematic text {
   text-anchor: middle;
   paint-order: stroke;
-  stroke: #f5f9f4;
+  stroke: var(--bg);
   stroke-width: 3px;
 }
 .cl-lab .cl-net,
 .cl-lab .cl-partname {
-  fill: #245441;
+  fill: var(--ink);
   font-weight: 700;
 }
 .cl-lab .cl-rail {
   fill: none;
-  stroke: #8ca99b;
+  stroke: var(--muted);
   stroke-width: 1.5;
 }
 .cl-lab .cl-wire {
-  stroke: #18513d;
+  stroke: var(--accent-strong);
   stroke-width: 2;
-  fill: #f5f9f4;
+  fill: var(--bg);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .cl-lab .cl-junction {
-  fill: #18513d;
+  fill: var(--accent-strong);
 }
 .cl-lab .cl-gridline {
   fill: none;
-  stroke: #dde7de;
+  stroke: var(--line);
   stroke-width: 1;
   stroke-dasharray: 3 5;
 }
 .cl-lab .cl-curve {
   fill: none;
-  stroke: #147b5a;
+  stroke: var(--cl-accent);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .cl-reader {
   padding: 0.75rem;
-  background: #f3f7f2;
+  background: var(--panel2);
   border: 1px solid var(--cl-line);
   border-radius: 12px;
   display: grid;
@@ -153,7 +154,7 @@
 .cl-reader output {
   grid-column: 1/-1;
   text-align: center;
-  color: #215c43;
+  color: var(--accent-strong);
   font:
     600 0.87rem/1.7 ui-monospace,
     monospace;
@@ -177,7 +178,7 @@
   flex-wrap: wrap;
   align-items: end;
   gap: 0.5rem;
-  background: #f7f9f5;
+  background: var(--panel2);
   border: 1px solid var(--cl-line);
   border-radius: 12px;
   padding: 0.65rem;
@@ -197,8 +198,8 @@
   align-self: center;
   display: grid;
   place-items: center;
-  background: #dcece1;
-  color: #285e43;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
   border-radius: 7px;
   width: 2rem;
   height: 2rem;
@@ -212,8 +213,8 @@
   max-width: 100%;
   width: 100%;
   height: 2.35rem;
-  border: 1px solid #becfc2;
-  background: white;
+  border: 1px solid var(--cl-control-line);
+  background: var(--bg);
   color: var(--cl-ink);
   border-radius: 7px;
   padding: 0.25rem 0.55rem;
@@ -225,17 +226,17 @@
 .cl-lab button:focus-visible,
 .cl-lab select:focus-visible,
 .cl-import:focus-within {
-  outline: 3px solid #83c6a5;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 .cl-lab input:invalid {
-  border-color: #ba5141;
+  border-color: var(--error);
 }
 .cl-lab button,
 .cl-lab .cl-import {
-  border: 1px solid #bfcec3;
-  color: #23553e;
-  background: #f4f8f3;
+  border: 1px solid var(--cl-control-line);
+  color: var(--ink);
+  background: var(--panel2);
   border-radius: 8px;
   padding: 0.42rem 0.82rem;
   font: inherit;
@@ -246,7 +247,7 @@
 }
 .cl-lab button:hover,
 .cl-import:hover {
-  background: #e4f0e7;
+  background: var(--accent-soft);
 }
 .cl-lab button:disabled {
   opacity: 0.55;
@@ -254,16 +255,20 @@
 }
 .cl-lab .cl-remove {
   font-size: 0.83rem;
-  color: #895444;
+  color: var(--error);
   background: transparent;
   border-color: transparent;
 }
 .cl-lab .cl-import {
   position: relative;
   overflow: hidden;
-  color: #fff;
-  background: #20694e;
-  border-color: #20694e;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.cl-lab .cl-import:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
 }
 .cl-import input {
   position: absolute;
@@ -288,7 +293,7 @@
   display: flex;
   gap: 0.75rem;
   align-items: center;
-  background: #f3f7f1;
+  background: var(--panel2);
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--cl-line);
   border-radius: 7px;
@@ -304,7 +309,7 @@
   font-weight: 600;
 }
 .cl-foot {
-  background: #f2f7ee;
+  background: var(--panel2);
 }
 .cl-lab .cl-empty,
 .cl-lab .cl-error,
@@ -312,11 +317,11 @@
   margin-top: 0.6rem;
   border-radius: 8px;
   padding: 0.6rem 0.8rem;
-  background: #f2f5ef;
+  background: var(--panel2);
 }
 .cl-lab .cl-error {
-  color: #893d2d;
-  background: #fbf0e7;
+  color: var(--error);
+  background: color-mix(in srgb, var(--error) 10%, var(--panel));
 }
 .cl-notice:empty {
   display: none;

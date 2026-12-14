@@ -5,7 +5,11 @@ import pytest
 from board_engineering.config import ROOT
 from board_engineering.intake import EXAMPLE_PROMPT, assess
 from board_engineering.models import PromptAnswers, PromptRequest
-from board_engineering.pilot_mechanics import cam_readback, mechanical_contract
+from board_engineering.pilot_mechanics import (
+    cam_readback,
+    mechanical_contract,
+    simulate_fit_tolerances,
+)
 
 
 def pilot(**answers):
@@ -38,6 +42,84 @@ def test_enclosure_contract_uses_all_populated_courtyards_and_header_access(tmp_
         mechanical_contract(design, pcb, ROOT)["contract_hash"]
         != contract["contract_hash"]
     )
+
+
+def test_tolerance_stack_exposes_fastener_fit_risk_without_claiming_physical_evidence(
+    tmp_path,
+):
+    pcb = tmp_path / "board.kicad_pcb"
+    pcb.write_text("accepted native fixture")
+    contract = mechanical_contract(pilot(), pcb, ROOT)
+    board = contract["board"]
+    origin_x = origin_y = 7.4
+    native = {
+        "board_origin_in_enclosure_mm": [origin_x, origin_y, 8.4],
+        "board_dimensions_mm": [board["width_mm"], board["height_mm"], 1.6],
+        "outer_dimensions_mm": [
+            board["width_mm"] + 14.8,
+            board["height_mm"] + 14.8,
+            25.4,
+        ],
+        "bottom_pin_clearance_mm": 2.5,
+        "connector_openings": [],
+    }
+    for component in contract["components"]:
+        if component["connector"]:
+            x0, y0, x1, y1 = component["bounds_mm"]
+            native["connector_openings"].append(
+                {
+                    "reference": component["reference"],
+                    "bounds_mm": [
+                        x0 + origin_x - 1.5,
+                        y0 + origin_y - 1.5,
+                        x1 + origin_x + 1.5,
+                        y1 + origin_y + 1.5,
+                    ],
+                }
+            )
+
+    result = simulate_fit_tolerances(contract, native)
+    assert result == simulate_fit_tolerances(contract, native)
+    assert result["physical_testing"] == "pending"
+    assert result["engineering_approved"] is False
+    assert result["source_contract_hash"] == contract["contract_hash"]
+    assert result["cases"]["nominal_cad"]["non_positive_margins"] == []
+    adverse = result["cases"]["illustrative_adverse_stack"]
+    margins = {
+        (row["check"], row["feature"]): row["margin_mm"] for row in adverse["results"]
+    }
+    assert margins["board_to_tray_xy", "board"] == pytest.approx(4.25)
+    assert margins["component_to_lid_z", "tallest envelope"] == pytest.approx(1.84)
+    assert margins["pin_tail_to_floor_z", "bottom pin envelope"] == pytest.approx(1.60)
+    assert margins["header_access_xy", "J1"] == pytest.approx(0.30)
+    assert margins["pcb_fastener_radial", "H1"] == pytest.approx(-0.09)
+    assert margins["lid_fastener_radial", "four lid clearance bores"] == pytest.approx(
+        -0.17
+    )
+    assert adverse["minimum_margin"] == {
+        "check": "pcb_fastener_access_xy",
+        "feature": "H1 / J6",
+        "margin_mm": -0.375909,
+    }
+    assert len(adverse["non_positive_margins"]) == 6
+    assert result["adverse_stack_zero_margin_limits"] == {
+        "pcb_clearance_bore_nominal_diameter_mm": 2.88,
+        "lid_clearance_bore_nominal_diameter_mm": 3.04,
+        "pcb_fastener_access_gauge_diameter_mm": 5.248182,
+    }
+
+    opening = next(
+        item for item in native["connector_openings"] if item["reference"] == "J1"
+    )
+    opening["bounds_mm"][0] += 0.4
+    reduced = simulate_fit_tolerances(contract, native)["cases"][
+        "illustrative_adverse_stack"
+    ]
+    assert {
+        "check": "header_access_xy",
+        "feature": "J1",
+        "margin_mm": -0.10,
+    } in reduced["non_positive_margins"]
 
 
 @pytest.mark.parametrize("mutation", ["edge", "screw", "bottom", "height", "hole"])

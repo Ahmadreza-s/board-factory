@@ -34,6 +34,11 @@
         "media_type": {
           "title": "Media Type",
           "type": "string"
+        },
+        "export_locked": {
+          "default": false,
+          "title": "Export Locked",
+          "type": "boolean"
         }
       },
       "required": ["id", "attempt_id", "path", "bytes", "sha256", "media_type"],
@@ -742,6 +747,74 @@
       },
       "required": ["id", "title", "locator", "revision", "kind"],
       "title": "EvidenceSource",
+      "type": "object"
+    },
+    "ExportReview": {
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^\\S(?:[^\\r\\n]*\\S)?$",
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "artifact_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "approved_at": {
+          "title": "Approved At",
+          "type": "string"
+        }
+      },
+      "required": ["reviewer", "input_hash", "artifact_id", "sha256", "approved_at"],
+      "title": "ExportReview",
+      "type": "object"
+    },
+    "ExportReviewRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^\\S(?:[^\\r\\n]*\\S)?$",
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "artifact_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": ["reviewer", "input_hash", "artifact_id", "sha256"],
+      "title": "ExportReviewRequest",
       "type": "object"
     },
     "FirmwareContract": {
@@ -1715,6 +1788,44 @@
       "title": "Requirement",
       "type": "object"
     },
+    "ReviewedRunCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "run": {
+          "$ref": "#/$defs/RunCreate"
+        },
+        "input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "reviewer": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^\\S(?:[^\\r\\n]*\\S)?$",
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "brief": {
+          "const": true,
+          "title": "Brief",
+          "type": "boolean"
+        },
+        "parts": {
+          "const": true,
+          "title": "Parts",
+          "type": "boolean"
+        },
+        "changes": {
+          "const": true,
+          "title": "Changes",
+          "type": "boolean"
+        }
+      },
+      "required": ["run", "input_hash", "reviewer", "brief", "parts", "changes"],
+      "title": "ReviewedRunCreate",
+      "type": "object"
+    },
     "RunCreate": {
       "additionalProperties": false,
       "properties": {
@@ -1881,6 +1992,17 @@
           },
           "title": "Artifacts",
           "type": "array"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunReview"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -1900,6 +2022,63 @@
         "artifacts"
       ],
       "title": "RunRecord",
+      "type": "object"
+    },
+    "RunReview": {
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^\\S(?:[^\\r\\n]*\\S)?$",
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "approved_at": {
+          "title": "Approved At",
+          "type": "string"
+        },
+        "export": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExportReview"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": ["reviewer", "approved_at"],
+      "title": "RunReview",
+      "type": "object"
+    },
+    "RunReviewPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "design_revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Design Revision",
+          "type": "string"
+        },
+        "actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Actions",
+          "type": "array"
+        }
+      },
+      "required": ["input_hash", "design_revision", "actions"],
+      "title": "RunReviewPlan",
       "type": "object"
     },
     "SkillManifest": {
@@ -2140,6 +2319,15 @@
     "assessment": {
       "$ref": "#/$defs/PromptAssessment"
     },
+    "review_plan": {
+      "$ref": "#/$defs/RunReviewPlan"
+    },
+    "reviewed_create": {
+      "$ref": "#/$defs/ReviewedRunCreate"
+    },
+    "export_review_request": {
+      "$ref": "#/$defs/ExportReviewRequest"
+    },
     "bench": {
       "$ref": "#/$defs/BenchRecord"
     },
@@ -2156,6 +2344,9 @@
     "output",
     "prompt_request",
     "assessment",
+    "review_plan",
+    "reviewed_create",
+    "export_review_request",
     "bench",
     "bench_evidence"
   ],

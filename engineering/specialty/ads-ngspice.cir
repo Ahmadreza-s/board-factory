@@ -1,0 +1,19 @@
+Board Factory reciprocal R-L two-port as two independent excitations
+Vforward src1 0 AC 1
+Rsource1 src1 near1 50
+Rseries1 near1 mid1 20
+Lseries1 mid1 far1 10n
+Rreceiver1 far1 0 50
+Vreverse src2 0 AC 1
+Rsource2 src2 near2 50
+Rseries2 near2 mid2 20
+Lseries2 mid2 far2 10n
+Rreceiver2 far2 0 50
+.control
+set wr_singlescale
+set wr_vecnames
+ac lin 10 100Meg 1G
+wrdata trace.dat v(near1) v(far1) v(near2) v(far2)
+quit
+.endc
+.end

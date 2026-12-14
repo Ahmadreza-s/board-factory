@@ -1,11 +1,12 @@
 .tracker-bench {
+  --tk-reference: #d3b8ff;
   display: grid;
   gap: 14px;
   min-width: 0;
   color: var(--ink);
 }
 .tracker-bench .tk-panel {
-  background: var(--paper);
+  background: var(--panel);
   border: 1px solid var(--line);
   padding: clamp(14px, 2vw, 22px);
   border-radius: 13px;
@@ -40,7 +41,7 @@
   font-size: 1.15rem;
 }
 .tracker-bench h2 svg {
-  color: var(--lime);
+  color: var(--accent);
 }
 .tracker-bench h3,
 .tracker-bench summary {
@@ -77,7 +78,7 @@
 .tracker-bench .tk-metrics > div,
 .tracker-bench .tk-channels > div,
 .tracker-bench .tk-chart {
-  background: var(--deep);
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 9px;
   padding: 11px;
@@ -111,17 +112,17 @@
 }
 .tracker-bench .tk-sample output {
   font-family: var(--mono);
-  color: var(--lime);
+  color: var(--accent-strong);
 }
 .tracker-bench .tk-sample input {
   grid-column: span 2;
   width: 100%;
-  accent-color: var(--lime);
+  accent-color: var(--accent);
 }
 .tracker-bench .tk-seg button,
 .tracker-bench .tk-actions button {
-  border: 1px solid var(--line);
-  background: var(--soft);
+  border: 1px solid var(--control-line, #61799f);
+  background: var(--panel2);
   border-radius: 7px;
   min-height: 32px;
   display: inline-flex;
@@ -131,9 +132,14 @@
   padding: 5px 9px;
   font-size: 0.75rem;
 }
+.tracker-bench .tk-seg button:hover:not(:disabled),
+.tracker-bench .tk-actions button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
 .tracker-bench .tk-seg button[aria-pressed='true'] {
-  color: var(--lime);
-  border-color: #7a995c;
+  color: var(--accent-strong);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .tracker-bench .tk-plots {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -187,7 +193,7 @@
   font-weight: 550;
 }
 .tracker-bench tr.tk-active td:first-child {
-  color: var(--lime);
+  color: var(--accent-strong);
   font-weight: 650;
 }
 .tracker-bench .tk-channels strong {
@@ -200,8 +206,8 @@
   grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
 }
 .tracker-bench input[type='number'] {
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--bg);
+  border: 1px solid var(--control-line, #61799f);
   border-radius: 6px;
   color: var(--ink);
   min-height: 34px;
@@ -219,7 +225,7 @@
   margin-top: 8px;
 }
 .tracker-bench .tk-links a {
-  color: var(--cyan);
+  color: var(--accent-strong);
   font-size: 0.74rem;
 }
 @media (max-width: 800px) {

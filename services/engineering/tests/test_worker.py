@@ -142,7 +142,9 @@ def test_deadline_failure_is_retained_and_never_approved(
     # An actual stage process is interrupted by the run deadline, independently of HTTP.
     store.cancel(accepted["id"])
     short = request_model.model_copy(update={"timeout_seconds": 1})
-    run, _ = store.create(short.model_dump(mode="json"), registry.bundle(short))
+    run, _ = store.create(
+        short.model_dump(mode="json"), registry.bundle(short), reviewer="Test operator"
+    )
     assert work_one(store, "deadline-worker", threading.Event())
     result = store.get(run["id"])
     assert result["status"] == "failed" and result["result"] is None

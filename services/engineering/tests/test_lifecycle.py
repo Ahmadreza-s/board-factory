@@ -4,7 +4,7 @@ import pytest
 from board_engineering.api import create_app
 from board_engineering.registry import verify_snapshot
 from board_engineering.store import Conflict, LeaseLost, Store
-from conftest import output_file
+from conftest import approved_payload, output_file
 
 
 def test_acceptance_is_idempotent_and_survives_service_recreation(
@@ -13,19 +13,23 @@ def test_acceptance_is_idempotent_and_survives_service_recreation(
     from fastapi.testclient import TestClient
 
     payload = request_model.model_dump(mode="json")
+    reviewed = approved_payload(client, payload)
+    assert client.post("/runs", json=payload).status_code == 409
     first = client.post(
-        "/runs", json=payload, headers={"Idempotency-Key": "stable-key"}
+        "/reviews/runs", json=reviewed, headers={"Idempotency-Key": "stable-key"}
     )
     assert first.status_code == 202
     run = first.json()
     replay = client.post(
-        "/runs", json=payload, headers={"Idempotency-Key": "stable-key"}
+        "/reviews/runs", json=reviewed, headers={"Idempotency-Key": "stable-key"}
     )
     assert replay.status_code == 200 and replay.json()["id"] == run["id"]
     payload["timeout_seconds"] += 1
     assert (
         client.post(
-            "/runs", json=payload, headers={"Idempotency-Key": "stable-key"}
+            "/reviews/runs",
+            json=approved_payload(client, payload),
+            headers={"Idempotency-Key": "stable-key"},
         ).status_code
         == 409
     )
@@ -41,10 +45,16 @@ def test_input_policies_have_distinct_hashes_and_directories(
     store, registry, request_model
 ):
     first, _ = store.create(
-        request_model.model_dump(mode="json"), registry.bundle(request_model)
+        request_model.model_dump(mode="json"),
+        registry.bundle(request_model),
+        reviewer="Test operator",
     )
     changed = request_model.model_copy(update={"timeout_seconds": 901})
-    second, _ = store.create(changed.model_dump(mode="json"), registry.bundle(changed))
+    second, _ = store.create(
+        changed.model_dump(mode="json"),
+        registry.bundle(changed),
+        reviewer="Test operator",
+    )
     assert first["input_hash"] != second["input_hash"]
     assert (store.settings.data / "runs" / first["id"] / "inputs").is_dir()
     assert (store.settings.data / "runs" / second["id"] / "inputs").is_dir()

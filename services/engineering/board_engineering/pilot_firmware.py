@@ -202,24 +202,53 @@ def build(out, design, spec, tools, root):
         },
     )
     compiler = require("cc")
+    host_command = [
+        require("python3.12"),
+        root / "scripts/engineering/test_pilot_firmware.py",
+        "--source",
+        source,
+        "--cc",
+        compiler,
+    ]
     host = folder / "host-tests"
     native(
-        [
-            require("python3.12"),
-            root / "scripts/engineering/test_pilot_firmware.py",
-            "--source",
-            source,
-            "--output",
-            host,
-            "--cc",
-            compiler,
-        ],
+        [*host_command, "--output", host],
         out=out,
         name="firmware-host",
         timeout=120,
     )
     host_result = json.loads((host / "results.json").read_text())
     (host / "firmware-host-tests").unlink()
+    register_output = folder / "register-simulation"
+    native(
+        [
+            *host_command,
+            "--output",
+            register_output,
+            "--generated",
+            generated,
+            "--libopencm3",
+            library,
+        ],
+        out=out,
+        name="firmware-register-simulation",
+        timeout=120,
+    )
+    register_result = json.loads((register_output / "results.json").read_text())
+    adc0 = next(signal for signal in design.firmware.signals if signal.role == "adc0")
+    if (
+        register_result["status"] != "passed"
+        or register_result["adc_channels"] != spec.adc_channels
+        or register_result["sample_rate_hz"] != spec.sample_rate_hz
+        or register_result["uart_baud"] != spec.uart_baud
+        or register_result["physical_adc0_channel"] != adc0.adc_channel
+        or register_result["modeled_telemetry_frames_first_second"]
+        != spec.adc_channels * spec.sample_rate_hz
+        or register_result["modeled_output_lease_ms"] != 1000
+    ):
+        raise ValueError(
+            "Firmware register simulation disagrees with the accepted design"
+        )
     host_version = native(
         [compiler, "--version"], out=out, name="firmware-host-compiler"
     )["output"]
@@ -321,10 +350,11 @@ def build(out, design, spec, tools, root):
         adc_channels=spec.adc_channels,
         sample_rate_nominal_hz=spec.sample_rate_hz,
         host_tests=host_result,
+        register_simulation=register_result,
         host_compiler=host_version,
         reproducibility=repro,
         memory=memory,
-        scope="Portable application tests, exact-target build/vector/RAM/stack checks and image reproducibility; register adapter/electrical execution remains physically untested",
+        scope="Portable application tests, a host register-adapter simulation, exact-target build/vector/RAM/stack checks and image reproducibility; physical execution remains untested",
     )
     result["bench"] = generate_bench(
         out, design, file_hash(folder / "application.bin"), spec

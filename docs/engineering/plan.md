@@ -6,7 +6,7 @@ Implementation status: Phases 0–5 are complete for the supported software auto
 
 Extend Board Factory into a prompt-driven electronics engineering workbench. A request becomes testable requirements, a versioned design, executable engineering tasks, native CAD and firmware artifacts, and evidence explaining which checks passed and which requirements remain open.
 
-The first supported product family is a low-voltage STM32 sensor and control board. The baseline uses open-source tools. MATLAB, Simulink, Simscape and ADS are optional future integrations and are not dependencies of this implementation.
+The first supported product family is a low-voltage STM32 sensor and control board. The baseline uses open-source tools. [Phase 7](roadmap.md#phase-7-onyxun-architecture-integrations) tracks optional MATLAB, Simulink, Simscape, and ADS integrations and their independent verification.
 
 The existing Next.js interface, editors, Three.js viewers, project exports and evidence workflows remain the product foundation. Add the engineering execution service alongside them. The language model proposes selections and changes; deterministic rules and actual engineering tools determine results.
 
@@ -74,9 +74,9 @@ CubeMX script mode can become an optional adapter if requested. It is not requir
 
 Sources: [libopencm3 STM32F4](https://libopencm3.org/docs/latest/stm32f4/html/modules.html), [OpenOCD programming](https://openocd.org/doc/html/Flash-Programming.html), [CubeMX script interface](https://dev.st.com/stm32cube-docs/stm32cubemx/6.18.0/en/docs/markup/CubeMX_CLI.html).
 
-### Future system and RF simulation
+### System and RF simulation
 
-SciPy and python-control can cover selected system and control analyses. They are not complete replacements for Simscape multidomain simulation or ADS RF/EM analysis. Add MATLAB Engine, programmatic Simulink execution or ADS Python adapters only for a project that needs them and has the required installation and license.
+The optional [specialty simulation runner](specialty-simulation.md) defines fixed control, electrical and RF references and validates external traces. Native vendor execution requires the corresponding installation and license. Independent ngspice checks cover mathematical models of those references plus SI transmission-line and PI impedance fixtures. Layout-dependent 3D EM remains a separate qualification step.
 
 Sources: [python-control](https://python-control.readthedocs.io/en/stable/intro.html), [MATLAB Engine](https://www.mathworks.com/help/matlab/matlab_external/get-started-with-matlab-engine-for-python.html), [Simulink execution](https://www.mathworks.com/help/simulink/ug/using-the-sim-command.html), [ADS Python automation](https://www.keysight.com/my/en/lib/resources/software-releases/advanced-design-system-ads-2025-update-20.html).
 
@@ -203,11 +203,11 @@ Migrate useful catalog, first-article and evidence procedures already in the rep
 
 ## Knowledge and framework choices
 
-Use LangGraph for controlled persistent workflows; add LangChain integrations only where needed. Docling is a candidate for PDF structure, tables and OCR while preserving page references. Retain the original document alongside extracted results and verify critical pin tables against it.
+Use LangGraph for controlled persistent workflows. The local knowledge add-on converts supported documents with Docling or MarkItDown and records source digests and page or line provenance. Verify critical pin tables against their original document.
 
-MarkItDown converts files to Markdown; it is not a UI framework. Streamlit is unnecessary for the main product because Next.js already exists. FAISS and SentenceTransformers are optional retrieval components, not substitutes for the project database or a verified component library.
+The primary interface remains Next.js. The optional Streamlit viewer presents benchmark evidence. FAISS and SentenceTransformers provide optional local document retrieval. Retrieve verified component identities through the controlled library.
 
-Prioritize exact MPN, package and pin-table lookup before embedding similarity. Similar text does not prove electrical compatibility. Add MLflow after model experiments and measured datasets justify it; initially store model, prompt, skill, tool and evaluation versions with every run. Language-model fine-tuning is not a prerequisite for the MVP.
+Prioritize exact MPN, package and pin-table lookup before embedding similarity. Use local MLflow tracking for aggregate benchmark outcomes and timing. Physical feedback and verification follow their own evidence criteria.
 
 Sources: [Docling](https://docling-project.github.io/docling/), [Microsoft MarkItDown](https://github.com/microsoft/markitdown).
 

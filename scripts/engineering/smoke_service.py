@@ -114,13 +114,27 @@ def main():
             "design": design,
             "timeout_seconds": 900,
         }
+        plan = client.post("/reviews/plan", json=request).raise_for_status().json()
+        reviewed = {
+            "run": request,
+            "input_hash": plan["input_hash"],
+            "reviewer": "Reference smoke test",
+            "brief": True,
+            "parts": True,
+            "changes": True,
+        }
+        assert client.post("/runs", json=request).status_code == 409
         first = client.post(
-            "/runs", json=request, headers={"Idempotency-Key": "smoke-reference"}
+            "/reviews/runs",
+            json=reviewed,
+            headers={"Idempotency-Key": "smoke-reference"},
         )
         assert first.status_code == 202, first.text
         run = first.json()
         replay = client.post(
-            "/runs", json=request, headers={"Idempotency-Key": "smoke-reference"}
+            "/reviews/runs",
+            json=reviewed,
+            headers={"Idempotency-Key": "smoke-reference"},
         )
         assert replay.status_code == 200 and replay.json()["id"] == run["id"]
         stop(api)
@@ -173,11 +187,18 @@ def main():
         package_record = next(
             a for a in finished["artifacts"] if a["path"].endswith("/review.zip")
         )
-        package = (
-            client.get(f"/runs/{run['id']}/artifacts/{package_record['id']}")
-            .raise_for_status()
-            .content
-        )
+        package_url = f"/runs/{run['id']}/artifacts/{package_record['id']}"
+        assert client.get(package_url).status_code == 409
+        client.post(
+            f"/runs/{run['id']}/export-review",
+            json={
+                "reviewer": "Reference smoke test",
+                "input_hash": finished["input_hash"],
+                "artifact_id": package_record["id"],
+                "sha256": package_record["sha256"],
+            },
+        ).raise_for_status()
+        package = client.get(package_url).raise_for_status().content
         assert hashlib.sha256(package).hexdigest() == package_record["sha256"]
         with zipfile.ZipFile(io.BytesIO(package)) as archive:
             assert archive.testzip() is None
@@ -192,7 +213,17 @@ def main():
         stop(worker)
 
         # A separate accepted run must fail usefully when a required tool is absent.
-        missing = client.post("/runs", json=request).raise_for_status().json()
+        missing_plan = (
+            client.post("/reviews/plan", json=request).raise_for_status().json()
+        )
+        missing = (
+            client.post(
+                "/reviews/runs",
+                json={**reviewed, "input_hash": missing_plan["input_hash"]},
+            )
+            .raise_for_status()
+            .json()
+        )
         worker = launch(
             "worker", {"BOARD_FACTORY_NGSPICE": str(data / "missing-ngspice")}
         )

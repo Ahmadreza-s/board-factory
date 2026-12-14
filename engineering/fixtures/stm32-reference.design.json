@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stm32f030k6-reference",
-  "revision": "ref-1c8c9da6b14f80db",
+  "revision": "ref-789920f749e2e93c",
   "title": "Fixed STM32F030K6 reference",
   "requirements": [
     {
@@ -60,7 +60,7 @@
       "id": "native-reference",
       "title": "Pinned MIT STM32 native reference and local reviewed changes",
       "locator": "engineering/reference-stm32/upstream.json",
-      "revision": "ref-1c8c9da6b14f80db",
+      "revision": "ref-789920f749e2e93c",
       "kind": "source_fact"
     }
   ],
@@ -72,7 +72,7 @@
       "package": null,
       "symbol": null,
       "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -91,7 +91,7 @@
       "package": null,
       "symbol": null,
       "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -110,7 +110,7 @@
       "package": null,
       "symbol": null,
       "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -129,7 +129,7 @@
       "package": null,
       "symbol": null,
       "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -148,7 +148,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -174,7 +174,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Resistor_SMD:R_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -200,7 +200,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -226,7 +226,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -252,7 +252,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Resistor_SMD:R_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -278,7 +278,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -304,7 +304,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Resistor_SMD:R_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -330,7 +330,7 @@
       "package": null,
       "symbol": null,
       "footprint": "LED_SMD:LED_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -356,7 +356,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Resistor_SMD:R_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -382,7 +382,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Resistor_SMD:R_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -408,7 +408,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -441,7 +441,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Button_Switch_THT:SW_PUSH_6mm",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -467,7 +467,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -493,7 +493,7 @@
       "package": null,
       "symbol": null,
       "footprint": "LED_SMD:LED_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -519,7 +519,7 @@
       "package": null,
       "symbol": null,
       "footprint": "LED_SMD:LED_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -545,7 +545,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -571,7 +571,7 @@
       "package": "LQFP32",
       "symbol": null,
       "footprint": "Package_QFP:LQFP-32_7x7mm_P0.8mm",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -807,7 +807,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -833,7 +833,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -859,7 +859,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -885,7 +885,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Inductor_SMD:L_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -911,7 +911,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -937,7 +937,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -963,7 +963,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -989,7 +989,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -1057,7 +1057,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x16_P2.54mm_Vertical",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -1181,7 +1181,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -1263,7 +1263,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Button_Switch_SMD:SW_DIP_SPSTx02_Slide_6.7x6.64mm_W8.61mm_P2.54mm_LowProfile",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -1303,7 +1303,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -1357,7 +1357,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -1411,7 +1411,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {
@@ -1465,7 +1465,7 @@
       "package": null,
       "symbol": null,
       "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
-      "library_revision": "ref-1c8c9da6b14f80db",
+      "library_revision": "ref-789920f749e2e93c",
       "evidence_ids": ["native-reference"],
       "pins": [
         {

@@ -18,11 +18,13 @@ import {
 } from 'lucide-react';
 import { mountFabView } from '@/lib/cad/fab-view';
 import { circuitBoardFiles, circuitBoardInfo } from '@/lib/cad/circuit-pcb';
+import { staticEngineering } from '@/lib/engineering-service/client';
 import { makeControllerFiles, firmware } from '@/lib/engineering/engineering';
 import type { Project, EditProject } from '@/lib/project';
 import type { FileMap } from '@/lib/engineering/types';
 import { pack, type Pack } from '@/lib/package';
 import { CopperEditor } from './CopperEditor';
+import { CustomerOutputs } from './CustomerOutputs';
 import { remoteCoreFiles } from '@/lib/remote/files';
 import { remoteFirmware } from '@/lib/remote/transmitter';
 import { Field, Modal, Note, saveFile } from './ui';
@@ -159,6 +161,7 @@ export function Fabrication({ p, edit }: { p: Project; edit: EditProject }) {
           </button>
         }
       />
+      {process.env.NEXT_PUBLIC_CUSTOMER_OUTPUTS === '1' && <CustomerOutputs />}
       <div className="release-bar">
         <Archive size={20} />
         <div>
@@ -173,7 +176,9 @@ export function Fabrication({ p, edit }: { p: Project; edit: EditProject }) {
         </div>
       </div>
       <PromptDesign onCreated={setEngineeringRun} />
-      <EngineeringRuns key={engineeringRun || 'history'} initialRunId={engineeringRun} />
+      {!staticEngineering && (
+        <EngineeringRuns key={engineeringRun || 'history'} initialRunId={engineeringRun} />
+      )}
       {err && (
         <p className="error" role="alert">
           {err}

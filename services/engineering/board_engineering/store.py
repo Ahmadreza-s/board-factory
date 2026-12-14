@@ -54,6 +54,10 @@ class Store:
                     attempt_id TEXT NOT NULL REFERENCES attempts(id), path TEXT NOT NULL,
                     bytes INTEGER NOT NULL, sha256 TEXT NOT NULL, media_type TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS run_reviews (
+                    run_id TEXT PRIMARY KEY REFERENCES runs(id), reviewer TEXT NOT NULL,
+                    approved_at TEXT NOT NULL, export TEXT
+                );
                 CREATE INDEX IF NOT EXISTS events_run ON events(run_id, sequence);
                 CREATE INDEX IF NOT EXISTS runs_queue ON runs(status, created_at);
             """)
@@ -83,7 +87,9 @@ class Store:
             (run_id, attempt_id, kind, message[:4000], now()),
         )
 
-    def create(self, request, bundle, key=None):
+    def create(self, request, bundle, key=None, *, reviewer):
+        if not reviewer or not reviewer.strip():
+            raise Conflict("Generation requires a recorded operator review")
         fingerprint = digest(bundle)
         run_id = uuid.uuid4().hex
         destination = self.settings.data / "runs" / run_id / "inputs"
@@ -91,10 +97,15 @@ class Store:
             with self.connect(write=True) as db:
                 if key:
                     previous = db.execute(
-                        "SELECT id,input_hash FROM runs WHERE idempotency_key=?", (key,)
+                        "SELECT runs.id,input_hash,reviewer FROM runs LEFT JOIN run_reviews "
+                        "ON run_reviews.run_id=runs.id WHERE idempotency_key=?",
+                        (key,),
                     ).fetchone()
                     if previous:
-                        if previous["input_hash"] != fingerprint:
+                        if (
+                            previous["input_hash"] != fingerprint
+                            or previous["reviewer"] != reviewer
+                        ):
                             raise Conflict(
                                 "Idempotency key already belongs to different inputs"
                             )
@@ -128,12 +139,23 @@ class Store:
                         stamp,
                     ),
                 )
+                db.execute(
+                    "INSERT INTO run_reviews(run_id,reviewer,approved_at) VALUES (?,?,?)",
+                    (run_id, reviewer, stamp),
+                )
                 self.event(
                     db,
                     run_id,
                     None,
                     "accepted",
                     "Inputs frozen; waiting for an engineering worker",
+                )
+                self.event(
+                    db,
+                    run_id,
+                    None,
+                    "generation_review",
+                    f"{reviewer} approved the brief, parts and planned changes for {fingerprint}",
                 )
         except BaseException:
             if destination.parent.exists():
@@ -163,6 +185,8 @@ class Store:
             }
             value["result"] = json.loads(row["result"]) if row["result"] else None
             value["engineering_approved"] = False
+            review = self.run_review(db, run_id)
+            value["review"] = review
             value["attempts"] = [
                 dict(r)
                 for r in db.execute(
@@ -171,13 +195,86 @@ class Store:
                 )
             ]
             value["artifacts"] = [
-                dict(r)
+                {**dict(r), "export_locked": self.export_locked(review, row, r)}
                 for r in db.execute(
                     "SELECT id,attempt_id,path,bytes,sha256,media_type FROM artifacts WHERE run_id=? ORDER BY attempt_id,path",
                     (run_id,),
                 )
             ]
             return value
+
+    @staticmethod
+    def run_review(db, run_id):
+        review = db.execute(
+            "SELECT reviewer,approved_at,export FROM run_reviews WHERE run_id=?",
+            (run_id,),
+        ).fetchone()
+        if review is None:
+            return None
+        return {
+            **dict(review),
+            "export": json.loads(review["export"]) if review["export"] else None,
+        }
+
+    @staticmethod
+    def export_locked(review, run, artifact):
+        # Native files, binaries and archives are the deliverables. Reports and
+        # the SVG previews remain readable so the reviewer can inspect the run.
+        relative = artifact["path"].split("/outputs/", 1)[-1]
+        if relative in (
+            "report.json",
+            "report.html",
+            "requirement-coverage.json",
+            "failure.json",
+        ) or relative.startswith(("preview/", "verification/", "simulation/", "logs/")):
+            return False
+        return (
+            review is None
+            or review["export"] is None
+            or artifact["attempt_id"] != run["current_attempt"]
+        )
+
+    def approve_export(self, run_id, request):
+        with self.connect(write=True) as db:
+            run = db.execute("SELECT * FROM runs WHERE id=?", (run_id,)).fetchone()
+            if run is None:
+                raise KeyError(run_id)
+            review = self.run_review(db, run_id)
+            if review is None or run["status"] != "succeeded":
+                raise Conflict("Export review requires a successful reviewed run")
+            item = db.execute(
+                "SELECT * FROM artifacts WHERE run_id=? AND id=?",
+                (run_id, request.artifact_id),
+            ).fetchone()
+            if (
+                item is None
+                or item["attempt_id"] != run["current_attempt"]
+                or not item["path"].endswith("/outputs/review.zip")
+                or run["input_hash"] != request.input_hash
+                or item["sha256"] != request.sha256
+            ):
+                raise Conflict(
+                    "Export review must match this run, input revision and package hash"
+                )
+            self.checked_artifact_path(item)
+            authorization = request.model_dump(mode="json")
+            if review["export"] is None:
+                db.execute(
+                    "UPDATE run_reviews SET export=? WHERE run_id=?",
+                    (canonical({**authorization, "approved_at": now()}), run_id),
+                )
+                self.event(
+                    db,
+                    run_id,
+                    item["attempt_id"],
+                    "export_review",
+                    f"{request.reviewer} approved export of package {request.sha256}",
+                )
+            elif any(
+                review["export"][key] != value for key, value in authorization.items()
+            ):
+                raise Conflict("This package already has a recorded export review")
+        return self.get(run_id)
 
     def list(self, limit=30):
         with self.connect() as db:
@@ -225,6 +322,8 @@ class Store:
             row = db.execute("SELECT * FROM runs WHERE id=?", (run_id,)).fetchone()
             if not row:
                 raise KeyError(run_id)
+            if self.run_review(db, run_id) is None:
+                raise Conflict("Create a reviewed run for this historical design")
             count = db.execute(
                 "SELECT COUNT(*) FROM attempts WHERE run_id=?", (run_id,)
             ).fetchone()[0]
@@ -276,6 +375,17 @@ class Store:
                 self.event(
                     db, row["id"], row["current_attempt"], "lease_expired", error
                 )
+            legacy = db.execute(
+                "SELECT id FROM runs WHERE status='queued' AND NOT EXISTS "
+                "(SELECT 1 FROM run_reviews WHERE run_reviews.run_id=runs.id)"
+            ).fetchall()
+            for entry in legacy:
+                reason = "The queued run predates mandatory generation review"
+                db.execute(
+                    "UPDATE runs SET status='failed',error=?,updated_at=? WHERE id=?",
+                    (reason, now(), entry["id"]),
+                )
+                self.event(db, entry["id"], None, "generation_review_required", reason)
             row = db.execute(
                 "SELECT * FROM runs WHERE status='queued' ORDER BY created_at,id LIMIT 1"
             ).fetchone()
@@ -443,6 +553,16 @@ class Store:
             ).fetchone()
             if not row:
                 raise KeyError(artifact_id)
+            run = db.execute(
+                "SELECT current_attempt FROM runs WHERE id=?", (run_id,)
+            ).fetchone()
+            if self.export_locked(self.run_review(db, run_id), run, row):
+                raise Conflict(
+                    "The current package needs operator approval before export"
+                )
+        return self.checked_artifact_path(row), dict(row)
+
+    def checked_artifact_path(self, row):
         path = self.settings.data / row["path"]
         try:
             if (
@@ -456,4 +576,4 @@ class Store:
                 )
         except OSError as error:
             raise Conflict("Published artifact is missing or unreadable") from error
-        return path, dict(row)
+        return path

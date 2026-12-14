@@ -38,3 +38,17 @@ npm run engineering:evaluate -- --output dist/engineering/evaluation-measured.js
 ```
 
 When valid measured data exist, least-squares gain/offset proposals are fitted using calibration units only. The report evaluates nominal and fitted residuals on the separate held-out units and reports actual MAE and maximum absolute error. It can show worse residuals. Coefficients are never applied to firmware, and the evaluation does not grant engineering approval. Synthetic numerical unit tests validate this math; they are not saved as measured hardware feedback.
+
+## ADC simulation without hardware
+
+Use the accepted `design.json` from an STM32 pilot run or a firmware-only build to evaluate modeled ADC transfer across virtual units.
+
+```sh
+npm run engineering:evaluate -- --output dist/engineering/evaluation-simulated.json --simulate-feedback --design path/to/design.json
+```
+
+The model sweeps the declared ADC voltage range on each logical channel, including swapped physical inputs. It varies reference voltage, gain, offset and a parabolic midscale residual before quantizing and clamping each sample to a 12-bit code. The report records the virtual observations, transfer assumptions, channel mapping and design identity. The simulation covers static transfer error under illustrative conditions. Manufacturing distributions, noise, settling, temperature behavior and firmware execution are outside this model.
+
+The same numerical fitter used for physical residual evaluation learns from two virtual calibration units. Two independent comparison units have similar offsets and reference voltages. Another two use a shifted reference and offset to show how the same coefficients can increase held-out error. The report compares nominal and fitted MAE and maximum error for the calibration set and both sets of held-out units.
+
+These results appear under `simulated_feedback`. The physical evaluator requires separately measured data with matching scoped evidence. With simulation alone, `physical_feedback` stays `pending` with zero measured units. The reported gain and offset remain unapplied.

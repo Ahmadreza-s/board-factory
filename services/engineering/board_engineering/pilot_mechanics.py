@@ -10,6 +10,10 @@ from collections import Counter
 from .config import digest, file_hash, write_json
 
 
+PCB_SCREW_ACCESS_RADIUS_MM = 3.0
+FASTENER_NOMINAL_SHAFT_DIAMETER_MM = 2.5
+
+
 def _codec(root):
     sys.path.insert(0, str(root / "scripts/engineering"))
     from pilot_sexpr import child, children, loads
@@ -93,7 +97,7 @@ def mechanical_contract(design, pcb, root):
     width, height = geometry.width_mm, geometry.height_mm
     for hole in geometry.mounting_holes:
         if not (
-            hole.diameter_mm > 2.5
+            hole.diameter_mm > FASTENER_NOMINAL_SHAFT_DIAMETER_MM
             and 3.0 <= hole.x_mm <= width - 3.0
             and 3.0 <= hole.y_mm <= height - 3.0
         ):
@@ -104,7 +108,7 @@ def mechanical_contract(design, pcb, root):
             x0, y0, x1, y1 = component["bounds_mm"]
             dx = max(x0 - hole.x_mm, 0, hole.x_mm - x1)
             dy = max(y0 - hole.y_mm, 0, hole.y_mm - y1)
-            if math.hypot(dx, dy) < 3.0:
+            if math.hypot(dx, dy) < PCB_SCREW_ACCESS_RADIUS_MM:
                 raise ValueError(
                     "Component courtyard conflicts with mounting screw access: "
                     + component["reference"]
@@ -158,6 +162,181 @@ def mechanical_contract(design, pcb, root):
     }
     contract["contract_hash"] = digest(contract)
     return contract
+
+
+def simulate_fit_tolerances(contract, native):
+    """Stack illustrative adverse tolerances against the accepted CAD geometry."""
+    parameters, board = contract["parameters"], contract["board"]
+    width, depth, thickness = native["board_dimensions_mm"]
+    outer_width, outer_depth, outer_height = native["outer_dimensions_mm"]
+    board_x, board_y, board_z = native["board_origin_in_enclosure_mm"]
+    wall = parameters["wall_mm"]
+    openings = {
+        opening["reference"]: opening["bounds_mm"]
+        for opening in native["connector_openings"]
+    }
+    components = contract["components"]
+    headers = [component for component in components if component["connector"]]
+    if len(openings) != len(native["connector_openings"]) or openings.keys() != {
+        header["reference"] for header in headers
+    }:
+        raise ValueError("Tolerance simulation requires one checked opening per header")
+
+    connector_margins = {}
+    for header in headers:
+        reference = header["reference"]
+        x0, y0, x1, y1 = header["bounds_mm"]
+        left, bottom, right, top = openings[reference]
+        connector_margins[reference] = min(
+            board_x + x0 - left,
+            board_y + y0 - bottom,
+            right - board_x - x1,
+            top - board_y - y1,
+        )
+
+    screw_access = {}
+    for hole in board["mounting_holes"]:
+        x, y = hole["x_mm"], hole["y_mm"]
+        distances = []
+        for component in components:
+            x0, y0, x1, y1 = component["bounds_mm"]
+            distance = math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1))
+            distances.append((distance, component["reference"]))
+        distance, reference = min(distances)
+        screw_access[f"{hole['reference']} / {reference}"] = (
+            distance - PCB_SCREW_ACCESS_RADIUS_MM
+        )
+
+    nominal = {
+        "board_to_tray_xy": {
+            "board": min(
+                board_x - wall,
+                board_y - wall,
+                outer_width - wall - board_x - width,
+                outer_depth - wall - board_y - depth,
+            )
+        },
+        "component_to_lid_z": {
+            "tallest envelope": outer_height
+            - parameters["lid_mm"]
+            - board_z
+            - thickness
+            - max(component["height_mm"] for component in components)
+        },
+        "pin_tail_to_floor_z": {
+            "bottom pin envelope": native["bottom_pin_clearance_mm"]
+        },
+        "header_access_xy": connector_margins,
+        "pcb_fastener_radial": {
+            hole["reference"]: (
+                hole["diameter_mm"] - FASTENER_NOMINAL_SHAFT_DIAMETER_MM
+            )
+            / 2
+            for hole in board["mounting_holes"]
+        },
+        "lid_fastener_radial": {
+            "four lid clearance bores": (
+                parameters["lid_clearance_hole_diameter_mm"]
+                - FASTENER_NOMINAL_SHAFT_DIAMETER_MM
+            )
+            / 2
+        },
+        "pcb_fastener_access_xy": screw_access,
+    }
+    # Approximate adverse directions independently. Values are scenario inputs,
+    # not a supplier specification, print profile, or measured distribution.
+    allowances = {
+        "board_to_tray_xy": {
+            "pcb_edge_per_side": 0.20,
+            "tray_wall_inward": 0.35,
+            "board_shift": 0.20,
+        },
+        "component_to_lid_z": {
+            "standoff_high": 0.20,
+            "pcb_thick": 0.16,
+            "component_tall": 0.50,
+            "lid_inward": 0.30,
+        },
+        "pin_tail_to_floor_z": {
+            "standoff_short": 0.20,
+            "pin_beyond_assumed_limit": 0.50,
+            "floor_inward": 0.20,
+        },
+        "header_access_xy": {
+            "opening_edge_inward": 0.20,
+            "board_to_lid_shift": 0.20,
+            "header_position": 0.15,
+            "mating_gauge_beyond_courtyard_per_side": 0.65,
+        },
+        "pcb_fastener_radial": {
+            "hole_radius_loss": 0.05,
+            "shaft_radius_gain": 0.02,
+            "axis_offset": 0.12,
+        },
+        "lid_fastener_radial": {
+            "hole_radius_loss": 0.10,
+            "shaft_radius_gain": 0.02,
+            "axis_offset": 0.15,
+        },
+        "pcb_fastener_access_xy": {
+            "component_position_radial": math.hypot(0.15, 0.15),
+            "courtyard_growth_radial": math.hypot(0.10, 0.10),
+            "screw_axis_offset": 0.12,
+        },
+    }
+    cases = {}
+    for name in ("nominal_cad", "illustrative_adverse_stack"):
+        results = []
+        for check, features in nominal.items():
+            consumed = (
+                sum(allowances[check].values())
+                if name == "illustrative_adverse_stack"
+                else 0.0
+            )
+            for feature, clearance in features.items():
+                results.append(
+                    {
+                        "check": check,
+                        "feature": feature,
+                        "margin_mm": round(clearance - consumed, 6),
+                    }
+                )
+        cases[name] = {
+            "minimum_margin": min(results, key=lambda row: row["margin_mm"]),
+            "non_positive_margins": [row for row in results if row["margin_mm"] <= 0],
+            "results": results,
+        }
+    zero_margin_limits = {
+        "pcb_clearance_bore_nominal_diameter_mm": FASTENER_NOMINAL_SHAFT_DIAMETER_MM
+        + 2 * sum(allowances["pcb_fastener_radial"].values()),
+        "lid_clearance_bore_nominal_diameter_mm": FASTENER_NOMINAL_SHAFT_DIAMETER_MM
+        + 2 * sum(allowances["lid_fastener_radial"].values()),
+        "pcb_fastener_access_gauge_diameter_mm": 2
+        * (
+            PCB_SCREW_ACCESS_RADIUS_MM
+            + min(screw_access.values())
+            - sum(allowances["pcb_fastener_access_xy"].values())
+        ),
+    }
+    return {
+        "schema_version": 1,
+        "source_contract_hash": contract["contract_hash"],
+        "evidence_kind": "deterministic CAD tolerance model",
+        "shaft_diameter_nominal_mm": FASTENER_NOMINAL_SHAFT_DIAMETER_MM,
+        "allowances_mm": allowances,
+        "cases": cases,
+        "adverse_stack_zero_margin_limits": {
+            name: round(value, 6) for name, value in zero_margin_limits.items()
+        },
+        "scope": [
+            "Additive per-check worst direction over the stated allowances. A non-positive signed margin flags modeled contact/interference for review.",
+            "Positive modeled fastener margins require bores above the stated diameter limits and the tool/head access gauge below its limit. The bore limits refer to smooth clearance holes, not the threaded pilots.",
+            "The mating gauge is a courtyard expansion. Exact plugs, cables, insertion force, threads, deformation, strength, and actual dimensions require physical evidence.",
+            "Illustrative stack results do not alter native CAD checks, approve a prototype or establish physical fit or production yield.",
+        ],
+        "engineering_approved": False,
+        "physical_testing": "pending",
+    }
 
 
 def _gerber(path):
@@ -409,7 +588,10 @@ def cam_readback(out, design, root):
         ((width, height), (0.0, height)),
         ((0.0, height), (0.0, 0.0)),
     ]
-    canonical = lambda segment: tuple(sorted(segment))
+
+    def canonical(segment):
+        return tuple(sorted(segment))
+
     if "%TF.FileFunction,Profile,NP*%" not in text or Counter(
         map(canonical, lines)
     ) != Counter(map(canonical, expected)):
@@ -549,6 +731,7 @@ def build(out, design, spec, tools, root):
         or result.get("contract_hash") != contract["contract_hash"]
     ):
         raise ValueError("Mechanical fit/readback did not match the accepted contract")
+    result["fit_tolerance_simulation"] = simulate_fit_tolerances(contract, result)
     result["cam_readback"] = cam
     write_json(folder / "verification.json", result)
     instructions(out, design, contract)
@@ -564,7 +747,7 @@ This package is a reviewable prototype candidate. Read report.json, requirement-
 2. Give the board fabricator the accepted native copper/mask/silk/profile Gerbers plus separate PTH/NPTH Excellon files. Specify two copper layers, 1.6 mm board thickness, 0.2 mm minimum clearance, 0.25 mm routing tracks, 0.6/0.3 mm vias and four 2.7 mm NPTH mounting holes. Layer export/readback success does not replace the fabricator's DFM/stack-up/copper weight/finish/tolerance review. The board has no controlled-impedance requirement or qualified high-voltage spacing.
 3. Before population, inspect all parts against the MPN list and manufacturer drawings. Review hand assembly or stencil/reflow limits for the selected parts; no unreviewed temperature recipe is supplied. Inspect solder bridges/opens and clean/inspect the assembly before power. Fit headers vertically and inspect their solder-tail length against the 3.5 mm assumed bottom envelope.
 4. Open mechanical/enclosure.FCStd for the clean assembly and mechanical/parametric-source.FCStd for the native primitive/boolean feature tree and source-contract.json regeneration parameters. Component boxes in component-envelopes.step are courtyard/height envelopes, not actual manufacturer 3D models. Print/machine the separate tray/lid prototype files after reviewing material, shrinkage, tolerances, printer orientation and support needs. Lid and tray STL/STEP exports have a local Z=0 print origin; assembly.step uses the assembled placement.
-5. Check every opening and screw fit on a sample print. Place the board on its four 6 mm standoffs without forcing holes. Proposed M2.5 board/lid screws use 2.2 mm polymer pilot holes; choose length/torque against actual material and verify no screw reaches copper or components. Fastener fit, strength and thermal behavior are unqualified. The four enclosure-lid bosses are separate from the PCB posts. All J headers have vertical service openings, with 1.5 mm beyond courtyard per side; review mating plug envelopes, wire bend radius and strain relief separately.
+5. Review the modeled tolerance margins in mechanical/verification.json, especially any non-positive fastener clearance. Check every opening and screw fit on a sample print. Place the board on its four 6 mm standoffs without forcing holes. Proposed M2.5 board/lid screws use 2.2 mm polymer pilot holes; choose length/torque against actual material and verify no screw reaches copper or components. Fastener fit, strength and thermal behavior are unqualified. The four enclosure-lid bosses are separate from the PCB posts. All J headers have vertical service openings, with 1.5 mm beyond courtyard per side; review mating plug envelopes, wire bend radius and strain relief separately.
 6. Follow bench/BRINGUP.md with current-limited power and calibrated instruments before closing the lid. Keep all development-board evidence distinct from the assembled custom PCB. Record actual serials, temperature, measurement/calibration and evidence hashes. Any part, pin, geometry, native CAD or firmware change invalidates prior package/review evidence and requires a newly accepted revision.
 
 Mechanical contract: {contract["contract_hash"]}. Source PCB SHA-256: {contract["source_pcb_sha256"]}.
