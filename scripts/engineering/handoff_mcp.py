@@ -13,9 +13,8 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
-from altium_handoff import MAX_HANDOFF, MAX_NETLIST, NETLIST, parse_kicad_xml  # noqa: E402
-
-from board_engineering.review import validate_review_zip  # noqa: E402
+from altium_handoff import MAX_HANDOFF, MAX_NETLIST, NETLIST, parse_kicad_xml
+from board_engineering.review import validate_review_zip
 
 MODERN = "2026-07-28"
 LEGACY = ("2025-11-25", "2025-06-18", "2025-03-26")

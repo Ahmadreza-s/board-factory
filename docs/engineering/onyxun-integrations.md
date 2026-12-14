@@ -1,10 +1,12 @@
 # ONYXUN engineering integrations
 
+> Native/reference guide retained from the previous implementation. Product navigation and public API are defined by the [standalone rewrite plan](../rewrite/plan.md) and [new Lab API](../../services/lab/API.md); former Workbench/Fabrication paths are not application routes.
+
 Board Factory remains the integrated workbench. Its supported design family is the low-voltage STM32 sensor/controller. The additional integrations extend planning, evidence review, sourcing, and numerical checks within that envelope.
 
 ## Engineering agents and review
 
-Open **Fabrication → Engineering agents** to run Requirements, Hardware, and Verification planning. Local mode uses the reviewed STM32 rules and can run offline. The optional OpenAI Python SDK provider prioritizes observations from normalized evidence in each role. An approved STM32 design archives the reproducible local agent plan at `verification/agent-plan.json` in its review ZIP. See the [planning guide](agent-planning.md).
+The new project planner runs Requirements, Hardware, and Verification roles. Local mode uses the reviewed STM32 rules and can run offline. The optional OpenAI Python SDK provider prioritizes observations from normalized evidence in each role. An approved STM32 design archives the reproducible local agent plan at `verification/agent-plan.json` in its review ZIP. See the [planning guide](agent-planning.md).
 
 Both native execution paths require the operator to accept the versioned generation plan. After verification, a separate operator action releases the exact package hash. A package from before mandatory reviews needs a new reviewed run for export. Physical validation and engineering sign-off are tracked independently.
 

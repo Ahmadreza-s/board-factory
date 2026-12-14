@@ -1,5 +1,7 @@
 # Local Streamlit benchmark viewer
 
+> Native/reference guide retained from the previous implementation. Product navigation and public API are defined by the [standalone rewrite plan](../rewrite/plan.md) and [new Lab API](../../services/lab/API.md); former Workbench/Fabrication paths are not application routes.
+
 The optional dashboard displays a version 1 Board Factory engineering benchmark. It shows intake results and false acceptances, separates development cases from held-out prompts, and shows package verification and physical feedback as recorded in the report. It does not change benchmark results, run engineering tools, or give approvals.
 
 ## Run locally

@@ -2,8 +2,8 @@
 
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 
 
 def main():
@@ -11,10 +11,10 @@ def main():
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
     # Load Torch's native libraries before Faiss on Apple Silicon.
-    import torch
-    from sentence_transformers import SentenceTransformer
     import faiss
     import numpy as np
+    import torch
+    from sentence_transformers import SentenceTransformer
 
     torch.set_num_threads(2)
     faiss.omp_set_num_threads(2)

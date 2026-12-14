@@ -11,7 +11,6 @@ from typing import NamedTuple
 
 from common import require, run, sha256, write_json
 
-
 LINE_RMS_V = 220.0
 LINE_HZ = 50.0
 LOAD_OHM = 1000.0
@@ -87,7 +86,7 @@ def bounded_number(value, name):
 def controller_scenario(payload):
     value = json.loads(payload)
     if not isinstance(value, dict):
-        raise ValueError("Controller trace must be an object")
+        raise ValueError("Controller trace must be an object")  # noqa: TRY004 - uniform input validation contract
     duration = bounded_number(value.get("duration_ms"), "duration_ms")
     entries = value.get("relay_transitions")
     if (
@@ -192,7 +191,7 @@ def sample_at(rows, times, time):
 def integrate_square(rows, column):
     return math.fsum(
         (b.time - a.time) * (a[column] ** 2 + b[column] ** 2) / 2
-        for a, b in zip(rows, rows[1:])
+        for a, b in zip(rows, rows[1:])  # noqa: RUF007 - bundled Python 3.9 compatibility
     )
 
 
@@ -273,7 +272,7 @@ def analyze(case, rows):
     )
     windows = []
     energy = 0.0
-    for left, right in zip(breakpoints, breakpoints[1:]):
+    for left, right in zip(breakpoints, breakpoints[1:]):  # noqa: RUF007 - Python 3.9
         midpoint = (left + right) / 2
         command = state_at(case.relay, midpoint)
         power_good = state_at(case.control_power, midpoint)

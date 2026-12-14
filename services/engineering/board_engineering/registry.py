@@ -2,7 +2,7 @@
 
 import json
 
-from .config import ROOT, digest, file_hash
+from .config import ROOT, digest, file_hash, source_files
 from .models import EngineeringDesign, SkillManifest
 
 TOOLS = {
@@ -115,11 +115,13 @@ class Registry:
             "engineering/library/v1",
             "scripts/engineering",
             "services/engineering/board_engineering",
+            "services/lab/lab_app",
         ]:
             paths.extend(
                 p
-                for p in (self.root / name).rglob("*")
-                if p.is_file() and "__pycache__" not in p.parts
+                for p in source_files(self.root / name)
+                if name != "services/lab/lab_app"
+                or p.suffix in {".py", ".json", ".sql", ".toml"}
             )
         files = []
         for path in sorted(set(paths)):
@@ -145,6 +147,13 @@ def verify_snapshot(inputs, expected_hash):
     bundle = json.loads((inputs / "bundle.json").read_text())
     if digest(bundle) != expected_hash:
         raise ValueError("Input bundle hash mismatch")
+    expected_files = {item["path"] for item in bundle["files"]} | {
+        "bundle.json",
+        "design.json",
+    }
+    actual_files = {p.relative_to(inputs).as_posix() for p in source_files(inputs)}
+    if actual_files != expected_files:
+        raise ValueError("Input dependency inventory differs from the frozen bundle")
     for item in bundle["files"]:
         path = inputs / item["path"]
         if (

@@ -9,7 +9,6 @@ import re
 import time
 from pathlib import Path
 
-
 COUNT_FIELDS = ("cases", "passed", "failed", "assessments", "false_acceptances")
 TIMING_FIELDS = ("minimum_ms", "median_ms", "p95_ms", "maximum_ms")
 

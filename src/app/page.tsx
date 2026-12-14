@@ -1,4 +1,4 @@
-import Studio from '@/components/Studio';
+import { ElectronicsLab } from '@/lab/ElectronicsLab';
 export default function Home() {
-  return <Studio />;
+  return <ElectronicsLab />;
 }

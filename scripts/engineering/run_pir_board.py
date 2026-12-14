@@ -21,7 +21,6 @@ from board_engineering.review import validate_review_zip
 from board_engineering.worker import work_one
 from fastapi.testclient import TestClient
 
-
 PROMPT = (
     "Design an STM32F030K6 sensor and control board with a regulated 5 V supply, "
     "1 analog input from 0 to 3.0 V, a nominal filter cutoff of 160 Hz, I2C at "

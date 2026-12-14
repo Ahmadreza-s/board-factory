@@ -28,7 +28,9 @@ def compile_and_run(source, output, compiler, test_file, executable_name, flags=
         "-o",
         str(executable),
     ]
-    result = subprocess.run(command, capture_output=True, text=True, timeout=60)
+    result = subprocess.run(
+        command, capture_output=True, text=True, timeout=60, check=False
+    )
     (output / "compile.log").write_text(result.stdout + result.stderr)
     result.check_returncode()
     result = subprocess.run(
@@ -36,6 +38,7 @@ def compile_and_run(source, output, compiler, test_file, executable_name, flags=
         capture_output=True,
         text=True,
         timeout=30,
+        check=False,
         env={
             **os.environ,
             "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",

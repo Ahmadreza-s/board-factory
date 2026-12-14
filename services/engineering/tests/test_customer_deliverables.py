@@ -4,11 +4,9 @@ import json
 from zipfile import ZipFile
 
 import pytest
-
 from board_engineering import customer_deliverables as delivery
 from conftest import output_file
 from test_run_review import reviewed_prompt
-
 
 NOMINAL = """Board Factory supported sensor RC: adc0-nominal
 * Declared behavioral MCU input: 1 GOhm leakage and static 10 pF.

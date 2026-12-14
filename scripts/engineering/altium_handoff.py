@@ -152,7 +152,7 @@ def parse_kicad_xml(payload):
     if len(payload) > MAX_NETLIST:
         raise ValueError("Unsupported KiCad XML document")
     contents = payload.decode("utf-8-sig")
-    if re.search(r"<!\s*(DOCTYPE|ENTITY)", contents, re.I):
+    if re.search(r"<!\s*(DOCTYPE|ENTITY)", contents, re.IGNORECASE):
         raise ValueError("Unsupported KiCad XML document")
     root = ET.fromstring(contents)
     if root.tag != "export":

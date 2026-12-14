@@ -33,7 +33,9 @@ def flash_image(elf):
     )
     kind, machine, _, entry, offset, _ = struct.unpack_from("<HHIIII", elf, 16)
     size, count = struct.unpack_from("<HH", elf, 42)
-    require(kind == 2 and machine == 40 and size == 32, "Expected a linked ARM executable")
+    require(
+        kind == 2 and machine == 40 and size == 32, "Expected a linked ARM executable"
+    )
     require(offset + size * count <= len(elf), "Truncated ELF program headers")
     image = bytearray(b"\xff" * FLASH_SIZE)
     segments = []
@@ -67,7 +69,9 @@ def flash_image(elf):
     for vector in (reset, fault, systick):
         require(
             vector & 1
-            and any(low <= vector - 1 < high and flags & 1 for low, high, flags in segments),
+            and any(
+                low <= vector - 1 < high and flags & 1 for low, high, flags in segments
+            ),
             "Handler has no executable Thumb address in flash",
         )
     return bytes(image), stack, reset, fault, systick
@@ -89,7 +93,9 @@ class Stm32Model:
         self.cpu.mem_protect(FLASH, FLASH_SIZE, uc.UC_PROT_READ | uc.UC_PROT_EXEC)
         self.cpu.mem_map(RAM, RAM_SIZE)
         self.regs = {}
-        self.now = self.sample = self.adc_reads = self.watchdog_feeds = self.fault_count = 0
+        self.now = self.sample = self.adc_reads = self.watchdog_feeds = (
+            self.fault_count
+        ) = 0
         self.inject_overrun = self.output = self.boot_output_clear = False
         self.transitions = []
         self.mmio = {
@@ -121,7 +127,9 @@ class Stm32Model:
             not self.fault_count and self.regs.get(SYSTICK) == 7,
             "Firmware did not start its millisecond clock",
         )
-        require(self.regs.get(SYSTICK + 4) == 7999, "Unexpected SysTick reload for 8 MHz")
+        require(
+            self.regs.get(SYSTICK + 4) == 7999, "Unexpected SysTick reload for 8 MHz"
+        )
         require(
             self.regs.get(GPIOA, 0) & 3 == 3 and self.regs.get(GPIOB, 0) & 3 == 1,
             "PA0/PB0 GPIO mode mismatch",
@@ -135,7 +143,9 @@ class Stm32Model:
             "Unexpected watchdog configuration",
         )
         require(
-            self.watchdog_feeds == 1 and self.boot_output_clear and not self.transitions,
+            self.watchdog_feeds == 1
+            and self.boot_output_clear
+            and not self.transitions,
             "Unsafe output or unexpected watchdog state during boot",
         )
 
@@ -172,7 +182,10 @@ class Stm32Model:
             if value & 1:
                 self.regs[ADC] = self.regs.get(ADC, 0) | 1
             if value & 4:
-                require(value & 1 and 0 <= self.sample <= 4095, "Invalid ADC trigger or modeled input")
+                require(
+                    value & 1 and 0 <= self.sample <= 4095,
+                    "Invalid ADC trigger or modeled input",
+                )
                 value &= ~4
                 self.regs[ADC] = (
                     self.regs.get(ADC, 0) | 0xC | (0x10 if self.inject_overrun else 0)
@@ -200,7 +213,10 @@ class Stm32Model:
             context = self.cpu.context_save()
             self.cpu.reg_write(arm.UC_ARM_REG_LR, RETURN | 1)
             self.cpu.emu_start(self.systick, RETURN, count=128)
-            require(self.cpu.reg_read(arm.UC_ARM_REG_PC) == RETURN, "SysTick handler did not return")
+            require(
+                self.cpu.reg_read(arm.UC_ARM_REG_PC) == RETURN,
+                "SysTick handler did not return",
+            )
             self.cpu.context_restore(context)
         if main:
             pc = self.cpu.reg_read(arm.UC_ARM_REG_PC)
@@ -247,7 +263,9 @@ def run_scenarios(linked):
     model.drive(619, HIGH)
     model.drive(620, LOW)
     model.drive(671, HIGH)
-    model.drive(1600, HIGH)  # A continuously high input cannot retrigger after the hold.
+    model.drive(
+        1600, HIGH
+    )  # A continuously high input cannot retrigger after the hold.
     require(
         model.adc_reads == 1600 and model.watchdog_feeds == 1601,
         "Expected one conversion and feed per serviced millisecond",
@@ -272,7 +290,9 @@ def run_scenarios(linked):
     feeds = model.watchdog_feeds
     model.drive(561, HIGH, main=False)
     require(model.watchdog_feeds == feeds, "Watchdog fed despite a paused main loop")
-    results["systick_lease_with_main_paused"] = model.result([[551, True], [561, False]])
+    results["systick_lease_with_main_paused"] = model.result(
+        [[551, True], [561, False]]
+    )
     model.tick(HIGH)
     require(model.watchdog_feeds == feeds, "Watchdog fed despite a missed control tick")
     results["late_main_fault"] = model.result([[551, True], [561, False]], faults=1)
@@ -361,7 +381,9 @@ def main(argv=None):
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
-    print(f"{len(cases)} Cortex-M0 instruction-level cases passed. ELF SHA-256 {report['elf_sha256']}")
+    print(
+        f"{len(cases)} Cortex-M0 instruction-level cases passed. ELF SHA-256 {report['elf_sha256']}"
+    )
 
 
 if __name__ == "__main__":

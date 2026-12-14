@@ -2,7 +2,6 @@ import unittest
 
 from altium_handoff import compare_connectivity, parse_kicad_xml, parse_protel
 
-
 KICAD = b"""<export>
 <components><comp ref="J1"/><comp ref="R1"/><comp ref="U1"/></components>
 <nets><net name="SIG"><node ref="U1" pin="2"/><node ref="R1" pin="1"/></net>

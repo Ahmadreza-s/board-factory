@@ -9,13 +9,11 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from board_engineering.models import EngineeringDesign
+from board_engineering.pilot_firmware import verify_memory_and_vectors
 from common import ROOT, TOOLS, read_json, require, run, sha256, write_json
 from run_pir_board import check_interfaces, validate_review_zip
 from verification import verify_target_image
-
-from board_engineering.models import EngineeringDesign
-from board_engineering.pilot_firmware import verify_memory_and_vectors
-
 
 SOURCE = ROOT / "engineering/pir-policy-firmware"
 LIBRARY = TOOLS / "libopencm3"

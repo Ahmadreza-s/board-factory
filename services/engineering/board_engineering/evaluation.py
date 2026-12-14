@@ -24,7 +24,6 @@ from .models import (
 )
 from .review import validate_review_zip
 
-
 NOMINAL_ADC_REFERENCE_MV = 3300
 ADC_MAX_CODE = 4095
 

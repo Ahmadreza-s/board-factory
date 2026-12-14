@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,45 +49,11 @@ if (mode === 'setup') {
     sync(python, ['scripts/engineering/smoke_pilot.py', ...process.argv.slice(3)]);
   } else if (mode === 'smoke') {
     sync(python, ['scripts/engineering/smoke_service.py', ...process.argv.slice(3)]);
+  } else if (mode === 'dev') {
+    sync(process.execPath, ['scripts/lab/dev.mjs', ...process.argv.slice(3)]);
+  } else if (mode === 'api' || mode === 'worker') {
+    sync(process.execPath, ['scripts/lab/command.mjs', mode, ...process.argv.slice(3)]);
   } else {
-    const commands = {
-      api: [
-        python,
-        [
-          '-m',
-          'uvicorn',
-          'board_engineering.api:create_app',
-          '--factory',
-          '--host',
-          '127.0.0.1',
-          '--port',
-          '8765',
-        ],
-      ],
-      worker: [python, ['-m', 'board_engineering.worker', ...process.argv.slice(3)]],
-      web: [process.execPath, ['--import', 'tsx', 'scripts/dev.ts']],
-    };
-    const selected = mode === 'dev' ? ['api', 'worker', 'web'] : [mode];
-    const children = [];
-    let closing = false;
-    const close = (code = 0) => {
-      if (closing) return;
-      closing = true;
-      process.exitCode = code;
-      for (const child of children) child.kill('SIGTERM');
-    };
-    for (const name of selected) {
-      if (!commands[name]) throw Error('Unknown engineering service mode');
-      const [command, args] = commands[name];
-      const child = spawn(command, args, { env, stdio: 'inherit' });
-      children.push(child);
-      child.on('error', (error) => {
-        console.error(error.message);
-        close(1);
-      });
-      child.on('exit', (code) => close(code ?? 1));
-    }
-    process.on('SIGINT', () => close());
-    process.on('SIGTERM', () => close());
+    throw Error('Unknown native-engine command');
   }
 }

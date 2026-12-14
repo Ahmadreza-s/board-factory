@@ -2,7 +2,6 @@ import unittest
 
 from search_chilaboard import load_catalog, search
 
-
 HEADER = "NAME,TYPE,DESCRIPTION,PATH,HEIGHT,.PACKAGE,.MANF_P#,.MANF\n"
 
 

@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "services/engineering"))
 
-from board_engineering.supplier_bom import (  # noqa: E402 -- project-local service package
+from board_engineering.supplier_bom import (
     API_KEY_ENV,
     SupplierUnavailable,
     observe_bom,

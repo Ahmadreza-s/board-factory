@@ -1,5 +1,7 @@
 # Local engineering document knowledge
 
+> Native/reference guide retained from the previous implementation. Product navigation and public API are defined by the [standalone rewrite plan](../rewrite/plan.md) and [new Lab API](../../services/lab/API.md); former Workbench/Fabrication paths are not application routes.
+
 The knowledge command reads operator-selected local sources, converts text with MarkItDown or Docling, and retrieves excerpts with file, page, or converted line provenance. It runs outside the engineering API. Use reviewed excerpts as source documents for the existing intake and agent planner.
 
 ## Install

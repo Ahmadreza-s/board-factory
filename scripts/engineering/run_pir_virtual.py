@@ -1,17 +1,16 @@
 """Build and validate the PIR carrier, controller, load model and CAD handoff."""
 
 import argparse
-from bisect import bisect_left
 import hashlib
-from pathlib import Path
 import subprocess
 import sys
+from bisect import bisect_left
+from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from common import ROOT, read_json, require, run, sha256, write_json
 from simulate_pir_load import simulate as simulate_load
 from smoke_handoff_mcp import smoke as smoke_review_mcp
-
 
 SCRIPTS = Path(__file__).resolve().parent
 PRESET_ON_MS = {"motion": 1400, "restart": 1100, "glitch": 800, "limit": 2600}

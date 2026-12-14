@@ -1,6 +1,8 @@
 # Hardware-free PIR mirror controller
 
-The Board Factory workbench includes a PIR mirror controller under **Simulation → PIR controller simulation**. Choose a preset or edit the timing and input states, run the policy, and export a relay trace as JSON. The browser runs locally with no engineering service connection.
+> Native/reference guide retained from the previous implementation. Product navigation and public API are defined by the [standalone rewrite plan](../rewrite/plan.md) and [new Lab API](../../services/lab/API.md); former Workbench/Fabrication paths are not application routes.
+
+This private CLI reference verifies a low-voltage PIR carrier, policy and emulated Cortex-M0 target. It is not a separate application workspace or a qualified mains-board product.
 
 ## Run the engineering verification
 

@@ -7,21 +7,19 @@ import hashlib
 import io
 import json
 import math
-from pathlib import Path
 import re
 import subprocess
 import sys
 from importlib.metadata import version
+from pathlib import Path
 from typing import Annotated, Literal
 from zipfile import BadZipFile, ZipFile
 
-from pydantic import Field
-
 from common import ROOT
+from pydantic import Field
 
 sys.path.insert(0, str(ROOT / "services/engineering"))
 from board_engineering.models import Contract, Digest, PromptRequest, SourceDocument
-
 
 SOURCE_BYTES = 16 * 1024 * 1024
 CORPUS_BYTES = 4 * 1024 * 1024

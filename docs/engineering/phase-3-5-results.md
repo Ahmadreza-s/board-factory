@@ -28,7 +28,7 @@ The real local API and separate worker generated two independent accepted design
 - Enclosure: 94.8 × 69.8 × 25.4 mm; four mounting bores; 25 component envelopes; 6 header access openings. Every modeled interference is zero. Native saves reopen; STEP solids and closed STL readbacks pass. Heights/mating plugs/material/fasteners still need review and physical fit.
 - CAM: 90 front/21 back pad centers, 139 front/68 back track segments, 25 via pads per layer, 2012 bottom-zone contour edges, 46 PTH/via and four NPTH holes, 25 BOM/placement rows matched. The bounded readback is not complete aperture rasterization or vendor DFM.
 - Recorded worker-attempt elapsed time: 13.979794 seconds on this machine; this is observed local execution, not a performance guarantee.
-- Review ZIP: [stm32-sensor-single-prototype.zip](stm32-sensor-single-prototype.zip), 1,111,890 bytes; 248 indexed artifacts. SHA-256: `cad9fef276c2e57db850bc3389ac4fa93b667d28e44b18b4ffd9ec722c4577b7`.
+- Review ZIP: stm32-sensor-single-prototype.zip (`stm32-sensor-single-prototype.zip`, historical generated artifact), 1,111,890 bytes; 248 indexed artifacts. SHA-256: `cad9fef276c2e57db850bc3389ac4fa93b667d28e44b18b4ffd9ec722c4577b7`.
 
 ### Persian dual-channel prototype
 
@@ -39,7 +39,7 @@ The real local API and separate worker generated two independent accepted design
 - Enclosure: 104.8 × 79.8 × 25.4 mm; four mounting bores; 28 component envelopes; 7 header access openings. Every modeled interference is zero. Native saves reopen; STEP solids and closed STL readbacks pass. Heights/mating plugs/material/fasteners still need review and physical fit.
 - CAM: 97 front/24 back pad centers, 125 front/83 back track segments, 26 via pads per layer, 1977 bottom-zone contour edges, 50 PTH/via and four NPTH holes, 28 BOM/placement rows matched. The bounded readback is not complete aperture rasterization or vendor DFM.
 - Recorded worker-attempt elapsed time: 15.890236 seconds on this machine; this is observed local execution, not a performance guarantee.
-- Review ZIP: [stm32-sensor-dual-prototype.zip](stm32-sensor-dual-prototype.zip), 1,237,131 bytes; 284 indexed artifacts. SHA-256: `759ce0be34f9afac40731e0cdcf23d47928da70608df3296f1358dad2f047bb8`.
+- Review ZIP: stm32-sensor-dual-prototype.zip (`stm32-sensor-dual-prototype.zip`, historical generated artifact), 1,237,131 bytes; 284 indexed artifacts. SHA-256: `759ce0be34f9afac40731e0cdcf23d47928da70608df3296f1358dad2f047bb8`.
 
 The KiCad board-only STEP dielectric body measured 1.51 mm. The mechanical adapter retains that source and expands only its Z envelope to the shared full PCB thickness of 1.6 mm; XY/holes and the conversion method are checked and recorded. Component envelopes are controlled courtyards with declared height assumptions, not manufacturer 3D models.
 

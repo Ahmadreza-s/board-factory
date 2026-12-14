@@ -9,7 +9,6 @@ from collections import Counter
 
 from .config import digest, file_hash, write_json
 
-
 PCB_SCREW_ACCESS_RADIUS_MM = 3.0
 FASTENER_NOMINAL_SHAFT_DIAMETER_MM = 2.5
 

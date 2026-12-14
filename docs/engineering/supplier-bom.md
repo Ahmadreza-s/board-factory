@@ -1,5 +1,7 @@
 # Live BOM availability
 
+> Native/reference guide retained from the previous implementation. Product navigation and public API are defined by the [standalone rewrite plan](../rewrite/plan.md) and [new Lab API](../../services/lab/API.md); former Workbench/Fabrication paths are not application routes.
+
 Board Factory can query Mouser Electronics for supplier availability and price tiers using the exact MPNs from an accepted design. This read-only integration uses the Mouser Search API V1. Only MPNs are included in queries. The run ID, design revision, quantities, reference designators, and board artifacts stay local. The client does not call the cart or order APIs.
 
 ## Local use

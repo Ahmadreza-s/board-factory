@@ -6,7 +6,6 @@ import io
 import math
 from pathlib import Path
 
-
 TRACE_LIMIT = 4 * 1024 * 1024
 PORT_ORDER = ("s11", "s21", "s12", "s22")
 RF_FREQUENCIES_HZ = tuple(step * 100_000_000 for step in range(1, 11))
@@ -39,7 +38,8 @@ def numbers(parts):
 
 def increasing(samples, label):
     if len(samples) < 2 or any(
-        previous[0] >= current[0] for previous, current in zip(samples, samples[1:])
+        previous[0] >= current[0]
+        for previous, current in zip(samples, samples[1:])  # noqa: RUF007 - Python 3.9
     ):
         raise ValueError(
             f"Provide at least two strictly increasing {label} observations"
@@ -195,7 +195,8 @@ def verify_trace(engine, raw):
         ]
         rows = [list(row) for row in samples]
         max_interval = max(
-            second[0] - first[0] for first, second in zip(samples, samples[1:])
+            second[0] - first[0]
+            for first, second in zip(samples, samples[1:])  # noqa: RUF007 - Python 3.9
         )
         coverage = (
             abs(samples[0][0]) <= 1e-10

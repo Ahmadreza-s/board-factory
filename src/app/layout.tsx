@@ -1,20 +1,14 @@
-import { sitePath } from '@/lib/site-path';
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/geist/index.css';
-
-import '@/lib/labs/circuit-lab.css';
-import '@/lib/labs/power-lab.css';
 import './globals.css';
-import '@/components/workbench.css';
-import '@/components/board-evidence.css';
-import '@/components/circuit-editor.css';
+
 export const metadata: Metadata = {
-  title: 'Board Factory — Electronics Workbench',
+  title: 'Board Factory — AI Electronics Lab',
   description:
-    'An interactive engineering workbench for catalog analysis, 3D PCB placement, circuit simulation and prototype fabrication.',
-  icons: { icon: sitePath('/assets/mark.svg?v=navy') },
+    'Turn a supported electronics brief into a reviewed, revision-bound board design and engineering deliverables.',
+  icons: { icon: '/assets/mark.svg' },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0a1020' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#08111f' };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr">

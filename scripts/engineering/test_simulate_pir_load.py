@@ -1,8 +1,8 @@
 import hashlib
 import json
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 
 from common import discover
 from simulate_pir_load import (

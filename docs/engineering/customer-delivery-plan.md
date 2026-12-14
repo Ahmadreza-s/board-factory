@@ -1,6 +1,8 @@
 # Customer engineering delivery
 
-The customer opens **Fabrication → Customer downloads** to find the files for a verified sample. For a custom project, the local engineering workspace shows the five deliverables on the approved run. Each output describes its revision, source package digest, and validation scope.
+> Native/reference guide retained from the previous implementation. Product navigation and public API are defined by the [standalone rewrite plan](../rewrite/plan.md) and [new Lab API](../../services/lab/API.md); former Workbench/Fabrication paths are not application routes.
+
+The new standalone product exposes project-bound role outputs after exact archive review. For a custom project, the local engineering workspace shows the five deliverables on the approved run. Each output describes its revision, source package digest, and validation scope.
 
 ## Phase A · Delivery contract
 

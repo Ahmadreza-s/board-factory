@@ -13,7 +13,6 @@ from pathlib import Path
 from common import ROOT, discover, run, sha256, write_json
 from specialty_traces import numbers, read_bounded, reference_trace, verify_trace
 
-
 FIXTURES = ROOT / "engineering" / "specialty"
 ENGINES = {
     "simulink": "proportional-control-step",

@@ -15,7 +15,6 @@ from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile, ZipInfo
 from altium_handoff import digest, json_bytes, verify_handoff_members
 from board_engineering.review import validate_review_zip
 
-
 MAX_SOURCE = 64 * 1024 * 1024
 MAX_EXPANDED = 160 * 1024 * 1024
 SHA256 = re.compile(r"[0-9a-f]{64}")

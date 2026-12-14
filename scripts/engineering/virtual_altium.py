@@ -19,7 +19,6 @@ from altium_handoff import (
 )
 from common import require, run
 
-
 SCHEMATIC = "electronics/sensor-control.kicad_sch"
 README = """# Virtual Altium handoff validation
 

@@ -22,7 +22,6 @@ from .models import (
 )
 from .pilot_model import check_rules
 
-
 AgentRole = Literal["requirements", "hardware", "verification"]
 AgentOutcome = Literal["ready", "blocked", "planned", "skipped"]
 PlanMode = Literal["local", "openai"]
@@ -143,7 +142,7 @@ class OpenAIProvider:
                 ),
                 text_format=AgentSelection,
             )
-        except Exception:
+        except Exception:  # noqa: BLE001 - sanitize provider exceptions at this external boundary
             # Provider errors can contain private payloads or account information.
             raise AgentPlanningError(
                 "OpenAI planning did not return usable evidence."
@@ -247,8 +246,10 @@ def _assemble_plan(
                 0,
                 (
                     "blocking-requirements",
-                    f"{len(result.questions)} unresolved questions and "
-                    f"{len(result.unsupported)} unsupported findings.",
+                    (
+                        f"{len(result.questions)} unresolved questions and "
+                        f"{len(result.unsupported)} unsupported findings."
+                    ),
                 ),
             )
         if result.status == "ready" and candidate is not None:
@@ -259,9 +260,11 @@ def _assemble_plan(
                 ),
                 (
                     "analog-envelope",
-                    f"{candidate.adc_channels} analog channel(s) from "
-                    f"{candidate.adc_min_v:g} to {candidate.adc_max_v:g} V, "
-                    f"nominal cutoff {candidate.cutoff_hz:g} Hz.",
+                    (
+                        f"{candidate.adc_channels} analog channel(s) from "
+                        f"{candidate.adc_min_v:g} to {candidate.adc_max_v:g} V, "
+                        f"nominal cutoff {candidate.cutoff_hz:g} Hz."
+                    ),
                 ),
             ]
         return {
@@ -301,13 +304,17 @@ def _assemble_plan(
                 ),
                 (
                     "hardware-contract",
-                    f"{len(draft.parts)} parts, {len(draft.nets)} named nets and "
-                    f"{len(draft.firmware.signals)} assigned firmware signals.",
+                    (
+                        f"{len(draft.parts)} parts, {len(draft.nets)} named nets and "
+                        f"{len(draft.firmware.signals)} assigned firmware signals."
+                    ),
                 ),
                 (
                     "pcb-geometry",
-                    f"{len(draft.geometry.copper_layers)} copper layers, "
-                    f"{draft.geometry.width_mm:g} × {draft.geometry.height_mm:g} mm.",
+                    (
+                        f"{len(draft.geometry.copper_layers)} copper layers, "
+                        f"{draft.geometry.width_mm:g} × {draft.geometry.height_mm:g} mm."
+                    ),
                 ),
                 (
                     "design-rules",
@@ -337,8 +344,10 @@ def _assemble_plan(
         proposed = [
             (
                 condition.id,
-                f"{condition.acceptance.replace('_', ' ').capitalize()} pending for "
-                f"{condition.id}. Planned test IDs: {', '.join(condition.test_ids)}.",
+                (
+                    f"{condition.acceptance.replace('_', ' ').capitalize()} pending for "
+                    f"{condition.id}. Planned test IDs: {', '.join(condition.test_ids)}."
+                ),
             )
             for condition in requirements
         ]

@@ -10,7 +10,6 @@ from pathlib import Path
 from common import ROOT, discover, run, sha256, write_json
 from specialty_traces import increasing, numbers, read_bounded
 
-
 FIXTURES = ROOT / "engineering" / "specialty"
 PROFILES = {
     "si": (
@@ -59,7 +58,7 @@ def interpolate(rows, times, at, column):
 
 
 def crossing(rows, column, threshold):
-    for before, after in zip(rows, rows[1:]):
+    for before, after in zip(rows, rows[1:]):  # noqa: RUF007 - Python 3.9
         if before[column] < threshold <= after[column]:
             ratio = (threshold - before[column]) / (after[column] - before[column])
             return before[0] + ratio * (after[0] - before[0])

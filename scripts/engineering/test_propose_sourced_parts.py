@@ -4,7 +4,6 @@ from datetime import date
 from propose_sourced_parts import build_proposal
 from search_chilaboard import load_catalog
 
-
 AS_OF = date(2026, 12, 14)
 CHIP = {"manufacturer": "ST", "mpn": "CHIP-1", "package": "LQFP64(1.0x1.0)"}
 ALTERNATE = {"manufacturer": "ST", "mpn": "CHIP-1TR", "package": CHIP["package"]}

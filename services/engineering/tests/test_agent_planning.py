@@ -1,7 +1,6 @@
 import json
 
 import pytest
-
 from board_engineering.agent_planning import (
     AgentPlanningError,
     EngineeringAgentPlan,
@@ -176,11 +175,13 @@ def test_sdk_roles_use_distinct_context_and_share_only_curated_evidence():
     ],
 )
 def test_sdk_cannot_forge_evidence_or_grant_execution(answer):
-    with sdk_client(lambda _payload: answer) as client:
-        with pytest.raises(AgentPlanningError) as error:
-            plan_engineering(
-                PromptRequest(prompt=EXAMPLE_PROMPT),
-                mode="openai",
-                provider=OpenAIProvider(client, "mock-model"),
-            )
+    with (
+        sdk_client(lambda _payload: answer) as client,
+        pytest.raises(AgentPlanningError) as error,
+    ):
+        plan_engineering(
+            PromptRequest(prompt=EXAMPLE_PROMPT),
+            mode="openai",
+            provider=OpenAIProvider(client, "mock-model"),
+        )
     assert error.value.status_code == 502

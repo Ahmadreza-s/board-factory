@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "branch": "electronics-lab-rewrite",
+  "status": "passed",
+  "scope": "Standalone open-source STM32 software product; external physical/vendor/live-provider qualification remains separate.",
+  "checks": {
+    "typescript_tests": 22,
+    "lab_backend_tests": 33,
+    "private_engine_tests": 188,
+    "private_engine_optional_skips": 4,
+    "tool_support_tests": 50,
+    "total_passed_unit_tests": 293,
+    "production_build": "passed",
+    "format": "passed",
+    "eslint": "passed",
+    "typescript": "passed",
+    "ruff": "passed",
+    "contracts": "current",
+    "controlled_library": "unchanged"
+  },
+  "native": {
+    "schema_version": 1,
+    "status": "passed",
+    "checked_at": "2026-12-14T17:12:46.482531+00:00",
+    "fresh_product_api": true,
+    "project_restart_persistence": true,
+    "actual_worker_crash_recovery": true,
+    "optimistic_revision_conflicts": true,
+    "stale_plan_rejected": true,
+    "unreviewed_generation_rejected": true,
+    "unapproved_export_rejected": true,
+    "wrong_hash_export_rejected": true,
+    "all_role_hashes_verified": true,
+    "graphical_inspection_hashes_verified": true,
+    "archived_project_plan_provenance": true,
+    "physical_testing": "pending",
+    "engineering_approved": false
+  },
+  "designs": [
+    {
+      "title": "English sensor and control",
+      "project_id": "90520e9b96684425afd50c9ad83cb4d0",
+      "run_id": "38e6a26f1e104663ad9429e5a4613ff3",
+      "design_revision": "p3-72ddb2251bdee28e89cf",
+      "input_hash": "247c3e7f2ec70172a9c310e7d2ad16220927cd534df101d2ebc12e560eb63542",
+      "parts": 29,
+      "erc_errors": 0,
+      "drc_errors": 0,
+      "unconnected": 0,
+      "firmware_bytes": 4944,
+      "firmware_portable_assertions": 104886,
+      "firmware_register_assertions": 2696,
+      "reproducible_images": 3,
+      "mechanical_conflicts": 0,
+      "cam_conflicts": 0,
+      "archive": {
+        "status": "passed",
+        "payload_files": 295,
+        "design_revision": "p3-72ddb2251bdee28e89cf",
+        "input_hash": "247c3e7f2ec70172a9c310e7d2ad16220927cd534df101d2ebc12e560eb63542",
+        "engineering_approved": false,
+        "physical_testing": "pending",
+        "zip_sha256": "a90d733e53e197d0ee8296a5590788a314274c4ef2e287f7b55ac5cd1a467dcb"
+      },
+      "roles": {
+        "design": {
+          "sha256": "5fd4a16872f0586e782c305069f45bc565fd843a56ac5a40134b70b9b4d9ecb9",
+          "bytes": 109248,
+          "status": "available"
+        },
+        "simulate": {
+          "sha256": "a17a063d85358687f8ccc0ba371f5b57508d1b24dd3db5b4ffa6a443153a4523",
+          "bytes": 232843,
+          "status": "partial"
+        },
+        "schematic": {
+          "sha256": "a7a39ad763ed7befe0bd01324f3c3f11c579486f99eada616714708ca6a4bafb",
+          "bytes": 82715,
+          "status": "partial"
+        },
+        "boq-bom": {
+          "sha256": "4e002cd38c79261b79622fe655162ed7fb093fba8795547d5dda3a926329e3e0",
+          "bytes": 357504,
+          "status": "available"
+        },
+        "test-debug": {
+          "sha256": "e719918916e98bcf6698831239b3f7632ef493b59fb686b8e565227ccef02840",
+          "bytes": 16908,
+          "status": "available"
+        }
+      }
+    },
+    {
+      "title": "کنترل و سنسور STM32",
+      "project_id": "e53265e32e8443beacffba068c58d799",
+      "run_id": "5e9ce28287a844758b7fc707f5d2c837",
+      "design_revision": "p3-f45ee55383023bd67fd3",
+      "input_hash": "5c2c5865ecaa42522f68c4a71c5c5c97681f974ae994c3c2653e48e4299243a2",
+      "parts": 32,
+      "erc_errors": 0,
+      "drc_errors": 0,
+      "unconnected": 0,
+      "firmware_bytes": 4972,
+      "firmware_portable_assertions": 104886,
+      "firmware_register_assertions": 2920,
+      "reproducible_images": 3,
+      "mechanical_conflicts": 0,
+      "cam_conflicts": 0,
+      "archive": {
+        "status": "passed",
+        "payload_files": 358,
+        "design_revision": "p3-f45ee55383023bd67fd3",
+        "input_hash": "5c2c5865ecaa42522f68c4a71c5c5c97681f974ae994c3c2653e48e4299243a2",
+        "engineering_approved": false,
+        "physical_testing": "pending",
+        "zip_sha256": "08266a1dea0c9923b8d694179aa036a8328c7b08ba9cab6ac0afb1ba52c6884d"
+      },
+      "roles": {
+        "design": {
+          "sha256": "adf976f52901429dee1b8c957648ac261b935d3e9006e9f37397e631225a7a61",
+          "bytes": 111921,
+          "status": "available"
+        },
+        "simulate": {
+          "sha256": "5a76b82f2a8f6c202894103ab76011d532019ecc34e1841a6aeee8d70d7a7062",
+          "bytes": 314275,
+          "status": "partial"
+        },
+        "schematic": {
+          "sha256": "d78460c89f89f95b9fa863e10fada028679304238ddd49d0523376ef032416bf",
+          "bytes": 85526,
+          "status": "partial"
+        },
+        "boq-bom": {
+          "sha256": "2541128bbadce9477106546c45118d5a1f391ac994ba209e96d598c6218b4420",
+          "bytes": 378445,
+          "status": "available"
+        },
+        "test-debug": {
+          "sha256": "ea917f266761c23b86119214eee912e1b61718bf0e860b246a053914e51c852d",
+          "bytes": 17192,
+          "status": "available"
+        }
+      }
+    }
+  ],
+  "browser": {
+    "status": "passed",
+    "tested_at": "2026-12-14T17:15:21.896Z",
+    "outcomes": [
+      {
+        "name": "fresh product journey",
+        "status": "passed",
+        "clarification": true,
+        "version_invalidation": true,
+        "explicit_generation_review": true,
+        "cancel_resume": true,
+        "reload_persistence": true,
+        "unsupported_block": true,
+        "offline_error": true,
+        "responsive_widths": [390, 768],
+        "accessibility_findings": 0,
+        "legacy_routes_removed": true,
+        "graphical_component_and_net_inspection": true
+      },
+      {
+        "name": "real native project evidence",
+        "status": "passed",
+        "project_id": "e53265e32e8443beacffba068c58d799",
+        "run_id": "5e9ce28287a844758b7fc707f5d2c837",
+        "native_blob_preview": true,
+        "preview_sha256": {
+          "pcb": "cf7c922a85bb368463798214dbf6e85c6e5d575cf75e54571bb7877ef9671a11",
+          "schematic": "c8d2c50197c417b518706107a85fd7e64f438f1c07d15b20b2a39da62548e92b"
+        },
+        "mechanical_inspection": "native STL rendered",
+        "historical_preview_source_bound": true,
+        "native_responsive_widths": [390, 768],
+        "mobile_inspector_disclosure": true,
+        "exact_export_review": true,
+        "hash_verified_download": "adf976f52901429dee1b8c957648ac261b935d3e9006e9f37397e631225a7a61",
+        "vendor_native_roles_partial": ["simulate", "schematic"],
+        "physical_testing": "pending"
+      }
+    ]
+  },
+  "integrity": {
+    "status": "passed",
+    "original_native_evidence_unchanged": true,
+    "cases": [
+      {
+        "kind": "native_pcb",
+        "rejected": {
+          "/runs/5e9ce28287a844758b7fc707f5d2c837/artifacts/9f174547ccdd40038eb8e338a9e43c19": 409
+        },
+        "restored_sha256": ["bda85e7a334c33506d1abc5a79cd2ab35c0ff57286422b200c1fac5887050947"]
+      },
+      {
+        "kind": "native_preview",
+        "rejected": {
+          "/runs/5e9ce28287a844758b7fc707f5d2c837/previews/pcb": 409
+        },
+        "restored_sha256": ["cf7c922a85bb368463798214dbf6e85c6e5d575cf75e54571bb7877ef9671a11"]
+      },
+      {
+        "kind": "review_archive",
+        "rejected": {
+          "/runs/5e9ce28287a844758b7fc707f5d2c837/artifacts/7b2cd55771684a8dbd0e753db4e140e9": 409,
+          "/runs/5e9ce28287a844758b7fc707f5d2c837/deliverables/boq-bom": 409,
+          "/runs/5e9ce28287a844758b7fc707f5d2c837/deliverables/design": 409,
+          "/runs/5e9ce28287a844758b7fc707f5d2c837/deliverables/schematic": 409,
+          "/runs/5e9ce28287a844758b7fc707f5d2c837/deliverables/simulate": 409,
+          "/runs/5e9ce28287a844758b7fc707f5d2c837/deliverables/test-debug": 409
+        },
+        "restored_sha256": [
+          "08266a1dea0c9923b8d694179aa036a8328c7b08ba9cab6ac0afb1ba52c6884d",
+          "2541128bbadce9477106546c45118d5a1f391ac994ba209e96d598c6218b4420",
+          "adf976f52901429dee1b8c957648ac261b935d3e9006e9f37397e631225a7a61",
+          "d78460c89f89f95b9fa863e10fada028679304238ddd49d0523376ef032416bf",
+          "5a76b82f2a8f6c202894103ab76011d532019ecc34e1841a6aeee8d70d7a7062",
+          "ea917f266761c23b86119214eee912e1b61718bf0e860b246a053914e51c852d"
+        ]
+      }
+    ]
+  },
+  "source_match": {
+    "status": "passed",
+    "projects": [
+      {
+        "project": 1,
+        "captured_files": 159,
+        "current_source_mismatches": []
+      },
+      {
+        "project": 2,
+        "captured_files": 159,
+        "current_source_mismatches": []
+      }
+    ]
+  },
+  "runtime": {
+    "status": "passed",
+    "combined_readiness": true,
+    "restart_persistence": true,
+    "authenticated_reverse_proxy": true,
+    "catalog_candidates": true,
+    "legacy_routes_404": true,
+    "project_id": "db74825192784a588115aa943d56ba23",
+    "checked_at": "2026-12-14T17:11:24.004Z"
+  },
+  "engineering_approved": false,
+  "physical_testing": "pending"
+}

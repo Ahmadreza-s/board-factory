@@ -1,0 +1,53 @@
+import type { EngineeringDesign, Geometry, Net1, Placement } from './engine-contracts.generated';
+
+export const VIEWPORT_PADDING_MM = 5;
+
+export function modelPoint(
+  point: { x_mm: number; y_mm: number },
+  geometry: Pick<Geometry, 'height_mm'>,
+) {
+  return {
+    x: point.x_mm + VIEWPORT_PADDING_MM,
+    y: geometry.height_mm - point.y_mm + VIEWPORT_PADDING_MM,
+  };
+}
+
+export function connectedReferences(net: Pick<Net1, 'terminals'>) {
+  return [...new Set(net.terminals.map((terminal) => terminal.reference))];
+}
+
+export function modelNetSegments(
+  net: Pick<Net1, 'terminals'>,
+  placements: Placement[],
+  geometry: Pick<Geometry, 'height_mm'>,
+) {
+  const references = connectedReferences(net);
+  const points = references.flatMap((reference) => {
+    const placement = placements.find((item) => item.reference === reference);
+    return placement ? [{ reference, ...modelPoint(placement, geometry) }] : [];
+  });
+  return points.slice(1).map((point) => ({ from: points[0], to: point }));
+}
+
+export function partConnections(design: Pick<EngineeringDesign, 'nets'>, reference: string) {
+  return design.nets.filter((net) =>
+    net.terminals.some((terminal) => terminal.reference === reference),
+  );
+}
+
+export function clampZoom(value: number) {
+  return Math.round(Math.max(0.5, Math.min(6, value)) * 100) / 100;
+}
+
+export function fitPerspectiveDistance(radius: number, verticalFovDegrees: number, aspect: number) {
+  const verticalHalfFov = (verticalFovDegrees * Math.PI) / 360;
+  const horizontalHalfFov = Math.atan(Math.tan(verticalHalfFov) * aspect);
+  return (radius * 1.12) / Math.sin(Math.min(verticalHalfFov, horizontalHalfFov));
+}
+
+export function isCurrentModel(
+  design: Pick<EngineeringDesign, 'revision'> | null,
+  run: { design_revision: string } | null,
+) {
+  return Boolean(design && run && design.revision === run.design_revision);
+}

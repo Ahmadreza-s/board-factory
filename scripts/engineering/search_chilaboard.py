@@ -8,7 +8,6 @@ import json
 import re
 from pathlib import Path, PurePosixPath
 
-
 KINDS = {"SCHLIB": "symbol", "PCBLIB": "footprint"}
 COLUMNS = {
     "name": "NAME",

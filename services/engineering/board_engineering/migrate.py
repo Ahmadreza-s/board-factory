@@ -3,7 +3,7 @@
 import json
 import sys
 
-from .config import ROOT, digest, file_hash
+from .config import ROOT, digest, file_hash, source_files
 from .models import EngineeringDesign
 
 
@@ -15,12 +15,10 @@ def reference_design(root=ROOT):
     contract = json.loads((reference / "reference.json").read_text())
     native = reference / "hardware" / (contract["hardware_basename"] + ".kicad_pcb")
     board = board_info(native)
-    source_files = {
-        str(p.relative_to(reference)): file_hash(p)
-        for p in sorted(reference.rglob("*"))
-        if p.is_file() and p.suffix != ".pyc"
+    source_digests = {
+        str(p.relative_to(reference)): file_hash(p) for p in source_files(reference)
     }
-    revision = "ref-" + digest(source_files)[:16]
+    revision = "ref-" + digest(source_digests)[:16]
     low, high = board["bounds_mm"]["min"], board["bounds_mm"]["max"]
     parts, nets, placements = [], {}, []
     footprints = children(parse_sexpr(native.read_text()), "footprint")

@@ -1,0 +1,232 @@
+"""Canonical product contract; generated JSON Schema/TypeScript share this source."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from board_engineering.agent_planning import EngineeringAgentPlan, PlanMode
+from board_engineering.models import (
+    Contract,
+    Digest,
+    ExportReviewRequest,
+    Identifier,
+    PromptAssessment,
+    PromptRequest,
+    Reviewer,
+    RunEvent,
+    RunRecord,
+    SkillManifest,
+)
+from pydantic import Field, field_validator
+
+
+class ProjectCreate(Contract):
+    title: str = Field(min_length=1, max_length=120, pattern=r"^\S(?:[^\r\n]*\S)?$")
+    request: PromptRequest
+
+
+class ProjectUpdate(ProjectCreate):
+    version: int = Field(ge=1)
+
+
+class PlanRequest(Contract):
+    mode: PlanMode = "local"
+    timeout_seconds: int = Field(default=900, ge=1, le=3600)
+
+
+class LabPlan(Contract):
+    id: Identifier
+    project_id: Identifier
+    version: int = Field(ge=1)
+    input_hash: Digest | None
+    design_revision: Identifier | None
+    actions: list[str]
+    timeout_seconds: int = Field(default=900, ge=1, le=3600)
+    assessment: PromptAssessment
+    agent_plan: EngineeringAgentPlan
+    created_at: str
+
+
+class LabRun(RunRecord):
+    project_id: Identifier
+    project_version: int = Field(ge=1)
+
+
+class ProjectSummary(Contract):
+    id: Identifier
+    title: str
+    version: int = Field(ge=1)
+    created_at: str
+    updated_at: str
+    state: Literal[
+        "draft",
+        "needs_clarification",
+        "unsupported",
+        "ready",
+        "queued",
+        "running",
+        "cancelling",
+        "cancelled",
+        "failed",
+        "succeeded",
+    ]
+    latest_run_id: Identifier | None
+
+
+class Project(ProjectSummary):
+    request: PromptRequest
+    assessment: PromptAssessment | None
+    plan: LabPlan | None
+    runs: list[LabRun]
+
+
+class ProjectRevision(Contract):
+    project_id: Identifier
+    version: int = Field(ge=1)
+    title: str
+    request: PromptRequest
+    request_hash: Digest
+    created_at: str
+
+
+class RunApproval(Contract):
+    version: int = Field(ge=1)
+    input_hash: Digest
+    reviewer: Reviewer
+    brief: Literal[True]
+    parts: Literal[True]
+    changes: Literal[True]
+    timeout_seconds: int = Field(default=900, ge=1, le=3600)
+
+    @field_validator("brief", "parts", "changes", mode="before")
+    @classmethod
+    def require_explicit_true(cls, value: object) -> object:
+        if value is not True:
+            raise ValueError("Approval requires the JSON Boolean true")
+        return value
+
+
+class ToolCapability(Contract):
+    id: str
+    label: str
+    available: bool
+
+
+class ExecutionCapability(Contract):
+    mode: Literal["local"] = "local"
+    worker_connected: bool
+    tools_ready: bool
+    tools: list[ToolCapability]
+
+
+class PlanningCapability(Contract):
+    local: Literal[True] = True
+    openai: bool
+
+
+class SourcingCapability(Contract):
+    mouser: bool
+
+
+class ProductProfile(Contract):
+    id: str
+    mcu: str
+    power_input_v: float
+    analog_channels: list[int]
+    max_analog_v: float
+    interfaces: list[str]
+
+
+class DeliveryCapability(Contract):
+    matlab: Literal["requires_license"] = "requires_license"
+    altium: Literal["requires_windows_license"] = "requires_windows_license"
+    physical_testing: Literal["pending"] = "pending"
+    engineering_approved: Literal[False] = False
+
+
+class IntegrationCapability(Contract):
+    id: Literal["knowledge", "semantic-retrieval", "ads", "ltspice", "chilaboard"]
+    label: str
+    state: Literal[
+        "available",
+        "unconfigured",
+        "configured_unverified",
+        "requires_license",
+        "native_trace_pending",
+        "unavailable",
+    ]
+    scope: str
+    setup: str
+    native_verified: Literal[False] = False
+
+
+class Capabilities(Contract):
+    app: Literal["ONYXUN Electronics Lab"] = "ONYXUN Electronics Lab"
+    version: str
+    planning: PlanningCapability
+    sourcing: SourcingCapability
+    execution: ExecutionCapability
+    profile: ProductProfile
+    delivery: DeliveryCapability
+    integrations: list[IntegrationCapability]
+    authentication_configured: bool
+
+
+LabCapabilities = Capabilities
+
+
+class Deliverable(Contract):
+    id: Literal["design", "simulate", "schematic", "boq-bom", "test-debug"]
+    label: str
+    status: Literal[
+        "pending_run", "awaiting_approval", "available", "partial", "unavailable"
+    ]
+    detail: str
+    download_path: str | None
+    filename: str | None
+
+
+class DeliverableList(Contract):
+    run_id: Identifier
+    design_revision: Identifier
+    package_sha256: Digest | None
+    engineering_approved: Literal[False]
+    physical_testing: Literal["pending"]
+    roles: list[Deliverable] = Field(min_length=5, max_length=5)
+
+
+class LabPreview(Contract):
+    kind: Literal["schematic", "pcb", "mechanical"]
+    title: str
+    available: bool
+    download_path: str | None
+    sha256: Digest | None
+    bytes: int | None = Field(ge=0)
+    media_type: str | None
+    inspection_only: Literal[True]
+
+
+class LabPreviews(Contract):
+    run_id: Identifier
+    project_id: Identifier
+    project_version: int = Field(ge=1)
+    design_revision: Identifier
+    previews: list[LabPreview]
+
+
+class LabContracts(Contract):
+    project: Project
+    summary: ProjectSummary
+    create: ProjectCreate
+    revise: ProjectUpdate
+    revision: ProjectRevision
+    plan_request: PlanRequest
+    plan: LabPlan
+    run: LabRun
+    approval: RunApproval
+    event: RunEvent
+    export_review: ExportReviewRequest
+    capabilities: LabCapabilities
+    skills: list[SkillManifest]
+    deliverables: DeliverableList
+    previews: LabPreviews

@@ -10,7 +10,7 @@ import ssl
 import threading
 import time
 import zipfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 from urllib.parse import urlencode, urlsplit, urlunsplit
 
@@ -205,9 +205,9 @@ def _price_breaks(item, key):
             isinstance(amount, Decimal)
             and amount.is_finite()
             and 0 <= amount <= 1_000_000_000
+            and amount.as_tuple().exponent >= -10
         ):
-            if amount.as_tuple().exponent >= -10:
-                raw_price = format(amount, "f")
+            raw_price = format(amount, "f")
         if units and (display or raw_price is not None):
             parsed.append(
                 {
@@ -271,7 +271,7 @@ def _group_parts(parts):
         raise ValueError(f"BOM must contain between 1 and {MAX_BOM_PARTS} parts")
     for part in parts:
         if not isinstance(part, dict):
-            raise ValueError("Invalid BOM part")
+            raise ValueError("Invalid BOM part")  # noqa: TRY004 - uniform input validation contract
         reference = part.get("reference")
         if (
             not isinstance(reference, str)
@@ -389,7 +389,7 @@ def observe_bom(parts, *, design_revision, api_key, board_quantity=1, client=Non
 
 
 def _now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def _line(item, board_quantity, status, *, offers=None, observed_at=None, reason=None):

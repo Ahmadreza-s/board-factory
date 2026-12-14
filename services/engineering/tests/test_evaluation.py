@@ -18,7 +18,6 @@ from board_engineering.evaluation import (
 )
 from board_engineering.intake import EXAMPLE_PROMPT, assess
 from board_engineering.models import PromptAnswers, PromptRequest
-from pydantic import ValidationError
 from board_engineering.review import (
     BASELINE_PATH,
     REVIEW_PATH,
@@ -31,6 +30,7 @@ from board_engineering.review import (
 )
 from board_engineering.worker import work_one
 from board_engineering.workflow import Execution
+from pydantic import ValidationError
 
 
 def pilot():

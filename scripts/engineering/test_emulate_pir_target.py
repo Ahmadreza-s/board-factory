@@ -23,7 +23,10 @@ class FlashImageTests(unittest.TestCase):
         self.assertEqual(len(image), FLASH_SIZE)
         self.assertEqual(image[:80], elf[84:])
         self.assertEqual(image[80:], b"\xff" * (FLASH_SIZE - 80))
-        self.assertEqual((stack, reset, fault, systick), (RAM + RAM_SIZE, FLASH + 65, FLASH + 67, FLASH + 69))
+        self.assertEqual(
+            (stack, reset, fault, systick),
+            (RAM + RAM_SIZE, FLASH + 65, FLASH + 67, FLASH + 69),
+        )
 
     def test_does_not_execute_vectors_from_non_executable_segment(self):
         elf = minimal_elf()

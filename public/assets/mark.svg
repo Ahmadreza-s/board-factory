@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-labelledby="title desc">
-  <title id="title">Board Factory</title>
-  <desc id="desc">A factory with circuit traces, representing electronic board design and manufacturing.</desc>
-  <rect width="40" height="40" rx="10" fill="#83b5ff"/>
-  <g fill="#101e35">
-    <rect x="27" y="8" width="5" height="11" rx="1"/>
-    <path d="M8 30V18l8-5v5l8-5v5h8v12a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2Z"/>
-  </g>
-  <g fill="none" stroke="#83b5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M13 23h6v5h8M12 28h3m9-5h4"/>
-    <circle cx="12" cy="23" r="1.4"/>
-    <circle cx="28" cy="28" r="1.4"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="2" y="2" width="44" height="44" rx="13" fill="#0c1b30" stroke="#274466" stroke-width="2"/><path d="M15 15h12a6 6 0 0 1 0 12H15V15Z" stroke="#96c9ff" stroke-width="3"/><path d="M15 27h13a5 5 0 0 1 0 10H15V27Z" fill="#96c9ff"/><path d="M9 20h6M9 31h6M24 9v6M33 15v-6M36 20h5M36 31h5" stroke="#67e0ce" stroke-width="2" stroke-linecap="round"/></svg>

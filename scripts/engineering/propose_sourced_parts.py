@@ -14,7 +14,7 @@ from search_chilaboard import load_catalog, part_numbers, search
 
 def object_value(value, name):
     if not isinstance(value, dict):
-        raise ValueError(f"{name} must be an object")
+        raise ValueError(f"{name} must be an object")  # noqa: TRY004 - uniform input validation contract
     return value
 
 
@@ -27,7 +27,7 @@ def text_field(record, key):
 
 def array(value, name):
     if not isinstance(value, list):
-        raise ValueError(f"{name} must be an array")
+        raise ValueError(f"{name} must be an array")  # noqa: TRY004 - uniform input validation contract
     return value
 
 
@@ -103,8 +103,8 @@ def normalize_line(value):
         raise ValueError("Requested quantity must be a positive integer")
     alternates = []
     seen = {part_key(part)}
-    for value in array(row.get("alternates", []), "alternates"):
-        alternate = object_value(value, "alternate")
+    for alternate_value in array(row.get("alternates", []), "alternates"):
+        alternate = object_value(alternate_value, "alternate")
         alternative = part_identity(alternate.get("part"))
         key = part_key(alternative)
         if key in seen:

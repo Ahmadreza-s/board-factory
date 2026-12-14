@@ -1,5 +1,7 @@
 # Virtual PIR low-voltage interface
 
+> Native/reference guide retained from the previous implementation. Product navigation and public API are defined by the [standalone rewrite plan](../rewrite/plan.md) and [new Lab API](../../services/lab/API.md); former Workbench/Fabrication paths are not application routes.
+
 The virtual PIR demo uses a two-layer STM32F030K6 carrier. The carrier accepts a modeled PIR signal and exposes a low-voltage logic output. The existing Board Factory pilot produces its native KiCad layout, ngspice checks, BF3 firmware, FreeCAD enclosure, CAM files, and verification package.
 
 ```sh

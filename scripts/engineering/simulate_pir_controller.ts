@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { pirScenarios, simulatePir } from '../../src/lib/engineering/pir-controller';
+import { pirScenarios, simulatePir } from '../../engineering/pir-policy-firmware/policy';
 
 const [input, output] = process.argv.slice(2);
 if (!input || !output || process.argv.length !== 4) {

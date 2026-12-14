@@ -1,5 +1,7 @@
 # Engineering role planner
 
+> Native/reference guide retained from the previous implementation. Product navigation and public API are defined by the [standalone rewrite plan](../rewrite/plan.md) and [new Lab API](../../services/lab/API.md); former Workbench/Fabrication paths are not application routes.
+
 A separate LangGraph planner runs Requirements, Hardware, and Verification in sequence. It returns an advisory plan for the supported STM32 sensor/control family and binds that plan to the deterministic request hash and draft revision.
 
 1. **Requirements** runs the existing Persian and English intake, preserves source spans locally, and identifies missing or unsupported requirements.

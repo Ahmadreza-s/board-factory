@@ -1,5 +1,7 @@
 # Protected GitHub Pages preview
 
+> Native/reference guide retained from the previous implementation. Product navigation and public API are defined by the [standalone rewrite plan](../rewrite/plan.md) and [new Lab API](../../services/lab/API.md); former Workbench/Fabrication paths are not application routes.
+
 The preview uses a separate GitHub repository and a separate Pages project URL. Its public files are the sign-in page, the browser unlock code, and encrypted build artifacts. The app decrypts the build locally using one fixed username and password. Those credentials stay outside the deployment repository.
 
 ## Build a new release
