@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "released_at": "2026-12-14T20:10:15Z",
+  "verified_at": "2026-12-14T20:14:15.710369+00:00",
+  "branch": "schematic-compact-preview",
+  "source_commit": "e4ce831d23f8c0f122f621eadf62f2082ae9afee",
+  "preview_commit": "56dffa523681cbe230b0e78ce6677edc4cb63aad",
+  "site": "https://ahmadreza-s.github.io/board-factory-preview/",
+  "pages": {
+    "status": "built",
+    "build_type": "legacy",
+    "source": {
+      "branch": "schematic-compact-preview",
+      "path": "/"
+    },
+    "observed_commit": "56dffa523681cbe230b0e78ce6677edc4cb63aad"
+  },
+  "release_identity": "4f3b50392821792e0af7f9d09858325a",
+  "credentials": "Existing shared login retained and verified; no credential values recorded.",
+  "builds": {
+    "local_production": {
+      "status": "passed",
+      "build_id": "SDSp75-mryYx_0WjjPkA5"
+    },
+    "isolated_pages": {
+      "status": "passed",
+      "build_id": "kaQzSl-bFwZAUtwlFdcGV",
+      "source_commit": "e4ce831d23f8c0f122f621eadf62f2082ae9afee",
+      "read_only": true
+    }
+  },
+  "snapshot": {
+    "projects": 4,
+    "run_histories": 13,
+    "aliases_verified_exact": 158,
+    "sealed_files": 204,
+    "native_zip_payloads": 0,
+    "mutations_blocked": true,
+    "projects_verified": [
+      {
+        "project_id": "ffea69f761834fbcad5c8ebd23b46d88",
+        "run_id": "b5d2a1a4548842e995e49a0f801b60e5",
+        "design_revision": "p3-ad7a4d95c2d38e3a11bf",
+        "source_visible": true
+      },
+      {
+        "project_id": "edb16075dfa04b27ad22cf479ccec4b4",
+        "run_id": "2b545a6a48184984b0eee91764abcc75",
+        "design_revision": "p3-9d5de76dbb754c568387",
+        "source_visible": true
+      },
+      {
+        "project_id": "e4ff349ff5cf4e74988ee94bec08e482",
+        "run_id": "30afc41c0ba54a7d9c4f734f8fd2ad6a",
+        "design_revision": "p3-b2f4e4d996a4c4a9ece9",
+        "source_visible": true
+      },
+      {
+        "project_id": "632f692fe0b14a0ba6fe31d5a254ef03",
+        "run_id": "c268255a22e6406b89cfdbb01345bb21",
+        "design_revision": "p3-35398642fbcc1123ce5b",
+        "source_visible": true
+      }
+    ]
+  },
+  "live_native_views": [
+    {
+      "view": "Board 3D",
+      "background": "rgb(244, 247, 251)",
+      "text": "rgb(28, 43, 66)",
+      "screenshot": "live-board-3d.png"
+    },
+    {
+      "view": "Preview schematic",
+      "background": "rgb(244, 247, 251)",
+      "text": "rgb(28, 43, 66)",
+      "screenshot": "live-schematic.png"
+    },
+    {
+      "view": "Preview PCB",
+      "background": "rgb(244, 247, 251)",
+      "text": "rgb(28, 43, 66)",
+      "screenshot": "live-pcb.png"
+    },
+    {
+      "view": "System model",
+      "background": "rgb(244, 247, 251)",
+      "text": "rgb(28, 43, 66)",
+      "screenshot": "live-system.png"
+    },
+    {
+      "view": "Enclosure tray",
+      "background": "rgb(244, 247, 251)",
+      "text": "rgb(28, 43, 66)",
+      "screenshot": "live-enclosure.png"
+    }
+  ],
+  "schematic_regions": 12,
+  "schematic_vector_zoom": {
+    "before": {
+      "width": 3200.53125,
+      "transform": "none",
+      "complete": true,
+      "natural_width": 1123
+    },
+    "after": {
+      "width": 4000.671875,
+      "transform": "none"
+    }
+  },
+  "mobile_width_px": 390,
+  "page_errors": [],
+  "protected_https_tests": {
+    "status": "passed",
+    "mode": "deployment-smoke",
+    "anonymous_access_blocked": true,
+    "wrong_credentials_rejected": true,
+    "credentials_absent_from_requests": true,
+    "per_tab_unlock": true,
+    "one_time_ticket_not_replayable": true,
+    "ticket_removed_from_url": true,
+    "authenticated_api_aliases": true,
+    "query_aliases_exact": true,
+    "mutation_blocked": true,
+    "cache_control_no_store": true,
+    "logout_clears_all_preview_tabs": true,
+    "history_restore_rechecks_session": true,
+    "worker_restart_requires_login": true,
+    "path_traversal_rejected": true,
+    "browser": {
+      "engine": "Chromium",
+      "version": "159.0.8154.58",
+      "safari_voiceover": "not_tested"
+    }
+  },
+  "public_release_files": [
+    {
+      "path": "index.html",
+      "bytes": 4302,
+      "sha256": "1c865f66cb587dbf1966d070e6433e59811ed5ba0bb1ee240deb163c8bf499ef"
+    },
+    {
+      "path": "404.html",
+      "bytes": 4302,
+      "sha256": "1c865f66cb587dbf1966d070e6433e59811ed5ba0bb1ee240deb163c8bf499ef"
+    },
+    {
+      "path": "gate-login.js",
+      "bytes": 2144,
+      "sha256": "e8f1a1a889479092c91b093fd25e2cd613c98eeb652660f589bc982901a942e3"
+    },
+    {
+      "path": "gate-worker.js",
+      "bytes": 10118,
+      "sha256": "0f30ca00ecdd61ddb7fbddccfa12c1bd1502c891eee17cd94d0867479fc5e569"
+    },
+    {
+      "path": "gate-session.js",
+      "bytes": 2051,
+      "sha256": "e127ae3c5a4071b0e1e9e310a463cb6512ac4c74b41da187b1f40c018accf2ae"
+    }
+  ],
+  "committed_source": {
+    "status": "passed",
+    "files_per_run": 176,
+    "projects": [
+      {
+        "project_id": "ffea69f761834fbcad5c8ebd23b46d88",
+        "run_id": "b5d2a1a4548842e995e49a0f801b60e5",
+        "committed_source_files_verified": 176,
+        "mismatches": []
+      },
+      {
+        "project_id": "edb16075dfa04b27ad22cf479ccec4b4",
+        "run_id": "2b545a6a48184984b0eee91764abcc75",
+        "committed_source_files_verified": 176,
+        "mismatches": []
+      },
+      {
+        "project_id": "e4ff349ff5cf4e74988ee94bec08e482",
+        "run_id": "30afc41c0ba54a7d9c4f734f8fd2ad6a",
+        "committed_source_files_verified": 176,
+        "mismatches": []
+      },
+      {
+        "project_id": "632f692fe0b14a0ba6fe31d5a254ef03",
+        "run_id": "c268255a22e6406b89cfdbb01345bb21",
+        "committed_source_files_verified": 176,
+        "mismatches": []
+      }
+    ]
+  },
+  "automated_tests": {
+    "passed": 422,
+    "optional_skipped": 4,
+    "typescript": 45,
+    "engineering_service": 233,
+    "lab_api": 91,
+    "engineering_tools": 50,
+    "protected_publishing_unit": 3
+  },
+  "light_renderer_audits": [
+    {
+      "view": "System model",
+      "background": "rgb(244, 247, 251)",
+      "text": "rgb(28, 43, 66)",
+      "violations": []
+    },
+    {
+      "view": "Board 3D",
+      "background": "rgb(244, 247, 251)",
+      "text": "rgb(28, 43, 66)",
+      "violations": []
+    },
+    {
+      "view": "Enclosure tray",
+      "background": "rgb(244, 247, 251)",
+      "text": "rgb(28, 43, 66)",
+      "violations": []
+    }
+  ],
+  "evidence_sha256": {
+    "protected-https.json": "66c2b38fc0864d0d8eaabafbea04d0b0f90e88b06a3ba0d32e1aff95ebfbe91a",
+    "protected-local.json": "66c2b38fc0864d0d8eaabafbea04d0b0f90e88b06a3ba0d32e1aff95ebfbe91a",
+    "live-native.json": "44489893be8a29d43555e324f16d058861e22752addd7897fd1ebb8bd1517d8a",
+    "committed-source.json": "c248623db08967738d441116957db6eff8f47a1a3af0fb011b8bd0b976c1fe74",
+    "saved-project-review.json": "46d6bfcda57313c3eacfe438bab1f934fe2d233ac16af5130a9e1aaead86fb1e",
+    "native-acceptance.json": "61f57e079e674834136f856105edb297410fcf62937173fed82d1392b11db5c0",
+    "light-theme.json": "d443417a4cc2ea3529cc9f41f1e493e38458d49940f082cbe317b263e850b0fc"
+  },
+  "phase_status": {
+    "phase_1": "complete",
+    "phase_2": "complete",
+    "phase_3": "complete",
+    "phase_4": "complete",
+    "phase_5": "complete"
+  },
+  "operational_scope": {
+    "github_pages": "Encrypted shared-login, read-only recorded preview",
+    "local_application": "Editable full stack and native tools available at http://127.0.0.1:4173/",
+    "export_review": "pending",
+    "physical_engineering_approval": false
+  }
+}

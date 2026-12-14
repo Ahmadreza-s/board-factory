@@ -2,7 +2,7 @@
 
 Current product: [Design Studio quality plan](docs/design-studio/plan.md), [stage status](docs/design-studio/status.md) and [validation report](docs/design-studio/results.md).
 
-Current follow-up: [compact board, readable schematic and protected preview plan](docs/design-studio/compact-plan.md) and [correction/publication status](docs/design-studio/compact-status.md).
+Current follow-up: [compact board, readable schematic and protected preview plan](docs/design-studio/compact-plan.md), [completed correction/publication status](docs/design-studio/compact-status.md) and [verified protected release](docs/design-studio/compact-publication.md).
 
 A standalone, prompt-driven electronics design environment. The product has been rewritten around persistent engineering projects, reviewed requirements, native tool execution and a new graphical studio. The previous catalog Workbench is preserved in Git history and is no longer shipped.
 
