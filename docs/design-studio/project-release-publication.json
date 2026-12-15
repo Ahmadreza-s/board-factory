@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "client_release_date": "2026-12-16",
+  "client_timezone": "Asia/Tehran",
+  "verified_at": "2026-12-15T22:29:02.589965+00:00",
+  "source_branch": "deliverables-project-library",
+  "source_implementation_commit": "6414fa7122b875b4f6c3f3020b25bc16424cfdd6",
+  "source_ui_commit": "f57b3d7c986fa52e0d74c19a6ac1a38b9946f80f",
+  "preview_branch": "deliverables-project-library",
+  "preview_commit": "50f77fc53683051b894fbf04d962ca869d4ce479",
+  "pages_build_status": "built",
+  "pages_build_updated_at": "2026-12-15T22:26:55Z",
+  "site": "https://ahmadreza-s.github.io/board-factory-preview/",
+  "release_identity": "6785b9008dc109cddca2a12fb6617802",
+  "local_build_id": "BnR7FddGULb0xQiSQYDD-",
+  "pages_build_id": "sgLuaykzMwMBaPWd0TTL2",
+  "snapshot": {
+    "projects": 5,
+    "native_histories": 13,
+    "export_candidates": 4,
+    "guarded_role_zips": 20,
+    "aliases": 179,
+    "static_input_files": 223
+  },
+  "automated_tests": {
+    "typescript": 68,
+    "engineering_service": 233,
+    "lab_api": 91,
+    "read_only_stager": 10,
+    "protected_policy_units": 4,
+    "optional_provider_skips": 4,
+    "passed_total": 406
+  },
+  "download_approval_scope": "Exact package and candidate-role fingerprints in current protected browser session; canonical engine approvals unchanged; no physical engineering approval.",
+  "source_project": {
+    "id": "8778c73f3fc3443cbae4a549a31d3b21",
+    "native_runs": 0,
+    "facts": 39,
+    "variants": 5,
+    "internal_bom": "not_available"
+  },
+  "evidence": {
+    "local-browser": {
+      "filename": "acceptance.json",
+      "sha256": "73c8163144169461009a2d135b39d2b46565d7b25be910cf1b01c048e18cf52b"
+    },
+    "encrypted-local-browser": {
+      "filename": "acceptance.json",
+      "sha256": "036bf80ebaeda31b24647809ca2452c44cd53c24884433be6b54f4fa9862a12d"
+    },
+    "https-browser": {
+      "filename": "acceptance.json",
+      "sha256": "12fb388c284dbe484310f9a4efff197c22839824bca8489a133791452a97ac0f"
+    },
+    "https-security": {
+      "filename": "project-release-protected-https.json",
+      "sha256": "66c2b38fc0864d0d8eaabafbea04d0b0f90e88b06a3ba0d32e1aff95ebfbe91a"
+    },
+    "live-gate-files": {
+      "filename": "project-release-live-gate-files.json",
+      "sha256": "e74bfddd5b306ee9913bbce1d1122c7208b84113409e84f35430bac213bea5cb"
+    },
+    "stage-review": {
+      "filename": "project-release-stage-review.json",
+      "sha256": "e0787e9506340ab7b10fdb3f0a56fc45a27ae86b1dc83a811d8dfeac8f562d5c"
+    },
+    "native-source-compatibility": {
+      "filename": "project-release-native-source-compatibility.json",
+      "sha256": "e6951c137fecf2220790c0f7f529ff1ab4fff432d0f17cb70949323db9526d16"
+    },
+    "reference-contrast": {
+      "filename": "contrast.json",
+      "sha256": "4640a53dfe9204c9074bb29aac24082d28a2b9cea6d9ed0fe890c52b1266ee32"
+    }
+  }
+}

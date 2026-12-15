@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "branch": "deliverables-project-library",
+  "implementation_commit": "f57b3d7c986fa52e0d74c19a6ac1a38b9946f80f",
+  "publication": {
+    "url": "https://ahmadreza-s.github.io/board-factory-preview/",
+    "commit": "50f77fc53683051b894fbf04d962ca869d4ce479",
+    "published_at": "2026-12-15T22:26:55Z",
+    "encrypted_release": "6785b9008dc109cddca2a12fb6617802"
+  },
+  "browser_runs": [
+    {
+      "mode": "local",
+      "origin": "http://127.0.0.1:4173/",
+      "checked_at": "2026-12-15T22:25:36.675Z",
+      "status": "passed",
+      "evidence": "work/project-release-browser-local-final/acceptance.json",
+      "accessibility_scans": 3,
+      "accessibility_findings": 0,
+      "canonical_approval_changes": 0
+    },
+    {
+      "mode": "protected",
+      "origin": "http://127.0.0.1:4191/board-factory-preview/",
+      "checked_at": "2026-12-15T22:25:36.675Z",
+      "status": "passed",
+      "evidence": "work/project-release-browser-protected-final/acceptance.json",
+      "accessibility_scans": 4,
+      "accessibility_findings": 0,
+      "canonical_approval_changes": 0
+    },
+    {
+      "mode": "protected",
+      "origin": "https://ahmadreza-s.github.io/board-factory-preview/",
+      "checked_at": "2026-12-15T22:28:04.465Z",
+      "status": "passed",
+      "evidence": "work/project-release-browser-live-final/acceptance.json",
+      "accessibility_scans": 4,
+      "accessibility_findings": 0,
+      "canonical_approval_changes": 0
+    }
+  ],
+  "source_archive": {
+    "project_id": "ffea69f761834fbcad5c8ebd23b46d88",
+    "project_version": 3,
+    "run_id": "b5d2a1a4548842e995e49a0f801b60e5",
+    "design_revision": "p3-ad7a4d95c2d38e3a11bf",
+    "input_hash": "40879d134e5e91b27e1c4d52c123178680283d4fdb162b0c89fb24c5dba6234c",
+    "artifact_id": "9d913ceb26e54f4db416819092dd14ed",
+    "sha256": "b275b90ee75e8981ea14500396687896b0af1cbf273a5b437fa5a0cff169fb31",
+    "bytes": 1940319,
+    "candidate_sha256": "87ed356c6f8399756fcb60a54c869698460104dd0619616b668c9a9b2cdaf337"
+  },
+  "downloads": [
+    {
+      "role": "design",
+      "files_verified": 36,
+      "status": "available",
+      "source_archive_sha256": "b275b90ee75e8981ea14500396687896b0af1cbf273a5b437fa5a0cff169fb31",
+      "engineering_approved": false,
+      "physical_testing": "pending",
+      "sha256": "cf3597ef0827bfd93c8e2dc8f5dbe9f291a22f08a2f831890d4f0e23658d0ee7",
+      "bytes": 108899
+    },
+    {
+      "role": "simulate",
+      "files_verified": 40,
+      "status": "partial",
+      "source_archive_sha256": "b275b90ee75e8981ea14500396687896b0af1cbf273a5b437fa5a0cff169fb31",
+      "engineering_approved": false,
+      "physical_testing": "pending",
+      "sha256": "e9043f40bc9f533203c639d15b8f4c73adf7b1a5fd12d161fe9e297a2369f27a",
+      "bytes": 233610
+    },
+    {
+      "role": "schematic",
+      "files_verified": 24,
+      "status": "partial",
+      "source_archive_sha256": "b275b90ee75e8981ea14500396687896b0af1cbf273a5b437fa5a0cff169fb31",
+      "engineering_approved": false,
+      "physical_testing": "pending",
+      "sha256": "25bd2d6a06e7f44ce4a6ce1b4a50d19a714ffdf236fd40bfb448931c66b5bdc6",
+      "bytes": 79852
+    },
+    {
+      "role": "boq-bom",
+      "files_verified": 17,
+      "status": "available",
+      "source_archive_sha256": "b275b90ee75e8981ea14500396687896b0af1cbf273a5b437fa5a0cff169fb31",
+      "engineering_approved": false,
+      "physical_testing": "pending",
+      "sha256": "760445a480438fda2eba26f9b6b1c53d84747d9b606f9844aac360d147605d1b",
+      "bytes": 364973
+    },
+    {
+      "role": "test-debug",
+      "files_verified": 16,
+      "status": "available",
+      "source_archive_sha256": "b275b90ee75e8981ea14500396687896b0af1cbf273a5b437fa5a0cff169fb31",
+      "engineering_approved": false,
+      "physical_testing": "pending",
+      "sha256": "23f7394e8a68a8d023cc194d9ec7ba6d04b22e5ac1097e3960b9c0d72f740e7f",
+      "bytes": 18486
+    }
+  ],
+  "protected_gates": {
+    "preconsent_refusals_per_run": 30,
+    "preconsent_status": 403,
+    "wrong_digest_status": 409,
+    "static_write_status": 405,
+    "different_run_stays_locked": true,
+    "same_tab_reload_retains_receipt": true,
+    "logout_and_new_login_clear_receipt": true,
+    "canonical_run_unchanged": true
+  },
+  "inventory": [
+    {
+      "project_id": "632f692fe0b14a0ba6fe31d5a254ef03",
+      "design_revision": "p3-35398642fbcc1123ce5b",
+      "component_count": 25,
+      "part_groups": 15,
+      "boards_checked": [1, 3, 10],
+      "invalid_inputs_rejected": ["0", "1.5", "10001"],
+      "mounting_holes_excluded": 4,
+      "csv": "work/project-release-browser-live-final/632f692fe0b14a0ba6fe31d5a254ef03-components.csv"
+    },
+    {
+      "project_id": "e4ff349ff5cf4e74988ee94bec08e482",
+      "design_revision": "p3-b2f4e4d996a4c4a9ece9",
+      "component_count": 28,
+      "part_groups": 15,
+      "boards_checked": [1, 3, 10],
+      "invalid_inputs_rejected": ["0", "1.5", "10001"],
+      "mounting_holes_excluded": 4,
+      "csv": "work/project-release-browser-live-final/e4ff349ff5cf4e74988ee94bec08e482-components.csv"
+    },
+    {
+      "project_id": "edb16075dfa04b27ad22cf479ccec4b4",
+      "design_revision": "p3-9d5de76dbb754c568387",
+      "component_count": 25,
+      "part_groups": 15,
+      "boards_checked": [1, 3, 10],
+      "invalid_inputs_rejected": ["0", "1.5", "10001"],
+      "mounting_holes_excluded": 4,
+      "csv": "work/project-release-browser-live-final/edb16075dfa04b27ad22cf479ccec4b4-components.csv"
+    },
+    {
+      "project_id": "ffea69f761834fbcad5c8ebd23b46d88",
+      "design_revision": "p3-ad7a4d95c2d38e3a11bf",
+      "component_count": 25,
+      "part_groups": 15,
+      "boards_checked": [1, 3, 10],
+      "invalid_inputs_rejected": ["0", "1.5", "10001"],
+      "mounting_holes_excluded": 4,
+      "csv": "work/project-release-browser-live-final/ffea69f761834fbcad5c8ebd23b46d88-components.csv"
+    }
+  ],
+  "reference": {
+    "project_id": "8778c73f3fc3443cbae4a549a31d3b21",
+    "source_pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+    "source_text_sha256": "afed448d56a6363ec5397a8d1b0f246a2c88349ee9ce39149445db55c0560a42",
+    "source_claims": 39,
+    "variants": 5,
+    "native_runs": 0,
+    "bom": "not_available",
+    "engineering_approved": false,
+    "manufacturing_ready": false
+  },
+  "integration_owner_results": {
+    "automated_passes": 406,
+    "optional_sdk_skips": 4,
+    "staged_zip_count": 20,
+    "staged_member_hashes": 579,
+    "evidence": [
+      "work/project-release-final-check.log",
+      "work/project-release-engine-tests.log",
+      "work/project-release-lab-tests.log",
+      "work/project-release-stage-review.json",
+      "dist/protected-pages/export-acceptance.json"
+    ]
+  },
+  "qualifications": {
+    "engineering_approved": false,
+    "physical_testing": "pending",
+    "native_matlab_simulink_execution": "pending",
+    "native_altium_validation": "pending"
+  },
+  "superseded_iterations": [
+    "work/project-release-browser-local/acceptance.json",
+    "work/project-release-browser-protected-local/acceptance.json",
+    "work/project-release-browser-protected-local-02/acceptance.json"
+  ]
+}
