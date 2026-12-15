@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { gunzipSync } from 'node:zlib';
 import { buildProtectedPreview } from './build.mjs';
+import { createExportPolicy } from './export-policy.mjs';
 import {
   canonicalRoute,
   checkedBase,
@@ -63,6 +64,70 @@ test('route manifests reject external files, redirects, injection and duplicate 
   ])
     assert.throws(() => checkedRoutes({ version: 1, routes: [invalid] }, files));
   assert.throws(() => checkedRoutes({ version: 1, routes: [route, route] }, files));
+});
+
+test('preview consent binds all five role identities and keeps physical approval pending', () => {
+  const policy = createExportPolicy();
+  const value = {
+    project_id: 'p1',
+    project_version: 1,
+    run_id: 'r1',
+    design_revision: 'rev1',
+    input_hash: 'a'.repeat(64),
+    attempt_id: 'attempt1',
+    artifact_id: 'artifact1',
+    sha256: 'b'.repeat(64),
+    bytes: 100,
+    downloads: ['design', 'simulate', 'schematic', 'boq-bom', 'test-debug'].map((id) => ({
+      id,
+      label: id,
+      detail: 'Checked native delivery',
+      status: id === 'simulate' ? 'partial' : 'available',
+      path: '/api/lab/runs/r1/preview-deliverables/' + id,
+      file: 'snapshot/' + id + '.zip',
+      filename: id + '.zip',
+      bytes: 100,
+      sha256: 'c'.repeat(64),
+    })),
+  };
+  const candidate = policy.candidate(value);
+  assert.equal(candidate.engineering_approved, false);
+  assert.equal(candidate.physical_testing, 'pending');
+  const changed = structuredClone(value);
+  changed.downloads[0].sha256 = 'd'.repeat(64);
+  assert.notEqual(policy.canonical(candidate), policy.canonical(policy.candidate(changed)));
+  assert.equal(policy.reviewer('  مهندس احمدرضا  '), 'مهندس احمدرضا');
+  for (const name of ['', ' ', 'x', 'bad\nname', 'x'.repeat(121)])
+    assert.throws(() => policy.reviewer(name));
+  for (const key of ['project_id', 'run_id', 'design_revision', 'attempt_id', 'artifact_id']) {
+    const invalid = structuredClone(value);
+    delete invalid[key];
+    assert.throws(() => policy.candidate(invalid));
+  }
+  const missing = structuredClone(value);
+  missing.downloads.pop();
+  assert.throws(() => policy.candidate(missing));
+  assert.throws(() => policy.candidate({ ...value, engineering_approved: true }));
+  assert.throws(() => policy.candidate({ ...value, physical_testing: 'passed' }));
+  const fingerprint = 'e'.repeat(64);
+  const request = {
+    consent: true,
+    run_id: value.run_id,
+    input_hash: value.input_hash,
+    artifact_id: value.artifact_id,
+    sha256: value.sha256,
+    candidate_sha256: fingerprint,
+  };
+  assert.equal(policy.matches(candidate, request, fingerprint), true);
+  for (const key of [
+    'run_id',
+    'input_hash',
+    'artifact_id',
+    'sha256',
+    'candidate_sha256',
+    'consent',
+  ])
+    assert.equal(policy.matches(candidate, { ...request, [key]: 'changed' }, fingerprint), false);
 });
 
 test('build is new-directory-only, byte authenticated and rejects private source/symlink leaks', async () => {

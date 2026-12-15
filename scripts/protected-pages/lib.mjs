@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { createExportPolicy } from './export-policy.mjs';
 
 export const proofName = '__protected_login_check__';
 export const routesName = '__protected_routes__.json';
@@ -78,5 +79,33 @@ export function checkedRoutes(value, availableFiles) {
     }
     return { path, file, status, headers };
   });
-  return { version: 1, routes };
+  if (value.export_candidates !== undefined && !Array.isArray(value.export_candidates))
+    throw Error('Preview export candidates must be a list.');
+  const policy = createExportPolicy();
+  const runIds = new Set();
+  const guardedFiles = new Set();
+  const aliases = new Map(routes.map((route) => [route.path, route]));
+  const export_candidates = (value.export_candidates ?? []).map((entry) => {
+    const candidate = policy.candidate(entry);
+    if (runIds.has(candidate.run_id)) throw Error('Preview export run IDs are duplicated.');
+    runIds.add(candidate.run_id);
+    for (const download of candidate.downloads) {
+      checkedFilename(download.file);
+      const alias = aliases.get(download.path);
+      if (
+        guardedFiles.has(download.file) ||
+        !availableFiles.has(download.file) ||
+        !alias ||
+        alias.file !== download.file ||
+        alias.status !== 200 ||
+        alias.headers['content-type']?.split(';')[0].trim() !== 'application/zip' ||
+        alias.headers.etag !== '"' + download.sha256 + '"'
+      )
+        throw Error('A preview ZIP must have one exact staged file and matching checked alias.');
+      guardedFiles.add(download.file);
+      alias.headers['content-disposition'] = 'attachment; filename="' + download.filename + '"';
+    }
+    return candidate;
+  });
+  return { version: 1, routes, export_candidates };
 }

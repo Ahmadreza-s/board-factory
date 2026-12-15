@@ -1,0 +1,22 @@
+.preview-deliverables > .notice,
+.preview-deliverables > .inline-notice {
+  margin-bottom: 20px;
+}
+.preview-export-notice {
+  overflow-wrap: anywhere;
+}
+.preview-package-identity {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.preview-package-identity p {
+  font-size: 11px;
+  margin: 10px 0;
+}
+.preview-package-identity code {
+  display: block;
+  font-size: 10px;
+  color: #536b87;
+  overflow-wrap: anywhere;
+}

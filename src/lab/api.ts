@@ -18,6 +18,19 @@ import type {
   Artifact,
   ExportReviewRequest,
 } from './engine-contracts.generated';
+import {
+  fetchPreviewExport,
+  type PreviewExportRoleId,
+  type PreviewExportStatus,
+} from './preview-exports';
+export { getPreviewExportStatus, consentPreviewExports } from './preview-exports';
+export type {
+  PreviewExportCandidate,
+  PreviewExportDownload,
+  PreviewExportReceipt,
+  PreviewExportRoleId,
+  PreviewExportStatus,
+} from './preview-exports';
 
 export type {
   LabPlan,
@@ -81,7 +94,7 @@ export type CandidateReport = {
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const isReadOnlyPreview = process.env.NEXT_PUBLIC_LAB_PREVIEW === '1';
 export const previewReadOnlyMessage =
-  'This protected preview is read-only. Create and edit designs, run tools and approve exports in the local application.';
+  'Design editing, tool execution and canonical engine export approval remain read-only here. Named browser download consent is available for the captured packages.';
 export const apiUrl = (path: string) => basePath + '/api/lab' + path;
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 ajv.addSchema(schema, 'lab-contracts');
@@ -339,6 +352,15 @@ export async function downloadRole(role: Deliverable) {
   if (!etag || !/^[a-f0-9]{64}$/.test(etag) || (await sha256(bytes)) !== etag)
     throw new Error('The download did not match its checked digest.');
   saveFile(role.filename, bytes, 'application/zip');
+}
+export async function downloadPreviewExport(
+  run: LabRun,
+  status: PreviewExportStatus,
+  role: PreviewExportRoleId,
+) {
+  const result = await fetchPreviewExport(run, status, role);
+  saveFile(result.filename, result.bytes, 'application/zip');
+  return result.sha256;
 }
 async function sha256(bytes: ArrayBuffer) {
   return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (n) =>

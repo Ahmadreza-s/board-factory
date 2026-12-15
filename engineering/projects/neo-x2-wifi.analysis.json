@@ -1,0 +1,881 @@
+{
+  "schema_version": 1,
+  "id": "neo-x2-wifi-reference",
+  "title": "Growatt NEO X2-WiFi - Document study",
+  "manufacturer": "Shenzhen Growatt New Energy Co., Ltd.",
+  "document_id": "neo-x2-wifi-source",
+  "classification": "Single-phase grid-connected solar microinverter; WiFi is a monitoring interface",
+  "source": {
+    "filename": "NEO 1600~2500M-X2-WiFi 2026.5 Update.pdf",
+    "sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+    "bytes": 814320,
+    "page_count": 2,
+    "version_label": "2026.5 Update (filename/vendor download label; hardware revision unspecified)",
+    "official_url": "https://en.growatt.com/upload/file/NEO%201600~2500M-X2-WiFi%202026.5%20Update.pdf",
+    "product_url": "https://en.growatt.com/products/neo-1600-2500m-x2",
+    "text_sha256": "afed448d56a6363ec5397a8d1b0f246a2c88349ee9ce39149445db55c0560a42",
+    "extracted_text": "--- Page 1 ---\nNEO 1600-2500M-X2 (WiFi)\n\n· 4 independent MPP trackers\n· Up to 2500 VA output power\n· Max. 18A string current\n· Support WiFi communication\n· IP67 protection degree\n\n\n\n\n\n en.growatt.com\n--- Page 2 ---\n  Datasheet          NEO 1600M-X2    NEO 1800M-X2    NEO 2000M-X2    NEO 2250M-X2    NEO 2500M-X2\n\n  Input data (DC)\n   Max. recommended PV power\n    (for module STC)                 320W to 530W+         360W to 600W+         400W to 670W+         450W to 700W+         500W to 700W+\n   Max. DC voltage                                                                     60V\n    Start voltage                                                                        20V\n   Nominal voltage                                                                     16V-60V\n  MPP voltage range                                                                   16V-55V\n\n   No. of MPP trackers                                                                       4\n\n   No. of PV strings per MPP tracker                                                                   1/1\n\n   Max.        input current per                                                                 18A  MPP tracker\n   Max. short-circuit current\n   per MPP tracker                                                                     20A\n  Output data (AC)\n   AC nominal power                    1600W                1800W                2000W                2250W                2500W\n   Max. AC apparent power                1600VA                1800VA                 2000VA                 2250VA                 2500VA\n   Nominal AC voltage (range*)                                                       220V/230V/240V(180~275V)\n                                    7.27A@220V             8.18A@220V             9.09A@220V            10.23A@220V            11.36A@220V\n   Nominal AC current                  6.96A@230V             7.83A@230V              8.7@230V              9.78A@230V            10.87A@230V\n                                    6.67A@240V             7.5A@240V             8.33A@240V             9.38A@240V            10.42A@240V\n\n   AC grid frequency (range*)                                                          50Hz(45~55Hz), 60Hz(55~60Hz)\n   Max. output current                          7.27A                       8.18A                        9.09A                      10.23A                      11.36A\n   Power factor                                                                                     >0.99\n   Adjustable power factor                                                                         0.8 leading~0.8 lagging\n\n   THDi                                                                         <3%\n   AC grid connection type                                                                             Single phase\n   Efficiency\n   Max.efficiency                                                                              96.5%\n  MPPT efficiency                                                                            99.5%\n  Protection devices\n  DC reverse polarity protection                                                                  Yes\n    Insulation resistance monitoring                                                                Yes\n   AC surge protection                                                                      Type III\n   AC short-circuit protection                                                                    Yes\n   Grid monitoring                                                                              Yes\n  General data\n   Dimensions (W / H / D)                                                             396/270/45mm\n   Weight                                                                                           5.1kg\n   Operating temperature range                                                             –40°C ... +65°C\n   Noise emission (typical)                                                                ≤ 25 dB(A)\n    Altitude                                                                       4000m\n   Nighttime power consumption                                           ＜50mW\n   Topology                                                                                    Transformer\n   Cooling                                                                                Nature convection\n   Protection degree                                                                   IP67(NEMA 6)\n   Relative humidity                                                                   0~100%\n  DC connection                                                                VP-D4 / PV-JK00M2\n   AC connection                                                                               Plug and play\n  Interfaces\n   Display                                                                       LED +APP\n   Monitoring                                                                                       WiFi\n   Warranty                                                                             12 years\n\n          CE, N4105, EN 50549-1, C10/C11, G98，IEC/EN 61000,EN50549-10,IEC 61727&IEC 62116,INMETRO,UL 1741,Polond，ANATEL，PEA MEA，IEEE1547/UL 1741,CE-RED/NB\n\n\n*The AC voltage and frequency range may vary depending on specific country grid standard.\n  All specifications are subject to change without notice.\n\n\n\n\n\nSHENZHEN GROWATT NEW ENERGY CO.,LTD.    A: 4-13/F,Building A,Sino-German(Europe)lndustrial Park,Hangcheng Ave,Bao'an District,Shenzhen,China\nT: + 86 755 2747 1900       F: + 86 755 2749 1460   E: info@growatt.com\n",
+    "visual_pages_reviewed": [1, 2],
+    "extraction_method": "PDFKit plus PyMuPDF text/render cross-check",
+    "official_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+    "official_byte_match": true,
+    "retrieved_on": "2026-12-16",
+    "page_dimensions_pt": [
+      [595.276, 807.874],
+      [595.276, 807.874]
+    ],
+    "pdf_metadata": {
+      "title": "NEO 1600~2500M-X2-WiFi.cdr",
+      "creation_date": "D:20260601091648+08'00'",
+      "modification_date": "D:20260601091648+08'00'"
+    }
+  },
+  "status": {
+    "kind": "reference_analysis",
+    "native_design": "not_available",
+    "bom": "not_available",
+    "pinout": "not_provided",
+    "physical_validation": "not_performed",
+    "engineering_approved": false,
+    "manufacturing_ready": false
+  },
+  "variants": [
+    {
+      "model": "NEO 1600M-X2",
+      "ac_nominal_power_w": 1600,
+      "max_apparent_power_va": 1600,
+      "recommended_pv_module_power_label": "320W to 530W+",
+      "nominal_ac_current_a": {
+        "220V": 7.27,
+        "230V": 6.96,
+        "240V": 6.67
+      },
+      "maximum_output_current_a": 7.27,
+      "page": 2,
+      "evidence": "source_claim"
+    },
+    {
+      "model": "NEO 1800M-X2",
+      "ac_nominal_power_w": 1800,
+      "max_apparent_power_va": 1800,
+      "recommended_pv_module_power_label": "360W to 600W+",
+      "nominal_ac_current_a": {
+        "220V": 8.18,
+        "230V": 7.83,
+        "240V": 7.5
+      },
+      "maximum_output_current_a": 8.18,
+      "page": 2,
+      "evidence": "source_claim"
+    },
+    {
+      "model": "NEO 2000M-X2",
+      "ac_nominal_power_w": 2000,
+      "max_apparent_power_va": 2000,
+      "recommended_pv_module_power_label": "400W to 670W+",
+      "nominal_ac_current_a": {
+        "220V": 9.09,
+        "230V": 8.7,
+        "240V": 8.33
+      },
+      "maximum_output_current_a": 9.09,
+      "page": 2,
+      "evidence": "source_claim"
+    },
+    {
+      "model": "NEO 2250M-X2",
+      "ac_nominal_power_w": 2250,
+      "max_apparent_power_va": 2250,
+      "recommended_pv_module_power_label": "450W to 700W+",
+      "nominal_ac_current_a": {
+        "220V": 10.23,
+        "230V": 9.78,
+        "240V": 9.38
+      },
+      "maximum_output_current_a": 10.23,
+      "page": 2,
+      "evidence": "source_claim"
+    },
+    {
+      "model": "NEO 2500M-X2",
+      "ac_nominal_power_w": 2500,
+      "max_apparent_power_va": 2500,
+      "recommended_pv_module_power_label": "500W to 700W+",
+      "nominal_ac_current_a": {
+        "220V": 11.36,
+        "230V": 10.87,
+        "240V": 10.42
+      },
+      "maximum_output_current_a": 11.36,
+      "page": 2,
+      "evidence": "source_claim"
+    }
+  ],
+  "facts": [
+    {
+      "id": "product-family",
+      "category": "identity",
+      "label": "Product family",
+      "value": "NEO 1600-2500M-X2 (WiFi)",
+      "unit": "",
+      "page": 1,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "mppt-count",
+      "category": "dc",
+      "label": "Independent MPP trackers",
+      "value": "4",
+      "unit": "",
+      "page": 1,
+      "evidence": "source_claim",
+      "notes": "Functional tracker count; not an internal PCB or converter-stage quantity."
+    },
+    {
+      "id": "dc-max",
+      "category": "dc",
+      "label": "Maximum DC input voltage",
+      "value": "60",
+      "unit": "V",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "dc-start",
+      "category": "dc",
+      "label": "Start voltage",
+      "value": "20",
+      "unit": "V",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "dc-nominal",
+      "category": "dc",
+      "label": "Nominal DC voltage label",
+      "value": "16-60",
+      "unit": "V",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "The row is a printed range, not a single nominal operating point."
+    },
+    {
+      "id": "mppt-range",
+      "category": "dc",
+      "label": "MPP voltage range",
+      "value": "16-55",
+      "unit": "V",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "strings-per-mppt",
+      "category": "dc",
+      "label": "PV strings per MPP tracker",
+      "value": "1/1",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Literal merged-cell value. Ambiguous beside four trackers; do not silently rewrite as 1/1/1/1 or infer wiring quantities."
+    },
+    {
+      "id": "dc-current",
+      "category": "dc",
+      "label": "Maximum input current per MPP tracker",
+      "value": "18",
+      "unit": "A",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "dc-short",
+      "category": "dc",
+      "label": "Maximum short-circuit current per MPP tracker",
+      "value": "20",
+      "unit": "A",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "ac-voltage",
+      "category": "ac",
+      "label": "Nominal AC voltage",
+      "value": "220 / 230 / 240",
+      "unit": "V",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "ac-voltage-range",
+      "category": "ac",
+      "label": "Printed AC voltage range",
+      "value": "180-275",
+      "unit": "V",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Country-dependent; full-power operation throughout this range is not stated."
+    },
+    {
+      "id": "ac-frequency",
+      "category": "ac",
+      "label": "Printed AC frequency ranges",
+      "value": "50 Hz: 45-55; 60 Hz: 55-60",
+      "unit": "Hz",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Preserve the unusual printed 60 Hz upper bound. Do not repair it to 65 Hz without manufacturer clarification."
+    },
+    {
+      "id": "ac-grid",
+      "category": "ac",
+      "label": "Grid connection",
+      "value": "Single phase",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "power-factor",
+      "category": "ac",
+      "label": "Power factor",
+      "value": ">0.99",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "power-factor-adjustable",
+      "category": "ac",
+      "label": "Adjustable power factor",
+      "value": "0.8 leading to 0.8 lagging",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Real/apparent/reactive power capability versus operating point is not specified."
+    },
+    {
+      "id": "thdi",
+      "category": "ac",
+      "label": "Output current distortion THDi",
+      "value": "<3",
+      "unit": "%",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "efficiency",
+      "category": "performance",
+      "label": "Maximum efficiency",
+      "value": "96.5",
+      "unit": "%",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "WiFi datasheet value. The generic manufacturer product page states 97.3%; the discrepancy remains unresolved."
+    },
+    {
+      "id": "mppt-efficiency",
+      "category": "performance",
+      "label": "MPPT efficiency",
+      "value": "99.5",
+      "unit": "%",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "reverse-polarity",
+      "category": "protection",
+      "label": "DC reverse polarity protection",
+      "value": "Yes",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Manufacturer feature claim; implementation and test records are absent."
+    },
+    {
+      "id": "insulation",
+      "category": "protection",
+      "label": "Insulation resistance monitoring",
+      "value": "Yes",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Manufacturer feature claim; implementation and test records are absent."
+    },
+    {
+      "id": "ac-spd",
+      "category": "protection",
+      "label": "AC surge protection",
+      "value": "Type III",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Manufacturer feature claim; implementation and test records are absent."
+    },
+    {
+      "id": "ac-short",
+      "category": "protection",
+      "label": "AC short-circuit protection",
+      "value": "Yes",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Manufacturer feature claim; implementation and test records are absent."
+    },
+    {
+      "id": "grid-monitor",
+      "category": "protection",
+      "label": "Grid monitoring",
+      "value": "Yes",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Manufacturer feature claim; implementation and test records are absent."
+    },
+    {
+      "id": "dimensions",
+      "category": "mechanical",
+      "label": "External dimensions W / H / D",
+      "value": "396 / 270 / 45",
+      "unit": "mm",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Finished enclosure dimensions, not PCB dimensions or mounting-hole coordinates."
+    },
+    {
+      "id": "mass",
+      "category": "mechanical",
+      "label": "Product weight",
+      "value": "5.1",
+      "unit": "kg",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "temperature",
+      "category": "environment",
+      "label": "Operating temperature range",
+      "value": "-40 to +65",
+      "unit": "degC",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "No output derating curve or component temperature data is supplied."
+    },
+    {
+      "id": "cooling",
+      "category": "mechanical",
+      "label": "Cooling",
+      "value": "Natural convection",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Normalized from the printed wording Nature convection; no internal thermal design is disclosed."
+    },
+    {
+      "id": "enclosure",
+      "category": "environment",
+      "label": "Protection degree",
+      "value": "IP67 (NEMA 6)",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Printed product rating, not a qualification of any new enclosure or design."
+    },
+    {
+      "id": "humidity",
+      "category": "environment",
+      "label": "Relative humidity",
+      "value": "0-100",
+      "unit": "%",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Condensation conditions are not specified."
+    },
+    {
+      "id": "altitude",
+      "category": "environment",
+      "label": "Altitude",
+      "value": "4000",
+      "unit": "m",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Clearance/creepage or derating design details are not supplied."
+    },
+    {
+      "id": "noise",
+      "category": "performance",
+      "label": "Typical noise emission",
+      "value": "<=25",
+      "unit": "dB(A)",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "night-power",
+      "category": "performance",
+      "label": "Nighttime power consumption",
+      "value": "<50",
+      "unit": "mW",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "topology",
+      "category": "architecture",
+      "label": "Topology label",
+      "value": "Transformer",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "No converter topology, transformer count, turns ratio, isolation class or internal bus voltage is disclosed."
+    },
+    {
+      "id": "dc-connector",
+      "category": "interface",
+      "label": "DC connector labels",
+      "value": "VP-D4 / PV-JK00M2",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "No contact numbering, polarity drawing, cable specification or vendor connector drawing is supplied."
+    },
+    {
+      "id": "ac-connector",
+      "category": "interface",
+      "label": "AC connection label",
+      "value": "Plug and play",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "This wording is not an AC pinout or installation authorization."
+    },
+    {
+      "id": "monitoring",
+      "category": "interface",
+      "label": "Monitoring",
+      "value": "WiFi",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "display",
+      "category": "interface",
+      "label": "Display",
+      "value": "LED + APP",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": ""
+    },
+    {
+      "id": "warranty",
+      "category": "commercial",
+      "label": "Printed warranty",
+      "value": "12",
+      "unit": "years",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Terms, territory and hardware revision are not established by this study."
+    },
+    {
+      "id": "certification-claims",
+      "category": "compliance",
+      "label": "Printed standards/market labels",
+      "value": "CE; N4105; EN 50549-1; C10/C11; G98; IEC/EN 61000; EN50549-10; IEC 61727 / IEC 62116; INMETRO; UL 1741; Polond; ANATEL; PEA MEA; IEEE1547 / UL 1741; CE-RED/NB",
+      "unit": "",
+      "page": 2,
+      "evidence": "source_claim",
+      "notes": "Transcribed claims including Polond spelling. No approval is transferred to a reference project or reproduced hardware."
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "pv-input",
+      "name": "PV input boundary",
+      "known": [
+        {
+          "label": "MPP functions",
+          "value": "Four independent trackers",
+          "page": 1
+        },
+        {
+          "label": "Input limits",
+          "value": "60 V DC maximum; 18 A operating / 20 A short-circuit per tracker",
+          "page": 2
+        },
+        {
+          "label": "Connector marking",
+          "value": "VP-D4 / PV-JK00M2",
+          "page": 2
+        }
+      ],
+      "unknown": [
+        "Contact numbers and polarity drawing",
+        "Definitive meaning of the 1/1 strings row",
+        "Mating part numbers, cable ratings and installation arrangement"
+      ],
+      "pins": []
+    },
+    {
+      "id": "grid-output",
+      "name": "AC grid boundary",
+      "known": [
+        {
+          "label": "Electrical output",
+          "value": "Single phase, 220/230/240 V nominal; country-dependent 180-275 V printed range",
+          "page": 2
+        },
+        {
+          "label": "Connector",
+          "value": "Plug and play; no pinout",
+          "page": 2
+        }
+      ],
+      "unknown": [
+        "L/N/PE contact numbering and connector drawing",
+        "Branch-circuit, disconnection and installation constraints",
+        "Grid-code configuration and power/current derating envelope"
+      ],
+      "pins": []
+    },
+    {
+      "id": "wireless",
+      "name": "WiFi monitoring",
+      "known": [
+        {
+          "label": "User-facing feature",
+          "value": "WiFi monitoring; LED + APP",
+          "page": 2
+        }
+      ],
+      "unknown": [
+        "Internal module and host interface in this supplied datasheet",
+        "RF connector/pad pinout and antenna placement",
+        "Application protocol, authentication, update and cybersecurity behavior"
+      ],
+      "pins": []
+    },
+    {
+      "id": "internal",
+      "name": "Internal debug/control interfaces",
+      "known": [],
+      "unknown": [
+        "MCU identity and programming/debug connector",
+        "ADC/sensor channels, gate-drive interface and isolation boundaries",
+        "Firmware image, source code and state machine"
+      ],
+      "pins": []
+    }
+  ],
+  "blocks": [
+    {
+      "id": "pv",
+      "title": "PV inputs",
+      "role": "External PV source boundary and four logical MPP channels",
+      "provenance": "source_claim",
+      "source_pages": [1, 2],
+      "functional_instances": 4,
+      "quantity": null,
+      "unknown": ["Physical board and switching-stage quantities are unknown"]
+    },
+    {
+      "id": "mppt",
+      "title": "MPPT functions",
+      "role": "Four independently tracked operating points",
+      "provenance": "source_claim",
+      "source_pages": [1, 2],
+      "functional_instances": 4,
+      "quantity": null,
+      "unknown": ["Algorithms, power stages and channel coupling are not disclosed"]
+    },
+    {
+      "id": "conversion",
+      "title": "Power-conversion study",
+      "role": "Transformer-based product claim; candidate conversion block only",
+      "provenance": "candidate",
+      "source_pages": [2],
+      "functional_instances": null,
+      "quantity": null,
+      "unknown": [
+        "No switch/transformer count, device technology, bus voltage, magnetics design or internal schematic"
+      ]
+    },
+    {
+      "id": "grid",
+      "title": "Single-phase grid output",
+      "role": "AC output boundary with claimed grid monitoring and protections",
+      "provenance": "source_claim",
+      "source_pages": [2],
+      "functional_instances": 1,
+      "quantity": null,
+      "unknown": [
+        "Output filter, disconnector, protective-earth routing and protection implementation"
+      ]
+    },
+    {
+      "id": "control",
+      "title": "Control, sensing and protections",
+      "role": "Candidate functional grouping for MPPT and grid-monitoring requirements",
+      "provenance": "candidate",
+      "source_pages": [1, 2],
+      "functional_instances": null,
+      "quantity": null,
+      "unknown": ["MCU, sensors, power supplies, gate drivers and safety architecture"]
+    },
+    {
+      "id": "monitoring",
+      "title": "WiFi / LED / application",
+      "role": "Documented monitoring and display features; internal implementation unknown",
+      "provenance": "source_claim",
+      "source_pages": [1, 2],
+      "functional_instances": null,
+      "quantity": null,
+      "unknown": ["Communications module count, host pinout and user/application protocols"]
+    },
+    {
+      "id": "enclosure",
+      "title": "Enclosure and thermal boundary",
+      "role": "396 x 270 x 45 mm exterior; natural-convection and ingress-protection claims",
+      "provenance": "source_claim",
+      "source_pages": [2],
+      "functional_instances": null,
+      "quantity": null,
+      "unknown": [
+        "PCB outline/count, mounting dimensions, material, seals, thermal path and clearances"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "pv",
+      "to": "mppt",
+      "signal": "PV energy and operating-point control",
+      "status": "candidate"
+    },
+    {
+      "from": "mppt",
+      "to": "conversion",
+      "signal": "Controlled energy-conversion function",
+      "status": "candidate"
+    },
+    {
+      "from": "conversion",
+      "to": "grid",
+      "signal": "Grid-coupled power transfer",
+      "status": "candidate"
+    },
+    {
+      "from": "control",
+      "to": "mppt",
+      "signal": "Candidate sensing/control relationship",
+      "status": "candidate"
+    },
+    {
+      "from": "control",
+      "to": "grid",
+      "signal": "Candidate grid sensing/protection relationship",
+      "status": "candidate"
+    },
+    {
+      "from": "control",
+      "to": "monitoring",
+      "signal": "Candidate telemetry relationship",
+      "status": "candidate"
+    }
+  ],
+  "missing_deliverables": [
+    {
+      "id": "design",
+      "label": "Design / PCB",
+      "status": "not_available",
+      "detail": "No native schematic, PCB, netlist, stackup, placement or fabrication data is supplied."
+    },
+    {
+      "id": "simulate",
+      "label": "Simulation",
+      "status": "not_available",
+      "detail": "No semiconductor/magnetics models, control plant, component values or validated decks are supplied."
+    },
+    {
+      "id": "schematic",
+      "label": "Schematic / import handoff",
+      "status": "not_available",
+      "detail": "No pin-level circuit or source CAD exists in the provided document."
+    },
+    {
+      "id": "boq-bom",
+      "label": "BOQ / BOM",
+      "status": "not_available",
+      "detail": "Exact component MPNs, ratings and quantities are not disclosed. Tracker count is not a BOM quantity."
+    },
+    {
+      "id": "test-debug",
+      "label": "Test / Debug",
+      "status": "not_available",
+      "detail": "No raw electrical, thermal, EMC, protection or bring-up measurements are provided."
+    }
+  ],
+  "decisions": [
+    "Import as a durable document/reference project; do not synthesize the existing STM32 family.",
+    "Every numerical rating remains a manufacturer source claim, not a measured result.",
+    "Use block-level study graphics only; internal board positions, quantities and interconnects are not known.",
+    "Keep the WiFi 96.5% efficiency value source-specific and expose the generic page 97.3% conflict.",
+    "Preserve ambiguous strings/current/frequency rows for clarification rather than silently correcting them.",
+    "Native CAD, BOM, simulation and manufacturing exports remain unavailable for this reference."
+  ],
+  "questions": [
+    "Is the goal to integrate an existing Growatt product, document its operation, or develop a new microinverter?",
+    "Which exact model, country/grid code, hardware revision and WiFi variant are in scope?",
+    "Which published installation-manual revision, connector options, and type-specific conformity records apply to the actual hardware and target country?",
+    "What does the 1/1 PV-strings row mean for the four independent trackers?",
+    "What are the true 60 Hz range, full-power/low-grid-voltage derating and reactive-power limits?",
+    "If hardware development is intended, where are the authorized schematic, BOM, component ratings, magnetics and safety/test requirements?"
+  ],
+  "external_sources": [
+    {
+      "id": "growatt-product",
+      "title": "Growatt NEO 1600-2500M-X2 product page",
+      "url": "https://en.growatt.com/products/neo-1600-2500m-x2",
+      "retrieved_on": "2026-12-16",
+      "finding": "Manufacturer confirms microinverter, 4-in-1, single phase and 1600-2500 W. Generic page efficiency 97.3% conflicts with the supplied WiFi datasheet 96.5%.",
+      "status": "corroborates_identity_with_numeric_conflict"
+    },
+    {
+      "id": "growatt-wifi-datasheet",
+      "title": "Manufacturer-hosted WiFi datasheet",
+      "url": "https://en.growatt.com/upload/file/NEO%201600~2500M-X2-WiFi%202026.5%20Update.pdf",
+      "retrieved_on": "2026-12-16",
+      "sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+      "page_count": 2,
+      "finding": "Exact byte match to the supplied document. This verifies document provenance, not hardware performance.",
+      "status": "exact_document_match"
+    },
+    {
+      "id": "growatt-wifi-type-document",
+      "title": "Manufacturer-hosted WiFi type-examination document",
+      "url": "https://en.growatt.com/upload/file/NEO_1600-2500M-X2_NB_RED_WiFi.pdf",
+      "retrieved_on": "2026-12-16",
+      "sha256": "e4564b32b793bd1f581f42c062c0fd62e2426919cbd4a50250b8a8f54a197dc2",
+      "page_count": 5,
+      "finding": "Document E1177-255077 dated 2025-03-18 names the five NEO models as a PV grid inverter. Its assessed-file list mentions module ESP-C3-13U.",
+      "status": "documentary_evidence_only"
+    }
+  ],
+  "verification": {
+    "data_kind": "documentary_analysis_only",
+    "all_pages_visually_reviewed": true,
+    "native_tools_run": false,
+    "bom_lines": null,
+    "component_quantities_verified": false,
+    "certifications_verified_for_project": false,
+    "exact_official_pdf_match": true,
+    "source_claim_count": 39,
+    "variant_columns_visually_verified": true,
+    "nominal_current_cells_checked": 15,
+    "nominal_current_max_rounding_difference_a": 0.005,
+    "external_certificate_scope": "Document evidence only; issuer registry validity and the 2026 hardware relationship were not independently established."
+  },
+  "report_path": "docs/projects/neo-x2-wifi-analysis.md",
+  "external_findings": [
+    {
+      "source_id": "growatt-wifi-type-document",
+      "pages": [1, 3],
+      "finding": "A named communications module appears in the examined type documentation. It does not disclose its host pinout, quantity, the inverter internal BOM or the hardware revision used in the supplied 2026.5 datasheet.",
+      "effect": "No component/BOM line or quantity is created; no approval is assigned to this study."
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "efficiency",
+      "pages": [2],
+      "detail": "Supplied/manufacturer-hosted WiFi datasheet: 96.5%; generic family web page: 97.3%.",
+      "action": "Keep 96.5% source-specific and request variant/revision clarification."
+    },
+    {
+      "id": "strings",
+      "pages": [2],
+      "detail": "Four trackers are stated, but strings per tracker is printed as 1/1.",
+      "action": "Retain literal 1/1; do not infer parallel strings, converter count or component quantities."
+    },
+    {
+      "id": "frequency",
+      "pages": [2],
+      "detail": "The 60 Hz range is printed as 55-60 Hz.",
+      "action": "Retain the literal range; obtain the applicable country/grid configuration."
+    },
+    {
+      "id": "current-unit",
+      "pages": [2],
+      "detail": "The 2000 W / 230 V nominal-current cell prints 8.7@230V without repeating A.",
+      "action": "8.70 A is read from the table row current unit; preserve the raw text and page citation."
+    },
+    {
+      "id": "operating-envelope",
+      "pages": [2],
+      "detail": "Low-voltage, thermal and reactive-power derating curves and test conditions are absent.",
+      "action": "Do not assume full rated power throughout every stated voltage/temperature/power-factor range."
+    },
+    {
+      "id": "pv-label",
+      "pages": [2],
+      "detail": "Recommended PV power is labeled for module STC and has an open-ended plus suffix.",
+      "action": "Preserve each range as written; do not convert it into a total-array hard maximum."
+    }
+  ],
+  "derived_checks": [
+    {
+      "id": "nominal-current-rounding",
+      "label": "Rated-current transcription consistency",
+      "evidence": "analyst_calculation",
+      "source_pages": [2],
+      "expression": "I = nominal real power / nominal voltage, unity-power-factor arithmetic only",
+      "result": "All 15 printed nominal-current entries agree within 0.005 A rounding.",
+      "verified_scope": "Table arithmetic and transcription; not a measured power factor, efficiency or output test."
+    },
+    {
+      "id": "conditional-loss",
+      "label": "Conditional thermal screening",
+      "evidence": "analyst_calculation",
+      "source_pages": [2],
+      "expression": "2500 / 0.965 - 2500",
+      "value": 90.674,
+      "unit": "W",
+      "verified_scope": "Illustration only if maximum efficiency and 2500 W occur together. No thermal design/derating is qualified."
+    },
+    {
+      "id": "conditional-dc-window",
+      "label": "Conditional low-DC-voltage screening",
+      "evidence": "analyst_calculation",
+      "source_pages": [2],
+      "expression": "4 * 18 A * 16 V * 0.965",
+      "value": 1111.68,
+      "unit": "W",
+      "verified_scope": "Illustrative simultaneous assumptions, not an operating-envelope model; rated power at every MPP voltage is not established."
+    },
+    {
+      "id": "conditional-low-grid",
+      "label": "Conditional low-grid-voltage current",
+      "evidence": "analyst_calculation",
+      "source_pages": [2],
+      "expression": "2500 W / 180 V at unity power factor",
+      "value": 13.889,
+      "unit": "A",
+      "verified_scope": "Exceeds the 11.36 A row, motivating a derating/current-envelope question. This is not a finding of product noncompliance."
+    }
+  ]
+}

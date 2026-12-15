@@ -1,5 +1,7 @@
 # Board Factory — AI Electronics Lab
 
+Latest delivery: [download consent, component inventory and PDF reference plan](docs/design-studio/project-release-plan.md), [phase status](docs/design-studio/project-release-status.md) and [validation report](docs/design-studio/project-release-report.md).
+
 Current product: [Design Studio quality plan](docs/design-studio/plan.md), [stage status](docs/design-studio/status.md) and [validation report](docs/design-studio/results.md).
 
 Current follow-up: [compact board, readable schematic and protected preview plan](docs/design-studio/compact-plan.md), [completed correction/publication status](docs/design-studio/compact-status.md) and [verified protected release](docs/design-studio/compact-publication.md).

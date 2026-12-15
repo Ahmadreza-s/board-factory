@@ -46,6 +46,10 @@ import type {
 } from './api';
 import type { PromptAnswers, SourceDocument } from './engine-contracts.generated';
 import { DesignViewport } from './DesignViewport';
+import { PreviewDeliverables } from './PreviewDeliverables';
+import { ComponentInventory } from './ComponentInventory';
+import { ReferenceProject } from './ReferenceProject';
+import { isReferenceProject } from './reference-project';
 import { samePromptRequest } from './prompt-state';
 import { LibraryCandidates, ReviewedSkill } from './LibraryCandidates';
 import { LabSelect, SearchSelect } from './ui/Select';
@@ -406,8 +410,8 @@ export function ElectronicsLab() {
             <LockKeyhole size={17} />
             <strong>Protected design preview</strong>
             <span>
-              Read-only snapshot · inspect recorded designs and evidence. Editing, tool runs,
-              approvals and native ZIP downloads require the local application.
+              Recorded designs and evidence · review staged exports here to download them. Design
+              editing, tool runs and saved project reviews require the local application.
             </span>
           </div>
         )}
@@ -631,7 +635,7 @@ function Dashboard({
                     </Badge>
                   </div>
                   <h3 dir="auto">{project.title}</h3>
-                  <p>STM32 sensor & control</p>
+                  <p>Technical brief & engineering evidence</p>
                   <div className="project-card-meta">
                     <span>Brief v{project.version}</span>
                     <span>{date(project.updated_at)}</span>
@@ -1495,6 +1499,8 @@ function ProjectWorkspace({
         </button>
       </div>
     );
+  if (isReferenceProject(project.request.documents))
+    return <ReferenceProject project={project} onBack={() => navigate()} />;
   const currentPlan =
     !dirty &&
     plan?.version === project.version &&
@@ -1747,6 +1753,13 @@ function ProjectWorkspace({
             design={assessment?.design ?? null}
             run={run}
             briefVersion={project.version}
+          />
+          <ComponentInventory
+            design={
+              assessment?.design && (!run || run.design_revision === assessment.design.revision)
+                ? assessment.design
+                : null
+            }
           />
         </section>
       )}
@@ -2418,196 +2431,211 @@ function ProjectWorkspace({
               />
             )}
           </div>
-          {!run && (
-            <div className="notice">
-              <ShieldCheck size={18} />
-              <p>Complete a reviewed native design run to unlock project-bound outputs.</p>
-              <button className="text-button" onClick={() => setTab('Agent plan')}>
-                Review the plan
-                <ArrowRight size={14} />
-              </button>
-            </div>
-          )}
-          {run && run.status !== 'succeeded' && (
-            <div className="notice notice-warning">
-              <span>
-                Selected run: <strong>{human(run.status)}</strong>. Outputs remain locked until
-                native checks succeed.
-              </span>
-              <button className="text-button" onClick={() => setTab('Execution')}>
-                Open execution
-                <ArrowRight size={14} />
-              </button>
-            </div>
-          )}
-          {run?.status === 'succeeded' && (
+          {api.isReadOnlyPreview ? (
+            <PreviewDeliverables
+              key={run?.id ?? 'no-run'}
+              run={run}
+              details={roleDetails}
+              onInspect={() => setTab('Design')}
+            />
+          ) : (
             <>
-              <div className="delivery-revision">
-                <Badge tone="green">Software checks passed</Badge>
-                <code>{run.design_revision}</code>
-                <button className="text-button" onClick={() => setTab('Design')}>
-                  Inspect design
-                  <ArrowRight size={14} />
-                </button>
-              </div>
-              {!run.review?.export ? (
-                <section className="export-review panel-card">
-                  <div>
-                    <div className="panel-title">
-                      <FileCheck2 size={20} />
-                      <h3>
-                        {api.isReadOnlyPreview
-                          ? 'Recorded package · export approval pending'
-                          : 'Approve this package for export'}
-                      </h3>
-                    </div>
-                    <p>
-                      {api.isReadOnlyPreview
-                        ? 'Inspect the design and its exact recorded package digest. Approval and native package downloads are available only in the local application.'
-                        : 'Inspect the design and recorded evidence, then authorize this exact package. Physical qualification remains separate.'}
-                    </p>
-                    <div className="review-digest">
-                      <span>Review ZIP SHA-256</span>
-                      <code>{reviewArtifact?.sha256 ?? 'Unavailable'}</code>
-                    </div>
-                  </div>
-                  <div className="export-review-actions">
-                    <label className="field">
-                      <span>Export reviewer</span>
-                      <input
-                        value={exportReviewer}
-                        onChange={(event) => setExportReviewer(event.target.value)}
-                        maxLength={80}
-                        disabled={api.isReadOnlyPreview || busy}
-                      />
-                    </label>
-                    <button
-                      className="button button-primary"
-                      disabled={
-                        api.isReadOnlyPreview || busy || !exportReviewer.trim() || !reviewArtifact
-                      }
-                      onClick={() => void approve()}
-                    >
-                      <FileCheck2 size={16} />
-                      Approve export
+              {!run && (
+                <div className="notice">
+                  <ShieldCheck size={18} />
+                  <p>Complete a reviewed native design run to unlock project-bound outputs.</p>
+                  <button className="text-button" onClick={() => setTab('Agent plan')}>
+                    Review the plan
+                    <ArrowRight size={14} />
+                  </button>
+                </div>
+              )}
+              {run && run.status !== 'succeeded' && (
+                <div className="notice notice-warning">
+                  <span>
+                    Selected run: <strong>{human(run.status)}</strong>. Outputs remain locked until
+                    native checks succeed.
+                  </span>
+                  <button className="text-button" onClick={() => setTab('Execution')}>
+                    Open execution
+                    <ArrowRight size={14} />
+                  </button>
+                </div>
+              )}
+              {run?.status === 'succeeded' && (
+                <>
+                  <div className="delivery-revision">
+                    <Badge tone="green">Software checks passed</Badge>
+                    <code>{run.design_revision}</code>
+                    <button className="text-button" onClick={() => setTab('Design')}>
+                      Inspect design
+                      <ArrowRight size={14} />
                     </button>
                   </div>
-                </section>
-              ) : (
-                <div className="notice notice-success">
-                  <CheckCircle2 size={19} />
-                  <div>
-                    <strong>Exact package export approved</strong>
-                    <p>
-                      By {run.review.export.reviewer}. Downloads remain bound to this revision and
-                      package digest.
-                    </p>
-                  </div>
-                </div>
+                  {!run.review?.export ? (
+                    <section className="export-review panel-card">
+                      <div>
+                        <div className="panel-title">
+                          <FileCheck2 size={20} />
+                          <h3>
+                            {api.isReadOnlyPreview
+                              ? 'Recorded package · export approval pending'
+                              : 'Approve this package for export'}
+                          </h3>
+                        </div>
+                        <p>
+                          {api.isReadOnlyPreview
+                            ? 'Inspect the design and its exact recorded package digest. Approval and native package downloads are available only in the local application.'
+                            : 'Inspect the design and recorded evidence, then authorize this exact package. Physical qualification remains separate.'}
+                        </p>
+                        <div className="review-digest">
+                          <span>Review ZIP SHA-256</span>
+                          <code>{reviewArtifact?.sha256 ?? 'Unavailable'}</code>
+                        </div>
+                      </div>
+                      <div className="export-review-actions">
+                        <label className="field">
+                          <span>Export reviewer</span>
+                          <input
+                            value={exportReviewer}
+                            onChange={(event) => setExportReviewer(event.target.value)}
+                            maxLength={80}
+                            disabled={api.isReadOnlyPreview || busy}
+                          />
+                        </label>
+                        <button
+                          className="button button-primary"
+                          disabled={
+                            api.isReadOnlyPreview ||
+                            busy ||
+                            !exportReviewer.trim() ||
+                            !reviewArtifact
+                          }
+                          onClick={() => void approve()}
+                        >
+                          <FileCheck2 size={16} />
+                          Approve export
+                        </button>
+                      </div>
+                    </section>
+                  ) : (
+                    <div className="notice notice-success">
+                      <CheckCircle2 size={19} />
+                      <div>
+                        <strong>Exact package export approved</strong>
+                        <p>
+                          By {run.review.export.reviewer}. Downloads remain bound to this revision
+                          and package digest.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
-            </>
-          )}
-          <div className="deliverable-list">
-            {Object.entries(roleDetails).map(([key, detail]) => {
-              const role = deliveries?.roles.find((item) => item.id === key);
-              const available = !!role?.download_path;
-              const Icon = detail.icon;
-              return (
-                <article className="deliverable-card" key={key} data-deliverable-id={key}>
-                  <div className="deliverable-card-top">
-                    <span className="deliverable-icon">
-                      <Icon size={23} />
-                    </span>
-                    <Badge
-                      tone={
-                        role?.status === 'available'
-                          ? 'green'
-                          : role?.status === 'partial'
-                            ? 'amber'
-                            : ''
-                      }
-                    >
-                      {api.isReadOnlyPreview && available
-                        ? 'Available in local application'
-                        : role
-                          ? ({
-                              available: 'Ready to download',
-                              partial: 'Native verification pending',
-                              awaiting_approval: 'Export review required',
-                              pending_run: 'Waiting for execution',
-                              unavailable: 'Unavailable',
-                            }[role.status] ?? human(role.status))
-                          : 'Awaiting native run'}
-                    </Badge>
+              <div className="deliverable-list">
+                {Object.entries(roleDetails).map(([key, detail]) => {
+                  const role = deliveries?.roles.find((item) => item.id === key);
+                  const available = !!role?.download_path;
+                  const Icon = detail.icon;
+                  return (
+                    <article className="deliverable-card" key={key} data-deliverable-id={key}>
+                      <div className="deliverable-card-top">
+                        <span className="deliverable-icon">
+                          <Icon size={23} />
+                        </span>
+                        <Badge
+                          tone={
+                            role?.status === 'available'
+                              ? 'green'
+                              : role?.status === 'partial'
+                                ? 'amber'
+                                : ''
+                          }
+                        >
+                          {api.isReadOnlyPreview && available
+                            ? 'Available in local application'
+                            : role
+                              ? ({
+                                  available: 'Ready to download',
+                                  partial: 'Native verification pending',
+                                  awaiting_approval: 'Export review required',
+                                  pending_run: 'Waiting for execution',
+                                  unavailable: 'Unavailable',
+                                }[role.status] ?? human(role.status))
+                              : 'Awaiting native run'}
+                        </Badge>
+                      </div>
+                      <h3>{detail.title}</h3>
+                      <p>{detail.subtitle}</p>
+                      {role && <p className="deliverable-detail">{role.detail}</p>}
+                      <button
+                        className="button"
+                        disabled={api.isReadOnlyPreview || !available || busy}
+                        onClick={() =>
+                          void perform(async () => {
+                            await api.downloadRole(role!);
+                            setNotice(detail.title + ' package verified and downloaded.');
+                          })
+                        }
+                      >
+                        <Download size={15} />
+                        Download {detail.title}
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+              {run?.status === 'succeeded' && (
+                <section className="supplier-panel panel-card">
+                  <div>
+                    <h3>Supplier observation</h3>
+                    <p>
+                      Optional, read-only availability for the exact selected manufacturer part
+                      numbers.
+                    </p>
+                    {!capabilities?.sourcing.mouser && (
+                      <p className="small muted">
+                        Connect the supplier provider in the lab service to enable this lookup.
+                      </p>
+                    )}
                   </div>
-                  <h3>{detail.title}</h3>
-                  <p>{detail.subtitle}</p>
-                  {role && <p className="deliverable-detail">{role.detail}</p>}
                   <button
                     className="button"
-                    disabled={api.isReadOnlyPreview || !available || busy}
+                    disabled={api.isReadOnlyPreview || busy || !capabilities?.sourcing.mouser}
                     onClick={() =>
-                      void perform(async () => {
-                        await api.downloadRole(role!);
-                        setNotice(detail.title + ' package verified and downloaded.');
-                      })
+                      void perform(async () => setSupplier(await api.getSupplier(run.id, 1)))
                     }
                   >
-                    <Download size={15} />
-                    Download {detail.title}
+                    <RefreshCw size={15} />
+                    Check supplier availability
                   </button>
-                </article>
-              );
-            })}
-          </div>
-          {run?.status === 'succeeded' && (
-            <section className="supplier-panel panel-card">
-              <div>
-                <h3>Supplier observation</h3>
-                <p>
-                  Optional, read-only availability for the exact selected manufacturer part numbers.
-                </p>
-                {!capabilities?.sourcing.mouser && (
-                  <p className="small muted">
-                    Connect the supplier provider in the lab service to enable this lookup.
-                  </p>
-                )}
-              </div>
-              <button
-                className="button"
-                disabled={api.isReadOnlyPreview || busy || !capabilities?.sourcing.mouser}
-                onClick={() =>
-                  void perform(async () => setSupplier(await api.getSupplier(run.id, 1)))
-                }
-              >
-                <RefreshCw size={15} />
-                Check supplier availability
-              </button>
-              {supplier && (
-                <div className="supplier-observations">
-                  <p>
-                    {human(supplier.status)} ·{' '}
-                    {supplier.observed_at ? date(supplier.observed_at) : 'No dated observation'}
-                  </p>
-                  {supplier.lines.map((line) => (
-                    <div key={line.mpn}>
-                      <strong className="mono">{line.mpn}</strong>
-                      <span>
-                        {line.required_quantity} required · {human(line.status)}
-                      </span>
-                      {line.supplier_offers.map((offer) => (
-                        <small key={offer.supplier_sku}>
-                          {offer.supplier_sku} ·{' '}
-                          {offer.stock_quantity === null
-                            ? 'Stock unknown'
-                            : offer.stock_quantity + ' in stock'}
-                        </small>
+                  {supplier && (
+                    <div className="supplier-observations">
+                      <p>
+                        {human(supplier.status)} ·{' '}
+                        {supplier.observed_at ? date(supplier.observed_at) : 'No dated observation'}
+                      </p>
+                      {supplier.lines.map((line) => (
+                        <div key={line.mpn}>
+                          <strong className="mono">{line.mpn}</strong>
+                          <span>
+                            {line.required_quantity} required · {human(line.status)}
+                          </span>
+                          {line.supplier_offers.map((offer) => (
+                            <small key={offer.supplier_sku}>
+                              {offer.supplier_sku} ·{' '}
+                              {offer.stock_quantity === null
+                                ? 'Stock unknown'
+                                : offer.stock_quantity + ' in stock'}
+                            </small>
+                          ))}
+                        </div>
                       ))}
                     </div>
-                  ))}
-                </div>
+                  )}
+                </section>
               )}
-            </section>
+            </>
           )}
           <p className="delivery-footnote">
             <ShieldCheck size={16} />

@@ -3,6 +3,7 @@ import { readFile, mkdir, writeFile, readdir, realpath, rm } from 'node:fs/promi
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { createExportPolicy } from './export-policy.mjs';
 import {
   checkedBase,
   checkedFilename,
@@ -44,6 +45,14 @@ export async function buildProtectedPreview({ input, output, base, credentials, 
     routes ? JSON.parse(await readFile(routes, 'utf8')) : { version: 1, routes: [] },
     files,
   );
+  const policy = createExportPolicy();
+  const guardedFiles = new Map();
+  for (const candidate of aliases.export_candidates) {
+    candidate.candidate_sha256 = createHash('sha256')
+      .update(policy.canonical(candidate))
+      .digest('hex');
+    for (const download of candidate.downloads) guardedFiles.set(download.file, download);
+  }
   const iterations = 600_000;
   const salt = randomBytes(16);
   const key = pbkdf2Sync(JSON.stringify([username, password]), salt, iterations, 32, 'sha256');
@@ -70,6 +79,25 @@ export async function buildProtectedPreview({ input, output, base, credentials, 
     }
     for (const [name, path] of files) {
       let bytes = await readFile(path);
+      const download = guardedFiles.get(name);
+      const zip =
+        bytes.length >= 4 &&
+        bytes[0] === 80 &&
+        bytes[1] === 75 &&
+        [
+          [3, 4],
+          [5, 6],
+          [7, 8],
+        ].some(([a, b]) => bytes[2] === a && bytes[3] === b);
+      if ((zip || name.toLowerCase().endsWith('.zip')) && !download)
+        throw Error('Every staged ZIP must be bound to explicit preview export consent.');
+      if (
+        download &&
+        (!zip ||
+          bytes.length !== download.bytes ||
+          createHash('sha256').update(bytes).digest('hex') !== download.sha256)
+      )
+        throw Error('A staged preview ZIP differs from its exact checked content binding.');
       if (name.endsWith('.html')) {
         const text = bytes.toString('utf8');
         if (!/<head(?:\s[^>]*)?>/i.test(text))
@@ -86,6 +114,8 @@ export async function buildProtectedPreview({ input, output, base, credentials, 
       'const deployment = ' +
         JSON.stringify({ salt: salt.toString('base64'), iterations, release }) +
         ';\n' +
+        createExportPolicy.toString() +
+        '\n' +
         worker,
     );
     const html = (await readFile(new URL('login.html', templates), 'utf8')).replaceAll(

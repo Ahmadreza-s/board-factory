@@ -257,3 +257,146 @@ test('snapshot refuses manifest containment, unbound previews and current projec
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test('only explicit source-study project IDs can capture real nonready document projects without inventing native runs', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'lab-preview-study-'));
+  try {
+    const source = fixture();
+    const study = {
+      id: 'source-study',
+      title: 'PDF reference',
+      version: 1,
+      latest_run_id: null,
+      assessment: { status: 'unsupported' },
+      request: {
+        prompt: 'Source study',
+        documents: [
+          { id: 'neo-x2-wifi-source', title: 'actual-source.pdf', text: 'Actual source excerpt' },
+        ],
+      },
+      runs: [],
+    };
+    (source.metadata.get('/projects') as unknown[]).push(study);
+    source.metadata.set('/projects/source-study', study);
+    const options = {
+      api: 'http://127.0.0.1:8787',
+      output: join(directory, 'out'),
+      manifest: join(directory, 'aliases.json'),
+      projects: ['project-one', 'source-study'],
+      fetchImpl: source.fetchImpl,
+    };
+    await assert.rejects(capturePreview(options), /explicitly allowlisted/);
+    const report = await capturePreview({ ...options, documentProjects: ['source-study'] });
+    assert.equal(report.document_only_projects.length, 1);
+    assert.equal(report.document_only_projects[0].native_runs, 0);
+    assert.equal(report.document_only_projects[0].source_document_id, 'neo-x2-wifi-source');
+    assert.equal(report.run_proofs.length, 1);
+    const aliases = JSON.parse(await readFile(options.manifest, 'utf8'));
+    const alias = aliases.routes.find(
+      (route: { path: string }) => route.path === '/api/lab/projects/source-study',
+    );
+    assert.deepEqual(JSON.parse(await readFile(join(options.output, alias.file), 'utf8')).runs, []);
+    study.assessment.status = 'ready';
+    await assert.rejects(
+      capturePreview({ ...options, documentProjects: ['source-study'] }),
+      /explicitly allowlisted/,
+    );
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('explicit staged ZIPs remain separately consent-gated and bound to actual source hashes; tampered role bytes are rejected', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'lab-preview-exports-'));
+  try {
+    const source = fixture();
+    const stage = join(directory, 'private-stage');
+    await mkdir(stage);
+    const artifact = {
+      id: 'review-artifact',
+      attempt_id: 'attempt-one',
+      path: 'attempts/attempt-one/outputs/review.zip',
+      sha256: 'e'.repeat(64),
+      bytes: 256,
+    };
+    Object.assign(source.run, { result: { attempt_id: 'attempt-one' }, artifacts: [artifact] });
+    const downloads = [];
+    for (const id of ['design', 'simulate', 'schematic', 'boq-bom', 'test-debug']) {
+      const bytes = Buffer.concat([
+        Buffer.from([80, 75, 3, 4]),
+        Buffer.from('a-byte-bound-role-package-' + id),
+      ]);
+      await writeFile(join(stage, id + '.zip'), bytes);
+      downloads.push({
+        id,
+        label: id,
+        status: id === 'simulate' || id === 'schematic' ? 'partial' : 'available',
+        detail: 'Actual staged role',
+        file: id + '.zip',
+        filename: 'board-factory-' + id + '.zip',
+        bytes: bytes.byteLength,
+        sha256: sha256(bytes),
+      });
+    }
+    const candidate = {
+      project_id: 'project-one',
+      project_version: 1,
+      run_id: 'native-one',
+      design_revision: source.run.design_revision,
+      input_hash: source.run.input_hash,
+      attempt_id: 'attempt-one',
+      artifact_id: artifact.id,
+      sha256: artifact.sha256,
+      bytes: artifact.bytes,
+      downloads,
+    };
+    const staging = join(stage, 'exports.json');
+    await writeFile(
+      staging,
+      JSON.stringify({
+        version: 1,
+        authorization: 'local-staging-browser-consent-required',
+        candidates: [candidate],
+      }),
+    );
+    const options = {
+      api: 'http://127.0.0.1:8787',
+      output: join(directory, 'out'),
+      manifest: join(directory, 'aliases.json'),
+      projects: ['project-one'],
+      fetchImpl: source.fetchImpl,
+      exports: staging,
+    };
+    const report = await capturePreview(options);
+    assert.equal(report.native_zip_bytes_included, true);
+    assert.equal(report.canonical_engine_approval_mutated, false);
+    const aliases = JSON.parse(await readFile(options.manifest, 'utf8'));
+    assert.equal(aliases.export_candidates.length, 1);
+    for (const item of aliases.export_candidates[0].downloads) {
+      assert.equal(item.path, '/api/lab/runs/native-one/preview-deliverables/' + item.id);
+      assert(item.file.startsWith('snapshot/'));
+      assert.equal(sha256(await readFile(join(options.output, item.file))), item.sha256);
+      const route = aliases.routes.find((route: { path: string }) => route.path === item.path);
+      assert.equal(route.file, item.file);
+      assert.equal(route.headers.etag, '"' + item.sha256 + '"');
+    }
+    const canonical = aliases.routes.find(
+      (route: { path: string }) => route.path === '/api/lab/runs/native-one/deliverables',
+    );
+    assert.equal(
+      JSON.parse(await readFile(join(options.output, canonical.file), 'utf8')).roles[0]
+        .download_path,
+      '/runs/native-one/deliverables/design',
+    );
+    assert(
+      source.calls.every(
+        (call) => call.method === 'GET' && !call.path.includes('preview-deliverables'),
+      ),
+    );
+    await writeFile(join(stage, 'design.zip'), 'changed local package');
+    await assert.rejects(capturePreview(options), /size differs|changed after/);
+    assert.equal(JSON.parse(await readFile(options.manifest, 'utf8')).export_candidates.length, 1);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
