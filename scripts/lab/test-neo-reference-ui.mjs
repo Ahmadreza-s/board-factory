@@ -13,6 +13,9 @@ const { values } = parseArgs({
     project: { type: 'string' },
     output: { type: 'string' },
     credentials: { type: 'string' },
+    'transfer-timeout-ms': { type: 'string' },
+    scope: { type: 'string', default: 'full' },
+    role: { type: 'string' },
   },
 });
 assert(
@@ -21,9 +24,30 @@ assert(
 );
 const base = values.origin.replace(/\/?$/, '/');
 const output = resolve(values.output);
+assert(
+  ['full', 'transfers', 'deliveries'].includes(values.scope),
+  'Use --scope full|transfers|deliveries.',
+);
+assert(
+  !values.role ||
+    ['design', 'simulate', 'schematic', 'boq-bom', 'test-debug'].includes(values.role),
+  'Use an indexed deliverable role.',
+);
+const transferTimeout = values['transfer-timeout-ms']
+  ? Number(values['transfer-timeout-ms'])
+  : null;
+assert(
+  transferTimeout === null ||
+    (Number.isSafeInteger(transferTimeout) &&
+      transferTimeout >= 30000 &&
+      transferTimeout <= 900000),
+  'Use a transfer budget between 30000 and 900000 milliseconds.',
+);
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const evidence = {
   status: 'pending',
+  scope: values.scope,
+  role: values.role ?? null,
   origin: base,
   project_id: values.project,
   layouts: [],
@@ -32,8 +56,22 @@ const evidence = {
   accessibility: [],
   errors: [],
   writes: [],
+  transfer_timeout_ms: transferTimeout,
 };
 await mkdir(output, { recursive: true });
+async function progress(phase, detail) {
+  await writeFile(
+    resolve(output, 'progress.json'),
+    JSON.stringify({
+      phase,
+      detail,
+      layouts: evidence.layouts.length,
+      native_views: evidence.native_views.length,
+      downloads: evidence.downloads.length,
+      checked_at: new Date().toISOString(),
+    }) + '\n',
+  );
+}
 const browser = await chromium.launch({
   channel: 'chrome',
   headless: true,
@@ -297,15 +335,16 @@ try {
   await page.getByRole('heading', { name: project.title, exact: true }).waitFor();
   await page.getByRole('combobox', { name: 'Reference board', exact: true }).waitFor();
   const tabs = ['Design', 'Requirements', 'Agent plan', 'Execution', 'Deliverables'];
-  for (const width of [390, 768, 1440, 2560]) {
+  for (const width of values.scope === 'full' ? [390, 768, 1440, 2560] : []) {
     await page.setViewportSize({ width, height: 1000 });
     for (const label of tabs) {
       await tab(label);
       await layout(label, width);
       if ([390, 1440].includes(width)) await audit(label + '@' + width);
+      await progress('layouts', label + '@' + width);
     }
   }
-  for (const width of [390, 1440]) {
+  for (const width of values.scope === 'full' ? [390, 1440] : []) {
     await page.setViewportSize({ width, height: 1000 });
     await tab('Design');
     for (const board of manifest.boards) {
@@ -458,89 +497,106 @@ try {
           focus,
           pan,
         });
+        await progress('native', board.id + '/' + kind + '@' + width);
       }
     }
     await page.screenshot({ path: resolve(output, 'native-' + width + '.png'), fullPage: true });
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
-  const executionRequests = [];
-  const recordExecutionRequest = (request) => executionRequests.push(request.url());
-  page.on('request', recordExecutionRequest);
-  await tab('Execution');
-  const evidenceBrowsers = page.getByTestId('neo-evidence-browser');
-  assert.equal(await evidenceBrowsers.count(), 3);
-  for (const list of await evidenceBrowsers.all())
-    assert((await list.getByTestId('neo-evidence-row').count()) <= 12);
-  for (const list of await page.getByTestId('neo-metric-browser').all())
-    assert((await list.locator('article').count()) <= 18);
-  const indexed = evidenceBrowsers.first();
-  const firstEvidence = indexed.getByTestId('neo-evidence-row').first();
-  const firstId = await firstEvidence.getAttribute('data-artifact-id');
-  const firstArtifact = manifest.artifacts.find((item) => item.id === firstId);
-  assert(firstArtifact);
-  const firstPath = new URL('lab/neo-reference/' + firstArtifact.path, base).pathname;
-  assert(!executionRequests.some((url) => new URL(url).pathname === firstPath));
-  assert.equal(await firstEvidence.locator('pre').count(), 0);
-  await firstEvidence.locator('summary').click();
-  await until(
-    async () =>
-      (await firstEvidence.innerText()).includes(
-        'Verified ' + firstArtifact.bytes.toLocaleString('en') + ' bytes',
-      ),
-    'lazy checked evidence inspection',
-  );
-  await firstEvidence.locator('summary').click();
-  await until(async () => (await firstEvidence.locator('pre').count()) === 0, 'evidence cleanup');
-  await indexed.getByRole('button', { name: 'Next engineering evidence', exact: true }).click();
-  assert.notEqual(
-    await indexed.getByTestId('neo-evidence-row').first().getAttribute('data-artifact-id'),
-    firstId,
-  );
-  const lastEvidence = manifest.artifacts.find(
-    (item) => item.id === manifest.sections.evidence.at(-1),
-  );
-  await indexed.getByRole('searchbox').fill(lastEvidence.source_path);
-  await indexed.locator('[data-artifact-id="' + lastEvidence.id + '"]').waitFor();
-  await indexed.getByRole('searchbox').fill('');
-  const metrics = page.getByTestId('neo-metric-browser').first();
-  const firstMetric = await metrics.locator('article').first().innerText();
-  await metrics.getByRole('button', { name: 'Next switching metrics', exact: true }).click();
-  assert.notEqual(await metrics.locator('article').first().innerText(), firstMetric);
-  const summaryArtifact = manifest.artifacts.find((item) => item.id === manifest.ui_summary);
-  const summary = await get('lab/neo-reference/' + summaryArtifact.path);
-  const secondPlot = manifest.artifacts.find((item) => item.id === summary.simulation.waveforms[1]);
-  await page.getByRole('combobox', { name: 'Switching waveform', exact: true }).click();
-  await page
-    .locator('[data-lab-select-popup]')
-    .filter({ visible: true })
-    .getByRole('option', {
-      name: secondPlot.source_path.replace('engineering/projects/neo-reference/', ''),
-      exact: true,
-    })
-    .click();
-  await until(
-    async () =>
-      (await page.getByAltText('Recorded simulation waveform ' + secondPlot.id).count()) === 1,
-    'selected exact waveform',
-  );
-  page.off('request', recordExecutionRequest);
-  evidence.execution_navigation = {
-    lazy_evidence: firstId,
-    last_searchable_evidence: lastEvidence.id,
-    bounded_pages: true,
-    switching_waveform: secondPlot.id,
-  };
-  await page.getByRole('button', { name: 'Verify evidence files', exact: true }).click();
-  await page.getByTestId('neo-evidence-result').waitFor({ timeout: 60000 });
-  evidence.evidence_verification = await page.getByTestId('neo-evidence-result').innerText();
+  if (values.scope !== 'deliveries') {
+    const executionRequests = [];
+    const recordExecutionRequest = (request) => executionRequests.push(request.url());
+    page.on('request', recordExecutionRequest);
+    await tab('Execution');
+    const evidenceBrowsers = page.getByTestId('neo-evidence-browser');
+    assert.equal(await evidenceBrowsers.count(), 3);
+    for (const list of await evidenceBrowsers.all())
+      assert((await list.getByTestId('neo-evidence-row').count()) <= 12);
+    for (const list of await page.getByTestId('neo-metric-browser').all())
+      assert((await list.locator('article').count()) <= 18);
+    const indexed = evidenceBrowsers.first();
+    const firstEvidence = indexed.getByTestId('neo-evidence-row').first();
+    const firstId = await firstEvidence.getAttribute('data-artifact-id');
+    const firstArtifact = manifest.artifacts.find((item) => item.id === firstId);
+    assert(firstArtifact);
+    const firstPath = new URL('lab/neo-reference/' + firstArtifact.path, base).pathname;
+    assert(!executionRequests.some((url) => new URL(url).pathname === firstPath));
+    assert.equal(await firstEvidence.locator('pre').count(), 0);
+    await firstEvidence.locator('summary').click();
+    await until(
+      async () =>
+        (await firstEvidence.innerText()).includes(
+          'Verified ' + firstArtifact.bytes.toLocaleString('en') + ' bytes',
+        ),
+      'lazy checked evidence inspection',
+    );
+    await firstEvidence.locator('summary').click();
+    await until(async () => (await firstEvidence.locator('pre').count()) === 0, 'evidence cleanup');
+    await indexed.getByRole('button', { name: 'Next engineering evidence', exact: true }).click();
+    assert.notEqual(
+      await indexed.getByTestId('neo-evidence-row').first().getAttribute('data-artifact-id'),
+      firstId,
+    );
+    const lastEvidence = manifest.artifacts.find(
+      (item) => item.id === manifest.sections.evidence.at(-1),
+    );
+    await indexed.getByRole('searchbox').fill(lastEvidence.source_path);
+    await indexed.locator('[data-artifact-id="' + lastEvidence.id + '"]').waitFor();
+    await indexed.getByRole('searchbox').fill('');
+    const metrics = page.getByTestId('neo-metric-browser').first();
+    const firstMetric = await metrics.locator('article').first().innerText();
+    await metrics.getByRole('button', { name: 'Next switching metrics', exact: true }).click();
+    assert.notEqual(await metrics.locator('article').first().innerText(), firstMetric);
+    const summaryArtifact = manifest.artifacts.find((item) => item.id === manifest.ui_summary);
+    const summary = await get('lab/neo-reference/' + summaryArtifact.path);
+    const secondPlot = manifest.artifacts.find(
+      (item) => item.id === summary.simulation.waveforms[1],
+    );
+    await page.getByRole('combobox', { name: 'Switching waveform', exact: true }).click();
+    await page
+      .locator('[data-lab-select-popup]')
+      .filter({ visible: true })
+      .getByRole('option', {
+        name: secondPlot.source_path.replace('engineering/projects/neo-reference/', ''),
+        exact: true,
+      })
+      .click();
+    await until(
+      async () =>
+        (await page.getByAltText('Recorded simulation waveform ' + secondPlot.id).count()) === 1,
+      'selected exact waveform',
+    );
+    page.off('request', recordExecutionRequest);
+    evidence.execution_navigation = {
+      lazy_evidence: firstId,
+      last_searchable_evidence: lastEvidence.id,
+      bounded_pages: true,
+      switching_waveform: secondPlot.id,
+    };
+    await progress('evidence', 'Verifying all indexed report bytes');
+    await page.getByRole('button', { name: 'Verify evidence files', exact: true }).click();
+    await until(
+      async () => {
+        const alerts = (await page.getByRole('alert').allTextContents())
+          .map((text) => text.trim())
+          .filter(Boolean);
+        if (alerts.length) throw Error('Evidence inspection: ' + alerts.join('; '));
+        return page.getByTestId('neo-evidence-result').isVisible();
+      },
+      'complete indexed evidence inspection',
+      transferTimeout ?? 60000,
+    );
+    evidence.evidence_verification = await page.getByTestId('neo-evidence-result').innerText();
+  }
   await tab('Deliverables');
   assert.equal(await page.locator('[data-deliverable-id]').count(), 5);
   for (const button of await page.locator('[data-deliverable-id] button').all())
     assert.equal(await button.isEnabled(), false);
   await approve();
-  for (const role of manifest.roles) {
+  for (const role of manifest.roles.filter((item) => !values.role || item.id === values.role)) {
+    await progress('downloads', role.id);
     const card = page.locator('[data-deliverable-id="' + role.id + '"]');
-    const pending = page.waitForEvent('download', { timeout: 90000 });
+    const pending = page.waitForEvent('download', { timeout: transferTimeout ?? 90000 });
     await card.getByRole('button', { name: 'Download ' + role.label, exact: true }).click();
     const download = await pending;
     const path = resolve(output, role.filename);

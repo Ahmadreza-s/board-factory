@@ -1088,6 +1088,78 @@ export async function fetchNeoArtifact(
   return checked;
 }
 
+export type NeoEvidenceProgress = {
+  completed: number;
+  total: number;
+  bytes: number;
+  total_bytes: number;
+};
+async function mapNeoArtifacts<T>(
+  artifacts: readonly NeoArtifact[],
+  map: (bytes: Uint8Array) => T,
+  signal: AbortSignal | undefined,
+  request: typeof fetch,
+  progress?: (value: NeoEvidenceProgress) => void,
+): Promise<T[]> {
+  signal?.throwIfAborted();
+  ensure(artifacts.length <= 2000, 'The evidence batch exceeds the indexed artifact bound.');
+  const controller = new AbortController();
+  const cancel = () => controller.abort(signal?.reason);
+  signal?.addEventListener('abort', cancel, { once: true });
+  const results: T[] = new Array(artifacts.length);
+  const total_bytes = artifacts.reduce((sum, item) => sum + item.bytes, 0);
+  let next = 0,
+    completed = 0,
+    bytes = 0;
+  let failed = false;
+  let failure: unknown;
+  async function worker() {
+    while (!controller.signal.aborted) {
+      const index = next++;
+      if (index >= artifacts.length) return;
+      try {
+        const payload = await fetchNeoArtifact(artifacts[index], controller.signal, request);
+        controller.signal.throwIfAborted();
+        results[index] = map(payload);
+        completed++;
+        bytes += payload.byteLength;
+        progress?.({ completed, total: artifacts.length, bytes, total_bytes });
+      } catch (reason) {
+        if (!failed) {
+          failed = true;
+          failure = reason;
+          controller.abort(reason);
+        }
+        return;
+      }
+    }
+  }
+  try {
+    await Promise.all(Array.from({ length: Math.min(4, artifacts.length) }, worker));
+    if (failed) throw failure;
+    signal?.throwIfAborted();
+    return results;
+  } finally {
+    signal?.removeEventListener('abort', cancel);
+  }
+}
+export async function verifyNeoArtifacts(
+  artifacts: readonly NeoArtifact[],
+  signal?: AbortSignal,
+  request: typeof fetch = fetch,
+  progress?: (value: NeoEvidenceProgress) => void,
+) {
+  // Verification retains counts only, rather than a whole evidence-sized byte array.
+  const lengths = await mapNeoArtifacts(
+    artifacts,
+    (bytes) => bytes.byteLength,
+    signal,
+    request,
+    progress,
+  );
+  return { count: lengths.length, bytes: lengths.reduce((sum, length) => sum + length, 0) };
+}
+
 export async function loadNeoSchematicRegions(
   release: NeoReferenceRelease,
   preview: NeoArtifact,
@@ -1388,19 +1460,19 @@ export async function verifiedNeoRole(
   signal?.throwIfAborted();
   const role = release.manifest.roles.find((item) => item.id === roleId);
   ensure(role, 'The requested reference role is not indexed.');
-  const files = [];
-  for (const member of role.files) {
-    signal?.throwIfAborted();
+  const artifacts = role.files.map((member) => {
     const artifact = release.manifest.artifacts.find((item) => item.path === member.path);
     ensure(
       artifact && artifact.sha256 === member.sha256 && artifact.bytes === member.bytes,
       'A role member lost its indexed identity.',
     );
-    files.push({
-      path: member.archive_path,
-      bytes: await fetchNeoArtifact(artifact, signal, request),
-    });
-  }
+    return artifact;
+  });
+  const payloads = await mapNeoArtifacts(artifacts, (bytes) => bytes, signal, request);
+  const files = role.files.map((member, index) => ({
+    path: member.archive_path,
+    bytes: payloads[index],
+  }));
   signal?.throwIfAborted();
   const bytes = buildNeoReferenceZip(files);
   ensure(

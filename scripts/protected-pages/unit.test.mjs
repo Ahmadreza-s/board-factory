@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createDecipheriv, createHash, pbkdf2Sync } from 'node:crypto';
-import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { gunzipSync } from 'node:zlib';
@@ -12,8 +12,68 @@ import {
   checkedBase,
   checkedFilename,
   checkedRoutes,
+  proofName,
   readCredentials,
 } from './lib.mjs';
+
+const fixtureUsername = 'fixture';
+const fixturePassword = 'long-private-unit-fixture-password';
+
+async function reuseFixture(run) {
+  // Canonicalize macOS /var before testing user-controlled parent-path symlinks.
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'board-preview-reuse-')));
+  try {
+    const source = join(root, 'source');
+    await mkdir(join(source, 'assets'), { recursive: true });
+    await writeFile(
+      join(source, 'index.html'),
+      '<html><head><title>Fixture</title></head><body>Private design</body></html>',
+    );
+    await writeFile(
+      join(source, 'assets/stable.json'),
+      JSON.stringify({ fixture: 'actual-source-'.repeat(1000) }),
+    );
+    await writeFile(
+      join(source, 'assets/stable.bin'),
+      Buffer.from(Array.from({ length: 256 }, (_, i) => i)),
+    );
+    await writeFile(join(source, 'assets/app.js'), 'console.log("old fixture");');
+    const credentials = join(root, 'private-login.txt');
+    await writeFile(credentials, `Username: ${fixtureUsername}\nPassword: ${fixturePassword}\n`, {
+      mode: 0o600,
+    });
+    const parent = join(root, 'parent');
+    const options = { input: source, base: '/board-preview/', credentials };
+    const first = await buildProtectedPreview({ ...options, output: parent });
+    const metadata = JSON.parse(
+      /^const deployment = (.*);/.exec(await readFile(join(parent, 'gate-worker.js'), 'utf8'))[1],
+    );
+    const key = pbkdf2Sync(
+      JSON.stringify([fixtureUsername, fixturePassword]),
+      Buffer.from(metadata.salt, 'base64'),
+      metadata.iterations,
+      32,
+      'sha256',
+    );
+    const packetPath = (name, directory = parent) =>
+      join(directory, '_sealed', createHash('sha256').update(name).digest('hex') + '.bin');
+    const decrypt = (name, raw) => {
+      const decipher = createDecipheriv('aes-256-gcm', key, raw.subarray(0, 12));
+      decipher.setAAD(Buffer.from(name));
+      decipher.setAuthTag(raw.subarray(-16));
+      const packed = Buffer.concat([decipher.update(raw.subarray(12, -16)), decipher.final()]);
+      assert([0, 1].includes(packed[0]));
+      return packed[0] ? gunzipSync(packed.subarray(1)) : packed.subarray(1);
+    };
+    try {
+      await run({ root, source, parent, options, first, metadata, packetPath, decrypt });
+    } finally {
+      key.fill(0);
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
 
 test('site, filename and exact query route boundaries', () => {
   for (const base of ['/', '/board-factory-preview/', '/clients/design-preview/'])
@@ -205,4 +265,252 @@ test('build is new-directory-only, byte authenticated and rejects private source
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+test('optional reuse preserves exact old ciphertext only for authenticated identical postprocessed bytes', async () => {
+  await reuseFixture(
+    async ({ root, source, parent, options, first, metadata, packetPath, decrypt }) => {
+      await writeFile(join(source, 'assets/app.js'), 'console.log("new fixture");');
+      await writeFile(join(source, 'assets/new.txt'), 'A newly introduced source file');
+      const target = join(root, 'next');
+      const next = await buildProtectedPreview({ ...options, output: target, reuseFrom: parent });
+      assert.notEqual(next.release, first.release);
+      assert.equal(next.encryptedFiles, 5);
+      assert.equal(next.reusedFiles, 2);
+      assert.equal(next.reusedPackets, 4); // Two assets, the unchanged proof and the unchanged route manifest.
+      const currentMetadata = JSON.parse(
+        /^const deployment = (.*);/.exec(await readFile(join(target, 'gate-worker.js'), 'utf8'))[1],
+      );
+      assert.equal(currentMetadata.salt, metadata.salt);
+      assert.equal(currentMetadata.iterations, metadata.iterations);
+      assert.equal(currentMetadata.release, next.release);
+      for (const name of ['assets/stable.json', 'assets/stable.bin', proofName]) {
+        assert.deepEqual(
+          await readFile(packetPath(name, target)),
+          await readFile(packetPath(name)),
+        );
+      }
+      for (const name of ['assets/app.js', 'index.html']) {
+        const old = await readFile(packetPath(name));
+        const changed = await readFile(packetPath(name, target));
+        assert.notDeepEqual(changed.subarray(0, 12), old.subarray(0, 12));
+        assert.notDeepEqual(changed, old);
+      }
+      assert.equal(
+        decrypt('assets/app.js', await readFile(packetPath('assets/app.js', target))).toString(),
+        'console.log("new fixture");',
+      );
+      assert.equal(
+        decrypt('assets/new.txt', await readFile(packetPath('assets/new.txt', target))).toString(),
+        'A newly introduced source file',
+      );
+      const openedHtml = decrypt(
+        'index.html',
+        await readFile(packetPath('index.html', target)),
+      ).toString();
+      assert(openedHtml.includes('gate-session.js?v=' + next.release));
+      assert(!openedHtml.includes('gate-session.js?v=' + first.release));
+      const login = await readFile(join(target, 'index.html'), 'utf8');
+      assert(login.includes('data-release="' + next.release + '"'));
+      assert(login.includes('gate-login.js?v=' + next.release));
+      for (const file of ['gate-worker.js', 'gate-login.js', 'gate-session.js', 'index.html']) {
+        const text = await readFile(join(target, file), 'utf8');
+        assert(!text.includes(fixturePassword));
+      }
+    },
+  );
+});
+
+test('reuse rejects wrong credentials or base before output; fresh-key builds still permit credential rotation', async () => {
+  await reuseFixture(async ({ root, source, parent, options, metadata }) => {
+    const credentials = join(root, 'rotated-login.txt');
+    await writeFile(
+      credentials,
+      'Username: fixture\nPassword: a-different-long-private-password\n',
+      { mode: 0o600 },
+    );
+    const denied = join(root, 'wrong-login');
+    await assert.rejects(
+      buildProtectedPreview({ ...options, output: denied, credentials, reuseFrom: parent }),
+      /proof failed authentication/,
+    );
+    await assert.rejects(readFile(join(denied, 'gate-worker.js')), { code: 'ENOENT' });
+    const wrongBase = join(root, 'wrong-base');
+    await assert.rejects(
+      buildProtectedPreview({
+        ...options,
+        output: wrongBase,
+        base: '/different-base/',
+        reuseFrom: parent,
+      }),
+      /site base or release/,
+    );
+    await assert.rejects(readFile(join(wrongBase, 'gate-worker.js')), { code: 'ENOENT' });
+    const fresh = join(root, 'fresh-key');
+    const result = await buildProtectedPreview({
+      ...options,
+      input: source,
+      output: fresh,
+      credentials,
+    });
+    const next = JSON.parse(
+      /^const deployment = (.*);/.exec(await readFile(join(fresh, 'gate-worker.js'), 'utf8'))[1],
+    );
+    assert.notEqual(next.salt, metadata.salt);
+    assert.equal(result.reusedFiles, 0);
+    assert.equal(result.reusedPackets, 0);
+  });
+});
+
+test('parent configuration is strict public JSON and rejects duplicate or malformed base/release metadata', async () => {
+  await reuseFixture(async ({ root, parent, options, metadata }) => {
+    const workerPath = join(parent, 'gate-worker.js');
+    const worker = await readFile(workerPath, 'utf8');
+    for (const [label, prefix] of [
+      ['iterations', JSON.stringify({ ...metadata, iterations: 1 })],
+      ['salt', JSON.stringify({ ...metadata, salt: 'invalid' })],
+      ['release', JSON.stringify({ ...metadata, release: '../other' })],
+      ['duplicate', JSON.stringify(metadata).replace('{', '{"iterations":600000,')],
+      ['javascript', JSON.stringify(metadata) + ';throw Error("must never execute")'],
+    ]) {
+      await writeFile(
+        workerPath,
+        worker.replace(/^const deployment = .*;/, 'const deployment = ' + prefix + ';'),
+      );
+      await assert.rejects(
+        buildProtectedPreview({ ...options, output: join(root, label), reuseFrom: parent }),
+        /deployment/,
+      );
+    }
+    await writeFile(workerPath, worker);
+    const loginPath = join(parent, 'index.html');
+    const login = await readFile(loginPath, 'utf8');
+    for (const [label, html] of [
+      ['duplicate-base', login.replace('<body ', '<body data-base="/board-preview/" ')],
+      [
+        'duplicate-body',
+        login + '<body data-base="/board-preview/" data-release="' + metadata.release + '">',
+      ],
+      [
+        'wrong-release',
+        login.replace(
+          'data-release="' + metadata.release + '"',
+          'data-release="' + 'a'.repeat(32) + '"',
+        ),
+      ],
+    ]) {
+      await writeFile(loginPath, html);
+      await assert.rejects(
+        buildProtectedPreview({ ...options, output: join(root, label), reuseFrom: parent }),
+        /site base or release/,
+      );
+    }
+  });
+});
+
+test('reuse fails closed for altered proof or ciphertext and removes only its newly created output', async () => {
+  await reuseFixture(async ({ root, parent, options, packetPath }) => {
+    const proofPath = packetPath(proofName);
+    const proof = await readFile(proofPath);
+    const corruptProof = Buffer.from(proof);
+    corruptProof[15] ^= 1;
+    await writeFile(proofPath, corruptProof);
+    await assert.rejects(
+      buildProtectedPreview({ ...options, output: join(root, 'bad-proof'), reuseFrom: parent }),
+      /proof failed authentication/,
+    );
+    await writeFile(proofPath, proof);
+    const assetPath = packetPath('assets/stable.json');
+    const asset = await readFile(assetPath);
+    const corrupt = Buffer.from(asset);
+    corrupt[20] ^= 1;
+    await writeFile(assetPath, corrupt);
+    const denied = join(root, 'bad-asset');
+    await assert.rejects(
+      buildProtectedPreview({ ...options, output: denied, reuseFrom: parent }),
+      /failed authentication or decompression/,
+    );
+    await assert.rejects(readFile(join(denied, 'index.html')), { code: 'ENOENT' });
+    await writeFile(assetPath, asset);
+    const existing = join(root, 'existing');
+    await mkdir(existing);
+    await writeFile(join(existing, 'marker.txt'), 'Keep the earlier directory');
+    await assert.rejects(
+      buildProtectedPreview({ ...options, output: existing, reuseFrom: parent }),
+    );
+    assert.equal(
+      await readFile(join(existing, 'marker.txt'), 'utf8'),
+      'Keep the earlier directory',
+    );
+  });
+});
+
+test('reuse rejects parent symlinks and overlapping source/output, while missing old members are sealed fresh', async () => {
+  await reuseFixture(async ({ root, source, parent, options, packetPath, decrypt }) => {
+    const linked = join(root, 'linked-parent');
+    await symlink(parent, linked);
+    await assert.rejects(
+      buildProtectedPreview({ ...options, output: join(root, 'linked-output'), reuseFrom: linked }),
+      /symbolic links/,
+    );
+    const ancestor = join(root, 'linked-ancestor');
+    await symlink(root, ancestor);
+    await assert.rejects(
+      buildProtectedPreview({
+        ...options,
+        output: join(root, 'ancestor-output'),
+        reuseFrom: join(ancestor, 'parent'),
+      }),
+      /symbolic links/,
+    );
+    await assert.rejects(
+      buildProtectedPreview({ ...options, output: join(parent, 'nested'), reuseFrom: parent }),
+      /separate/,
+    );
+    await assert.rejects(
+      buildProtectedPreview({
+        ...options,
+        output: join(root, 'source-as-parent'),
+        reuseFrom: source,
+      }),
+      /separate/,
+    );
+    const assetPath = packetPath('assets/stable.bin');
+    const packet = await readFile(assetPath);
+    await rm(assetPath);
+    await symlink(packetPath('assets/stable.json'), assetPath);
+    await assert.rejects(
+      buildProtectedPreview({ ...options, output: join(root, 'member-link'), reuseFrom: parent }),
+      /linked, invalid/,
+    );
+    await rm(assetPath);
+    const target = join(root, 'missing-fresh');
+    await buildProtectedPreview({ ...options, output: target, reuseFrom: parent });
+    const fresh = await readFile(packetPath('assets/stable.bin', target));
+    assert.notDeepEqual(fresh, packet);
+    assert.deepEqual(
+      decrypt('assets/stable.bin', fresh),
+      await readFile(join(source, 'assets/stable.bin')),
+    );
+  });
+});
+
+test('current plaintext ZIP and source-path guards still execute when reuse is requested', async () => {
+  await reuseFixture(async ({ root, source, parent, options }) => {
+    await writeFile(join(source, 'assets/stable.bin'), Buffer.from([80, 75, 3, 4, 0, 0]));
+    await assert.rejects(
+      buildProtectedPreview({
+        ...options,
+        output: join(root, 'unreviewed-zip'),
+        reuseFrom: parent,
+      }),
+      /Every staged ZIP/,
+    );
+    await rm(join(source, 'assets/stable.bin'));
+    await symlink(options.credentials, join(source, 'secret-link'));
+    await assert.rejects(
+      buildProtectedPreview({ ...options, output: join(root, 'unsafe-source'), reuseFrom: parent }),
+      /symbolic links/,
+    );
+  });
 });

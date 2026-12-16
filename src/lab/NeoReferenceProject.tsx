@@ -43,11 +43,13 @@ import {
   neoSolverTraceArtifacts,
   verifiedNeoArtifactDownload,
   verifiedNeoRole,
+  verifyNeoArtifacts,
   type NeoArtifact,
   type NeoGate,
   type NeoReferenceReceipt,
   type NeoReferenceRelease,
   type NeoSchematicRegions,
+  type NeoEvidenceProgress,
 } from './neo-reference-data';
 import './design-viewport.css';
 import './reference-project.css';
@@ -972,39 +974,78 @@ function Execution({ project, release }: { project: Project; release: NeoReferen
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState('');
+  const [progress, setProgress] = useState<NeoEvidenceProgress | null>(null);
+  const lifetime = useRef<AbortController | null>(null);
+  useLayoutEffect(() => {
+    const controller = new AbortController();
+    lifetime.current = controller;
+    return () => {
+      controller.abort();
+      if (lifetime.current === controller) lifetime.current = null;
+    };
+  }, []);
+  const active = (controller: AbortController) =>
+    lifetime.current === controller && !controller.signal.aborted;
   async function verify() {
+    const controller = lifetime.current;
+    if (busy || !controller || !active(controller)) return;
+    function requireActive() {
+      controller!.signal.throwIfAborted();
+      if (!active(controller!))
+        throw new DOMException('The Execution view was closed.', 'AbortError');
+    }
+    async function fresh() {
+      requireActive();
+      const [latest, current] = await Promise.all([
+        getProject(project.id, controller!.signal),
+        loadNeoReference(controller!.signal),
+      ]);
+      requireActive();
+      await checkNeoProject(latest, current);
+      requireActive();
+      if (latest.version !== project.version || current.manifest_sha256 !== release.manifest_sha256)
+        throw Error(
+          'The saved brief version or reference release changed. Reload this reference before checking its evidence.',
+        );
+      return current;
+    }
     setBusy(true);
     setError('');
     setResult('');
+    setProgress(null);
     try {
-      const [latest, current] = await Promise.all([getProject(project.id), loadNeoReference()]);
-      await checkNeoProject(latest, current);
-      if (latest.version !== project.version || current.manifest_sha256 !== release.manifest_sha256)
-        throw Error(
-          'The saved brief version changed. Reload this reference before checking its evidence.',
-        );
+      const current = await fresh();
       const ids = [
         ...new Set(
-          release.summary.execution
+          current.summary.execution
             .flatMap((item) => item.artifacts)
-            .concat(release.manifest.sections.evidence),
+            .concat(current.manifest.sections.evidence),
         ),
       ];
-      let bytes = 0;
-      for (const id of ids) {
-        const item = release.manifest.artifacts.find((artifact) => artifact.id === id)!;
-        bytes += (await fetchNeoArtifact(item)).byteLength;
-      }
+      const artifacts = ids.map((id) => current.manifest.artifacts.find((item) => item.id === id)!);
+      setProgress({
+        completed: 0,
+        total: artifacts.length,
+        bytes: 0,
+        total_bytes: artifacts.reduce((sum, item) => sum + item.bytes, 0),
+      });
+      const checked = await verifyNeoArtifacts(artifacts, controller.signal, fetch, (value) => {
+        if (active(controller)) setProgress(value);
+      });
+      requireActive();
+      await fresh();
+      requireActive();
       setResult(
-        ids.length +
+        checked.count +
           ' indexed evidence artifacts verified · ' +
-          bytes.toLocaleString('en') +
+          checked.bytes.toLocaleString('en') +
           ' bytes matched exact SHA-256 values. This inspection did not execute a new native or physical job.',
       );
     } catch (reason) {
+      if (!active(controller)) return;
       setError(reason instanceof Error ? reason.message : 'Evidence verification failed.');
     } finally {
-      setBusy(false);
+      if (active(controller)) setBusy(false);
     }
   }
   return (
@@ -1038,6 +1079,29 @@ function Execution({ project, release }: { project: Project; release: NeoReferen
           {busy ? 'Checking evidence…' : 'Verify evidence files'}
         </button>
       </section>
+      {busy && progress && (
+        <div
+          className="notice"
+          role="status"
+          data-testid="neo-evidence-progress"
+          style={{ flexDirection: 'column', alignItems: 'stretch' }}
+        >
+          <p>
+            {progress.completed.toLocaleString('en')} / {progress.total.toLocaleString('en')} files
+            verified · {progress.bytes.toLocaleString('en')} /{' '}
+            {progress.total_bytes.toLocaleString('en')} bytes matched.{' '}
+            {progress.completed === progress.total
+              ? 'Confirming the current project and release…'
+              : 'Up to four files are checked concurrently.'}
+          </p>
+          <progress
+            value={progress.completed}
+            max={Math.max(1, progress.total)}
+            aria-label="Verified evidence files"
+            style={{ width: '100%', marginTop: 8 }}
+          />
+        </div>
+      )}
       {error && (
         <p className="notice notice-error" role="alert">
           {error}

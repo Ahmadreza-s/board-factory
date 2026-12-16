@@ -21,6 +21,7 @@ import {
   safeNeoPath,
   verifiedNeoRole,
   verifiedNeoArtifactDownload,
+  verifyNeoArtifacts,
   type NeoReferenceManifest,
 } from '../src/lab/neo-reference-data';
 
@@ -611,7 +612,7 @@ test('revoked lifetime signals stop loader, ZIP and trace results even when a tr
     const controller = new AbortController();
     let requests = 0;
     const cancelAfterResponse: typeof fetch = async (input, init) => {
-      assert.equal(init?.signal, controller.signal);
+      assert.ok(init?.signal);
       requests++;
       const response = await f.request(input, init);
       controller.abort();
@@ -636,8 +637,128 @@ test('revoked lifetime signals stop loader, ZIP and trace results even when a tr
             cancelAfterResponse,
           );
     await assert.rejects(operation, { name: 'AbortError' });
-    assert.equal(requests, 1);
+    assert.ok(requests >= 1 && requests <= (kind === 'zip' ? 4 : 1));
   }
+});
+
+test('evidence verification has at most four concurrent requests and reports only verified counts and bytes', async () => {
+  const f = await fixture();
+  const artifacts = f.release.manifest.artifacts.slice(0, 12);
+  let active = 0,
+    peak = 0;
+  const finished: string[] = [];
+  const updates: { completed: number; bytes: number; total: number; total_bytes: number }[] = [];
+  const request: typeof fetch = async (input, init) => {
+    const path = String(input).split('/lab/neo-reference/')[1];
+    const index = artifacts.findIndex((item) => item.path === path);
+    active++;
+    peak = Math.max(peak, active);
+    try {
+      await new Promise((done) => setTimeout(done, index === 0 ? 25 : 2));
+      finished.push(path);
+      return await f.request(input, init);
+    } finally {
+      active--;
+    }
+  };
+  const result = await verifyNeoArtifacts(artifacts, undefined, request, (value) =>
+    updates.push(value),
+  );
+  assert.equal(peak, 4);
+  assert.equal(active, 0);
+  assert.notEqual(finished[0], artifacts[0].path);
+  assert.deepEqual(result, {
+    count: artifacts.length,
+    bytes: artifacts.reduce((sum, item) => sum + item.bytes, 0),
+  });
+  assert.deepEqual(
+    updates.map((item) => item.completed),
+    Array.from({ length: artifacts.length }, (_, i) => i + 1),
+  );
+  assert.equal(updates.at(-1)!.bytes, result.bytes);
+  assert.equal(updates.at(-1)!.total_bytes, result.bytes);
+});
+
+test('one failed member aborts the other in-flight requests and never reports successful completion', async () => {
+  const f = await fixture();
+  const artifacts = f.release.manifest.artifacts.slice(0, 10);
+  let started = 0,
+    cancelled = 0;
+  const completed: number[] = [];
+  const request: typeof fetch = async (input, init) => {
+    const ordinal = started++;
+    assert.ok(init?.signal);
+    if (ordinal === 0) {
+      await new Promise((done) => setTimeout(done, 5));
+      return new Response('unavailable', { status: 503 });
+    }
+    return await new Promise<Response>((_, reject) => {
+      const abort = () => {
+        cancelled++;
+        reject(init!.signal!.reason);
+      };
+      if (init!.signal!.aborted) abort();
+      else init!.signal!.addEventListener('abort', abort, { once: true });
+    });
+  };
+  await assert.rejects(
+    verifyNeoArtifacts(artifacts, undefined, request, (value) => completed.push(value.completed)),
+    /HTTP 503/,
+  );
+  assert.equal(started, 4);
+  assert.equal(cancelled, 3);
+  assert.ok(!completed.includes(artifacts.length));
+});
+
+test('a verification lifetime abort cancels the entire four-request pool without starting more members', async () => {
+  const f = await fixture();
+  const controller = new AbortController();
+  let started = 0,
+    cancelled = 0;
+  const request: typeof fetch = async (input, init) => {
+    started++;
+    return await new Promise<Response>((_, reject) => {
+      const abort = () => {
+        cancelled++;
+        reject(init!.signal!.reason);
+      };
+      init!.signal!.addEventListener('abort', abort, { once: true });
+      if (started === 4) controller.abort();
+    });
+  };
+  await assert.rejects(
+    verifyNeoArtifacts(f.release.manifest.artifacts.slice(0, 10), controller.signal, request),
+    { name: 'AbortError' },
+  );
+  assert.equal(started, 4);
+  assert.equal(cancelled, 4);
+});
+
+test('out-of-order concurrent member delivery still produces the exact reviewed role ZIP', async () => {
+  const f = await fixture();
+  const receipt = await consentNeoReference(f.project, f.release, 'Concurrent reviewer', true);
+  const role = f.release.manifest.roles.find((item) => item.id === 'design')!;
+  let active = 0,
+    peak = 0;
+  const finished: string[] = [];
+  const request: typeof fetch = async (input, init) => {
+    const path = String(input).split('/lab/neo-reference/')[1];
+    const index = role.files.findIndex((item) => item.path === path);
+    active++;
+    peak = Math.max(peak, active);
+    try {
+      await new Promise((done) => setTimeout(done, index === 0 ? 25 : 1));
+      finished.push(path);
+      return await f.request(input, init);
+    } finally {
+      active--;
+    }
+  };
+  const result = await verifiedNeoRole(f.project, f.release, receipt, role.id, undefined, request);
+  assert.equal(peak, 4);
+  assert.notEqual(finished[0], role.files[0].path);
+  assert.equal(result.sha256, role.sha256);
+  assert.equal(result.bytes.byteLength, role.bytes);
 });
 
 test('completed byte preparation still needs a current receipt check before saving', async () => {
