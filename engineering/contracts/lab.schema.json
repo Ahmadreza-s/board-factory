@@ -1888,6 +1888,13 @@
           "title": "Version",
           "type": "integer"
         },
+        "kind": {
+          "default": "board",
+          "description": "Project profile derived from source documents, independent of native assessment and run status.",
+          "enum": ["board", "source_study"],
+          "title": "ProjectKind",
+          "type": "string"
+        },
         "created_at": {
           "title": "Created At",
           "type": "string"
@@ -2045,6 +2052,13 @@
           "minimum": 1,
           "title": "Version",
           "type": "integer"
+        },
+        "kind": {
+          "default": "board",
+          "description": "Project profile derived from source documents, independent of native assessment and run status.",
+          "enum": ["board", "source_study"],
+          "title": "ProjectKind",
+          "type": "string"
         },
         "created_at": {
           "title": "Created At",

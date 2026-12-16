@@ -2,20 +2,31 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import analysisData from '../engineering/projects/neo-x2-wifi.analysis.json';
+import studyData from '../engineering/projects/neo-x2-wifi.study.json';
 import importData from '../engineering/projects/neo-x2-wifi.import.json';
+import { canonicalJson, computeReferenceStudy } from '../scripts/lab/neo-study.mjs';
+import { DOMParser } from 'linkedom';
 import type { Project } from '../src/lab/contracts.generated';
+import { deliverableRoleLabels } from '../src/lab/deliverable-roles';
 import {
   isReferenceProject,
   referenceGraph,
+  referenceCsv,
+  referenceCalculationsCsv,
   referenceMarkdown,
   referenceReport,
+  referenceRoleFiles,
   referenceSourceBinding,
+  referenceStudyBinding,
+  referenceSystemSvg,
   referenceValue,
   sourceUrl,
   type ReferenceAnalysis,
+  type ReferenceStudy,
 } from '../src/lab/reference-project';
 
 const analysis = analysisData as ReferenceAnalysis;
+const study = studyData as ReferenceStudy;
 function project(): Project {
   return {
     id: 'reference-project-test',
@@ -170,4 +181,120 @@ test('manufacturer links require HTTPS and cannot embed credentials or executabl
   assert.equal(sourceUrl('https://operator:secret@example.com/source'), null);
   assert.equal(sourceUrl('http://example.com/source'), null);
   assert.equal(sourceUrl(analysis.source.product_url), analysis.source.product_url);
+});
+
+test('the current numerical study actually reproduces all five source variants', async () => {
+  const computed = await computeReferenceStudy(analysis);
+  assert.equal(canonicalJson(computed), canonicalJson(study));
+  assert.equal(referenceStudyBinding(analysis, study), true);
+  assert.equal(study.calculations.length, 785);
+  assert.equal(study.variant_summaries.length, 5);
+  assert.equal(
+    study.calculations.find((item) => item.id === 'NEO 2500M-X2:ac-real:230:0.8')!.result,
+    2000,
+  );
+  assert.equal(
+    study.calculations.find((item) => item.id === 'NEO 2500M-X2:ac-reactive:230:0.8')!.result,
+    1500,
+  );
+  assert.equal(
+    study.calculations.find((item) => item.id === 'NEO 2500M-X2:pv-ac:16')!.result,
+    1111.68,
+  );
+  assert.equal(study.scope.native_simulation, false);
+  assert.equal(study.scope.physical_validation, false);
+});
+
+test('study rendering and role preparation reject mismatched source, invented physical status and invalid calculations', () => {
+  const changed = structuredClone(study);
+  changed.source_sha256 = '0'.repeat(64);
+  assert.equal(referenceStudyBinding(analysis, changed), false);
+  assert.throws(() => referenceRoleFiles(project(), analysis, changed), /does not match/);
+  const invalid = structuredClone(study);
+  invalid.calculations[0].result = Number.NaN;
+  assert.equal(referenceStudyBinding(analysis, invalid), false);
+  const duplicate = structuredClone(study);
+  duplicate.variant_summaries[1] = duplicate.variant_summaries[0];
+  assert.equal(referenceStudyBinding(analysis, duplicate), false);
+  const physical = structuredClone(study);
+  Object.assign(physical.scope, { engineering_approved: true });
+  assert.equal(referenceStudyBinding(analysis, physical), false);
+});
+
+test('five common roles contain distinct real source-study files and truthful readiness', () => {
+  const roles = referenceRoleFiles(project(), analysis, study);
+  assert.deepEqual(
+    roles.map((role) => role.id),
+    Object.keys(deliverableRoleLabels),
+  );
+  const signatures = new Set<string>();
+  for (const role of roles) {
+    assert.equal(role.label, deliverableRoleLabels[role.id]);
+    signatures.add(JSON.stringify(role.files));
+    assert(role.files.length >= 3);
+    for (const file of role.files) {
+      assert(file.path.startsWith('analysis/'));
+      assert.match(file.path, /\.(md|json|csv|svg)$/);
+      assert.equal(file.content.includes(analysis.source.extracted_text), false);
+      assert.equal(
+        file.content.includes(JSON.stringify(analysis.source.extracted_text).slice(1, -1)),
+        false,
+      );
+    }
+  }
+  assert.equal(signatures.size, 5);
+  const gaps = JSON.parse(
+    roles
+      .find((role) => role.id === 'boq-bom')!
+      .files.find((file) => file.path.endsWith('component-information-gaps.json'))!.content,
+  );
+  assert.equal(gaps.component_count, null);
+  assert.equal(gaps.qualification.engineering_approved, false);
+  assert.equal(gaps.qualification.manufacturing_ready, false);
+  assert.equal(
+    gaps.gaps.every((item: { quantity: unknown }) => item.quantity === null),
+    true,
+  );
+  assert.equal(
+    roles
+      .find((role) => role.id === 'simulate')!
+      .files.find((file) => file.path.endsWith('numerical-study.json'))!.content,
+    JSON.stringify(study, null, 2) + '\n',
+  );
+});
+
+test('CSV exports preserve actual findings, all numerical rows, unknown quantities and safe spreadsheet cells', () => {
+  assert.equal(
+    referenceCsv([['=1+1', '  @formula', 'normal, quoted "text"', null, -1]]),
+    '"\'=1+1","\'  @formula","normal, quoted ""text""","Unknown","-1"\r\n',
+  );
+  const csv = referenceCalculationsCsv(study);
+  assert.equal(csv.split('\r\n').length, study.calculations.length + 2);
+  assert.match(csv, /NEO 2500M-X2:pv-ac:16/);
+  assert.match(csv, /1111\.68/);
+  const quantities = referenceRoleFiles(project(), analysis, study)
+    .find((role) => role.id === 'boq-bom')!
+    .files.find((file) => file.path.endsWith('quantity-register.csv'))!.content;
+  assert.match(quantities, /physical_component_quantity/);
+  assert.match(quantities, /Unknown/);
+  assert.equal(quantities.includes('"0"'), false);
+});
+
+test('the downloadable SVG contains every real functional block with explicit candidate scope', () => {
+  const svg = referenceSystemSvg(analysis);
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  assert.equal(doc.documentElement.localName, 'svg');
+  assert.equal(doc.querySelectorAll('rect[rx="9"]').length, analysis.blocks.length);
+  assert.equal(doc.querySelectorAll('path[marker-end]').length, analysis.connections.length);
+  assert.match(
+    doc.querySelector('desc')!.textContent!,
+    /Native circuit, PCB and internal quantities are unavailable/,
+  );
+  assert.equal(doc.querySelectorAll('script,foreignObject,image').length, 0);
+  assert.equal(svg.includes(analysis.source.sha256), true);
+  assert.equal(svg.includes(analysis.source.extracted_text), false);
+  const escaped = structuredClone(analysis);
+  escaped.blocks[0].title = '<script>untrusted</script>';
+  const escapedDoc = new DOMParser().parseFromString(referenceSystemSvg(escaped), 'image/svg+xml');
+  assert.equal(escapedDoc.querySelectorAll('script').length, 0);
 });

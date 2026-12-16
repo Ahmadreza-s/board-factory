@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project_id": "neo-x2-wifi-reference",
   "reviewed_on": "2026-12-16",
-  "scope": "Source provenance, two-page visual transcription, internal arithmetic and explicit unknown-design state. No hardware verification.",
+  "scope": "Exact documentary source verification plus reproducible conditional numerical screening. No native circuit simulation, hardware or manufacturing qualification.",
   "source_document_id": "neo-x2-wifi-source",
   "source_pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
   "source_text_sha256": "afed448d56a6363ec5397a8d1b0f246a2c88349ee9ce39149445db55c0560a42",
@@ -21,7 +21,7 @@
   "native_simulation_run": false,
   "hardware_test_performed": false,
   "regulatory_approval_granted": false,
-  "scope_result": "passed_documentary_review_only",
+  "scope_result": "passed_source_and_conditional_numerical_review",
   "report": "docs/projects/neo-x2-wifi-analysis.md",
   "unresolved_items": [
     "efficiency",
@@ -30,5 +30,61 @@
     "current-unit",
     "operating-envelope",
     "pv-label"
-  ]
+  ],
+  "numerical_study": {
+    "method_version": "neo-envelope-v1",
+    "analysis_sha256": "5fd8252d5764cc9589113de5931326e8bdb2eede919c3758a45ecf86b37ac607",
+    "canonical_study_sha256": "2387fc1c56364dce1deb09a86278fce82a3bb25e533c66e6ef87d5b7b7e78a44",
+    "variant_count": 5,
+    "calculation_count": 785,
+    "focused_calculator_tests_passed": 11,
+    "all_results_finite": true,
+    "tools": [
+      {
+        "id": "nominal-current",
+        "title": "Nominal-current consistency",
+        "computed_rows": 15,
+        "status": "computed",
+        "scope": "analytical_arithmetic_only"
+      },
+      {
+        "id": "pv-envelope",
+        "title": "Conditional PV input/output envelope",
+        "computed_rows": 80,
+        "status": "computed",
+        "scope": "analytical_arithmetic_only"
+      },
+      {
+        "id": "ac-envelope",
+        "title": "Conditional grid-current and P/Q/S envelope",
+        "computed_rows": 500,
+        "status": "computed",
+        "scope": "analytical_arithmetic_only"
+      },
+      {
+        "id": "loss-thermal",
+        "title": "Conditional loss and thermal-budget sensitivity",
+        "computed_rows": 180,
+        "status": "computed",
+        "scope": "analytical_arithmetic_only"
+      },
+      {
+        "id": "efficiency-discrepancy",
+        "title": "Unresolved efficiency-claim comparison",
+        "computed_rows": 10,
+        "status": "computed",
+        "scope": "analytical_arithmetic_only"
+      }
+    ],
+    "output_paths": [
+      "engineering/projects/neo-x2-wifi.study.json",
+      "engineering/projects/neo-x2-wifi.study.csv",
+      "engineering/projects/neo-x2-wifi.study.md"
+    ],
+    "limitations": [
+      "Source-document assertions and analytical assumptions are separate.",
+      "These results are numerical screening, not SPICE, control-loop, magnetics, RF, thermal-CAD or hardware validation.",
+      "All original source ambiguities remain open."
+    ]
+  }
 }

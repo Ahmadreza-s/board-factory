@@ -3,6 +3,10 @@
 export type Id = string;
 export type Title = string;
 export type Version = number;
+/**
+ * Project profile derived from source documents, independent of native assessment and run status.
+ */
+export type ProjectKind = 'board' | 'source_study';
 export type CreatedAt = string;
 export type UpdatedAt = string;
 export type State =
@@ -244,6 +248,10 @@ export type Runs = LabRun[];
 export type Id9 = string;
 export type Title4 = string;
 export type Version2 = number;
+/**
+ * Project profile derived from source documents, independent of native assessment and run status.
+ */
+export type ProjectKind1 = 'board' | 'source_study';
 export type CreatedAt3 = string;
 export type UpdatedAt2 = string;
 export type State1 =
@@ -455,6 +463,7 @@ export interface Project {
   id: Id;
   title: Title;
   version: Version;
+  kind?: ProjectKind;
   created_at: CreatedAt;
   updated_at: UpdatedAt;
   state: State;
@@ -755,6 +764,7 @@ export interface ProjectSummary {
   id: Id9;
   title: Title4;
   version: Version2;
+  kind?: ProjectKind1;
   created_at: CreatedAt3;
   updated_at: UpdatedAt2;
   state: State1;

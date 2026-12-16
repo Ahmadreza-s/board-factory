@@ -1,4 +1,5 @@
 .app-shell {
+  --page-gutter: clamp(20px, 1.8vw, 40px);
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
   min-height: 100dvh;
@@ -7,6 +8,11 @@
   height: 100dvh;
   position: sticky;
   top: 0;
+  align-self: start;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  z-index: var(--z-sticky);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -14,6 +20,9 @@
   border-right: 1px solid var(--border);
   background: var(--surface);
   gap: 30px;
+}
+.app-rail > * {
+  flex-shrink: 0;
 }
 .rail-brand,
 .rail-action {
@@ -67,23 +76,15 @@
 .app-main {
   min-width: 0;
 }
-.app-shell.is-preview .app-frame {
-  display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
-  height: 100dvh;
-}
-.app-shell.is-preview .app-main {
-  min-height: 0;
-}
-.app-shell.is-preview .project-workspace.is-design {
-  height: 100%;
+.app-frame {
+  min-height: 100dvh;
 }
 .preview-banner {
   display: flex;
   align-items: center;
   gap: 9px;
   min-height: 48px;
-  padding: 11px 26px;
+  padding: 11px var(--page-gutter);
   border-bottom: 1px solid #ceddf1;
   background: #eef5ff;
   color: #365b85;
@@ -103,7 +104,7 @@
   display: flex;
   align-items: center;
   gap: 28px;
-  padding: 11px 26px;
+  padding: 11px var(--page-gutter);
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
@@ -285,9 +286,9 @@
   color: #805511;
 }
 .project-library-page {
-  max-width: 1420px;
-  margin: 0 auto;
-  padding: 38px 38px 45px;
+  width: 100%;
+  min-width: 0;
+  padding: 38px var(--page-gutter) 45px;
 }
 .library-heading {
   display: flex;
@@ -613,7 +614,13 @@
   margin-top: 10px;
 }
 .project-workspace {
-  padding: 0 26px 28px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 var(--page-gutter) 28px;
+}
+.project-frame-content {
+  width: 100%;
+  min-width: 0;
 }
 .project-heading {
   display: flex;
@@ -753,15 +760,11 @@
   width: 300px;
 }
 .design-workspace {
+  width: 100%;
   min-width: 0;
 }
 .is-design {
-  --design-viewport-height: 100%;
-  display: flex;
-  flex-direction: column;
-  height: calc(100dvh - 62px);
-  padding-bottom: 16px;
-  min-height: 0;
+  --design-viewport-height: max(620px, calc(100dvh - 240px));
 }
 .is-design .project-heading {
   padding: 13px 0 10px;
@@ -798,29 +801,15 @@
 .is-design .workspace-nav button {
   min-height: 40px;
 }
-.is-design .workspace-messages,
-.is-design > .draft-notice,
-.is-design > .draft-recovery {
-  flex-shrink: 0;
-}
-.is-design .design-workspace {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
 .is-design .design-context {
   flex-shrink: 0;
   min-height: 35px;
   margin-bottom: 9px;
 }
-.is-design .design-workspace > .dv-root {
-  flex: 1;
-  min-height: 0;
-}
 .workflow-page {
-  max-width: 1360px;
-  margin: 0 auto;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
   padding: 10px 0 14px;
 }
 .workflow-page-heading {
@@ -2059,9 +2048,6 @@ td small {
   .project-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .project-library-page {
-    max-width: 1700px;
-  }
 }
 @media (max-width: 1250px) {
   .app-wordmark small {
@@ -2082,7 +2068,7 @@ td small {
     padding: 17px;
   }
   .project-library-page {
-    padding: 32px 28px;
+    padding: 32px var(--page-gutter);
   }
   .stage-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2091,13 +2077,13 @@ td small {
 @media (max-width: 1000px) {
   .app-header {
     gap: 19px;
-    padding: 10px 20px;
+    padding: 10px var(--page-gutter);
   }
   .service-status {
     display: none;
   }
   .project-workspace {
-    padding: 0 20px 24px;
+    padding-bottom: 24px;
   }
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2146,19 +2132,6 @@ td small {
   }
 }
 @media (max-width: 900px) {
-  .app-shell.is-preview .app-frame {
-    display: block;
-    height: auto;
-    min-height: 100dvh;
-  }
-  .app-shell.is-preview .project-workspace.is-design {
-    height: auto;
-  }
-  .project-workspace.is-design {
-    display: block;
-    height: auto;
-    padding-bottom: 24px;
-  }
   .is-design .project-heading {
     padding: 17px 0 13px;
   }
@@ -2172,9 +2145,6 @@ td small {
   }
   .is-design .project-identifiers {
     margin-top: 7px;
-  }
-  .is-design .design-workspace {
-    display: block;
   }
   .is-design .workspace-nav {
     min-height: 44px;
@@ -2254,8 +2224,11 @@ td small {
   }
 }
 @media (max-width: 600px) {
+  .app-shell {
+    --page-gutter: 16px;
+  }
   .preview-banner {
-    padding: 12px 16px;
+    padding: 12px var(--page-gutter);
     align-items: flex-start;
     gap: 7px;
     flex-wrap: wrap;
@@ -2273,7 +2246,7 @@ td small {
   .app-header {
     flex-wrap: wrap;
     gap: 13px;
-    padding: 13px 16px;
+    padding: 13px var(--page-gutter);
   }
   .app-wordmark {
     font-size: 15px;
@@ -2295,7 +2268,7 @@ td small {
     display: none;
   }
   .project-library-page {
-    padding: 27px 18px 35px;
+    padding: 27px var(--page-gutter) 35px;
   }
   .library-heading {
     align-items: flex-start;
@@ -2369,9 +2342,6 @@ td small {
   }
   .library-boundary {
     font-size: 10px;
-  }
-  .project-workspace {
-    padding: 0 15px 24px;
   }
   .project-heading {
     padding: 18px 0 13px;

@@ -5,9 +5,7 @@
   --reference-amber: #74541f;
   --reference-blue: #335b88;
   width: 100%;
-  max-width: 1560px;
-  margin: 0 auto;
-  padding: 28px 30px 24px;
+  min-width: 0;
 }
 .reference-project-header {
   display: flex;
@@ -857,9 +855,6 @@
   }
 }
 @media (max-width: 900px) {
-  .reference-workspace {
-    padding: 22px 18px;
-  }
   .reference-system-layout,
   .reference-question-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -900,9 +895,6 @@
   }
 }
 @media (max-width: 600px) {
-  .reference-workspace {
-    padding: 18px 13px;
-  }
   .reference-project-header h1 {
     font-size: 25px;
   }
@@ -992,5 +984,522 @@
   .reference-question-layout > section,
   .reference-decision-panel {
     padding: 20px 17px;
+  }
+}
+
+.reference-design-viewport {
+  min-width: 0;
+  min-height: 620px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.reference-design-viewport > .dv-tabs {
+  display: flex;
+  overflow-x: auto;
+}
+.reference-design-viewport .dv-tabs button {
+  color: var(--reference-caption);
+}
+.reference-design-viewport .dv-tabs button[aria-selected='true'] {
+  color: #175ba9;
+}
+.reference-design-source {
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--reference-caption);
+  font-size: 10px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.reference-design-content {
+  min-width: 0;
+  padding: 18px;
+}
+.reference-view-intro {
+  margin-bottom: 18px;
+}
+.reference-view-intro h3 {
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+.reference-view-intro p {
+  color: var(--reference-caption);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.reference-native-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 440px;
+  padding: 30px 20px;
+  text-align: center;
+}
+.reference-native-icon {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  background: #edf3fa;
+  color: #506c8d;
+}
+.reference-native-state h3 {
+  margin: 17px 0 12px;
+  font-size: 21px;
+}
+.reference-native-state p {
+  max-width: 720px;
+  color: var(--reference-caption);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.reference-native-state ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  padding: 0;
+  margin: 20px 0 25px;
+  list-style: none;
+  color: var(--reference-amber);
+  font-size: 11px;
+}
+.reference-map {
+  margin-inline: auto;
+}
+.reference-saved-brief,
+.reference-traceability,
+.reference-tools,
+.reference-calculations {
+  padding: 24px;
+  margin: 18px 0;
+}
+.reference-saved-brief h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.reference-saved-brief p {
+  color: var(--reference-caption);
+  font-size: 12px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.reference-variant-panel + .reference-evidence {
+  margin-top: 18px;
+}
+.reference-requirement-list,
+.reference-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.reference-requirement-list article,
+.reference-tool-grid article {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 0;
+}
+.reference-requirement-list header,
+.reference-plan-grid header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.reference-requirement-list header code {
+  color: var(--reference-caption);
+  font-size: 11px;
+}
+.reference-requirement-list h3,
+.reference-tool-grid h3 {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 13px 0 8px;
+}
+.reference-requirement-list p,
+.reference-tool-grid p,
+.reference-check-list p {
+  color: var(--reference-caption);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.reference-requirement-list dl {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+.reference-requirement-list dt {
+  color: var(--reference-caption);
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+.reference-requirement-list dd {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.reference-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.reference-plan-grid h3 {
+  font-size: 17px;
+}
+.reference-plan-grid h4 {
+  font-size: 12px;
+  margin: 22px 0 10px;
+}
+.reference-plan-grid ol,
+.reference-plan-grid ul {
+  margin: 0;
+  padding-left: 19px;
+  color: var(--reference-caption);
+  font-size: 12px;
+  line-height: 1.9;
+}
+.reference-plan-grid li + li {
+  margin-top: 9px;
+}
+.reference-plan-action,
+.reference-execution-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 18px 0;
+}
+.reference-plan-action h3,
+.reference-execution-control h3,
+.reference-delivery-limit h3 {
+  font-size: 16px;
+}
+.reference-plan-action p,
+.reference-execution-control p,
+.reference-delivery-limit p {
+  margin-top: 10px;
+  color: var(--reference-caption);
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 850px;
+}
+.reference-plan-action > button,
+.reference-execution-control > button {
+  flex-shrink: 0;
+}
+.reference-execution-control code {
+  display: inline-block;
+  padding: 8px 11px;
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: #33516f;
+  background: #f6f8fb;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.reference-analysis-result {
+  margin-top: 16px;
+}
+.reference-analysis-result p {
+  margin: 7px 0;
+  font-size: 12px;
+}
+.reference-analysis-result code {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.reference-execution-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.reference-execution-summary strong {
+  display: block;
+  font-size: 23px;
+  margin: 10px 0;
+}
+.reference-execution-summary p {
+  color: var(--reference-caption);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.reference-tool-grid h3 {
+  margin-top: 0;
+}
+.reference-tool-grid code {
+  display: block;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 5px;
+  background: #f4f7fb;
+  color: #334f70;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.reference-tool-grid small {
+  display: block;
+  margin-top: 12px;
+  color: var(--reference-caption);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.reference-tools > details {
+  margin-top: 22px;
+}
+.reference-tools summary,
+.reference-calculations summary,
+.reference-package-identity summary {
+  cursor: pointer;
+  color: #335b88;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.reference-assumption-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.reference-assumption-list > div {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.reference-assumption-list dt {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.reference-assumption-list dd {
+  margin: 0;
+  font-size: 11px;
+}
+.reference-assumption-list dd > span {
+  margin-left: 12px;
+  color: var(--reference-caption);
+}
+.reference-assumption-list p {
+  margin-top: 7px;
+  color: var(--reference-caption);
+  line-height: 1.8;
+}
+.reference-calculations .lab-choice {
+  width: 230px;
+}
+.reference-table-scroll {
+  max-width: 100%;
+  overflow: auto;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.reference-table-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 640px;
+  text-align: left;
+}
+.reference-table-scroll caption {
+  padding: 12px 15px;
+  color: var(--reference-caption);
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.reference-table-scroll thead {
+  background: #f4f7fb;
+  color: #3c5573;
+  font-size: 11px;
+}
+.reference-table-scroll th,
+.reference-table-scroll td {
+  padding: 14px 15px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.reference-table-scroll tbody th {
+  min-width: 190px;
+  font-weight: 450;
+}
+.reference-table-scroll tbody th > span,
+.reference-table-scroll td > .status-badge {
+  display: block;
+  margin-top: 6px;
+}
+.reference-table-scroll tbody th > span,
+.reference-table-scroll p {
+  color: var(--reference-caption);
+}
+.reference-table-scroll pre {
+  margin: 9px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 10px;
+}
+.reference-check-list {
+  display: grid;
+  gap: 0;
+  margin-top: 20px;
+}
+.reference-check-list article {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+}
+.reference-check-list .status-badge {
+  flex-shrink: 0;
+}
+.reference-check-list h3 {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.reference-download-review {
+  margin: 18px 0;
+}
+.reference-download-notice {
+  overflow-wrap: anywhere;
+}
+.reference-package-identity {
+  margin: 14px 0;
+}
+.reference-package-identity p {
+  font-size: 10px;
+  margin-top: 8px;
+}
+.reference-package-identity code {
+  display: block;
+  font-size: 9px;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.reference-package-identity ul {
+  padding-left: 16px;
+  color: var(--reference-caption);
+  font-size: 10px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.reference-delivery-limit {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 18px;
+}
+.reference-delivery-limit > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--reference-amber);
+}
+.reference-workspace button:focus-visible,
+.reference-workspace [tabindex]:focus-visible,
+.reference-workspace summary:focus-visible {
+  outline: 2px solid #2872cf;
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .reference-plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .reference-design-content {
+    padding: 12px;
+  }
+  .reference-design-viewport > .dv-heading {
+    align-items: flex-start;
+  }
+  .reference-design-viewport .dv-heading h2 {
+    font-size: 14px;
+  }
+  .reference-design-viewport > .dv-heading > .reference-system-tag {
+    display: none;
+  }
+  .reference-requirement-list,
+  .reference-tool-grid,
+  .reference-execution-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reference-plan-action,
+  .reference-execution-control {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .reference-saved-brief,
+  .reference-traceability,
+  .reference-tools,
+  .reference-calculations {
+    padding: 18px 14px;
+  }
+  .reference-calculations > .reference-panel-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .reference-calculations .lab-choice {
+    width: 100%;
+  }
+  .reference-check-list article {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+.reference-result-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.reference-result-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: -2px 0 22px;
+  font-size: 11px;
+  color: var(--reference-caption);
+}
+.reference-result-pagination p {
+  line-height: 1.8;
+}
+.reference-result-pagination > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.reference-result-pagination .button {
+  font-size: 11px;
+}
+.reference-plan-grid .status-badge {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.reference-gap-inputs {
+  margin: 15px 0 0;
+  padding-left: 17px;
+  color: var(--reference-caption);
+  font-size: 11px;
+  line-height: 1.9;
+}
+@media (max-width: 700px) {
+  .reference-result-filters,
+  .reference-result-filters .lab-choice {
+    width: 100%;
   }
 }

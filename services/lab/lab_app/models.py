@@ -81,6 +81,11 @@ class ProjectSummary(Contract):
     id: Identifier
     title: str
     version: int = Field(ge=1)
+    kind: Literal["board", "source_study"] = Field(
+        default="board",
+        title="ProjectKind",
+        description="Project profile derived from source documents, independent of native assessment and run status.",
+    )
     created_at: str
     updated_at: str
     state: Literal[

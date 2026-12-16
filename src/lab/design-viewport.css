@@ -17,6 +17,7 @@
   min-height: 620px;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   box-shadow: 0 5px 22px #172c4b05;
 }
 .dv-heading,

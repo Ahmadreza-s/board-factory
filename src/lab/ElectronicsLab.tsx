@@ -25,7 +25,6 @@ import {
   Search,
   SlidersHorizontal,
   LayoutDashboard,
-  PenTool,
   ShieldCheck,
   Square,
   X,
@@ -46,6 +45,8 @@ import type {
 } from './api';
 import type { PromptAnswers, SourceDocument } from './engine-contracts.generated';
 import { DesignViewport } from './DesignViewport';
+import { ProjectFrame, type ProjectTab } from './ProjectFrame';
+import { deliverableRoleLabels } from './deliverable-roles';
 import { PreviewDeliverables } from './PreviewDeliverables';
 import { ComponentInventory } from './ComponentInventory';
 import { ReferenceProject } from './ReferenceProject';
@@ -65,8 +66,7 @@ import {
 
 const exampleBrief =
   'Design an STM32F030K6 sensor and control board with a regulated 5 V supply, 1 analog input from 0 to 3.0 V, a nominal filter cutoff of 160 Hz, I2C at 100 kHz, UART at 9600 baud, SWD and one logic control output. Board size 80 x 55 mm.';
-const tabs = ['Design', 'Requirements', 'Agent plan', 'Execution', 'Deliverables'] as const;
-type Tab = (typeof tabs)[number];
+type Tab = ProjectTab;
 const answerLabels: Record<string, string> = {
   supply_v: 'Power input (V)',
   adc_min_v: 'Minimum sensor voltage (V)',
@@ -94,27 +94,27 @@ const stageLabels = [
 const roleDetails: Record<string, { title: string; subtitle: string; icon: typeof CircuitBoard }> =
   {
     design: {
-      title: 'KiCad design',
+      title: deliverableRoleLabels.design,
       subtitle: 'KiCad project, schematic, PCB and manufacturing files',
       icon: CircuitBoard,
     },
     simulate: {
-      title: 'Simulation',
+      title: deliverableRoleLabels.simulate,
       subtitle: 'Circuit evidence and MATLAB / Simulink model builder',
       icon: Activity,
     },
     schematic: {
-      title: 'Altium handoff',
+      title: deliverableRoleLabels.schematic,
       subtitle: 'Altium import handoff and connectivity evidence',
       icon: Network,
     },
     'boq-bom': {
-      title: 'FreeCAD & BOM',
+      title: deliverableRoleLabels['boq-bom'],
       subtitle: 'FreeCAD enclosure, STEP / STL and component lists',
       icon: Layers3,
     },
     'test-debug': {
-      title: 'Test & debug',
+      title: deliverableRoleLabels['test-debug'],
       subtitle: 'Verification reports, firmware and board-test records',
       icon: FileCheck2,
     },
@@ -124,14 +124,16 @@ const activeRun = (run: LabRun | null) =>
 const message = (reason: unknown) =>
   reason instanceof Error ? reason.message : 'The request could not be completed.';
 const human = (value: string) => value.replaceAll('_', ' ').replace(/^\w/, (c) => c.toUpperCase());
-const projectStateLabel = (value: string) =>
-  ({
-    ready: 'Brief ready',
-    draft: 'Draft brief',
-    succeeded: 'Native checks passed',
-    needs_clarification: 'Needs answers',
-    unsupported: 'Unsupported brief',
-  })[value] ?? human(value);
+const projectStateLabel = (value: string, kind?: ProjectSummary['kind']) =>
+  kind === 'source_study'
+    ? 'Source study'
+    : ({
+        ready: 'Brief ready',
+        draft: 'Draft brief',
+        succeeded: 'Native checks passed',
+        needs_clarification: 'Needs answers',
+        unsupported: 'Unsupported brief',
+      }[value] ?? human(value));
 const date = (value: string) =>
   new Intl.DateTimeFormat('en', {
     month: 'short',
@@ -342,7 +344,11 @@ export function ElectronicsLab() {
               options={projects.map((project) => ({
                 value: project.id,
                 label: project.title,
-                description: 'Brief v' + project.version + ' · ' + projectStateLabel(project.state),
+                description:
+                  'Brief v' +
+                  project.version +
+                  ' · ' +
+                  projectStateLabel(project.state, project.kind),
               }))}
               size="sm"
               loading={loading}
@@ -410,8 +416,8 @@ export function ElectronicsLab() {
             <LockKeyhole size={17} />
             <strong>Protected design preview</strong>
             <span>
-              Recorded designs and evidence · review staged exports here to download them. Design
-              editing, tool runs and saved project reviews require the local application.
+              Explore designs, run source studies and review exports here. Board generation and
+              saved-project changes use the local lab.
             </span>
           </div>
         )}
@@ -494,7 +500,9 @@ function Dashboard({
         (filter === 'active' && ['queued', 'running', 'cancelling'].includes(project.state)) ||
         (filter === 'ready' && ['ready', 'succeeded'].includes(project.state)) ||
         (filter === 'attention' &&
+          project.kind !== 'source_study' &&
           ['needs_clarification', 'unsupported', 'failed'].includes(project.state)) ||
+        (filter === 'studies' && project.kind === 'source_study') ||
         (filter === 'draft' && project.state === 'draft');
       return matchesSearch && matchesState;
     })
@@ -585,6 +593,7 @@ function Dashboard({
                   { value: 'active', label: 'In progress' },
                   { value: 'ready', label: 'Ready for review' },
                   { value: 'attention', label: 'Needs attention' },
+                  { value: 'studies', label: 'Source studies' },
                   { value: 'draft', label: 'Draft briefs' },
                 ]}
                 size="sm"
@@ -622,29 +631,37 @@ function Dashboard({
                     </span>
                     <Badge
                       tone={
-                        ['running', 'queued'].includes(project.state)
+                        project.kind === 'source_study'
                           ? 'blue'
-                          : project.state === 'succeeded'
-                            ? 'green'
-                            : ['failed', 'unsupported'].includes(project.state)
-                              ? 'amber'
-                              : ''
+                          : ['running', 'queued'].includes(project.state)
+                            ? 'blue'
+                            : project.state === 'succeeded'
+                              ? 'green'
+                              : ['failed', 'unsupported'].includes(project.state)
+                                ? 'amber'
+                                : ''
                       }
                     >
-                      {projectStateLabel(project.state)}
+                      {projectStateLabel(project.state, project.kind)}
                     </Badge>
                   </div>
                   <h3 dir="auto">{project.title}</h3>
-                  <p>Technical brief & engineering evidence</p>
+                  <p>
+                    {project.kind === 'source_study'
+                      ? 'Source-backed analysis & deliverables'
+                      : 'Technical brief & engineering evidence'}
+                  </p>
                   <div className="project-card-meta">
                     <span>Brief v{project.version}</span>
                     <span>{date(project.updated_at)}</span>
                   </div>
                   <div className="project-card-bottom">
                     <span>
-                      {project.latest_run_id
-                        ? 'Open design and run evidence'
-                        : 'Continue the technical brief'}
+                      {project.kind === 'source_study'
+                        ? 'Open analysis and deliverables'
+                        : project.latest_run_id
+                          ? 'Open design and run evidence'
+                          : 'Continue the technical brief'}
                     </span>
                     <ArrowRight size={16} />
                   </div>
@@ -1522,70 +1539,34 @@ function ProjectWorkspace({
       artifact.path.endsWith('/outputs/review.zip') &&
       artifact.attempt_id === run.result?.attempt_id,
   );
-  const tabIcons = {
-    Design: PenTool,
-    Requirements: FileText,
-    'Agent plan': Network,
-    Execution: Activity,
-    Deliverables: Download,
-  };
   return (
-    <div className={cn('project-workspace', tab === 'Design' && 'is-design')}>
-      <header className="project-heading">
-        <div className="project-heading-title">
-          <button className="breadcrumb" onClick={() => navigate()}>
-            <ArrowLeft size={14} />
-            All projects
-          </button>
-          <h1 dir="auto">{project.title}</h1>
-          <div className="project-identifiers">
-            <span>Brief v{project.version}</span>
-            <span>
-              {api.isReadOnlyPreview
-                ? 'Read-only captured revision'
-                : dirty || editorHasRawChanges
-                  ? 'Unsaved edits'
-                  : 'Saved revision'}
-            </span>
-          </div>
-        </div>
-        <div className="project-heading-state">
-          <Badge
-            tone={
-              activeRun(run)
-                ? 'blue'
-                : assessment?.status === 'ready'
-                  ? 'green'
-                  : assessment?.status === 'unsupported'
-                    ? 'amber'
-                    : ''
-            }
-          >
-            {activeRun(run)
-              ? human(run!.status)
-              : assessment
-                ? human(assessment.status)
-                : 'Draft brief'}
-          </Badge>
-          <span className="small muted">STM32F030K6 · local tools</span>
-        </div>
-      </header>
-      <nav className="workspace-nav" aria-label="Project steps">
-        {tabs.map((name) => {
-          const Icon = tabIcons[name];
-          return (
-            <button
-              key={name}
-              className={cn(tab === name && 'active')}
-              aria-current={tab === name ? 'page' : undefined}
-              onClick={() => setTab(name)}
-            >
-              <Icon size={16} />
-              {name}
-            </button>
-          );
-        })}
-      </nav>
+    <ProjectFrame
+      title={project.title}
+      version={project.version}
+      statusLabel={
+        activeRun(run) ? human(run!.status) : assessment ? human(assessment.status) : 'Draft brief'
+      }
+      statusTone={
+        activeRun(run)
+          ? 'blue'
+          : assessment?.status === 'ready'
+            ? 'green'
+            : assessment?.status === 'unsupported'
+              ? 'amber'
+              : ''
+      }
+      selectedTab={tab}
+      onTabChange={setTab}
+      onBack={() => navigate()}
+      revisionLabel={
+        api.isReadOnlyPreview
+          ? 'Read-only captured revision'
+          : dirty || editorHasRawChanges
+            ? 'Unsaved edits'
+            : 'Saved revision'
+      }
+      profileLabel="STM32F030K6 · local tools"
+    >
       {(error || pollError || notice) && (
         <div className="workspace-messages">
           {(error || pollError) && <ErrorNotice>{error || pollError}</ErrorNotice>}
@@ -2645,7 +2626,7 @@ function ProjectWorkspace({
           </p>
         </section>
       )}
-    </div>
+    </ProjectFrame>
   );
 }
 

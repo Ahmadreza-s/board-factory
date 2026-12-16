@@ -37,7 +37,8 @@
     "pinout": "not_provided",
     "physical_validation": "not_performed",
     "engineering_approved": false,
-    "manufacturing_ready": false
+    "manufacturing_ready": false,
+    "numerical_study": "reproducible_conditional_analysis"
   },
   "variants": [
     {
@@ -877,5 +878,412 @@
       "unit": "A",
       "verified_scope": "Exceeds the 11.36 A row, motivating a derating/current-envelope question. This is not a finding of product noncompliance."
     }
-  ]
+  ],
+  "numerical_study": {
+    "method_version": "neo-envelope-v1",
+    "calculator": "scripts/lab/neo-study.mjs",
+    "command": "node scripts/lab/analyze-neo.mjs",
+    "check_command": "node scripts/lab/analyze-neo.mjs --check",
+    "outputs": [
+      "engineering/projects/neo-x2-wifi.study.json",
+      "engineering/projects/neo-x2-wifi.study.csv",
+      "engineering/projects/neo-x2-wifi.study.md"
+    ],
+    "scenarios": {
+      "mpp_voltage_v": [16, 20, 30, 40, 55],
+      "grid_voltage_v": [180, 220, 230, 240, 275],
+      "power_factor_magnitude": [1, 0.99, 0.95, 0.9, 0.8],
+      "conversion_efficiency": [0.965, 0.95, 0.9],
+      "output_load_fraction": [0.25, 0.5, 1],
+      "assumed_temperature_rise_k": [20, 40],
+      "disputed_generic_efficiency": 0.973
+    },
+    "assumptions": [
+      {
+        "id": "unity-pf",
+        "label": "Unity power factor for nominal-current arithmetic",
+        "value": 1,
+        "unit": "PF",
+        "provenance": "analyst_reference",
+        "source_fact_ids": ["power-factor"],
+        "limitations": [
+          "Source says above 0.99; this ideal arithmetic reference is not a measured power factor."
+        ]
+      },
+      {
+        "id": "current-rounding",
+        "label": "Printed-current transcription tolerance",
+        "value": 0.005,
+        "unit": "A",
+        "provenance": "source_precision_interpretation",
+        "source_fact_ids": ["ac-voltage"],
+        "limitations": ["Two-decimal table rounding only; never increases a rated current limit."]
+      },
+      {
+        "id": "all-trackers",
+        "label": "Four logical MPPT functions at the same sampled operating point",
+        "value": 4,
+        "unit": "functional trackers",
+        "provenance": "conditional_source_use",
+        "source_fact_ids": ["mppt-count", "dc-current", "strings-per-mppt"],
+        "limitations": [
+          "Does not resolve the literal 1/1 strings row or specify physical module, transformer, board or conductor quantities."
+        ]
+      },
+      {
+        "id": "constant-peak-efficiency",
+        "label": "WiFi maximum-efficiency figure held constant for screening",
+        "value": 0.965,
+        "unit": "fraction",
+        "provenance": "conditional_source_use",
+        "source_fact_ids": ["efficiency"],
+        "limitations": [
+          "The load, voltage and temperature at maximum efficiency are unknown; no device curve is inferred."
+        ]
+      },
+      {
+        "id": "pv-samples",
+        "label": "Sampled MPP operating voltages",
+        "value": [16, 20, 30, 40, 55],
+        "unit": "V",
+        "provenance": "analyst_sampling_within_source_range",
+        "source_fact_ids": ["mppt-range", "dc-start"],
+        "limitations": [
+          "16 V arithmetic is not a startup test; the separate startup claim is 20 V."
+        ]
+      },
+      {
+        "id": "grid-samples",
+        "label": "Sampled printed-grid voltages",
+        "value": [180, 220, 230, 240, 275],
+        "unit": "V",
+        "provenance": "analyst_sampling_within_source_range",
+        "source_fact_ids": ["ac-voltage", "ac-voltage-range"],
+        "limitations": ["Actual country profiles and power/thermal derating remain unknown."]
+      },
+      {
+        "id": "pf-samples",
+        "label": "Sampled power-factor magnitudes",
+        "value": [1, 0.99, 0.95, 0.9, 0.8],
+        "unit": "PF magnitude",
+        "provenance": "analyst_sampling",
+        "source_fact_ids": ["power-factor", "power-factor-adjustable"],
+        "limitations": [
+          "Q is reported as an absolute boundary; no leading/lagging control law is qualified."
+        ]
+      },
+      {
+        "id": "literal-current-limit",
+        "label": "Simultaneous use of printed current and VA ceilings",
+        "value": "min(Smax,Vgrid*Imax)",
+        "unit": "VA",
+        "provenance": "conditional_source_use",
+        "source_fact_ids": ["ac-voltage-range"],
+        "limitations": [
+          "Limits may have different test conditions. Literal current rounding is preserved; small nominal differences are not noncompliance findings."
+        ]
+      },
+      {
+        "id": "efficiency-sensitivity",
+        "label": "Conversion-efficiency sensitivity",
+        "value": [0.965, 0.95, 0.9],
+        "unit": "fraction",
+        "provenance": "analyst_sensitivity",
+        "source_fact_ids": ["efficiency"],
+        "limitations": [
+          "95% and 90% are hypothetical sensitivity values, not manufacturer performance data. MPPT efficiency is not silently multiplied as an independent conversion loss."
+        ]
+      },
+      {
+        "id": "load-samples",
+        "label": "Output-load fractions",
+        "value": [0.25, 0.5, 1],
+        "unit": "fraction of nominal W",
+        "provenance": "analyst_sampling",
+        "source_fact_ids": [],
+        "limitations": ["No part-load efficiency or control model is supplied."]
+      },
+      {
+        "id": "thermal-rise-budget",
+        "label": "Hypothetical temperature-rise budgets",
+        "value": [20, 40],
+        "unit": "K",
+        "provenance": "analyst_sensitivity",
+        "source_fact_ids": ["cooling", "temperature"],
+        "limitations": [
+          "These budgets are not safe temperature limits. Actual thermal resistance, component junction limits, touch limits and thermal paths remain unknown."
+        ]
+      },
+      {
+        "id": "efficiency-conflict",
+        "label": "Generic-page efficiency kept as a disputed comparator",
+        "value": 0.973,
+        "unit": "fraction",
+        "provenance": "unresolved_external_claim",
+        "source_fact_ids": ["efficiency"],
+        "limitations": [
+          "External source growatt-product differs from the exact supplied WiFi datasheet. It is never substituted into the WiFi PV envelope."
+        ]
+      }
+    ],
+    "requirements": [
+      {
+        "id": "REQ-SOURCE",
+        "title": "Source and variant identity",
+        "source_fact_ids": ["product-family"],
+        "decision": "Preserve exact PDF/text identities and all five visually reviewed model columns.",
+        "status": "documented",
+        "verification_method": "Source fingerprint, exact extraction hash and model/current table assertions.",
+        "evidence_outputs": ["study.json", "source-analysis.json"],
+        "gap_ids": []
+      },
+      {
+        "id": "REQ-AC-CURRENT",
+        "title": "Nominal-current transcription",
+        "source_fact_ids": ["ac-voltage", "power-factor"],
+        "decision": "Check all 15 P/V cells using unity-PF arithmetic and printed two-decimal precision.",
+        "status": "analytical_check",
+        "verification_method": "Independently recompute P/V and absolute differences <=0.005 A.",
+        "evidence_outputs": ["study.csv"],
+        "gap_ids": ["GAP-TEST"]
+      },
+      {
+        "id": "REQ-PV-ENVELOPE",
+        "title": "PV input compatibility and power envelope",
+        "source_fact_ids": [
+          "mppt-count",
+          "dc-current",
+          "dc-short",
+          "dc-max",
+          "dc-start",
+          "mppt-range",
+          "strings-per-mppt"
+        ],
+        "decision": "Compute conditional four-function voltage/current ceilings; preserve startup/range and strings ambiguities.",
+        "status": "conditional_study",
+        "verification_method": "Recompute sampled envelopes; obtain actual PV module Voc/Isc/temperature coefficients and manufacturer operating curves.",
+        "evidence_outputs": ["study.json", "study.csv"],
+        "gap_ids": ["GAP-PV", "GAP-POWER"]
+      },
+      {
+        "id": "REQ-GRID-PQ",
+        "title": "Grid current and reactive-power capacity",
+        "source_fact_ids": ["ac-voltage-range", "ac-frequency", "power-factor-adjustable"],
+        "decision": "Apply current and apparent-power ceilings together; PF 0.8 does not imply full nameplate W at the same VA limit.",
+        "status": "conditional_study",
+        "verification_method": "Recompute S/P/Q identities and obtain actual country-specific derating and leading/lagging capability records.",
+        "evidence_outputs": ["study.csv"],
+        "gap_ids": ["GAP-GRID", "GAP-TEST"]
+      },
+      {
+        "id": "REQ-THERMAL",
+        "title": "Loss and thermal evidence",
+        "source_fact_ids": ["efficiency", "cooling", "temperature", "dimensions"],
+        "decision": "Quantify loss sensitivity and required thermal resistance for hypothetical rise budgets; keep all actual thermal limits unknown.",
+        "status": "conditional_study",
+        "verification_method": "Recompute Ploss and deltaT/Ploss; obtain thermal network, component ratings, airflow and measured derating evidence.",
+        "evidence_outputs": ["study.json", "study.md"],
+        "gap_ids": ["GAP-MECHANICAL", "GAP-POWER", "GAP-TEST"]
+      },
+      {
+        "id": "REQ-EFFICIENCY-SCOPE",
+        "title": "Efficiency source conflict",
+        "source_fact_ids": ["efficiency"],
+        "decision": "Keep 96.5% WiFi and 97.3% generic-page assertions separate and calculate their conditional loss difference.",
+        "status": "open_source_resolution",
+        "verification_method": "Manufacturer confirmation of exact variant/revision and efficiency conditions.",
+        "evidence_outputs": ["study.csv", "source-analysis.json"],
+        "gap_ids": ["GAP-TEST"]
+      },
+      {
+        "id": "REQ-PROTECTION",
+        "title": "Protection and isolation implementation",
+        "source_fact_ids": [
+          "reverse-polarity",
+          "insulation",
+          "ac-spd",
+          "ac-short",
+          "grid-monitor",
+          "topology"
+        ],
+        "decision": "Treat listed protections as requirements and claims until their implementation and evidence are supplied.",
+        "status": "open_design_inputs",
+        "verification_method": "Review authorized circuit/safety architecture and applicable type-specific test reports; no circuit is fabricated from the datasheet.",
+        "evidence_outputs": ["requirements.json", "gaps.json"],
+        "gap_ids": ["GAP-POWER", "GAP-GRID", "GAP-ISOLATION", "GAP-TEST"]
+      },
+      {
+        "id": "REQ-CONTROL",
+        "title": "Control, sensing and firmware",
+        "source_fact_ids": ["mppt-count", "grid-monitor"],
+        "decision": "Candidate functional control relationships are not a supplied MCU, gate-driver or pin-level design.",
+        "status": "not_supplied",
+        "verification_method": "Obtain actual controller, sensing, algorithms, timing, firmware and debug requirements before implementation.",
+        "evidence_outputs": ["gaps.json"],
+        "gap_ids": ["GAP-CONTROL"]
+      },
+      {
+        "id": "REQ-MONITORING",
+        "title": "WiFi and host integration",
+        "source_fact_ids": ["monitoring", "display"],
+        "decision": "Keep radio/module documentary clues separate from the actual host pinout and current hardware BOM.",
+        "status": "open_integration_inputs",
+        "verification_method": "Confirm exact hardware/module revision, host interface, antenna, protocol and update/security requirements.",
+        "evidence_outputs": ["gaps.json"],
+        "gap_ids": ["GAP-WIFI"]
+      },
+      {
+        "id": "REQ-NATIVE-DESIGN",
+        "title": "Internal CAD and manufacturing readiness",
+        "source_fact_ids": ["dimensions", "dc-connector", "ac-connector"],
+        "decision": "External dimensions and connector labels do not establish a PCB, stackup, netlist or native manufacturing design.",
+        "status": "not_supplied",
+        "verification_method": "Obtain authorized native CAD, exact parts, fabrication constraints and measured verification; source-study archives grant none of these.",
+        "evidence_outputs": ["requirements.json", "gaps.json"],
+        "gap_ids": ["GAP-POWER", "GAP-ISOLATION", "GAP-MECHANICAL", "GAP-GRID"]
+      }
+    ],
+    "part_information_gaps": [
+      {
+        "id": "GAP-PV",
+        "title": "PV module and input integration",
+        "status": "not_supplied",
+        "quantity": null,
+        "selected_mpn": null,
+        "source_fact_ids": ["dc-max", "dc-current", "dc-short", "strings-per-mppt", "dc-connector"],
+        "needed": [
+          "Exact module MPNs/Voc/Isc/temperature coefficients",
+          "Definitive string/parallel arrangement and connector drawings"
+        ]
+      },
+      {
+        "id": "GAP-POWER",
+        "title": "Switching devices and conversion components",
+        "status": "not_supplied",
+        "quantity": null,
+        "selected_mpn": null,
+        "source_fact_ids": ["topology", "efficiency"],
+        "needed": [
+          "Actual topology, device stresses, transient conditions, exact MPNs, magnetics and passive values",
+          "Component quantities and power-stage count"
+        ]
+      },
+      {
+        "id": "GAP-GRID",
+        "title": "Grid interconnection and protective components",
+        "status": "not_supplied",
+        "quantity": null,
+        "selected_mpn": null,
+        "source_fact_ids": ["ac-voltage-range", "ac-frequency", "ac-connector", "ac-spd"],
+        "needed": [
+          "Country/grid configuration and true operating/derating envelope",
+          "AC connector contact drawing, protection/disconnection architecture and exact components"
+        ]
+      },
+      {
+        "id": "GAP-ISOLATION",
+        "title": "Auxiliary power and insulation architecture",
+        "status": "not_supplied",
+        "quantity": null,
+        "selected_mpn": null,
+        "source_fact_ids": ["topology", "insulation", "altitude"],
+        "needed": [
+          "Rail requirements, isolation class, transformer construction and actual electrical clearances",
+          "Environmental/altitude and protection requirements tied to the selected design"
+        ]
+      },
+      {
+        "id": "GAP-CONTROL",
+        "title": "Controller, sensing, gate drive and firmware",
+        "status": "not_supplied",
+        "quantity": null,
+        "selected_mpn": null,
+        "source_fact_ids": ["mppt-count", "grid-monitor"],
+        "needed": [
+          "Exact controller/driver/sensor MPNs and interface pinouts",
+          "Control requirements, algorithms, timing, firmware and programming/debug interfaces"
+        ]
+      },
+      {
+        "id": "GAP-WIFI",
+        "title": "Communications module and host interface",
+        "status": "not_supplied",
+        "quantity": null,
+        "selected_mpn": null,
+        "source_fact_ids": ["monitoring", "display"],
+        "needed": [
+          "Current-hardware relation to the ESP-C3-13U documentary clue; no BOM quantity is established",
+          "Host voltage/pinout/protocol, RF/antenna arrangement, application and update/security behavior"
+        ]
+      },
+      {
+        "id": "GAP-MECHANICAL",
+        "title": "PCB and enclosure/thermal construction",
+        "status": "not_supplied",
+        "quantity": null,
+        "selected_mpn": null,
+        "source_fact_ids": ["dimensions", "cooling", "temperature", "enclosure"],
+        "needed": [
+          "PCB outline/count/stackup, mounts, material, seals, mating components and thermal paths",
+          "Actual thermal resistance and component/case/junction/touch temperature limits"
+        ]
+      },
+      {
+        "id": "GAP-TEST",
+        "title": "Performance and qualification evidence",
+        "status": "not_supplied",
+        "quantity": null,
+        "selected_mpn": null,
+        "source_fact_ids": ["efficiency", "power-factor", "thdi", "certification-claims"],
+        "needed": [
+          "Actual electrical/thermal/protection/EMC/grid test records and measurement conditions",
+          "Exact hardware revision and applicable type-specific conformity evidence"
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "role": "Requirements",
+        "tasks": [
+          "Validate exact source and five model columns",
+          "Keep explicit manufacturer ambiguities and integration decisions visible",
+          "Map every open physical-design requirement to missing inputs"
+        ],
+        "required_inputs": [
+          "Intended product-development vs existing-product-integration objective",
+          "Exact model/hardware revision/country",
+          "Manufacturer clarification of disputed rows"
+        ],
+        "status": "source_study_complete_with_open_inputs"
+      },
+      {
+        "role": "Hardware",
+        "tasks": [
+          "Maintain a candidate functional architecture",
+          "Produce an evidence-gap register without invented MPNs or quantities",
+          "Request authorized native circuit/PCB/magnetics/control and enclosure inputs"
+        ],
+        "required_inputs": [
+          "Internal schematic/BOM/native CAD",
+          "Component ratings and operating stresses",
+          "Isolation/thermal/grid architecture and target interfaces"
+        ],
+        "status": "candidate_only_internal_design_not_supplied"
+      },
+      {
+        "role": "Verification",
+        "tasks": [
+          "Recompute all five-variant conditional electrical/loss/thermal envelopes",
+          "Bind numerical outputs to canonical analysis and exact source text",
+          "Keep analytical checks separate from native simulation and physical qualification"
+        ],
+        "required_inputs": [
+          "Manufacturer operating/efficiency/derating curves",
+          "Actual circuit/control/component models",
+          "Measured test records and acceptance requirements"
+        ],
+        "status": "numerical_study_complete_physical_evidence_open"
+      }
+    ]
+  }
 }

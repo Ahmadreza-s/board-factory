@@ -249,6 +249,14 @@ class LabStore:
                         "runs",
                     )
                 },
+                "kind": (
+                    "source_study"
+                    if any(
+                        document.get("id") == "neo-x2-wifi-source"
+                        for document in value["request"].get("documents", [])
+                    )
+                    else "board"
+                ),
                 "state": state,
                 "latest_run_id": value["runs"][0].id if value["runs"] else None,
             }

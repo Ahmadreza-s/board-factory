@@ -1553,13 +1553,7 @@ if (supplied) {
     if (images)
       await page.screenshot({ path: resolve(images, 'lab-native-enclosure.png'), fullPage: true });
     await tab('Deliverables');
-    const downloadLabels = [
-      'KiCad design',
-      'Simulation',
-      'Altium handoff',
-      'FreeCAD & BOM',
-      'Test & debug',
-    ];
+    const downloadLabels = ['Design', 'Simulation', 'Schematic', 'BOQ / BOM', 'Test / Debug'];
     for (const label of downloadLabels)
       assert(
         await page.getByRole('button', { name: 'Download ' + label, exact: true }).isDisabled(),
@@ -1584,7 +1578,7 @@ if (supplied) {
       );
     const design = roles.roles.find((r) => r.id === 'design');
     const downloadWait = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Download KiCad design', exact: true }).click();
+    await page.getByRole('button', { name: 'Download Design', exact: true }).click();
     const download = await downloadWait;
     const bytes = await readFile(await download.path());
     const response = await fetch(origin + '/api/lab' + design.download_path);
