@@ -1,6 +1,6 @@
 # Board Factory — AI Electronics Lab
 
-Current work: [consistent project workflows and native-view validation](docs/design-studio/studio-consistency-report.md), and the separate [independent microinverter reference plan](docs/design-studio/neo-reference-plan.md), [engineering gates](docs/design-studio/neo-reference-status.md) and [evidence report](docs/design-studio/neo-reference-report.md).
+Current work: [consistent project workflows and native-view validation](docs/design-studio/studio-consistency-report.md), and the separate [independent microinverter reference plan](docs/design-studio/neo-reference-plan.md), [engineering gates](docs/design-studio/neo-reference-status.md) and [evidence report](docs/design-studio/neo-reference-report.md). [Publication and browser verification](docs/design-studio/neo-reference-publication.md) records the exact deployed revision and live checks.
 
 Latest delivery: [download consent, component inventory and PDF reference plan](docs/design-studio/project-release-plan.md), [phase status](docs/design-studio/project-release-status.md) and [validation report](docs/design-studio/project-release-report.md).
 
