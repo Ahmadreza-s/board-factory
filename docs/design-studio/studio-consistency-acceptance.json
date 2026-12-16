@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "status": "local_ui_and_source_study_passed",
+  "branch": "studio-consistency",
+  "application_commit": "1b6eeb04ac5a32d709c880c7ef51cd9ca45fcbba",
+  "checked_at": "2026-12-16T07:38:03.903Z",
+  "publication_status": "pending",
+  "expanded_power_electronics_engineering_goal": "pending_scope_and_native_evidence",
+  "runs": [
+    {
+      "origin": "http://127.0.0.1:4173/",
+      "status": "passed",
+      "evidence": "work/studio-consistency-local-final/acceptance.json",
+      "project_layouts": 50,
+      "library_layouts": 5,
+      "native_views": 30,
+      "sidebar_checks": 14,
+      "accessibility_scans": 22,
+      "accessibility_findings": 0,
+      "project_writes": 0,
+      "page_errors": 0
+    }
+  ],
+  "projects": {
+    "native": {
+      "id": "ffea69f761834fbcad5c8ebd23b46d88",
+      "version": 3
+    },
+    "reference": {
+      "id": "8778c73f3fc3443cbae4a549a31d3b21",
+      "version": 1
+    }
+  },
+  "canvas_geometry": [
+    {
+      "width": 390,
+      "minimum_canvas_height_px": 382.5,
+      "maximum_canvas_height_px": 456,
+      "minimum_canvas_width_px": 356
+    },
+    {
+      "width": 768,
+      "minimum_canvas_height_px": 478,
+      "maximum_canvas_height_px": 520,
+      "minimum_canvas_width_px": 662
+    },
+    {
+      "width": 1440,
+      "minimum_canvas_height_px": 495,
+      "maximum_canvas_height_px": 533,
+      "minimum_canvas_width_px": 1006.1875
+    },
+    {
+      "width": 1920,
+      "minimum_canvas_height_px": 495,
+      "maximum_canvas_height_px": 533,
+      "minimum_canvas_width_px": 1468.90625
+    },
+    {
+      "width": 2560,
+      "minimum_canvas_height_px": 495,
+      "maximum_canvas_height_px": 533,
+      "minimum_canvas_width_px": 2098
+    }
+  ],
+  "numerical_study": {
+    "method": "neo-envelope-v1",
+    "scenarios": 785,
+    "independent_numeric_comparisons": 830,
+    "variants": 5,
+    "study_sha256": "2387fc1c56364dce1deb09a86278fce82a3bb25e533c66e6ef87d5b7b7e78a44",
+    "native_simulation": false,
+    "engineering_approved": false
+  },
+  "study_review": {
+    "candidate_sha256": "5541aaf0500fedb2cd5e24f21962938efff3bf2c08699fafee00ccb8eed38a43",
+    "identity": {
+      "project_id": "8778c73f3fc3443cbae4a549a31d3b21",
+      "project_version": 1,
+      "document_id": "neo-x2-wifi-source",
+      "pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+      "text_sha256": "afed448d56a6363ec5397a8d1b0f246a2c88349ee9ce39149445db55c0560a42",
+      "analysis_sha256": "5fd8252d5764cc9589113de5931326e8bdb2eede919c3758a45ecf86b37ac607",
+      "study_sha256": "2387fc1c56364dce1deb09a86278fce82a3bb25e533c66e6ef87d5b7b7e78a44",
+      "variants": ["NEO 1600M-X2", "NEO 1800M-X2", "NEO 2000M-X2", "NEO 2250M-X2", "NEO 2500M-X2"]
+    },
+    "named_consent": true,
+    "download_count": 5,
+    "native_generation": false,
+    "reload_requires_review": true
+  },
+  "study_downloads": [
+    {
+      "id": "design",
+      "label": "Design",
+      "sha256": "0671c4b09dc02f08fe45e14feaa8e88f5f3bd5cde0148c69ca49fd24ece65927",
+      "bytes": 58274,
+      "member_hashes_verified": 5,
+      "source_identity": {
+        "analysis_sha256": "5fd8252d5764cc9589113de5931326e8bdb2eede919c3758a45ecf86b37ac607",
+        "document_id": "neo-x2-wifi-source",
+        "pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+        "project_id": "8778c73f3fc3443cbae4a549a31d3b21",
+        "project_version": 1,
+        "study_sha256": "2387fc1c56364dce1deb09a86278fce82a3bb25e533c66e6ef87d5b7b7e78a44",
+        "text_sha256": "afed448d56a6363ec5397a8d1b0f246a2c88349ee9ce39149445db55c0560a42",
+        "variants": ["NEO 1600M-X2", "NEO 1800M-X2", "NEO 2000M-X2", "NEO 2250M-X2", "NEO 2500M-X2"]
+      },
+      "status": {
+        "bom": "not_available",
+        "engineering_approved": false,
+        "manufacturing_ready": false,
+        "native_design": "not_available",
+        "physical_validation": "not_performed",
+        "pinout": "not_provided"
+      }
+    },
+    {
+      "id": "simulate",
+      "label": "Simulation",
+      "sha256": "1f7e1a859692db46968e04fdbf3a6041cc077bdb6c769deb5ffefbc25ccdd698",
+      "bytes": 775017,
+      "member_hashes_verified": 3,
+      "source_identity": {
+        "analysis_sha256": "5fd8252d5764cc9589113de5931326e8bdb2eede919c3758a45ecf86b37ac607",
+        "document_id": "neo-x2-wifi-source",
+        "pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+        "project_id": "8778c73f3fc3443cbae4a549a31d3b21",
+        "project_version": 1,
+        "study_sha256": "2387fc1c56364dce1deb09a86278fce82a3bb25e533c66e6ef87d5b7b7e78a44",
+        "text_sha256": "afed448d56a6363ec5397a8d1b0f246a2c88349ee9ce39149445db55c0560a42",
+        "variants": ["NEO 1600M-X2", "NEO 1800M-X2", "NEO 2000M-X2", "NEO 2250M-X2", "NEO 2500M-X2"]
+      },
+      "status": {
+        "bom": "not_available",
+        "engineering_approved": false,
+        "manufacturing_ready": false,
+        "native_design": "not_available",
+        "physical_validation": "not_performed",
+        "pinout": "not_provided"
+      }
+    },
+    {
+      "id": "schematic",
+      "label": "Schematic",
+      "sha256": "1bf69dce3db57881baf0e472cad793ce8c63cfdf5ba5010356d480dcc92babf9",
+      "bytes": 7748,
+      "member_hashes_verified": 3,
+      "source_identity": {
+        "analysis_sha256": "5fd8252d5764cc9589113de5931326e8bdb2eede919c3758a45ecf86b37ac607",
+        "document_id": "neo-x2-wifi-source",
+        "pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+        "project_id": "8778c73f3fc3443cbae4a549a31d3b21",
+        "project_version": 1,
+        "study_sha256": "2387fc1c56364dce1deb09a86278fce82a3bb25e533c66e6ef87d5b7b7e78a44",
+        "text_sha256": "afed448d56a6363ec5397a8d1b0f246a2c88349ee9ce39149445db55c0560a42",
+        "variants": ["NEO 1600M-X2", "NEO 1800M-X2", "NEO 2000M-X2", "NEO 2250M-X2", "NEO 2500M-X2"]
+      },
+      "status": {
+        "bom": "not_available",
+        "engineering_approved": false,
+        "manufacturing_ready": false,
+        "native_design": "not_available",
+        "physical_validation": "not_performed",
+        "pinout": "not_provided"
+      }
+    },
+    {
+      "id": "boq-bom",
+      "label": "BOQ / BOM",
+      "sha256": "9b648b84905f845863e0298888bf6e1f10e438cfe65006f9def4767b5e568fa9",
+      "bytes": 9014,
+      "member_hashes_verified": 3,
+      "source_identity": {
+        "analysis_sha256": "5fd8252d5764cc9589113de5931326e8bdb2eede919c3758a45ecf86b37ac607",
+        "document_id": "neo-x2-wifi-source",
+        "pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+        "project_id": "8778c73f3fc3443cbae4a549a31d3b21",
+        "project_version": 1,
+        "study_sha256": "2387fc1c56364dce1deb09a86278fce82a3bb25e533c66e6ef87d5b7b7e78a44",
+        "text_sha256": "afed448d56a6363ec5397a8d1b0f246a2c88349ee9ce39149445db55c0560a42",
+        "variants": ["NEO 1600M-X2", "NEO 1800M-X2", "NEO 2000M-X2", "NEO 2250M-X2", "NEO 2500M-X2"]
+      },
+      "status": {
+        "bom": "not_available",
+        "engineering_approved": false,
+        "manufacturing_ready": false,
+        "native_design": "not_available",
+        "physical_validation": "not_performed",
+        "pinout": "not_provided"
+      }
+    },
+    {
+      "id": "test-debug",
+      "label": "Test / Debug",
+      "sha256": "74dce64a5caa574d59b6e1e5c844f1ce7fea83960fff07e789b115f1e4feeadf",
+      "bytes": 20017,
+      "member_hashes_verified": 4,
+      "source_identity": {
+        "analysis_sha256": "5fd8252d5764cc9589113de5931326e8bdb2eede919c3758a45ecf86b37ac607",
+        "document_id": "neo-x2-wifi-source",
+        "pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+        "project_id": "8778c73f3fc3443cbae4a549a31d3b21",
+        "project_version": 1,
+        "study_sha256": "2387fc1c56364dce1deb09a86278fce82a3bb25e533c66e6ef87d5b7b7e78a44",
+        "text_sha256": "afed448d56a6363ec5397a8d1b0f246a2c88349ee9ce39149445db55c0560a42",
+        "variants": ["NEO 1600M-X2", "NEO 1800M-X2", "NEO 2000M-X2", "NEO 2250M-X2", "NEO 2500M-X2"]
+      },
+      "status": {
+        "bom": "not_available",
+        "engineering_approved": false,
+        "manufacturing_ready": false,
+        "native_design": "not_available",
+        "physical_validation": "not_performed",
+        "pinout": "not_provided"
+      }
+    }
+  ],
+  "stale_review_checks": [
+    {
+      "changed": "version",
+      "fixture": "isolated browser GET response, no actual project mutation",
+      "download_count": 0,
+      "visible_error": true
+    },
+    {
+      "changed": "source",
+      "fixture": "isolated browser GET response, no actual project mutation",
+      "download_count": 0,
+      "visible_error": true
+    }
+  ],
+  "qualifications": {
+    "neo_native_design": "not_available",
+    "neo_internal_bom": "not_available",
+    "neo_pinout": "not_provided",
+    "neo_native_device_simulation": "not_available",
+    "physical_validation": "not_performed",
+    "engineering_approved": false,
+    "manufacturing_ready": false
+  }
+}
