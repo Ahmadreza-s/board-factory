@@ -15,7 +15,10 @@ async function prepare() {
     !globalThis.DecompressionStream
   )
     throw Error('Open this HTTPS preview in a current browser with secure storage support.');
-  const registration = await navigator.serviceWorker.register(base + 'gate-worker.js?protocol=3', {
+  const workerUrl = new URL(base + 'gate-worker.js', location.href);
+  workerUrl.searchParams.set('protocol', '3');
+  if (document.body.dataset.release) workerUrl.searchParams.set('v', document.body.dataset.release);
+  const registration = await navigator.serviceWorker.register(workerUrl.href, {
     scope: base,
     updateViaCache: 'none',
   });

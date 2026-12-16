@@ -60,7 +60,7 @@ export async function buildProtectedPreview({ input, output, base, credentials, 
   const release = randomBytes(16).toString('hex');
   const templates = new URL('./', import.meta.url);
   // The session helper removes one-time navigation tickets before the app executes.
-  const sessionScript = '<script src="' + base + 'gate-session.js"></script>';
+  const sessionScript = '<script src="' + base + 'gate-session.js?v=' + release + '"></script>';
   function seal(name, bytes) {
     const packed = gzipSync(bytes);
     const compressed = packed.length + 64 < bytes.length;
@@ -119,10 +119,9 @@ export async function buildProtectedPreview({ input, output, base, credentials, 
         '\n' +
         worker,
     );
-    const html = (await readFile(new URL('login.html', templates), 'utf8')).replaceAll(
-      '__SITE_BASE__',
-      base,
-    );
+    const html = (await readFile(new URL('login.html', templates), 'utf8'))
+      .replaceAll('__SITE_BASE__', base)
+      .replaceAll('__RELEASE__', release);
     await writeFile(join(target, 'index.html'), html);
     await writeFile(join(target, '404.html'), html);
     const rpc = requestWorker.toString() + '\n';
