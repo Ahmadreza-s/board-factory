@@ -152,6 +152,10 @@ test('build is new-directory-only, byte authenticated and rejects private source
     assert.equal(first.encryptedFiles, 1);
     const worker = await readFile(join(target, 'gate-worker.js'), 'utf8');
     const metadata = JSON.parse(/^const deployment = (.*);/.exec(worker)[1]);
+    const loginHtml = await readFile(join(target, 'index.html'), 'utf8');
+    assert(loginHtml.includes('gate-login.js?v=' + metadata.release));
+    assert(loginHtml.includes('data-release="' + metadata.release + '"'));
+    assert(!loginHtml.includes('__RELEASE__'));
     const key = pbkdf2Sync(
       JSON.stringify(['fixture', 'long-private-unit-fixture-password']),
       Buffer.from(metadata.salt, 'base64'),
@@ -172,6 +176,7 @@ test('build is new-directory-only, byte authenticated and rejects private source
     assert.equal(packed[0], 1);
     const opened = gunzipSync(packed.subarray(1)).toString();
     assert.match(opened, /gate-session\.js/);
+    assert(opened.includes('gate-session.js?v=' + metadata.release));
     assert.match(opened, /native-design-native-design/);
     assert.throws(() => decrypt('different.html', raw));
     const corrupt = Buffer.from(raw);
