@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "board_id": "hv-control",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "inspection_only": true,
+  "manufacturing_approved": false,
+  "source_pcb_sha256": "3f3a0386c6df8d306067c083721e30d4abd90edf70eefed63fd161a670c1689e",
+  "source_schematic_sha256": "cad25637686387494b006d07aca1716ac90962afc4ee9b65f1d339df9c97c888",
+  "verification_sha256": "a6fd414e3dbde06021605efca67015daa4429d00fc4c64c85acf7d600607545b",
+  "native_counts": {
+    "erc_errors": 0,
+    "erc_warnings": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "unconnected_items": 0,
+    "schematic_parity_issues": 0
+  },
+  "exports": [
+    {
+      "kind": "gerber",
+      "command": [
+        "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "export",
+        "gerbers",
+        "--no-protel-ext",
+        "--layers",
+        "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,F.Paste,B.Paste,Edge.Cuts",
+        "--output",
+        "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/cam",
+        "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pcb"
+      ],
+      "command_record_path": "engineering/projects/neo-reference/cad/hv-control/reports/cam-gerber.command.json",
+      "command_record_sha256": "c81c3ca56915b67029444c30ce990ad1285bf10008c9435f0efe5c730825621d",
+      "log_path": "engineering/projects/neo-reference/cad/hv-control/reports/cam-gerber.log",
+      "log_sha256": "dfdcd22351cad928ed7cf745e54edca2e388a757fba7c39ba3a4cf790334c0ed"
+    },
+    {
+      "kind": "drill",
+      "command": [
+        "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+        "pcb",
+        "export",
+        "drill",
+        "--format",
+        "excellon",
+        "--excellon-separate-th",
+        "--output",
+        "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/cam",
+        "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pcb"
+      ],
+      "command_record_path": "engineering/projects/neo-reference/cad/hv-control/reports/cam-drill.command.json",
+      "command_record_sha256": "a3812928ea70240a4e61063eada14097bb6c3ce2d8a1be53139596f56f50d90a",
+      "log_path": "engineering/projects/neo-reference/cad/hv-control/reports/cam-drill.log",
+      "log_sha256": "dbbd771b0218c0addf17c2b05c723f63b107bf9a037640d9334c0d8cea0520e3"
+    }
+  ],
+  "files": [
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Cu.gbr",
+      "sha256": "e603f8bff1b6700504779e755b2a1ecac5c998bae40b62126144b98fbe34de6c",
+      "bytes": 7438,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Mask.gbr",
+      "sha256": "91b01a6119569efa8fc93ac9b69ecddccc58d3ff9040b7ea940c7626cc6a409a",
+      "bytes": 2054,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Paste.gbr",
+      "sha256": "1007825140dc9cb18419137efccf7f1e325bbf9d7de15f97e95e4b2164b8580f",
+      "bytes": 455,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Silkscreen.gbr",
+      "sha256": "6a8899af57eba5811efb8863c7d7c8a741fe86af6595e26c9a4b5cdc3869c09e",
+      "bytes": 456,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-Edge_Cuts.gbr",
+      "sha256": "84c844bb4e9639d9c80f1307b4c7d9cf6670916711d8cc370536d1639e1ffe9c",
+      "bytes": 685,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Cu.gbr",
+      "sha256": "c4cd0f1d506f4d1e8d9659cc4266efd8c5de6e37473a5ce0a9472a4403230ff9",
+      "bytes": 37759,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Mask.gbr",
+      "sha256": "c59c513b128d9ff783e101484b6e28044121931a9bfa2af2adcd17435e374666",
+      "bytes": 9840,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Paste.gbr",
+      "sha256": "5b1c946a19ecf8c5389ca9e86b7032cc09a747dcbb05583e06ae4da19cc77d62",
+      "bytes": 8221,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Silkscreen.gbr",
+      "sha256": "006815dc4f61702ac201bd6a03b16b5af095a06e695f4ced2fe48348022dd79f",
+      "bytes": 98858,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-In1_Cu.gbr",
+      "sha256": "ea881fc74fee1cc8b2b929e15b132a0ed1bae1d2a8d42c7b2ebffb41abb57e7b",
+      "bytes": 17093,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-In2_Cu.gbr",
+      "sha256": "0fa674891081bce7406240f71cb00b525740ee488fc01f6d9b711bdf785b2324",
+      "bytes": 12783,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-NPTH.drl",
+      "sha256": "426a2385d0cf12bebeb48fbe0b8c49e7677f9ac780dc0657fcffea83b8b4ac30",
+      "bytes": 380,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-PTH.drl",
+      "sha256": "506c61f2bca2fdd04deb557ff89370c3ac57f25b663edff2d603240f328d8fd8",
+      "bytes": 2589,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-job.gbrjob",
+      "sha256": "ac52da13ed43b2ea947266dee9ca33a23157b8f37fa69e88613b4b249f9effac",
+      "bytes": 3587,
+      "media_type": "application/octet-stream",
+      "artifact_role": "controller-cam-inspection",
+      "inspection_only": true
+    }
+  ]
+}

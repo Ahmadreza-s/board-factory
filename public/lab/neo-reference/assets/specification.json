@@ -1,0 +1,760 @@
+{
+  "schema_version": 1,
+  "family_id": "neo-independent-2500",
+  "design_revision": "neo-independent-v1",
+  "title": "Independent 2.5 kW four-MPPT isolated microinverter reference",
+  "status": "engineering_candidate_not_hardware_qualified",
+  "source_basis": {
+    "kind": "independent_design_requirements_derived_from_public_datasheet",
+    "filename": "NEO 1600~2500M-X2-WiFi 2026.5 Update.pdf",
+    "pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+    "source_document_id": "neo-x2-wifi-source",
+    "page_count": 2,
+    "source_study": "engineering/projects/neo-x2-wifi.analysis.json",
+    "is_manufacturer_internal_design": false,
+    "licensed_reference_CAD_reused": false
+  },
+  "ratings": {
+    "maximum_output_power_w": 2500,
+    "maximum_output_apparent_power_va": 2500,
+    "pv_channels": 4,
+    "pv_operating_voltage_min_v": 16,
+    "pv_operating_voltage_max_v": 55,
+    "pv_absolute_input_max_v": 60,
+    "pv_startup_voltage_v": 20,
+    "pv_channel_operating_current_max_a": 18,
+    "pv_source_short_circuit_claim_a": 20,
+    "grid_nominal_voltage_v": 230,
+    "grid_nominal_frequency_hz": [50, 60],
+    "grid_simulation_voltages_v": [220, 230, 240],
+    "grid_source_range_v": [180, 275],
+    "power_factor_candidate_min_magnitude": 0.8,
+    "full_power_all_pv_voltages_claimed": false,
+    "grid_candidate_operating_range_v": [180, 260],
+    "grid_continuous_current_limit_a": 11.36,
+    "grid_rms_fault_candidate_a": 15,
+    "grid_source_upper_range_unmet_v": [260, 275],
+    "grid_filter_control_voltage_reserve_peak_v": 15
+  },
+  "buses": {
+    "lv": {
+      "net_positive": "LV80_P",
+      "net_negative": "LV_GND",
+      "nominal_v": 80,
+      "regulation_half_range_v": 1.6,
+      "ripple_peak_budget_v": 1,
+      "minimum_design_v": 77.4,
+      "maximum_design_v": 82.6,
+      "capacitance_f": 0.0022,
+      "capacitor_voltage_rating_min_v": 125,
+      "enable_range_v": [77, 83],
+      "trip_range_v": [74, 88],
+      "switch_transient_design_limit_v": 105
+    },
+    "hv": {
+      "net_positive": "HV420_P",
+      "net_negative": "HV_DC_N",
+      "nominal_v": 420,
+      "regulation_half_range_v": 5,
+      "capacitance_f": 0.00094,
+      "capacitor_voltage_rating_min_v": 500,
+      "trip_range_v": [380, 450],
+      "switch_transient_design_limit_v": 550,
+      "double_line_frequency_ripple_model": "P/(4*pi*f_grid*C*Vdc) peak volts; constant input power and sinusoidal unity-PF output assumed",
+      "secondary_rectifier_transient_target_max_v": 1400,
+      "ripple_power_budget_w": 2551.0204081632655,
+      "ripple_power_budget_basis": "Maximum 2500 VA output divided by the 0.98 inverter-efficiency budget; an analytical scenario, not measured loss.",
+      "minimum_normal_analytical_v": 404.58703883957634,
+      "maximum_normal_analytical_v": 435.2838781126517
+    }
+  },
+  "stages": [
+    {
+      "id": "mppt-boost",
+      "instances": 4,
+      "topology": "synchronous_boost",
+      "input_ports": ["PV{1..4}_P", "PV{1..4}_N"],
+      "output_ports": ["LV80_P", "LV_GND"],
+      "switching_frequency_hz": 250000,
+      "inductance_h": 4.7e-5,
+      "inductor_saturation_current_target_a": 25,
+      "inductor_rms_current_target_a": 20,
+      "inductor_dcr_target_max_ohm": 0.008,
+      "model_efficiency_assumption": 0.98,
+      "deadtime_s": 1.5e-7,
+      "minimum_mosfet_vds_rating_v": 150,
+      "switch_part_candidate": "IPT034N15NM6",
+      "driver_part_candidate": "UCC27211ADRMR",
+      "design_gate": "Custom inductor, loss/temperature, snubbers and current protection need verification.",
+      "bootstrap_capacitance_f": 1e-6,
+      "bootstrap_effective_capacitance_min_f": 7e-7,
+      "lv_gate_bias_v": 12
+    },
+    {
+      "id": "isolated-psfb",
+      "instances": 1,
+      "topology": "phase_shifted_full_bridge_with_full_wave_secondary_rectifier",
+      "input_ports": ["LV80_P", "LV_GND"],
+      "output_ports": ["HV420_P", "HV_DC_N"],
+      "switching_frequency_hz": 100000,
+      "transformer_turns_ratio_secondary_to_primary": 10,
+      "transformer_primary_turns_candidate": 4,
+      "transformer_secondary_turns_candidate": 40,
+      "maximum_usable_effective_duty": 0.62,
+      "deadtime_s": 2e-7,
+      "commutation_duty_loss_budget_fraction": 0.32,
+      "deadtime_duty_budget_fraction": 0.04,
+      "other_duty_reserve_fraction": 0.02,
+      "rectifier_forward_drop_assumption_per_diode_v": 1.45,
+      "rectifier_diodes_conducting": 2,
+      "dc_filter_drop_reserve_v": 2,
+      "output_inductance_h": 0.001,
+      "model_efficiency_assumption": 0.94,
+      "primary_mosfet_candidate": "IPT034N15NM6",
+      "gate_driver_candidate": "UCC27211ADRMR",
+      "rectifier_candidate": "C6D10170H",
+      "design_gate": "Transformer construction, leakage, winding/core losses, rectifier stresses and ZVS are unqualified.",
+      "bootstrap_capacitance_f": 1e-6,
+      "bootstrap_effective_capacitance_min_f": 7e-7,
+      "lv_gate_bias_v": 12,
+      "primary_bridge_copper_drop_reserve_v": 1.5,
+      "primary_dc_block_capacitance_target_f": 0.0001,
+      "primary_dc_block_voltage_rating_target_v": 160,
+      "primary_dc_block_rms_current_target_a": 60,
+      "primary_dc_block_mpn": null,
+      "rectifier_hot_forward_drop_budget_per_diode_v": 2.8,
+      "worst_normal_output_target_v": 435.2838781126517,
+      "maximum_command_duty": 0.94,
+      "primary_referred_leakage_model_h": 8e-7,
+      "secondary_filter_ripple_budget_peak_to_peak_a": 1.2,
+      "primary_mosfet_rds_model_nominal_ohm": 0.0034,
+      "primary_mosfet_rds_model_hot_corner_ohm": 0.007,
+      "primary_mosfet_hot_corner_basis": "Analyst stress assumption, not a guaranteed hot RDS(on) specification.",
+      "primary_winding_rms_current_target_a": 60,
+      "secondary_winding_rms_current_target_a": 10,
+      "duty_definitions": {
+        "command_duty": "Primary bridge phase/power-transfer command before leakage; maximum.94=1-.04deadtime-.02otherreserve.",
+        "effective_duty": "Secondary power-transfer fraction after leakage commutation; conservativebudget.62=.94-.32.",
+        "total_period_utilization": "Requiredcommand plusdeadtime/otherreserve, comparedwith1; nevercomparedagainwith.94."
+      },
+      "rectifier_reverse_voltage_rating_v": 1700,
+      "rectifier_model": {
+        "part": "C6D10170H",
+        "type": "quasistatic_diode_with_constant_high_bias_capacitance",
+        "forward_drop_nominal_v": 1.45,
+        "forward_drop_hot_budget_v": 2.8,
+        "capacitance_high_bias_model_f": 5.3e-11,
+        "capacitance_source_conditions": "Typical 53 pF at 800 V, 25 degC, 1 MHz; the datasheet also states 1227 pF at zero bias and 52 pF at 1700 V.",
+        "capacitance_stress_multipliers": [0.5, 2],
+        "vendor_spice_model": false,
+        "limitation": "A constant high-bias capacitance does not reproduce nonlinear stored charge, temperature dependence, package inductance or a purchased vendor model.",
+        "quasistatic_fit": {
+          "reference_current_a": 10,
+          "ideality_factor": 1.8,
+          "saturation_current_a": 1e-12,
+          "fit_temperature_c": 25,
+          "series_resistance_equation": "(Vf_target - N*k*T/q*ln(Iref/Is+1))/Iref",
+          "interpretation": "Fits one forward point with an effective series resistance. The hot2.8V scenario is a conservative drop budget at the same solver temperature, not a physical temperature model."
+        }
+      },
+      "secondary_snubber": {
+        "topology": "series_RC_across_transformer_secondary",
+        "resistance_ohm": 330,
+        "capacitance_f": 3.3e-10,
+        "resistance_tolerance_fraction": 0.05,
+        "capacitance_tolerance_fraction": 0.2,
+        "capacitor_voltage_rating_target_min_v": 2000,
+        "resistor_bank_mpn": null,
+        "capacitor_mpn": null,
+        "status": "selected_native_characterization_candidate_final_source_regeneration_pending",
+        "loss_requirement": "Measure average and peak resistor power plus pulse energy from actual traces; select a voltage/pulse/thermal rated assembly after those bounds are known.",
+        "tolerance_basis": "Analyst screening envelope for an unselected RC assembly, not guaranteed tolerances of a purchased part.",
+        "selection_basis": "A combined high-LV/hot-resistance/hot-diode/R-low/C-low/doubled-diode-capacitance load-step diagnostic passed the 1400 V target. A native 25 ns maximum-step verification measured 1369.063 V versus 1378.429 V at 100 ns. This is model evidence, not physical pulse qualification."
+      },
+      "output_inductor_rms_current_target_a": 10,
+      "output_inductor_saturation_current_target_a": 15,
+      "rectifier_forward_drop_model_nominal_v": 1.45,
+      "rectifier_forward_drop_model_hot_v": 2.8,
+      "rectifier_high_bias_capacitance_model_f": 5.3e-11,
+      "rectifier_reverse_transient_target_v": 1400
+    },
+    {
+      "id": "grid-inverter",
+      "instances": 1,
+      "topology": "single_phase_full_h_bridge_unipolar_spwm",
+      "input_ports": ["HV420_P", "HV_DC_N"],
+      "output_ports": ["GRID_L", "GRID_N"],
+      "switching_frequency_hz": 40000,
+      "deadtime_s": 2e-7,
+      "model_efficiency_assumption": 0.98,
+      "switch_part_candidate": "SCT040H65G3-7",
+      "driver_part_candidate": "UCC21520DWR",
+      "maximum_model_modulation_index": 0.95,
+      "lcl": {
+        "converter_inductance_h": 0.001,
+        "shunt_capacitance_f": 2.2e-6,
+        "grid_inductance_h": 0.00047,
+        "capacitor_series_damping_ohm": 4.7,
+        "inductor_rms_current_target_a": 16,
+        "inductor_saturation_current_target_a": 25,
+        "shunt_capacitor_ac_rating_min_vac": 305,
+        "design_gate": "Grid impedance and digital control stability are not established by isolated resistive-load simulation.",
+        "converter_inductor_resistance_model_ohm": 0.05,
+        "grid_inductor_resistance_model_ohm": 0.025,
+        "resistance_model_basis": "Analyst winding-loss assumptions for closed-loop plant, not selected magnetic component data."
+      },
+      "design_gate": "Grid disconnection, precharge, leakage/insulation monitoring, EMI/surge and grid control remain required physical-design gates.",
+      "switch_on_resistance_nominal_ohm": 0.063,
+      "switch_on_resistance_stress_ohm": 0.1,
+      "switch_resistance_basis": "0.063ohm is the datasheet maximum at 18V/20A/cold test.0.100ohm is an analyst stress case; neither is a complete switching-loss model."
+    }
+  ],
+  "control": {
+    "architecture": "two_STM32G474VET6_controllers_in_separate_domains",
+    "mcu_part": "STM32G474VET6",
+    "package": "LQFP100_14x14mm_0.5mm",
+    "logic_voltage_v": 3.3,
+    "auxiliary_input_voltage_v": 5,
+    "gate_bias_lv_v": 12,
+    "gate_bias_hv_sic_v": 18,
+    "mcu_pinmap_authority": "CAD owner verifies official STM32G474 DS12288 pin/alternate-function table and local KiCad symbol; no invented GPIO mapping here.",
+    "lv_pwm_outputs_required": 12,
+    "hv_pwm_outputs_required": 4,
+    "isolated_link_part": "ISO7742FDWR",
+    "isolated_link_functions": [
+      "LV_UART_TX -> HV_UART_RX",
+      "LV_PERMIT_TX -> HV_PERMIT_RX",
+      "HV_UART_TX -> LV_UART_RX",
+      "HV_PERMIT_TX -> LV_PERMIT_RX"
+    ],
+    "permit_default": "LOW; local ARM requires valid measurements, both peer permits, heartbeat, no faults; reset and missing power disable outputs.",
+    "external_adc_interface": "Domain-referenced, conditioned0..3.3V only; no raw PV/DC/grid voltage on controller ADC connectors.",
+    "gpio_hardware_driver_status": "implementation_in_progress_factory_arming_disabled_hardware_validation_pending",
+    "firmware_qualification_scope": "Portable supervisory and closed-loop control tests plus actual ARM peripheral-source implementation; factory arming disabled and no operational grid-hardware qualification.",
+    "candidate_protection": {
+      "lv_enable_range_v": [77, 83],
+      "lv_trip_range_v": [74, 88],
+      "hv_run_trip_range_v": [380, 450],
+      "grid_source_range_v": [180, 275],
+      "grid_frequency_candidate_windows_hz": {
+        "50": [47.5, 52.5],
+        "60": [57, 63]
+      },
+      "control_temperature_trip_c": 80,
+      "control_temperature_rearm_below_c": 70,
+      "grid_windows_are_certified": false,
+      "grid_candidate_operating_range_v": [180, 260]
+    },
+    "firmware_power_budget_efficiency_permille": 900,
+    "mcu_pinmap_path": "engineering/projects/neo-reference/cad/mcu-pin-map.json",
+    "firmware_contract_note": "The 900 permille upper permission envelope, sum(Vpv*18 A)*0.900, is below the 0.902776 stage-budget product. It does not measure available PV power. Measured PV observations and measured delivered HV DC input power remain separate; no assembled-product efficiency is asserted.",
+    "delivered_dc_power_measurement": {
+      "signal": "DC_I_SENSE",
+      "architecture_alias": "HVDC_I_SENSE",
+      "domain": "HV_DC_N",
+      "mcu_port": "PC1",
+      "mcu_physical_pin": "16",
+      "adc_function": "ADC1_IN7",
+      "interface_voltage_range_v": [0, 3.3],
+      "zero_current_voltage_v": 1.65,
+      "full_scale_current_scenario_a": [-25, 25],
+      "positive_current_direction": "PSFB DC link into grid inverter",
+      "power_equation": "Pin_delivered_W = measured_Vdc_V * measured_Idc_A",
+      "pv_available_power_is_delivered_input_power": false,
+      "calibration_requirement": "Factory CRC-valid gain/offset and plausibility limits are required before physical arming; actual sensor/conditioner selection and physical calibration are pending.",
+      "source": "cad/mcu-pin-map.json; official STM32G474 DS12288 PC1 / pin16 / ADC1_IN7 mapping verified by CAD owner."
+    },
+    "local_psfb_current_measurement": {
+      "signal": "PSFB_I_SENSE",
+      "domain": "LV_GND",
+      "mcu_port": "PF0",
+      "mcu_physical_pin": "12",
+      "adc_function": "ADC1_IN10",
+      "clock_constraint": "PF0 oscillator function must remain unused; this design uses HSI/PLL, not HSE.",
+      "measurement_kind": "filtered_DC_input_current_into_PSFB_not_primary_AC_winding_current",
+      "interface_voltage_range_v": [0, 3.3],
+      "zero_current_voltage_v": 1.65,
+      "full_scale_current_scenario_a": [-60, 60],
+      "software_dc_input_trip_candidate_a": 55,
+      "independent_primary_ac_cycle_trip_candidate_a": 80,
+      "current_sensor_mpn": null,
+      "physical_gate": "Select and calibrate a sensor/conditioner with adequate instantaneous pulse headroom and bandwidth before filtering/scaling into the 60 A feedback range. Clipping switching-current pulses can corrupt the average. Factory CRC-valid calibration and independent fast hardware shutdown are mandatory.",
+      "source": "Official ST DS12288 Rev6 p58 Table12 and native LQFP100 pin12 no-connect verified before allocation; authoritative mapping in cad/mcu-pin-map.json."
+    },
+    "adc_interface_filter": {
+      "series_resistance_ohm": 1000,
+      "shunt_capacitance_f": 1e-8,
+      "time_constant_s": 1e-5,
+      "basis": "Actual native controller RC interfaces; external sensor/conditioning transfer functions and tolerances remain unselected."
+    },
+    "lv_closed_loop_candidate": {
+      "sample_rate_hz": 50000,
+      "channels": "Four boost PV-voltage/current PI paths plus PSFB LV80-bus/current PI path.",
+      "software_evidence_path": "engineering/projects/neo-reference/lv-sil/report.json",
+      "software_method": "Actual portable C linked into an independent RK4 averaged PV/boost/PSFB power plant, with 10 us measurement filtering and 20 us delay; the 420 V output is precharged and stiff.",
+      "status": "software_model_candidate_not_hardware_qualified",
+      "unproven": "Cold startup, physical AFE/calibration, switched interstage coupling, real magnetics and actual hardware timing/trips."
+    },
+    "firmware_power_budget_kind": "upper_permission_envelope_not_measured_available_or_delivered_power",
+    "grid_driver_disable_hardware": {
+      "logic": "DIS_A=DIS_B=NOT(GATE_ENABLE AND FAULT_N)",
+      "and_part": "SN74LVC08APWR",
+      "inverter_part": "SN74LVC1G04DBVR",
+      "supply_v": 3.3,
+      "default_state": "Gate/fault/valid inputs have pulldowns; driver DIS pins retain pullups. A missing valid permit means disable HIGH.",
+      "status": "source_verified_native_batch_and_physical_timing_verification_required"
+    }
+  },
+  "magnetics": {
+    "transformer": {
+      "status": "custom_winding_design_pending",
+      "core_candidate": "TDK B66387G0000X187 (E65/32/27 N87 ungapped core halves; full assembly not selected)",
+      "core_source_url": "https://www.tdk-electronics.tdk.com/inf/80/db/fer/e_65_32_27.pdf",
+      "core_source_page": 2,
+      "effective_area_mm2": 535,
+      "minimum_area_mm2": 529,
+      "effective_volume_mm3": 78650,
+      "al_nominal_nh": 7900,
+      "primary_turns_candidate": 4,
+      "secondary_turns_candidate": 40,
+      "magnetizing_inductance_nominal_h": 0.0001264,
+      "maximum_applied_primary_v_for_flux_screen": 88,
+      "flux_density_target_max_t": 0.15,
+      "flux_equation": "Bpk=Vprimary/(4*fs*Nprimary*Amin); conservative full square-wave drive, not secondary effective duty",
+      "construction_gate": "Wire/foil/litz, bobbin choice, fill, skin/proximity loss, insulation system, creepage, interwinding capacitance, leakage, DC flux balance and thermal qualification are not supplied by this arithmetic.",
+      "primary_referred_leakage_test_corner_h": 8e-7,
+      "coil_former_candidate": "B66388B1000T001",
+      "coil_former_source_page": 4,
+      "coil_former_winding_window_mm2": 426,
+      "primary_conductor_copper_area_target_mm2": 12,
+      "secondary_conductor_copper_area_target_mm2": 2,
+      "primary_winding_rms_current_target_a": 60,
+      "secondary_winding_rms_current_target_a": 10,
+      "bare_copper_fill_fraction": 0.3004694835680751,
+      "actual_winding_fill_and_insulation_verified": false,
+      "window_note": "Bare copper area only. Litz packing, insulation, margins, interleaving and terminals reduce usable window; this is not proof of a finished winding."
+    },
+    "boost_inductors": {
+      "count": 4,
+      "target_inductance_h": 4.7e-5,
+      "selected_finished_mpn": null,
+      "current_targets_a": {
+        "rms": 20,
+        "saturation": 25
+      },
+      "status": "custom_or_catalog_part_selection_and_hot_current_test_pending"
+    },
+    "output_and_lcl_inductors": {
+      "selected_finished_mpns": [],
+      "status": "magnetic_core_winding_thermal_and_grid_impedance_design_pending"
+    }
+  },
+  "cad_boards": [
+    {
+      "id": "lv-control",
+      "title": "LV MPPT/PSFB control board",
+      "purpose": "Detailed editable routed controller/interface candidate; no high-current conversion copper",
+      "domain": "LV_GND",
+      "width_mm": 120,
+      "height_mm": 85,
+      "thickness_mm": 1.6,
+      "layers": 4,
+      "controller_reference": "U101",
+      "qualification_scope": "native connectivity/placement/routing checks only",
+      "external_power_nets": ["AUX5_LV", "LV_GND"],
+      "unresolved_gates": [
+        "conditioned_sensing_frontends",
+        "gate_driver_power_modules",
+        "hardware_pwm_adc_fault_driver"
+      ],
+      "generation_status": "pending_actual_native_evidence",
+      "quantity": 1
+    },
+    {
+      "id": "hv-control",
+      "title": "HV grid control and isolation interface board",
+      "purpose": "Detailed editable routed controller/interface candidate; HV referenced logic plus isolated LV communication island",
+      "domain": "HV_DC_N_with_separate_LV_link_island",
+      "width_mm": 120,
+      "height_mm": 85,
+      "thickness_mm": 1.6,
+      "layers": 4,
+      "controller_reference": "U201",
+      "qualification_scope": "native connectivity/placement/routing and declared isolation geometry only; not certified insulation",
+      "external_power_nets": ["AUX5_HV", "HV_DC_N", "3V3_LV_LINK", "LV_GND_LINK"],
+      "unresolved_gates": [
+        "isolated_auxiliary_supply",
+        "approved_insulation_requirements",
+        "conditioned_grid_sensing",
+        "gate_driver_power_modules",
+        "hardware_pwm_adc_fault_driver"
+      ],
+      "generation_status": "pending_actual_native_evidence",
+      "proposed_isolation_geometry": {
+        "no_copper_strip_x_mm": [22, 30],
+        "lv_link_island_x_max_mm": 22,
+        "hv_logic_x_min_mm": 30,
+        "status": "CAD_geometry_target_not_system_insulation_approval"
+      },
+      "quantity": 1
+    },
+    {
+      "id": "mppt-boost",
+      "title": "Single-channel synchronous MPPT boost power card",
+      "domain": "LV_GND",
+      "purpose": "One native power-card design instantiated four times; actual circuit and placement/routing evidence, custom magnetics/protection gates explicit",
+      "qualification_scope": "schematic_connectivity_and_layout_draft_not_manufacturing_qualified",
+      "generation_status": "planned_pending_native_evidence",
+      "external_power_nets": ["PV1..4_P/N", "LV80_P", "LV_GND"],
+      "unresolved_gates": [
+        "magnetic_winding_and_current_thermal_design",
+        "current_density_and_fast_switching_layout",
+        "snubber_and_transient_clamps",
+        "auxiliary_sensing_protection_precharge",
+        "insulation_and_grid_hardware_validation"
+      ],
+      "quantity": 4
+    },
+    {
+      "id": "isolated-psfb",
+      "title": "Isolated phase-shift full-bridge DC/DC power board",
+      "domain": "LV_GND_and_isolated_HV_DC_N",
+      "purpose": "Actual editable power-circuit and native placement/routing attempt; unfinished power engineering remains explicit",
+      "qualification_scope": "schematic_connectivity_and_layout_draft_not_manufacturing_qualified",
+      "generation_status": "planned_pending_native_evidence",
+      "external_power_nets": ["LV80_P", "LV_GND", "HV420_P", "HV_DC_N"],
+      "unresolved_gates": [
+        "magnetic_winding_and_current_thermal_design",
+        "current_density_and_fast_switching_layout",
+        "snubber_and_transient_clamps",
+        "auxiliary_sensing_protection_precharge",
+        "insulation_and_grid_hardware_validation"
+      ],
+      "quantity": 1
+    },
+    {
+      "id": "grid-inverter",
+      "title": "Grid H-bridge and LCL power board",
+      "domain": "HV_DC_N_and_grid",
+      "purpose": "Actual editable power-circuit and native placement/routing attempt; unfinished power engineering remains explicit",
+      "qualification_scope": "schematic_connectivity_and_layout_draft_not_manufacturing_qualified",
+      "generation_status": "planned_pending_native_evidence",
+      "external_power_nets": ["HV420_P", "HV_DC_N", "GRID_L", "GRID_N", "PE"],
+      "unresolved_gates": [
+        "magnetic_winding_and_current_thermal_design",
+        "current_density_and_fast_switching_layout",
+        "snubber_and_transient_clamps",
+        "auxiliary_sensing_protection_precharge",
+        "insulation_and_grid_hardware_validation"
+      ],
+      "quantity": 1
+    }
+  ],
+  "net_contract": {
+    "power_domains": {
+      "PV{1..4}_N": "LV_GND through the required input protection/current-sensing implementation",
+      "LV80_P": "shared regulated80V positive bus",
+      "LV_GND": "primary-side common return",
+      "HV420_P": "isolated420V positive DC link",
+      "HV_DC_N": "secondary-side DC-link return; not protective earth",
+      "GRID_L": "grid line afterLCL/disconnection",
+      "GRID_N": "grid neutral afterdisconnection",
+      "PE": "protective chassis/earth boundary; never silently tied toHV_DC_N orLV_GND"
+    },
+    "signal_naming": [
+      "BOOST{1..4}_PWM_H/L",
+      "PSFB_A/B_PWM_H/L",
+      "GRID_A/B_PWM_H/L",
+      "PV{1..4}_V_ADC",
+      "PV{1..4}_I_ADC",
+      "LV80_V_ADC",
+      "HV420_V_ADC",
+      "GRID_V_ADC",
+      "GRID_I_ADC",
+      "LOCAL_ARM",
+      "LOCAL_FAULT_N",
+      "PEER_PERMIT",
+      "UART_TX",
+      "UART_RX",
+      "HVDC_I_SENSE (controller-local DC_I_SENSE)",
+      "PSFB_I_SENSE (local filtered PSFB DC-input current)"
+    ],
+    "interboard_connectors": "Logical signal interfaces only; connectorMPNs/contact mappings and cable isolation are CAD-defined newdesign choices, not manufacturer pinouts.",
+    "domain_aliases": {
+      "HV_GND": "HV_DC_N (controller-local return alias only; not GRID_N or PE)"
+    },
+    "kelvin_source_contract": {
+      "device": "SCT040H65G3-7",
+      "high_side_driver_returns": ["K_A", "K_B"],
+      "low_side_driver_returns": ["K_NA", "K_NB"],
+      "power_sources": ["H_A", "H_B", "HV_DC_N"],
+      "internal_connection": "Each device driver-source pin2 joins its own power-source pins3..7 inside the package. External Kelvin nets remain distinct; no PCB net-tie is required.",
+      "shared_low_bias": "BIAS18_LOW positive and HV_DC_N external supply return; each local fast bypass and driver VSSB returns to its own Kelvin pin.",
+      "high_bias": "The two isolated18V high-side supply returns follow K_A/K_B, respectively."
+    }
+  },
+  "equations": {
+    "stage_efficiency_product": 0.902776,
+    "conditional_ac_power_w": "min(2500, sum(Vpv_i*min(Iavailable_i,18)) *0.98*0.94*0.98, min(2500,Vgrid*Iac_limit)*abs(PF))",
+    "boost_duty": "1-Vpv/Vlv",
+    "boost_inductor_ripple_a": "Vpv*(1-Vpv/Vlv)/(Lboost*fsboost)",
+    "psfb_required_effective_duty": "(Vhv+2*Vf_rectifier+Vdrop_filter)/((Vlv-primary_bridge_drop_reserve)*Ns/Np)",
+    "hv_ripple_peak_v": "Pripple_budget/(4*pi*f_grid*C_hv*V_hv); Pripple_budget=2500/.98; PFapparentpower and inverterlossbudget assumed",
+    "lcl_resonance_hz": "sqrt((L1+L2)/(L1*L2*Cf))/(2*pi)",
+    "grid_modulation": "(sqrt(2)*Vrms+15V_peak_filter_control_reserve)/Vdc_min; candidatewindow180..260V;275Vsourcecornerunsupported",
+    "hv_exact_energy_extrema_v": "sqrt(Vhv^2 +/- Pripple_budget/(2*pi*f_grid*C_hv)) +/-5Vregulation; linearupperalso retained conservatively",
+    "psfb_hot_peak_corner": "(Vhv_max_normal+2*2.8V_hot_diode+2V_filter)/((77.4V-1.5V_primary_drop)*10) <=0.62 effective; command maximum 0.94 and explicit 0.32 commutation budget are separate.",
+    "psfb_leakage_duty": "DeltaD=4*fs*Lprimary_referred_leak*Iprimary_peak/(Vlv_min-1.5Vprimarydrop); Iprimary_peak=N*(2500/(.98*Vhv_min)+1.2App/2)+Imag_peak",
+    "psfb_required_command_duty": "Drequired_effective+DeltaD_leakage <= maximum_command_duty(.94)",
+    "psfb_total_period_utilization": "Drequired_command+.04deadtime+.02otherreserve <=1; commandalready excludes timingreserve so nevercomparethisutilizationto.94",
+    "delivered_dc_input_power": "Measured Vdc * measured bipolar Idc; PV potential and derated PV availability are separate limits, never substituted for delivered input power.",
+    "firmware_pv_permission_envelope": "min(2500W, sum(Vpv_i*18A)*0.900); an upper request permission, not an available-power or delivered-power estimate.",
+    "lv_dc_current_control": "Use measured filtered PSFB DC-input current from PF0/ADC1_IN10 for the local current loop; primary AC cycle-current protection is an independent hardware function."
+  },
+  "assumptions": [
+    {
+      "id": "stage-efficiency",
+      "basis": "analyst_design_budget_not_growatt_or_measured_reference",
+      "value": [0.98, 0.94, 0.98],
+      "detail": "Cascade 0.902776 is an explicit design-budget scenario. The previous 0.97 isolated-stage budget was revised because actual switch/snubber/rectifier and unfinished magnetic losses require margin. Neither the old budget nor the source 96.5% peak is inherited as a result."
+    },
+    {
+      "id": "magnetics",
+      "basis": "new_analytical_design_targets",
+      "detail": "Core geometry sourced; finished magnetics, leakage/current/loss/insulation construction remain pending."
+    },
+    {
+      "id": "startup",
+      "basis": "source_requirement_interpretation",
+      "detail": "Enable only after 20Vstartup criterion;16V is subsequent operating scenario, not proven coldstart."
+    },
+    {
+      "id": "physical",
+      "basis": "explicit_scope",
+      "detail": "All device ratings are component limits under stated datasheet conditions, not assembledproduct qualification."
+    },
+    {
+      "id": "efficiency-verification",
+      "basis": "unverified_design_budget",
+      "detail": "Native ngspice stages report observed model efficiency and stored-energy change separately. Successful power transfer does not verify physical 0.98/0.94/0.98 efficiency; omitted switching, core, copper and auxiliary loss can reduce achievable power."
+    }
+  ],
+  "gates": [
+    {
+      "id": "POWER-CAD",
+      "status": "pending",
+      "detail": "Full high-current power PCB layout, current density, snubbers, Kelvin paths and stackup verification."
+    },
+    {
+      "id": "MAGNETICS",
+      "status": "pending",
+      "detail": "Custom magnetics construction, losses, saturation/leakage and insulation validation."
+    },
+    {
+      "id": "AUX-SENSING",
+      "status": "pending",
+      "detail": "Actual isolated auxiliary supplies, calibrated conditioning, protection/currentlimit and interface wiring."
+    },
+    {
+      "id": "CONTROL",
+      "status": "pending",
+      "detail": "Real-time PWM/ADC/hardware fault timing, closed-loop/grid synchronization and stability."
+    },
+    {
+      "id": "PHYSICAL",
+      "status": "pending",
+      "detail": "Bench build/test, switching/thermal/insulation/EMI/surge/grid anti-islanding and enclosure/IPqualification."
+    },
+    {
+      "id": "GRID-275",
+      "status": "unsupported_corner",
+      "detail": "Source 180–275V range is not achievedbythis 420 V/.95modulationcandidate. Candidateoperatingwindow 180–260V; independent simulationscover 220/230/240V. Higher-gridcornerrequiresredesign andfreshverification."
+    },
+    {
+      "id": "RECTIFIER-SNUBBER",
+      "status": "component_redesign_model_verification_pending",
+      "detail": "The prior 1200 V diode was overstressed by actual native models. The new sourced 1700 V candidate uses a 1400 V model target; all-corner reverse stress, RC dissipation, hot current and physical parasitics remain mandatory."
+    },
+    {
+      "id": "POWER-INTERFACES",
+      "status": "redesign_pending",
+      "detail": "Power terminals/busbars, interboard conductors, contact temperature and voltage/category clearances must be rated to actual PV18A, primary60Arms and420V interfaces. Clean native ERC/DRC is not an electrical rating."
+    }
+  ],
+  "readiness": {
+    "native_controller_design_candidate": "pending_actual_native_evidence",
+    "full_power_pcb_verified": false,
+    "native_switching_simulation_available": "owned_by_simulation_agent_pending_results",
+    "operational_grid_firmware": false,
+    "hardware_built": false,
+    "engineering_approved": false,
+    "manufacturing_ready": false
+  },
+  "analytical_design_points": {
+    "efficiency_budget_product": 0.902776,
+    "firmware_conservative_efficiency": 0.9,
+    "pv_equal_voltage_output_ceiling_w": {
+      "16": 1039.997952,
+      "20": 1299.9974399999999,
+      "30": 1949.99616,
+      "40": 2500,
+      "55": 2500
+    },
+    "pv_minimum_voltage_full_power_budget_v": 38.46161420133258,
+    "boost_max_ripple_over_operating_window_a": 1.702127659574468,
+    "psfb_required_effective_duty_nominal": 0.5412738853503184,
+    "psfb_required_effective_duty_minimum_lv": 0.5598155467720685,
+    "psfb_duty_margin_minimum_lv": 0.060184453227931534,
+    "transformer_full_square_flux_peak_t": 0.10396975425330814,
+    "hv_small_ripple_peak_50hz_v": 10.283878112651676,
+    "hv_exact_energy_minimum_50hz_with_regulation_v": 404.58703883957634,
+    "hv_stored_energy_j": 82.908,
+    "grid_modulation_260v_with_reserve": 0.9458917105071875,
+    "grid_modulation_275v_with_reserve": 0.9983234529980973,
+    "lcl_resonance_hz": 6000.929569236042,
+    "lcl_damping_resistor_at_230v_50hz_fundamental_loss_w": 0.11876777952455383,
+    "bootstrap_gate_charge_droop_with_minimum_effective_capacitance_v": 0.14285714285714285,
+    "all_values_are_analytical_targets": true,
+    "bootstrap_gate_charge_budget_c": 1e-7,
+    "bootstrap_source_gate_charge_max_at_10v_c": 8.6e-8,
+    "bootstrap_budget_is_analyst_12v_allowance": true,
+    "psfb_required_effective_duty_hot_peak_corner": 0.5835097208335333,
+    "psfb_duty_margin_hot_peak_corner": 0.036490279166466744,
+    "hv_maximum_normal_50hz_with_regulation_v": 435.2838781126517,
+    "psfb_secondary_current_with_inverter_loss_budget_a": 6.305245011011774,
+    "psfb_secondary_peak_current_budget_a": 6.905245011011774,
+    "psfb_magnetizing_inductance_minimum_h": 0.00010112000000000001,
+    "psfb_primary_magnetizing_peak_budget_a": 2.175632911392405,
+    "psfb_primary_peak_current_budget_a": 71.22808302151013,
+    "psfb_leakage_commutation_duty_at_current_budget": 0.3003028533186198,
+    "psfb_secondary_pulse_normal_max_v": 826.0,
+    "psfb_secondary_pulse_at_lv_trip_v": 880,
+    "transformer_bare_copper_fill_fraction": 0.3004694835680751,
+    "psfb_required_command_duty_hot_peak": 0.883812574152153,
+    "psfb_total_period_utilization_hot_peak_including_timing": 0.943812574152153,
+    "psfb_command_margin_hot_peak": 0.05618742584784697,
+    "psfb_total_period_margin_hot_peak": 0.05618742584784697,
+    "firmware_pv_equal_voltage_output_ceiling_w": {
+      "16": 1036.8,
+      "20": 1296.0,
+      "30": 1944.0,
+      "40": 2500,
+      "55": 2500
+    },
+    "psfb_primary_conduction_screen_at_60arms_hot_rds_w": 50.4,
+    "psfb_rectifier_hot_forward_loss_screen_w": 35.30937206166593,
+    "isolated_stage_loss_budget_at_max_ac_output_w": 162.83108988276157,
+    "inverter_loss_budget_at_2500w_output_w": 51.020408163265365
+  },
+  "component_evidence_path": "engineering/projects/neo-reference/component-evidence.json",
+  "design_iteration_history": [
+    {
+      "id": "rectifier-1200v-rejected",
+      "component": "IDH10G120C5XKSA1",
+      "reverse_rating_v": 1200,
+      "target_v": 1000,
+      "status": "rejected_for_latest_ratio10_model",
+      "reason": "Actual 100 ms / 77.4 V / 0.8 uH / 150 ohm220pF case measured per-diode reverse maximum 1248.25 V; the 40 ms load-step case reached approximately1317.8 V. These failed model cases remain characterization evidence."
+    },
+    {
+      "id": "higher-loss-snubber-screen",
+      "status": "characterization_not_selected",
+      "cases": [
+        {
+          "r_ohm": 150,
+          "c_f": 2.2e-10,
+          "diode_reverse_peak_v": 1248.25,
+          "resistor_average_w": 14.206
+        },
+        {
+          "r_ohm": 220,
+          "c_f": 4.7e-10,
+          "diode_reverse_peak_v": 1113.41,
+          "resistor_average_w": 39.742
+        },
+        {
+          "r_ohm": 220,
+          "c_f": 1e-9,
+          "diode_reverse_peak_v": 1026.06,
+          "resistor_average_w": 92.599
+        },
+        {
+          "r_ohm": 220,
+          "c_f": 2.2e-9,
+          "diode_reverse_peak_v": 940.13,
+          "resistor_average_w": 216.367
+        },
+        {
+          "r_ohm": 330,
+          "c_f": 1e-9,
+          "diode_reverse_peak_v": 945.06,
+          "resistor_average_w": 97.864
+        }
+      ],
+      "basis": "Prior-diode idealized ngspice characterization at 77.4 V, 0.8 uH and100ms; rounded records are historical, not newly generated1700V qualification."
+    },
+    {
+      "id": "rectifier-1700v-candidate",
+      "component": "C6D10170H",
+      "reverse_rating_v": 1700,
+      "target_v": 1400,
+      "status": "source_verified_native_corner_runs_pending",
+      "reason": "A legitimate higher-voltage component retains the lower-loss RC candidate. New diode capacitance/forward-drop corners must be rerun; historic traces cannot qualify the replacement."
+    },
+    {
+      "id": "1700v-original-rc-target-failed",
+      "source_specification_sha256": "183bfe8018c2a593aa7a90c8dcb40e83f5b0fbbde0ede6e5bae9abfd34e17e6e",
+      "resistance_ohm": 150,
+      "capacitance_f": 2.2e-10,
+      "target_v": 1400,
+      "status": "rejected_for_declared_tolerance_corners",
+      "high_lv_nominal_diode_peak_v": 1403.499,
+      "combined_high_lv_hot_tolerance_capacitance_sensitivity_diode_peak_v": 1448.913,
+      "reason": "The1700V device remained below its absolute rating but did not satisfy the unchanged1400V model target. The target was not relaxed."
+    },
+    {
+      "id": "rc-correction-selected",
+      "source_specification_sha256": "183bfe8018c2a593aa7a90c8dcb40e83f5b0fbbde0ede6e5bae9abfd34e17e6e",
+      "status": "native_characterization_selection_final_source_rerun_required",
+      "candidate_nominal_resistance_ohm": 330,
+      "candidate_nominal_capacitance_f": 3.3e-10,
+      "case_overrides": {
+        "lv_input_v": 82.6,
+        "mosfet_rds_ohm": 0.007,
+        "rectifier_forward_drop_v": 2.8,
+        "resistance_multiplier": 0.95,
+        "capacitance_multiplier": 0.8,
+        "rectifier_high_bias_capacitance_multiplier": 2,
+        "output_load_step_a": [3, 6]
+      },
+      "maximum_native_step_s": 2.5e-8,
+      "diode_peak_reverse_v": 1369.063,
+      "primary_current_peak_a": 77.939,
+      "primary_current_rms_a": 52.133,
+      "snubber_average_w": 34.926,
+      "snubber_peak_w": 273.56,
+      "maximum_captured_pulse_energy_j": 0.000183225,
+      "pulse_energy_window": "Whole captured15..100ms interval including the load step, not only the final steady window.",
+      "comparison_100ns_diode_peak_v": 1378.429,
+      "comparison_100ns_pulse_energy_j": 0.000183295,
+      "hv_only_storage_corrected_model_efficiency": 0.95154,
+      "efficiency_limitation": "HV-only storage adjustment is not a complete physical loss/temperature model; unmodeled device/core/winding/auxiliary losses remain.",
+      "unselected_alternatives": [
+        {
+          "resistance_ohm": 220,
+          "capacitance_f": 3.3e-10,
+          "reason": "1398.003V steady worst-corner peak left only2V of target margin."
+        },
+        {
+          "resistance_ohm": 220,
+          "capacitance_f": 4.7e-10,
+          "worst_loadstep_diode_peak_v": 1368.566,
+          "snubber_average_w": 41.565,
+          "reason": "Passed the declared target but approximately10W more modeled resistor dissipation than330ohm/330pF at the comparable coarse-step case."
+        }
+      ],
+      "local_raw_evidence_index": "dist/lab/neo-reference-raw/diagnostics/source-183bfe8/index.json",
+      "raw_evidence_scope": "Private local historical decks/traces/source snapshots, preserved with hashes; final published artifact claims use their own fresh source-bound runs."
+    }
+  ]
+}

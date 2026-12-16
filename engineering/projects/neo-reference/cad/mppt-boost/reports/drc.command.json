@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "pcb",
+    "drc",
+    "--format",
+    "json",
+    "--schematic-parity",
+    "--output",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/mppt-boost/reports/drc.json",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_pcb"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.773
+}

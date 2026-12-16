@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "kind": "actual_c_lv_multistage_software_in_loop",
+  "status": "passed",
+  "inputs": [
+    {
+      "path": "scripts/lab/neo-reference-lv-sil.py",
+      "bytes": 15689,
+      "sha256": "e2e91544b62a56986a3db6531c64beb6ba26810f1936174d0112bff5def08e5f"
+    },
+    {
+      "path": "engineering/projects/neo-reference/firmware/src/lv.c",
+      "bytes": 4729,
+      "sha256": "f21b980e95006a3eebd085f7bbbf67d4c5c0ce6897e2ce9fa919aa8815a5d780"
+    },
+    {
+      "path": "engineering/projects/neo-reference/firmware/include/neo_lv.h",
+      "bytes": 1227,
+      "sha256": "5fc63b66d0e5c3f8c64012790d77494085d0875a53cdb4f20d1cc22d809695c1"
+    },
+    {
+      "path": "engineering/projects/neo-reference/specification.json",
+      "bytes": 38156,
+      "sha256": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836"
+    }
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "python_version": "3.12.16",
+  "sample_rate_hz": 50000,
+  "cases": [
+    {
+      "id": "steady",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "no_unexpected_trip",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_regulation",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_transient_bounds",
+          "passed": true
+        },
+        {
+          "id": "bounded_input_current",
+          "passed": true
+        },
+        {
+          "id": "pv_voltage_tracking",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "lv_bus_mean_v": 79.99999928307561,
+        "lv_bus_min_v": 79.56004798890142,
+        "lv_bus_max_v": 80.90776843297942,
+        "psfb_input_peak_a": 25.292347374954815,
+        "pv_inductor_peak_a": 14.583332802509918,
+        "mean_output_power_w": 1902.0559094454943,
+        "mean_pv_voltage_errors_v": [
+          8.974400164163399e-05,
+          9.948265395109956e-05,
+          8.818771621223221e-05,
+          8.663374943296276e-05
+        ],
+        "ever_tripped": false
+      },
+      "trace_rows": 6000,
+      "lv_capacitance_f": 0.0022,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/steady.csv.gz",
+          "bytes": 405292,
+          "sha256": "826a6462463a8baf280d6047f50e363f21ac9d77af5a0fb9caf684479014cbaa"
+        },
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/steady.svg",
+          "bytes": 17282,
+          "sha256": "f0e3b6575c4f30d7ae0d9f1363998eec8dee575cecdf9a062a335e22d164f785"
+        }
+      ]
+    },
+    {
+      "id": "nominal_capacitance",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "no_unexpected_trip",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_regulation",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_transient_bounds",
+          "passed": true
+        },
+        {
+          "id": "bounded_input_current",
+          "passed": true
+        },
+        {
+          "id": "pv_voltage_tracking",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "lv_bus_mean_v": 80.00000548057135,
+        "lv_bus_min_v": 79.7446568967401,
+        "lv_bus_max_v": 80.7131492268011,
+        "psfb_input_peak_a": 25.161135483946083,
+        "pv_inductor_peak_a": 14.57850209708349,
+        "mean_output_power_w": 1902.0559011660782,
+        "mean_pv_voltage_errors_v": [
+          4.0150237914815534e-05,
+          5.4729175047896206e-05,
+          5.3171084061887086e-05,
+          4.954566485082523e-05
+        ],
+        "ever_tripped": false
+      },
+      "trace_rows": 6000,
+      "lv_capacitance_f": 0.00408,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/nominal_capacitance.csv.gz",
+          "bytes": 342270,
+          "sha256": "f3f08551f2a926a79c0885935152c97a0ff68ceda215c3cdb0f8076bfaef4e22"
+        },
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/nominal_capacitance.svg",
+          "bytes": 17295,
+          "sha256": "8d09bec1abfeedb7e34bad071b3e019bd06bd8c36d71538d32ff89a9cfe8290a"
+        }
+      ]
+    },
+    {
+      "id": "irradiance_step",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "no_unexpected_trip",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_regulation",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_transient_bounds",
+          "passed": true
+        },
+        {
+          "id": "bounded_input_current",
+          "passed": true
+        },
+        {
+          "id": "pv_voltage_tracking",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "lv_bus_mean_v": 79.99999980565782,
+        "lv_bus_min_v": 78.37078117498582,
+        "lv_bus_max_v": 80.90776843297942,
+        "psfb_input_peak_a": 25.292347374954815,
+        "pv_inductor_peak_a": 14.583332802509918,
+        "mean_output_power_w": 1187.1307892721577,
+        "mean_pv_voltage_errors_v": [
+          9.044531124771993e-06,
+          8.739513384895758e-05,
+          1.5977577137824995e-05,
+          6.665618169487431e-05
+        ],
+        "ever_tripped": false
+      },
+      "trace_rows": 6000,
+      "lv_capacitance_f": 0.0022,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/irradiance_step.csv.gz",
+          "bytes": 730670,
+          "sha256": "a29e33f89db5d6ed51f0ea5a9a96a2923257c80488a7250f3926230ba3fc6a4d"
+        },
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/irradiance_step.svg",
+          "bytes": 17291,
+          "sha256": "12fa87fbf882ef33e64183f6bdbf6074df9f9f3f81af5f61a7530008c75eb860"
+        }
+      ]
+    },
+    {
+      "id": "curtailment_step",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "no_unexpected_trip",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_regulation",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_transient_bounds",
+          "passed": true
+        },
+        {
+          "id": "bounded_input_current",
+          "passed": true
+        },
+        {
+          "id": "delivered_power_curtailed",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "lv_bus_mean_v": 80.05743057422832,
+        "lv_bus_min_v": 79.56004798890142,
+        "lv_bus_max_v": 80.90776843297942,
+        "psfb_input_peak_a": 25.292347374954815,
+        "pv_inductor_peak_a": 14.583332802509918,
+        "mean_output_power_w": 892.1396297295977,
+        "mean_pv_voltage_errors_v": [
+          7.1631748657471785,
+          7.929132159931593,
+          8.43840961441342,
+          9.648603425559402
+        ],
+        "ever_tripped": false
+      },
+      "trace_rows": 6000,
+      "lv_capacitance_f": 0.0022,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/curtailment_step.csv.gz",
+          "bytes": 685778,
+          "sha256": "be982c640c985caa243e656c436d3cfaa49577f576c9f64dfce3e3e6a7575d9d"
+        },
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/curtailment_step.svg",
+          "bytes": 17292,
+          "sha256": "6e218c110787c89691d0503e75a3302f1dca3cac7b76f13a9f678faeea5a1d0f"
+        }
+      ]
+    },
+    {
+      "id": "input_current_limit",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "no_unexpected_trip",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_regulation",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_transient_bounds",
+          "passed": true
+        },
+        {
+          "id": "bounded_input_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "lv_bus_mean_v": 79.99999882584923,
+        "lv_bus_min_v": 78.23499454399686,
+        "lv_bus_max_v": 81.21150059835627,
+        "psfb_input_peak_a": 16.645216788335894,
+        "pv_inductor_peak_a": 18.006363845068343,
+        "mean_output_power_w": 1249.796383630092,
+        "mean_pv_voltage_errors_v": [
+          0.17631483926851588,
+          0.17631483926851588,
+          0.17631483926851588,
+          0.17631483926851588
+        ],
+        "ever_tripped": false
+      },
+      "trace_rows": 6000,
+      "lv_capacitance_f": 0.0022,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/input_current_limit.csv.gz",
+          "bytes": 336231,
+          "sha256": "56ce99e65bed8d074759da4a13aead3ecd552f951a796bc6850e5e8a5be6e7bf"
+        },
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/input_current_limit.svg",
+          "bytes": 17295,
+          "sha256": "a17d6c2c3a388f20afee848c527eb6ed73194b2935546b67e4c14d2f4be83716"
+        }
+      ]
+    },
+    {
+      "id": "adc_quantization",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "no_unexpected_trip",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_regulation",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_transient_bounds",
+          "passed": true
+        },
+        {
+          "id": "bounded_input_current",
+          "passed": true
+        },
+        {
+          "id": "pv_voltage_tracking",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "lv_bus_mean_v": 79.99840664404816,
+        "lv_bus_min_v": 79.56112191682944,
+        "lv_bus_max_v": 80.90855207607264,
+        "psfb_input_peak_a": 25.304004122115515,
+        "pv_inductor_peak_a": 14.590706375799968,
+        "mean_output_power_w": 1902.0423577113165,
+        "mean_pv_voltage_errors_v": [
+          0.010227946249010621,
+          0.012128720565696334,
+          0.00996139842303873,
+          0.00977468672465684
+        ],
+        "ever_tripped": false
+      },
+      "trace_rows": 6000,
+      "lv_capacitance_f": 0.0022,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/adc_quantization.csv.gz",
+          "bytes": 1034909,
+          "sha256": "e59df70d7bbde57c2fd8612f9b84618aeaa842a51b493c2ee38eab5210a0217d"
+        },
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/adc_quantization.svg",
+          "bytes": 17292,
+          "sha256": "b49df9c7d8178d6189dc338feb133ec4a51c470276863ab43b92e04131ce4d6f"
+        }
+      ]
+    },
+    {
+      "id": "peer_fault",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "fault_latched_and_requests_off",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "lv_bus_mean_v": 80.18454359734206,
+        "lv_bus_min_v": 79.56004798890142,
+        "lv_bus_max_v": 80.90776843297942,
+        "psfb_input_peak_a": 25.292347374954815,
+        "pv_inductor_peak_a": 14.583332802509918,
+        "mean_output_power_w": 0.0,
+        "mean_pv_voltage_errors_v": [
+          9.59429510114522,
+          9.807501658948453,
+          10.660327890161355,
+          11.726360679177496
+        ],
+        "ever_tripped": true
+      },
+      "trace_rows": 6000,
+      "lv_capacitance_f": 0.0022,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/peer_fault.csv.gz",
+          "bytes": 276350,
+          "sha256": "6cd0c5db73a019ec6712ebb9466cec5e28e1a2cd9b38614ef03ad6567a1b9d17"
+        },
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/peer_fault.svg",
+          "bytes": 17286,
+          "sha256": "d8cb6e1301ec3a78afeacc8f56fd7143a24ebabc6619bba7c4f25d1f2a746996"
+        }
+      ]
+    },
+    {
+      "id": "stale_sample",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "fault_latched_and_requests_off",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "lv_bus_mean_v": 80.18454359734206,
+        "lv_bus_min_v": 79.56004798890142,
+        "lv_bus_max_v": 80.90776843297942,
+        "psfb_input_peak_a": 25.292347374954815,
+        "pv_inductor_peak_a": 14.583332802509918,
+        "mean_output_power_w": 0.0,
+        "mean_pv_voltage_errors_v": [
+          9.59429510114522,
+          9.807501658948453,
+          10.660327890161355,
+          11.726360679177496
+        ],
+        "ever_tripped": true
+      },
+      "trace_rows": 6000,
+      "lv_capacitance_f": 0.0022,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/stale_sample.csv.gz",
+          "bytes": 276350,
+          "sha256": "6cd0c5db73a019ec6712ebb9466cec5e28e1a2cd9b38614ef03ad6567a1b9d17"
+        },
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/stale_sample.svg",
+          "bytes": 17288,
+          "sha256": "d427941ffa8bf32dfdc1dc3662f53a9df217464484c5df06454ea77726a0b30e"
+        }
+      ]
+    },
+    {
+      "id": "dc_overcurrent",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "fault_latched_and_requests_off",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "lv_bus_mean_v": 80.18454359734206,
+        "lv_bus_min_v": 79.56004798890142,
+        "lv_bus_max_v": 80.90776843297942,
+        "psfb_input_peak_a": 25.292347374954815,
+        "pv_inductor_peak_a": 14.583332802509918,
+        "mean_output_power_w": 0.0,
+        "mean_pv_voltage_errors_v": [
+          9.59429510114522,
+          9.807501658948453,
+          10.660327890161355,
+          11.726360679177496
+        ],
+        "ever_tripped": true
+      },
+      "trace_rows": 6000,
+      "lv_capacitance_f": 0.0022,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/dc_overcurrent.csv.gz",
+          "bytes": 276350,
+          "sha256": "6cd0c5db73a019ec6712ebb9466cec5e28e1a2cd9b38614ef03ad6567a1b9d17"
+        },
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/dc_overcurrent.svg",
+          "bytes": 17290,
+          "sha256": "fc50b216410d9dd31cbdedf73eb44e91e75a0c54325c360ea89bd4de0a900a22"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/steady.csv.gz",
+      "bytes": 405292,
+      "sha256": "826a6462463a8baf280d6047f50e363f21ac9d77af5a0fb9caf684479014cbaa"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/steady.svg",
+      "bytes": 17282,
+      "sha256": "f0e3b6575c4f30d7ae0d9f1363998eec8dee575cecdf9a062a335e22d164f785"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/nominal_capacitance.csv.gz",
+      "bytes": 342270,
+      "sha256": "f3f08551f2a926a79c0885935152c97a0ff68ceda215c3cdb0f8076bfaef4e22"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/nominal_capacitance.svg",
+      "bytes": 17295,
+      "sha256": "8d09bec1abfeedb7e34bad071b3e019bd06bd8c36d71538d32ff89a9cfe8290a"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/irradiance_step.csv.gz",
+      "bytes": 730670,
+      "sha256": "a29e33f89db5d6ed51f0ea5a9a96a2923257c80488a7250f3926230ba3fc6a4d"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/irradiance_step.svg",
+      "bytes": 17291,
+      "sha256": "12fa87fbf882ef33e64183f6bdbf6074df9f9f3f81af5f61a7530008c75eb860"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/curtailment_step.csv.gz",
+      "bytes": 685778,
+      "sha256": "be982c640c985caa243e656c436d3cfaa49577f576c9f64dfce3e3e6a7575d9d"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/curtailment_step.svg",
+      "bytes": 17292,
+      "sha256": "6e218c110787c89691d0503e75a3302f1dca3cac7b76f13a9f678faeea5a1d0f"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/input_current_limit.csv.gz",
+      "bytes": 336231,
+      "sha256": "56ce99e65bed8d074759da4a13aead3ecd552f951a796bc6850e5e8a5be6e7bf"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/input_current_limit.svg",
+      "bytes": 17295,
+      "sha256": "a17d6c2c3a388f20afee848c527eb6ed73194b2935546b67e4c14d2f4be83716"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/adc_quantization.csv.gz",
+      "bytes": 1034909,
+      "sha256": "e59df70d7bbde57c2fd8612f9b84618aeaa842a51b493c2ee38eab5210a0217d"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/adc_quantization.svg",
+      "bytes": 17292,
+      "sha256": "b49df9c7d8178d6189dc338feb133ec4a51c470276863ab43b92e04131ce4d6f"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/peer_fault.csv.gz",
+      "bytes": 276350,
+      "sha256": "6cd0c5db73a019ec6712ebb9466cec5e28e1a2cd9b38614ef03ad6567a1b9d17"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/peer_fault.svg",
+      "bytes": 17286,
+      "sha256": "d8cb6e1301ec3a78afeacc8f56fd7143a24ebabc6619bba7c4f25d1f2a746996"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/stale_sample.csv.gz",
+      "bytes": 276350,
+      "sha256": "6cd0c5db73a019ec6712ebb9466cec5e28e1a2cd9b38614ef03ad6567a1b9d17"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/stale_sample.svg",
+      "bytes": 17288,
+      "sha256": "d427941ffa8bf32dfdc1dc3662f53a9df217464484c5df06454ea77726a0b30e"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/dc_overcurrent.csv.gz",
+      "bytes": 276350,
+      "sha256": "6cd0c5db73a019ec6712ebb9466cec5e28e1a2cd9b38614ef03ad6567a1b9d17"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/dc_overcurrent.svg",
+      "bytes": 17290,
+      "sha256": "fc50b216410d9dd31cbdedf73eb44e91e75a0c54325c360ea89bd4de0a900a22"
+    }
+  ],
+  "plant": {
+    "boost_inductance_h": 4.7e-05,
+    "input_capacitance_f": 0.00047,
+    "psfb_output_inductance_h": 0.001,
+    "primary_referred_leakage_h": 8e-07,
+    "magnetizing_inductance_h": 0.0001264,
+    "turns_ratio": 10,
+    "analog_filter_tau_s": 1e-05,
+    "coherent_frame_delay_s": 2e-05,
+    "psfb_snubber_loss_assumption_w": 35
+  },
+  "assumptions": [
+    "ActualC cascaded PV-voltage/inductor-current and LVbus/PSFB-input-current loops are compiled directly.",
+    "Independent RK4 averaged boost/isolated-power dynamics; unilateral idealdiodes and fixed1.5Vprimary/5.6Vrectifier/.25ohmsecondarydrops are assumptions.",
+    "Nonlinear synthetic PV sources;MPP references supplied from analytic curve, separate from actualC P&O integration test.",
+    "PVinput470uF each;LVbus2200uFminimum or4080uFnominal;HV420V idealstiff/precharged. Cold0Vstartup is not qualified.",
+    "10usanalogfilter+one20usADCframe latency modeled; ADC/AFEcalibration/actualISRtiming remainphysicalgates.",
+    "Disabledboostgatepair means BOTH gates inhibited; not an always-on synchronous rectifier.",
+    "Fault cases prove actualCrequest inhibition/latching; relay opening and semiconductor switching are not modeled."
+  ],
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "physical_validation": "not_performed"
+}

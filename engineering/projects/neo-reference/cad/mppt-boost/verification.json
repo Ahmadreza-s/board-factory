@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "board_id": "mppt-boost",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "status": "native-cad-checked-reference",
+  "native_checks_passed": true,
+  "factory_approved": false,
+  "grid_approved": false,
+  "physical_testing": "not-performed",
+  "counts": {
+    "erc_errors": 0,
+    "erc_warnings": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "unconnected_items": 0,
+    "schematic_parity_issues": 0,
+    "component_count": 25,
+    "mounting_features": 4,
+    "tracks": 130,
+    "vias": 96,
+    "copper_length_mm": 609.5066507701373,
+    "layers": 4
+  },
+  "connectivity": {
+    "intended_node_count": 76,
+    "schematic_node_count": 76,
+    "pcb_node_count": 70,
+    "expected_placed_node_count": 70,
+    "schematic_matches_intent": true,
+    "pcb_matches_intent": true,
+    "mismatches": []
+  },
+  "unresolved_gates": [
+    "Native power copper is a review candidate; current sharing, commutation loops, thermal paths, snubbers and protection require independent physical qualification.",
+    "Power auxiliary/bias supplies, sensing, precharge and disconnect hardware remain unqualified.",
+    "Custom magnetics and external capacitor banks have no approved physical pin map or winding/thermal design.",
+    "No grid, manufacturing, EMC, surge or isolation authorization.",
+    "Via-in-pad cap/fill, solder voiding, barrel plating and copper weights are declared process candidates, not an approved board-factory stack-up."
+  ],
+  "scope": "Native editable power circuit with real placed selected semiconductor packages and deliberate copper attempts; incomplete power engineering remains explicitly blocked.",
+  "source_pcb_sha256": "1565ccada1c4836a66525de4085098ce7881f611a15276836f5b6f9116f7a4c1",
+  "source_schematic_sha256": "ba4ad4a7ee912d54e25c0a003c5fc1e1881371a4e20ffe0fcf7a0ccf3b6f89b4"
+}

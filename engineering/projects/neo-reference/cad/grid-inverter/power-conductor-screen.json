@@ -1,0 +1,2200 @@
+{
+  "schema_version": 1,
+  "board_id": "grid-inverter",
+  "source_pcb_sha256": "950a7d982345e638e6db203829d15777aef01342b59b713c8d634687bdc8efa4",
+  "power_copper_plan_sha256": "ae25e7ffc4c2d98b3e6eeb8a868be112e0d360255f2e531b6ee7db06f95561b5",
+  "factory_approved": false,
+  "method": "Native filled polygon/holes ray intersections; native track/via/contact dimensions; explicitly assumed uniform-strip DC screen.",
+  "copper_um_candidate": 139.2,
+  "native_hole_plating_mm_candidate": 0.02,
+  "sampled_main_conductor_sections": [],
+  "native_wide_tracks": [],
+  "native_vias": [
+    {
+      "net": "BIAS18_B",
+      "x_mm": 149.225,
+      "y_mm": 55.8,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "BIAS18_B",
+      "x_mm": 148.555,
+      "y_mm": 59.349999999999994,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "K_B",
+      "x_mm": 140.825,
+      "y_mm": 54.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "K_B",
+      "x_mm": 150.775,
+      "y_mm": 55.8,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "K_NB",
+      "x_mm": 156.275,
+      "y_mm": 55.8,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "K_NB",
+      "x_mm": 157.445,
+      "y_mm": 59.349999999999994,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GATE_ENABLE",
+      "x_mm": 22.174999999999997,
+      "y_mm": 88.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 171.4,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 147.6752,
+      "y_mm": 67.5799,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 28.336399999999998,
+      "y_mm": 81.517,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 169.0,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 61.156099999999995,
+      "y_mm": 78.4257,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 93.4,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 92.19999999999999,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 93.4,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 152.365,
+      "y_mm": 68.65,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 92.19999999999999,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 89.084,
+      "y_mm": 48.5483,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 91.0,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 93.4,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 85.0609,
+      "y_mm": 63.6092,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 169.0,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 170.2,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 92.19999999999999,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 153.775,
+      "y_mm": 73.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 74.365,
+      "y_mm": 68.65,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 171.4,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 169.0,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 27.233999999999995,
+      "y_mm": 88.048,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 92.19999999999999,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 91.0,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 65.825,
+      "y_mm": 68.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 170.2,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 73.9939,
+      "y_mm": 66.3628,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 93.4,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 39.825,
+      "y_mm": 88.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 141.3264,
+      "y_mm": 55.76649999999999,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 171.4,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 169.0,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 29.825000000000003,
+      "y_mm": 88.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 170.2,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 171.4,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 169.0,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 171.4,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 78.82499999999999,
+      "y_mm": 75.5,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 93.4,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 91.0,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 35.775000000000006,
+      "y_mm": 76.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 170.2,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 170.2,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 36.522099999999995,
+      "y_mm": 81.3518,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 65.825,
+      "y_mm": 64.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 44.775000000000006,
+      "y_mm": 82.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 75.775,
+      "y_mm": 73.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 38.8625,
+      "y_mm": 82.94999999999999,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 92.19999999999999,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 91.0,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 143.825,
+      "y_mm": 64.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 91.0,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV_DC_N",
+      "x_mm": 143.825,
+      "y_mm": 68.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "DT_A",
+      "x_mm": 76.905,
+      "y_mm": 68.65,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "DT_A",
+      "x_mm": 77.175,
+      "y_mm": 75.5,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GAH",
+      "x_mm": 61.175,
+      "y_mm": 54.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GAH",
+      "x_mm": 67.375,
+      "y_mm": 54.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "K_A",
+      "x_mm": 72.775,
+      "y_mm": 55.8,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "K_A",
+      "x_mm": 62.825,
+      "y_mm": 54.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_DISABLE",
+      "x_mm": 77.2473,
+      "y_mm": 73.1983,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_DISABLE",
+      "x_mm": 75.635,
+      "y_mm": 68.65,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_DISABLE",
+      "x_mm": 153.635,
+      "y_mm": 68.65,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_DISABLE",
+      "x_mm": 146.675,
+      "y_mm": 73.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "DT_B",
+      "x_mm": 154.905,
+      "y_mm": 68.65,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "DT_B",
+      "x_mm": 155.175,
+      "y_mm": 75.5,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "K_NA",
+      "x_mm": 78.275,
+      "y_mm": 55.8,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "K_NA",
+      "x_mm": 79.445,
+      "y_mm": 59.349999999999994,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "H_A",
+      "x_mm": 75.4,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 75.4,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 76.6,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 75.4,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 75.4,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 74.2,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 73.0,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 73.0,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 74.2,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 74.2,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 73.0,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 76.6,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 74.2,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 73.0,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 75.4,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 74.2,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 73.0,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 76.6,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 76.6,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_A",
+      "x_mm": 76.6,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 137.7,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 134.1,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 53.7,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 42.0269,
+      "y_mm": 20.922399999999996,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 56.099999999999994,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 58.5,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 58.5,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 137.7,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 135.3,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 132.9,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 131.7,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 135.3,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 57.3,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 58.5,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 134.1,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 131.7,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 56.099999999999994,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 131.7,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 53.7,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 132.9,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 132.9,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 136.5,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 137.7,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 134.1,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 130.5,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 59.7,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 58.5,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 132.9,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 137.7,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 59.7,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 58.5,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 54.900000000000006,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 128.1106,
+      "y_mm": 39.610600000000005,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 137.7,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 57.3,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 54.900000000000006,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 131.7,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 136.5,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 131.7,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 130.5,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 131.7,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 53.7,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 136.5,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 52.5,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 135.3,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 54.900000000000006,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 131.7,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 134.1,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 57.3,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 54.900000000000006,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 134.1,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 61.156099999999995,
+      "y_mm": 39.610600000000005,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 56.099999999999994,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 53.7,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 56.099999999999994,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 57.3,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 135.3,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 52.5,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 59.7,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 135.3,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 132.9,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 132.9,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 134.1,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 59.7,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 134.1,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 132.9,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 132.9,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 52.5,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 52.5,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 137.7,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 130.5,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 56.099999999999994,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 59.7,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 137.7,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 52.5,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 130.5,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 134.1,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 53.7,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 58.5,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 136.5,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 57.3,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 136.5,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 57.3,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 54.900000000000006,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 53.7,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 137.7,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 52.5,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 130.5,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 130.5,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 58.5,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 130.5,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 59.7,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 130.5,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 54.900000000000006,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 136.5,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 135.3,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 54.900000000000006,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 53.7,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 59.7,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 135.3,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 56.099999999999994,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 53.7,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 57.3,
+      "y_mm": 50.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 52.5,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 136.5,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 56.099999999999994,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 56.099999999999994,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 57.3,
+      "y_mm": 49.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 135.3,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 59.7,
+      "y_mm": 48.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 136.5,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 58.5,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 131.7,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 54.900000000000006,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "HV420_P",
+      "x_mm": 52.5,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 153.4,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 153.4,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 154.6,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 153.4,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 152.2,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 154.6,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 151.0,
+      "y_mm": 45.599999999999994,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 154.6,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 154.6,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 151.0,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 153.4,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 154.6,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 152.2,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 152.2,
+      "y_mm": 46.8,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 152.2,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 151.0,
+      "y_mm": 44.400000000000006,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 151.0,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 153.4,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 152.2,
+      "y_mm": 42.0,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "H_B",
+      "x_mm": 151.0,
+      "y_mm": 43.2,
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4,
+      "assumed_plated_section_mm2": 0.025132741228718346
+    },
+    {
+      "net": "BIAS18_LOW",
+      "x_mm": 76.725,
+      "y_mm": 55.8,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_PWM_BH_PERMITTED",
+      "x_mm": 142.175,
+      "y_mm": 64.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_PWM_BH_PERMITTED",
+      "x_mm": 129.8824,
+      "y_mm": 96.2055,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_PWM_BL_PERMITTED",
+      "x_mm": 149.825,
+      "y_mm": 68.65,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_PWM_BL_PERMITTED",
+      "x_mm": 141.9596,
+      "y_mm": 119.4898,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_PWM_AH_PERMITTED",
+      "x_mm": 64.175,
+      "y_mm": 64.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_PWM_AH_PERMITTED",
+      "x_mm": 21.895200000000003,
+      "y_mm": 64.0,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_PWM_AH_PERMITTED",
+      "x_mm": 70.555,
+      "y_mm": 68.65,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "GRID_PWM_AL_PERMITTED",
+      "x_mm": 27.656400000000005,
+      "y_mm": 67.1783,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "FAULT_N",
+      "x_mm": 31.948800000000006,
+      "y_mm": 83.30000000000001,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "BIAS18_A",
+      "x_mm": 70.555,
+      "y_mm": 59.349999999999994,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    },
+    {
+      "net": "BIAS18_A",
+      "x_mm": 71.225,
+      "y_mm": 55.8,
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3,
+      "assumed_plated_section_mm2": 0.01884955592153876
+    }
+  ],
+  "via_array_plating_assumptions": [
+    {
+      "net": "HV420_P",
+      "count": 56,
+      "drill_mm": 0.4,
+      "diameter_mm": 0.8,
+      "assumed_min_plating_mm": 0.02,
+      "total_plating_section_mm2": 1.4074335088082273
+    },
+    {
+      "net": "HV_DC_N",
+      "count": 15,
+      "drill_mm": 0.4,
+      "diameter_mm": 0.8,
+      "assumed_min_plating_mm": 0.02,
+      "total_plating_section_mm2": 0.3769911184307752
+    },
+    {
+      "net": "H_A",
+      "count": 20,
+      "drill_mm": 0.4,
+      "diameter_mm": 0.8,
+      "assumed_min_plating_mm": 0.02,
+      "total_plating_section_mm2": 0.5026548245743669
+    },
+    {
+      "net": "HV420_P",
+      "count": 56,
+      "drill_mm": 0.4,
+      "diameter_mm": 0.8,
+      "assumed_min_plating_mm": 0.02,
+      "total_plating_section_mm2": 1.4074335088082273
+    },
+    {
+      "net": "HV_DC_N",
+      "count": 15,
+      "drill_mm": 0.4,
+      "diameter_mm": 0.8,
+      "assumed_min_plating_mm": 0.02,
+      "total_plating_section_mm2": 0.3769911184307752
+    },
+    {
+      "net": "H_B",
+      "count": 20,
+      "drill_mm": 0.4,
+      "diameter_mm": 0.8,
+      "assumed_min_plating_mm": 0.02,
+      "total_plating_section_mm2": 0.5026548245743669
+    }
+  ],
+  "m4_contact_readback": [
+    {
+      "reference": "J5071",
+      "mpn": "74650194",
+      "native_contact_count": 9,
+      "native_drills_mm": [
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85
+      ],
+      "nets": [
+        "GRID_L_DRAFT"
+      ],
+      "qualification": "85Aat20C source maximum only; actual board/lug/cable/solder/hot-current capability and insulation unqualified."
+    },
+    {
+      "reference": "J5042",
+      "mpn": "74650194",
+      "native_contact_count": 9,
+      "native_drills_mm": [
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85
+      ],
+      "nets": [
+        "LCL_MID"
+      ],
+      "qualification": "85Aat20C source maximum only; actual board/lug/cable/solder/hot-current capability and insulation unqualified."
+    },
+    {
+      "reference": "J5072",
+      "mpn": "74650194",
+      "native_contact_count": 9,
+      "native_drills_mm": [
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85
+      ],
+      "nets": [
+        "H_B"
+      ],
+      "qualification": "85Aat20C source maximum only; actual board/lug/cable/solder/hot-current capability and insulation unqualified."
+    },
+    {
+      "reference": "J5041",
+      "mpn": "74650194",
+      "native_contact_count": 9,
+      "native_drills_mm": [
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85
+      ],
+      "nets": [
+        "H_A"
+      ],
+      "qualification": "85Aat20C source maximum only; actual board/lug/cable/solder/hot-current capability and insulation unqualified."
+    },
+    {
+      "reference": "J5062",
+      "mpn": "74650194",
+      "native_contact_count": 9,
+      "native_drills_mm": [
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85
+      ],
+      "nets": [
+        "GRID_L_DRAFT"
+      ],
+      "qualification": "85Aat20C source maximum only; actual board/lug/cable/solder/hot-current capability and insulation unqualified."
+    },
+    {
+      "reference": "J5051",
+      "mpn": "74650194",
+      "native_contact_count": 9,
+      "native_drills_mm": [
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85
+      ],
+      "nets": [
+        "LCL_MID"
+      ],
+      "qualification": "85Aat20C source maximum only; actual board/lug/cable/solder/hot-current capability and insulation unqualified."
+    },
+    {
+      "reference": "J5052",
+      "mpn": "74650194",
+      "native_contact_count": 9,
+      "native_drills_mm": [
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85
+      ],
+      "nets": [
+        "H_B"
+      ],
+      "qualification": "85Aat20C source maximum only; actual board/lug/cable/solder/hot-current capability and insulation unqualified."
+    },
+    {
+      "reference": "J5061",
+      "mpn": "74650194",
+      "native_contact_count": 9,
+      "native_drills_mm": [
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85
+      ],
+      "nets": [
+        "LCL_MID"
+      ],
+      "qualification": "85Aat20C source maximum only; actual board/lug/cable/solder/hot-current capability and insulation unqualified."
+    },
+    {
+      "reference": "J5012",
+      "mpn": "74650194",
+      "native_contact_count": 9,
+      "native_drills_mm": [
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85
+      ],
+      "nets": [
+        "HV_DC_N"
+      ],
+      "qualification": "85Aat20C source maximum only; actual board/lug/cable/solder/hot-current capability and insulation unqualified."
+    },
+    {
+      "reference": "J5011",
+      "mpn": "74650194",
+      "native_contact_count": 9,
+      "native_drills_mm": [
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85,
+        1.85
+      ],
+      "nets": [
+        "HV420_P"
+      ],
+      "qualification": "85Aat20C source maximum only; actual board/lug/cable/solder/hot-current capability and insulation unqualified."
+    }
+  ],
+  "limitations": [
+    "Sampled cuts do not establish the global minimum current path or current-sharing distribution.",
+    "No AC skin/proximity/commutation loss, thermal solution, current-crowding, contact resistance or physical temperature evidence.",
+    "Copper weight and minimum20um barrel plating must be agreed with the manufacturer; via-in-pad cap/fill and solder quality remain gates.",
+    "65Arms primary,18A PV and grid current ratings require independent native-path/thermal/EMI review and physical tests, regardless of zero DRC/airwires."
+  ]
+}

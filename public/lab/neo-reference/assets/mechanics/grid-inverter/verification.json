@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "board_id": "grid-inverter",
+  "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "source_pcb_sha256": "950a7d982345e638e6db203829d15777aef01342b59b713c8d634687bdc8efa4",
+  "recorded_at": "2026-12-16T10:09:36.845553+00:00",
+  "status": "requires_review",
+  "native_geometry_passed": true,
+  "native_readback": {
+    "kicad_version": "10.0.8",
+    "native_reference_count": 56,
+    "board_dimensions_mm": [
+      200.0,
+      145.0,
+      1.6
+    ]
+  },
+  "preview": {
+    "status": "passed",
+    "source_pcb_sha256": "950a7d982345e638e6db203829d15777aef01342b59b713c8d634687bdc8efa4",
+    "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+    "mesh_nodes": 53,
+    "component_count": 52,
+    "package_model_count": 50,
+    "envelope_count": 2,
+    "vertices": 262857,
+    "triangles": 105322,
+    "mounting_holes_open": 4,
+    "self_contained": true,
+    "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design"
+  },
+  "placement": {
+    "status": "requires_review",
+    "method": "Conservative native courtyard AABBs, exact native anchors/mount bores and declared rule-area copper geometry; not assembly qualification",
+    "outside_board_courtyards": [],
+    "courtyard_aabb_overlaps": [],
+    "minimum_courtyard_aabb_gap_mm": 0.47000000000000597,
+    "mounting_clearances": [
+      {
+        "reference": "H1",
+        "x_mm": 4.0,
+        "y_mm": 141.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J5011",
+        "courtyard_from_bore_edge_mm": 3.092888236470167,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H2",
+        "x_mm": 196.0,
+        "y_mm": 141.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J508",
+        "courtyard_from_bore_edge_mm": 3.689999999999992,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H4",
+        "x_mm": 4.0,
+        "y_mm": 4.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J502",
+        "courtyard_from_bore_edge_mm": 11.435160144777662,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H3",
+        "x_mm": 196.0,
+        "y_mm": 4.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J5072",
+        "courtyard_from_bore_edge_mm": 12.860000000000008,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      }
+    ],
+    "isolation": {
+      "status": "not_claimed_on_this_board",
+      "safety_qualified": false,
+      "native_rule_areas": 0,
+      "physical_insulation_testing": "pending"
+    },
+    "declared_rule_area_checks": [],
+    "board_dimensions_mm": [
+      200.0,
+      145.0,
+      1.6
+    ],
+    "source_package_xy_outside_native_courtyard": [
+      "J510",
+      "J503",
+      "J508",
+      "J509"
+    ]
+  },
+  "assembly_bounds_mm": [
+    [
+      0,
+      0,
+      -1.9000000000000004
+    ],
+    [
+      200.0,
+      145.0,
+      41.1
+    ]
+  ],
+  "assembly_dimensions_mm": [
+    200.0,
+    145.0,
+    43.0
+  ],
+  "exterior_only_screen": {
+    "source_exterior_dimensions_mm": [
+      396.0,
+      270.0,
+      45.0
+    ],
+    "axis_aligned_bounding_box_within_source_exterior": true,
+    "interior_dimensions_mm": null,
+    "interior_fit_verified": false,
+    "scope": "Necessary bounding arithmetic only; exterior is not usable interior and no full-power arrangement is qualified"
+  },
+  "maximum_package_height_mm": 39.5,
+  "package_frame_checked_count": 50,
+  "maximum_native_pad_frame_distance_mm": 0.038216584885473505,
+  "native_pad_frame_distance_screen_limit_mm": 1.0,
+  "source_fingerprints": {
+    "engineering/projects/neo-reference/cad/grid-inverter/design.json": "46d3238fc2c16940babc829b671943f88e436278585a1bdf729950fb650dc8d5",
+    "engineering/projects/neo-reference/cad/grid-inverter/fp-lib-table": "358d43bb3085d4e731ba71f9f2dbb28d4b39ab1e1aacc5ccf85e680f96381745",
+    "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_pcb": "950a7d982345e638e6db203829d15777aef01342b59b713c8d634687bdc8efa4",
+    "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_prl": "7b8126dc04eb2782032d263522f952f8b84a868a47c3dbf3531a2b791db797c6",
+    "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_pro": "086d54e9eb2fa79addf44b81f78c5b23a290efb3028fef1bf81fdec3589bd6ed",
+    "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_sch": "c545ec340ffec2adba5d4095bf3dd0a72fa59e850144285974feeab6ee687301",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.kicad_sym": "498e9bdbe3fd03f4c803925f52132f68c52f194b63fb8b3c79d233bac3236721",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Capacitor_SMD__C_0603_1608Metric.kicad_mod": "0aca0a212eca3023888b6afbe66cc257e2929733e10e8bc459be5159f30072cb",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Capacitor_THT__C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4.kicad_mod": "816e7431843852eb0dfbf00bb4416d5afe99f68bbeabafd57da54fcaa808a745",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical.kicad_mod": "c7813974ed560fe5d1a6ab1ebe092c0f062e15439c8369102516d9645882f882",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/MountingHole__MountingHole_3.2mm_M3.kicad_mod": "fbfbf1fd838faea96bb513a93da7b670a169ca545d9ce9acef7cfb126b0b1565",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm.kicad_mod": "2e5eaa99575451f5370c14e856b69c22cea43f60cf9ff0ace7a3654f567d1cb2",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Package_SO__TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": "eb1798e27c940abc1ea6193243d697491fe66cc8b4a74b61bc3bcf062df6f4fd",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Package_TO_SOT_SMD__SOT-23-5.kicad_mod": "4ab4357c8c2faa51d682baddc47bf68de6e6d9d4e1ddff14247532f6819ce7b0",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Package_TO_SOT_SMD__TO-263-7_TabPin8.kicad_mod": "31dc883e29a402e0728ab2aab7d0fea3b596633c1238120edf028bae322afb69",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Resistor_SMD__R_0603_1608Metric.kicad_mod": "9a577efa624abe7b960e4cc5f9ee32c42d7069ef90d0ed30115095e4fa4abd21",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.kicad_mod": "57667ee25bdc5944af6a55ab01249520655c083035881e079db1332018769273",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.kicad_mod": "2c5af89d0ca591c8c3334a0ac2efb15ec1ab889daa20d0ae0bce81e0addd2363",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/licenses/CC-BY-SA-4.0.txt": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/licenses/KiCad-LIBRARY-LICENSE.md": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/models/159663ceb2b4-SOIC-16W_7.5x10.3mm_P1.27mm.step": "159663ceb2b4996b1b89d3111e4a355fc27de3e24d3570f50e5ed9086e0d73af",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/models/2684469b03d2-TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step": "2684469b03d2dd46f26862eb86eb283215344c311dd485db877e7139b5381497",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/models/34b8121b216e-TO-263-7_TabPin8.step": "34b8121b216e7b6490402befe573a69b06919acafd33d6e8da88bd238574da52",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/models/4857b3dc7176-C_0603_1608Metric.step": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/models/720a6eab0024-SOT-23-5.step": "720a6eab0024069bbee68e7cb4c3ff1149468a34611225cdc852662c5d0ec2b7",
+    "engineering/projects/neo-reference/cad/grid-inverter/lib/provenance.json": "daad1b51945c7186a4734d9e46e59c5facd709def34e151f013d56624717b97a",
+    "engineering/projects/neo-reference/cad/grid-inverter/parts.json": "1605a3b9203b73a7589d01afe920111b17dae7f76a3c903ecb74c7184da26b18",
+    "engineering/projects/neo-reference/cad/grid-inverter/power-conductor-screen.json": "8d2d94668fae5a326447f730a404dee68b3ab410bb218a18e41dd0b36e238156",
+    "engineering/projects/neo-reference/cad/grid-inverter/power-copper-plan.json": "ae25e7ffc4c2d98b3e6eeb8a868be112e0d360255f2e531b6ee7db06f95561b5",
+    "engineering/projects/neo-reference/cad/grid-inverter/preview/pcb-bottom.svg": "f0b46015ed230da512e67b6520780e45c4a71cfebd1af3a135e811be1437f067",
+    "engineering/projects/neo-reference/cad/grid-inverter/preview/pcb-top.svg": "17c5806c9a553ee49553c46bc9f65becc6eedc9bdb391621fe9510391af72669",
+    "engineering/projects/neo-reference/cad/grid-inverter/preview/schematic-regions.json": "5b9d65a3e03d129c03ec516dc0a8cbb885a617a5dade4a695b51bfad66dcdeef",
+    "engineering/projects/neo-reference/cad/grid-inverter/preview/schematic.svg": "c13953cf004a92d8f5a9b15bccce72eef6ccc78469c7f35ee4b51acdea9baa53",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/connectivity.json": "239d4408ce50f5be97f23b5a5be387a61e4f0d1d269416ae9ed073b983c8748d",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/drc.command.json": "c5a96361f0ab2e24f730d2d1565ca9f031611646a4c672d1202a35ad5f1dd752",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/drc.json": "6431d4800b3454032444ac7f270b5c59174bc63e617f6a89ff4f8a6a4c49fc04",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/drc.log": "199905fb2b6257321ce97e2b20fd040417f3735cc3ba76cb6a10920652df963c",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/erc.command.json": "4c3a2279efb1b9964dff242b32e68d1ae481a230c02278d27f713fcaa2393d7f",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/erc.json": "87b3cd1e17c4f950bdcf76476a29103825a7a14b78201ae427d49a009e46f7ca",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/erc.log": "e3d20171b2496500649acaf83524dbfbb133ab66dba2f28b3709ef52fcf12881",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/netlist.command.json": "2fce907aebb34b6da4453da9808dd0fc6bb29b112e5bbc610d308e0991974127",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/netlist.log": "ab0c2a8aec9bf3f0b80c9efdeff9eee52c377a6d3a4b37632e89621ce1015cec",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/netlist.xml": "1dda355595e4b0d667b367fc001f37526627d06409d1b2892a93e28dc1576d78",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/pcb-readback.json": "46d3238fc2c16940babc829b671943f88e436278585a1bdf729950fb650dc8d5",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/preview-bottom.command.json": "7995097b078ef3db730cae0e66f4a97bb4fe15817c33b7964472e3dfcd69591c",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/preview-bottom.log": "f3585d745417c8d4c0c304e0c70c01313ddbe15694e938d7a40faa72cdf85c32",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/preview-schematic.command.json": "215c62013e6ad2e3fe4731ef8c1f97a66292c8e9c79b875bb5e7b4ab5cecbd21",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/preview-schematic.log": "dae24b39d8eb07cd7e24ca81888776457352e62de0b00c3925b157455a6b17f2",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/preview-top.command.json": "8dade2612410101c7c3c03a79f07d9ca0aa551587edf3bda956096bf859675ca",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/preview-top.log": "9062f4d028c39faa4772edb90b5d9ac2f1b1d40ffdb58cfc8c5c4b83d3920cee",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/removed-track-stubs.json": "f9bce834d680b9239da94f1324863966dc6ab17717e9a4247fd6fa7f0a8e2e5a",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/routing-status.json": "5656235d369304ace45becc0967a0b6b83aa2516f92b0ccf2d2da51897aa9aa2",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/signal-routing-policy.json": "f683685ac622f05d7eb30a1e0a4d333f57a5f242234be8c1829b159d68d917ac",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/signal-routing.command.json": "926d19defca1b41bf19637d5db55cbb9ea612ba4c00315abd298614bab19c094",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/signal-routing.dsn": "dac17130603fef69da8deb704d96401e0b281e5f22db11064e897c2e7a5d712d",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/signal-routing.log": "ede2f06260787efd32d5cb7d0c5aa02126eaf2640f993e1bda72bbc31a6aaf18",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/signal-routing.ses": "d241b94e30491d5ee926f5ec0ddbb3931f01b3fbb0b42bcaef4bb3d60f4bfc28",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/stub-inspection-0.command.json": "01099f18228b578f35a69f4c144c723693f71ee57fa33ea095219c1a14b4052d",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/stub-inspection-0.json": "61e28eb5866f21689a80d44a61048b8c0824902a9ca0799c1fa2986a8924f86a",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/stub-inspection-0.log": "94d98f56760265ff523b7806e12a8fb3b4f5d77ca29d94037eef16feeea9bebb",
+    "engineering/projects/neo-reference/cad/grid-inverter/reports/via-annular-reinforcement.json": "7104436211d3e256d0fd8216269af13723b1a2c1314bb924f069ae7f84c61f0d",
+    "engineering/projects/neo-reference/cad/grid-inverter/schematic-positions.json": "ef3e28ef722816fd44612be9f1b11e5aa0ce2e9cbe48d1934791df786e342dab",
+    "engineering/projects/neo-reference/cad/grid-inverter/sym-lib-table": "9ddcc657a7c06d15bf0bd8b43a5f2ce2dbc36c84cc6ead597fcf4039fcfc137d",
+    "engineering/projects/neo-reference/cad/grid-inverter/verification.json": "5c00e4fadc4e47a57556bfec50f4f19aeee1d71d6247c17501a28b8af100cba9",
+    "engineering/projects/neo-reference/specification.json": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836",
+    "scripts/engineering/assembly_preview.py": "40330c29de9dce7dce68660b0b79d2308a48944af46d714cb909b9c3b95f6a02",
+    "scripts/engineering/common.py": "1e442c09d5b6773ae8ba251d1e43c08e9b408f48a5eeb59743cb8c26d4d5c924",
+    "scripts/engineering/pilot_sexpr.py": "63c7fd10591a5f666f0774d2a9e6b7b065a50ee5b8124f31d4ccbc04bb9fa6d9",
+    "scripts/lab/neo-reference-mechanics.py": "fc58cbddcca834ab4ecb81d8a2b1d18f9f406ab3d219a8849ba380628f4b2638"
+  },
+  "artifacts": [
+    {
+      "path": "mechanics/grid-inverter/board-assembly.glb",
+      "board_id": "grid-inverter",
+      "bytes": 6154728,
+      "sha256": "27520b761a3ccab15217a6f424277a77690bc5f806744c31df7cea61dea02760",
+      "media_type": "model/gltf-binary",
+      "public": true,
+      "preview_kind": "assembly"
+    },
+    {
+      "path": "mechanics/grid-inverter/board.step",
+      "board_id": "grid-inverter",
+      "bytes": 443770,
+      "sha256": "350059904a62bdc46719b19d79d775707c4bb669a29d77c4881e287ca722bd22",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/grid-inverter/assembly.step",
+      "board_id": "grid-inverter",
+      "bytes": 8813771,
+      "sha256": "43e107aa5b5949109126802c8c671dbdc6031fa33f6e1cea1a70d69cdf4f812e",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/grid-inverter/board.stl",
+      "board_id": "grid-inverter",
+      "bytes": 1854684,
+      "sha256": "cb16b6df36a5a5feb6e1969a7f8e3fa549be067efdf4651b28c477d810a23c34",
+      "media_type": "model/stl",
+      "public": true,
+      "preview_kind": "stl"
+    },
+    {
+      "path": "mechanics/grid-inverter/native-board.step",
+      "board_id": "grid-inverter",
+      "bytes": 189673,
+      "sha256": "d84162ec43618367ae1413ecb89359bf885c79dec12e7011fb5f6dc4c8c7a070",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/grid-inverter/assembly.FCStd",
+      "board_id": "grid-inverter",
+      "bytes": 1188532,
+      "sha256": "3d99e685352f4d617e48b62ad3612cf8a47748c17cd8e642090d901ea7fdb537",
+      "media_type": "application/x-freecad",
+      "public": false,
+      "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+    },
+    {
+      "path": "mechanics/grid-inverter/assembly-contract.json",
+      "board_id": "grid-inverter",
+      "bytes": 97930,
+      "sha256": "e73bb9280366695f9006df414d4b93584c9d51962a7d706489b7875687200b88",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/grid-inverter/native-readback.json",
+      "board_id": "grid-inverter",
+      "bytes": 1852132,
+      "sha256": "6fc30f76fe3e1c392c959097c7269309d82a2209e68a90c160e161f2103fafdd",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/grid-inverter/native-render.json",
+      "board_id": "grid-inverter",
+      "bytes": 1215,
+      "sha256": "8c5685eb7d9264d9f559b18a2c5aff5260bbafe74900bcfdcf5eadde5c40d37e",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/grid-inverter/modeled-boq.csv",
+      "board_id": "grid-inverter",
+      "bytes": 20946,
+      "sha256": "71d5208a0d3ff60ce55c0347f4c1836a3f3037edf3c6f3a97ce7b9d3308ad6e1",
+      "media_type": "text/csv",
+      "public": true
+    },
+    {
+      "path": "mechanics/grid-inverter/README.md",
+      "board_id": "grid-inverter",
+      "bytes": 1832,
+      "sha256": "30a1197824e7b9735e33cc38592c2dd96a30469e9094a1edb8a57c68dde5d174",
+      "media_type": "text/markdown",
+      "public": true
+    }
+  ],
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design",
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "grid_approved": false,
+  "thermal_qualified": false,
+  "insulation_qualified": false,
+  "ip67_qualified": false,
+  "physical_testing": "pending"
+}

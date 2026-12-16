@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/freerouting/freerouting-cli",
+    "-de",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/isolated-psfb/reports/signal-routing.dsn",
+    "-do",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/isolated-psfb/reports/signal-routing.ses",
+    "-mp",
+    "12",
+    "-mt",
+    "2"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 55.431
+}

@@ -1,0 +1,9 @@
+{
+  "intended_node_count": 200,
+  "schematic_node_count": 200,
+  "pcb_node_count": 200,
+  "expected_placed_node_count": 200,
+  "schematic_matches_intent": true,
+  "pcb_matches_intent": true,
+  "mismatches": []
+}

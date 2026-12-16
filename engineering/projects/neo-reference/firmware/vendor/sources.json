@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/STMicroelectronics/cmsis-device-g4",
+  "revision": "626ee412334a5ed2e5b320af5a8d77d69f03a558",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "file": "stm32g474xx.h",
+      "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-g4/626ee412334a5ed2e5b320af5a8d77d69f03a558/Include/stm32g474xx.h",
+      "sha256": "e7e5851721452c415c627e233d0a617b72ba891718a4f12a495b20dee25d82b0",
+      "bytes": 1392046
+    },
+    {
+      "file": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-g4/626ee412334a5ed2e5b320af5a8d77d69f03a558/LICENSE.md",
+      "sha256": "44fd163ed2e04fe99f519f1093c2c39b21d9cc9371071de902ff0c2c8c3c57dc",
+      "bytes": 9753
+    }
+  ]
+}

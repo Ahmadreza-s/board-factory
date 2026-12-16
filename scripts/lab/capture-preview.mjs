@@ -66,6 +66,7 @@ export async function capturePreview({
   fetchImpl = fetch,
   exports: exportManifest,
   documentProjects = [],
+  referenceProjects = [],
 }) {
   const origin = new URL(api);
   ensure(
@@ -106,6 +107,14 @@ export async function capturePreview({
     'Document-only project exceptions must be explicitly selected project IDs.',
   );
   const documentOnly = new Set(documentProjects);
+  ensure(
+    Array.isArray(referenceProjects) &&
+      new Set(referenceProjects).size === referenceProjects.length &&
+      referenceProjects.every((id) => selected.has(id) && !documentOnly.has(id)),
+    'Independent reference exceptions must be distinct explicitly selected projects.',
+  );
+  const independentReferences = new Set(referenceProjects);
+  const referenceProofs = [];
   let stagedExports = { candidates: [] };
   let exportRoot;
   if (exportManifest) {
@@ -222,7 +231,44 @@ export async function capturePreview({
         'A captured project has an invalid identity.',
       );
       const latest = project.runs.find((run) => run.id === project.latest_run_id);
-      if (project.runs.length === 0) {
+      if (project.runs.length === 0 && independentReferences.has(id)) {
+        const source = project.request?.documents?.find(
+          (item) => item.id === 'neo-reference-design-basis',
+        );
+        const releasePath = resolve(outputPath, 'lab/neo-reference/manifest.json');
+        const releaseBytes = await readFile(releasePath);
+        const release = JSON.parse(releaseBytes.toString('utf8'));
+        const releaseSha = sha256(releaseBytes);
+        const expectedSha = (
+          await readFile(resolve(outputPath, 'lab/neo-reference/manifest.sha256'), 'utf8')
+        )
+          .trim()
+          .split(/\s+/)[0];
+        ensure(
+          project.kind === 'reference_design' &&
+            project.latest_run_id === null &&
+            source &&
+            typeof source.text === 'string' &&
+            !!source.text.trim() &&
+            release.source_basis?.document_id === source.id &&
+            release.source_basis?.text_sha256 === sha256(Buffer.from(source.text)) &&
+            release.source_basis?.text === source.text &&
+            releaseSha === expectedSha &&
+            release.qualification?.engineering_approved === false &&
+            release.qualification?.manufacturing_ready === false &&
+            release.qualification?.physical_validation === 'not_performed',
+          'An independent reference must match its actual indexed design basis and pending qualification.',
+        );
+        referenceProofs.push({
+          project_id: id,
+          project_version: project.version,
+          native_runs: 0,
+          execution: 'reproducible-reference-pipeline',
+          source_document_id: source.id,
+          source_text_sha256: sha256(Buffer.from(source.text)),
+          manifest_sha256: releaseSha,
+        });
+      } else if (project.runs.length === 0) {
         const source = project.request?.documents?.find((item) => item.id === 'neo-x2-wifi-source');
         ensure(
           documentOnly.has(id) &&
@@ -248,6 +294,7 @@ export async function capturePreview({
       } else
         ensure(
           !documentOnly.has(id) &&
+            !independentReferences.has(id) &&
             latest &&
             latest.status === 'succeeded' &&
             latest.project_version === project.version,
@@ -475,6 +522,7 @@ export async function capturePreview({
       selected_project_projection: list.value.length !== summaries.length,
       run_proofs: runProofs,
       document_only_projects: documentProofs,
+      independent_reference_projects: referenceProofs,
       export_candidates: exportCandidates,
       files,
       source_response_sha256: sourceDigests,
@@ -502,8 +550,9 @@ async function main() {
         '--projects',
         '--exports',
         '--document-projects',
+        '--reference-projects',
       ].includes(args[index]) && args[index + 1],
-      'Use --api URL --output PRIVATE_OUT --manifest PRIVATE_MANIFEST --projects ids [--exports PRIVATE_EXPORTS.json] [--document-projects ids].',
+      'Use --api URL --output PRIVATE_OUT --manifest PRIVATE_MANIFEST --projects ids [--exports PRIVATE_EXPORTS.json] [--document-projects ids] [--reference-projects ids].',
     );
     options[args[index].slice(2)] = args[index + 1];
   }
@@ -515,6 +564,7 @@ async function main() {
     ...options,
     projects: options.projects.split(','),
     documentProjects: options['document-projects']?.split(',') ?? [],
+    referenceProjects: options['reference-projects']?.split(',') ?? [],
     token: process.env.BOARD_FACTORY_LAB_TOKEN || '',
   });
   console.log(

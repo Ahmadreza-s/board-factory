@@ -1,0 +1,13 @@
+# Actual ngspice reference simulations
+
+Run `python3 scripts/lab/neo-reference-simulate.py --jobs 4` to execute every case freshly. One, two or four isolated workers are supported. `--check` verifies current specification/executable/tool/artifact fingerprints and recomputes metrics from the exact retained private adaptive traces; it does not rerun ngspice. Missing private originals require the recorded reproduction command.
+
+These are stage-isolated ideal-switch engineering models, not manufacturer circuits or hardware qualification. Read evidence.json scope, models and every measurement boundary. Synthetic PV reference tracking is not executed MPPT firmware. Continuous analog PI/known grid phase is not digital control or PLL qualification.
+
+Full17-digit solver output is preserved only under ignored `dist/lab/neo-reference-raw/` with exact hashes and reproduction commands. Published `audit-waveform.tsv.gz` contains fixed-time linear interpolation of actual solver samples (10 significant signal digits); `edge-waveform.tsv.gz` and PSFB `edge-stress.tsv.gz` retain dense actual points near worst current and rectifier voltage. Small CSV/SVG previews subsample actual points. Fixed-time audit vectors can alias narrow switching pulses; exact power and all gate checks use the private adaptive originals. No artificial averaged replacement supplies native evidence.
+
+The Hbridge adds a source-backed20A body-diode point fit and constant94pF high-bias Coss per device. Both are declared approximations, not a vendor nonlinear charge/thermal/recovery model. Coarse legs start symmetrically precharged210V; fine replay preserves actual leg capacitor states. The virtual PI-state rescaling preserves the identical loop gains.
+
+The rectifier is a quasistatic10A forward-point fit with fixed high-bias capacitance, not a vendor nonlinear device/temperature model. The selected1700V candidate is checked against1400V modeled reverse transients. Five explicit legacy1200V/RC characterizations preserve rejected alternatives; successful characterization means data was produced, not that those alternatives meet the old voltage target. Snubber losses and pulse requirements are measured, and the assembly remains unqualified.
+
+Fault/inhibit cases pass only when the injected fault is observed. This does not make the faulty circuit an operating design or prove fault detection. No integrated full-system startup, cascade efficiency, arbitrary-grid/digital-loop stability, EMI, thermal, insulation, anti-islanding or physical safety qualification is established. Engineering approval and manufacturing readiness remain false.

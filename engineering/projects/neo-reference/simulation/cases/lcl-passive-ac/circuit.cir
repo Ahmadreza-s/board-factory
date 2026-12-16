@@ -1,0 +1,21 @@
+Independent passive LCL small-signal current-transfer model
+Vac input 0 AC 1
+L1 input lx 0.001
+R1 lx c 0.05
+Rcf c cf 4.7
+Cf cf 0 2.2e-06
+L2 c grid 0.00047
+R2 grid sense 0.025
+Vsense sense 0 0
+.options reltol=.0001
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=17
+ac dec 160 10 1000000
+let current_real = real(i(Vsense))
+let current_imag = imag(i(Vsense))
+wrdata native.tsv current_real current_imag
+quit
+.endc
+.end

@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  15048	    136	   2136	  17320	   43a8	/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/firmware/build/hv.elf

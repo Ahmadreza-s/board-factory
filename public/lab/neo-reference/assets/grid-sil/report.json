@@ -1,0 +1,1956 @@
+{
+  "schema_version": 1,
+  "kind": "actual_c_averaged_grid_software_in_loop",
+  "status": "passed",
+  "inputs": [
+    {
+      "path": "scripts/lab/neo-reference-grid-sil.py",
+      "bytes": 21589,
+      "sha256": "3293288dbc8130d9d7746f3bf76741cdee5958c9e3ba194e0634ead619b7f443"
+    },
+    {
+      "path": "engineering/projects/neo-reference/firmware/src/grid.c",
+      "bytes": 7580,
+      "sha256": "5115746c885337e0a7bb0d8dd593a55144ede121c7d7de9184aaa8f94c6c51f5"
+    },
+    {
+      "path": "engineering/projects/neo-reference/firmware/src/sine-table.inc",
+      "bytes": 3585,
+      "sha256": "05501ea2ffe0fcc33219e18b087afc73ff37c874f44b911ceb644509fb21a446"
+    },
+    {
+      "path": "engineering/projects/neo-reference/firmware/include/neo_grid.h",
+      "bytes": 1324,
+      "sha256": "380a8cf4f584f926aa04231d77ca42c2ea956e18640c32bee025e26358db668c"
+    },
+    {
+      "path": "engineering/projects/neo-reference/specification.json",
+      "bytes": 38156,
+      "sha256": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836"
+    }
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "python_version": "3.12.16",
+  "zlib_version": "1.2.12",
+  "sample_rate_hz": 40000,
+  "plant": {
+    "L1_h": 0.001,
+    "L2_h": 0.00047,
+    "Cf_f": 2.2e-06,
+    "Rd_ohm": 4.7,
+    "R1_ohm": 0.05,
+    "R2_ohm": 0.025,
+    "dynamic_case_dc_capacitance_f": 0.00094,
+    "series_resistances_are": "analyst_assumptions_not_selected_parts"
+  },
+  "cases": [
+    {
+      "id": "grid-50hz-180v",
+      "nominal_hz": 50,
+      "grid_rms_v": 180,
+      "event": "steady",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 6.667131319787544,
+        "current_fundamental_rms_a": 6.6671313196480675,
+        "harmonic_2_to_40_thd": 2.9591774295281176e-06,
+        "fundamental_phase_error_deg": 0.5673871828542881,
+        "fundamental_current_phase_deg": 0.5673871828542881,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -11.883963377383969,
+        "apparent_power_va": 1200.083637561758,
+        "mean_grid_power_w": 1200.0247949511906,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 49.99994788551331,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 9.555594575762836,
+        "peak_converter_current_a": 9.559859103327328
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-180v.csv.gz",
+          "bytes": 3423506,
+          "sha256": "fe15053de9784f7797d344fda4271a93d912a1a0f7354cf205a525c1f6334e08"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-180v.svg",
+          "bytes": 34061,
+          "sha256": "7306897cadb845dbe2a02e1a7d631b554ca120e7eb6a7a222b7878b69fd03880"
+        }
+      ]
+    },
+    {
+      "id": "grid-50hz-230v",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "steady",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 5.218063768678257,
+        "current_fundamental_rms_a": 5.218063768472292,
+        "harmonic_2_to_40_thd": 6.5855830077588585e-06,
+        "fundamental_phase_error_deg": 0.49971418181713606,
+        "fundamental_current_phase_deg": 0.49971418181713606,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -10.467205597180998,
+        "apparent_power_va": 1200.1546667959988,
+        "mean_grid_power_w": 1200.1090207666532,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 49.99995035266876,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 7.465033231276479,
+        "peak_converter_current_a": 7.470936189569123
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-230v.csv.gz",
+          "bytes": 3415638,
+          "sha256": "701a6d885d0c919d741551f06f0fe1d629a3562d45413522a04c09a14ffc0ca4"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-230v.svg",
+          "bytes": 34061,
+          "sha256": "4ae47f7a35e10fd17acb172a699ea265b5655630cd63b73d455ae45e0fc62984"
+        }
+      ]
+    },
+    {
+      "id": "grid-50hz-260v",
+      "nominal_hz": 50,
+      "grid_rms_v": 260,
+      "event": "steady",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 4.616108196596701,
+        "current_fundamental_rms_a": 4.616108196413007,
+        "harmonic_2_to_40_thd": 6.6388841598224545e-06,
+        "fundamental_phase_error_deg": 0.4509776215674595,
+        "fundamental_current_phase_deg": 0.4509776215674595,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -9.446636464489202,
+        "apparent_power_va": 1200.1881311151424,
+        "mean_grid_power_w": 1200.1509534281604,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 49.99995111274719,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 6.594171322051795,
+        "peak_converter_current_a": 6.601736279651646
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-260v.csv.gz",
+          "bytes": 3418999,
+          "sha256": "ae1b8e1e6afe317aed7e4e6ba6863c645b0d8bfc98bca80889c9be852fdbb6ba"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-260v.svg",
+          "bytes": 34061,
+          "sha256": "b69f41ebc02d2eb3bcf68f167266726b63e977c554b570dfdd383c20b4b4ee5d"
+        }
+      ]
+    },
+    {
+      "id": "grid-60hz-180v",
+      "nominal_hz": 60,
+      "grid_rms_v": 180,
+      "event": "steady",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.116675,
+        "window_samples": 3333,
+        "grid_current_rms_a": 6.66779224764519,
+        "current_fundamental_rms_a": 6.6681256143285355,
+        "harmonic_2_to_40_thd": 1.4459913959470153e-05,
+        "fundamental_phase_error_deg": 0.6835182050915927,
+        "fundamental_current_phase_deg": 0.6835182050915926,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -14.31979700355562,
+        "apparent_power_va": 1200.3226360502672,
+        "mean_grid_power_w": 1200.17719407658,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 60.00042624921367,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 9.599572613489553,
+        "peak_converter_current_a": 9.605716972381261
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-180v.csv.gz",
+          "bytes": 3517919,
+          "sha256": "81f0a7f5d9dd44e7322d78730e51c82d58793fb3ecde305400d2e0eff0e160be"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-180v.svg",
+          "bytes": 34061,
+          "sha256": "d01567a292690ce16fcca1fba5d4c16be056f75e0708f3b5e234395b02369cfc"
+        }
+      ]
+    },
+    {
+      "id": "grid-60hz-230v",
+      "nominal_hz": 60,
+      "grid_rms_v": 230,
+      "event": "steady",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.116675,
+        "window_samples": 3333,
+        "grid_current_rms_a": 5.218702542734598,
+        "current_fundamental_rms_a": 5.218963471402334,
+        "harmonic_2_to_40_thd": 1.721384350918864e-05,
+        "fundamental_phase_error_deg": 0.603590170817582,
+        "fundamental_current_phase_deg": 0.6035901708175819,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -12.646403022921028,
+        "apparent_power_va": 1200.4216262020404,
+        "mean_grid_power_w": 1200.2949838972004,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 60.000426834065244,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 7.506961313304694,
+        "peak_converter_current_a": 7.515952261430759
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-230v.csv.gz",
+          "bytes": 3505248,
+          "sha256": "dd3a7ae2a193e0d13e8503e4f72a5290854d7a6b9bb14442d33f7367bb344d86"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-230v.svg",
+          "bytes": 34061,
+          "sha256": "a3e6f4b95b37bc74502c455a758dbb625583420635e77bb743c2f7d9598d0b83"
+        }
+      ]
+    },
+    {
+      "id": "grid-60hz-260v",
+      "nominal_hz": 60,
+      "grid_rms_v": 260,
+      "event": "steady",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.116675,
+        "window_samples": 3333,
+        "grid_current_rms_a": 4.616725617290258,
+        "current_fundamental_rms_a": 4.616956454243714,
+        "harmonic_2_to_40_thd": 1.6406472182267656e-05,
+        "fundamental_phase_error_deg": 0.5460840872360937,
+        "fundamental_current_phase_deg": 0.5460840872360937,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -11.442024454341574,
+        "apparent_power_va": 1200.4687065765563,
+        "mean_grid_power_w": 1200.3541491853746,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 60.000426834065244,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 6.629821584255537,
+        "peak_converter_current_a": 6.640249271314005
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-260v.csv.gz",
+          "bytes": 3508325,
+          "sha256": "7eea4df1be370cc244f1f66ecf91e0f20be3c3e86796d53b75d214a1434ea24a"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-260v.svg",
+          "bytes": 34061,
+          "sha256": "d9a3dfb92489a8b2c03228a963532f09eaf17d1e8ea2c3e6dbf77e5745aa0fe2"
+        }
+      ]
+    },
+    {
+      "id": "rated-50hz-180v",
+      "nominal_hz": 50,
+      "grid_rms_v": 180,
+      "event": "rated_power",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 11.360374753793359,
+        "current_fundamental_rms_a": 11.360374753555504,
+        "harmonic_2_to_40_thd": 2.9680877930992097e-06,
+        "fundamental_phase_error_deg": 0.611757060347515,
+        "fundamental_current_phase_deg": 0.6117570603475149,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -21.832992683206328,
+        "apparent_power_va": 2044.8674556828046,
+        "mean_grid_power_w": 2044.7508971916518,
+        "mean_requested_power_w": 2500.0,
+        "mean_expected_power_w": 2044.8,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 49.99994788551331,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 16.30350133253381,
+        "peak_converter_current_a": 16.30693872560693
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-180v.csv.gz",
+          "bytes": 3440765,
+          "sha256": "4efd6343bc769f2f5628e72ffd2e6f46392cb377adf4ccb0f1760a5a7a06aaef"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-180v.svg",
+          "bytes": 34062,
+          "sha256": "4c6e8a0271685ab598e725d2fd38f98bb8e8ab784efcf99c4355e941f0163ba2"
+        }
+      ]
+    },
+    {
+      "id": "rated-50hz-230v",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "rated_power",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 10.870423033007384,
+        "current_fundamental_rms_a": 10.870423032580538,
+        "harmonic_2_to_40_thd": 6.55427149986173e-06,
+        "fundamental_phase_error_deg": 0.5908894582697931,
+        "fundamental_current_phase_deg": 0.5908894582697931,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -25.78399406953947,
+        "apparent_power_va": 2500.197297591698,
+        "mean_grid_power_w": 2500.064341580781,
+        "mean_requested_power_w": 2500.0,
+        "mean_expected_power_w": 2500.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 49.99995035266876,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 15.58122666735942,
+        "peak_converter_current_a": 15.585809804950081
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-230v.csv.gz",
+          "bytes": 3431771,
+          "sha256": "ef2cf505378ad4470a35f4b42cb764ebc0ec50ce29cf41d5bcb661feab4adeb3"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-230v.svg",
+          "bytes": 34062,
+          "sha256": "17763461080c48454cd7115c840a3d1f4a561774892248c5472556eae4f0e18d"
+        }
+      ]
+    },
+    {
+      "id": "rated-50hz-260v",
+      "nominal_hz": 50,
+      "grid_rms_v": 260,
+      "event": "rated_power",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 9.616265655576491,
+        "current_fundamental_rms_a": 9.616265655195754,
+        "harmonic_2_to_40_thd": 6.607496542044948e-06,
+        "fundamental_phase_error_deg": 0.5674846358980702,
+        "fundamental_current_phase_deg": 0.5674846358980702,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -24.763052324007255,
+        "apparent_power_va": 2500.229070449888,
+        "mean_grid_power_w": 2500.1064368277016,
+        "mean_requested_power_w": 2500.0,
+        "mean_expected_power_w": 2500.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 49.99995111274719,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 13.761391225924765,
+        "peak_converter_current_a": 13.766878028371014
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-260v.csv.gz",
+          "bytes": 3427143,
+          "sha256": "801716f09d86aff6ba24256b77c18ff5bb0468fd65edbcf33ddc0806ebbd701f"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-260v.svg",
+          "bytes": 34062,
+          "sha256": "78cb59b462e87ca6d5dfbfdb45b12764b2558ca77188c2e9b9c9d83f09fe95a9"
+        }
+      ]
+    },
+    {
+      "id": "pf08-lag-50hz",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "q_lag",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        },
+        {
+          "id": "reactive_tracking_within_5_percent",
+          "passed": true
+        },
+        {
+          "id": "apparent_tracking_within_half_percent",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 10.879832265937939,
+        "current_fundamental_rms_a": 10.879832265502618,
+        "harmonic_2_to_40_thd": 6.658896430450773e-06,
+        "fundamental_phase_error_deg": 0.6092750312645242,
+        "fundamental_current_phase_deg": -36.260622614579496,
+        "requested_current_phase_deg": -36.86989764584402,
+        "mean_requested_reactive_var": 1500.0,
+        "fundamental_reactive_var": 1480.0445658698845,
+        "apparent_power_va": 2502.3614211657255,
+        "mean_grid_power_w": 2017.7415009550855,
+        "mean_requested_power_w": 2000.0,
+        "mean_expected_power_w": 2000.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 49.99995035266876,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 15.606988775157687,
+        "peak_converter_current_a": 15.47894635500218
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/pf08-lag-50hz.csv.gz",
+          "bytes": 3432115,
+          "sha256": "82f4c39e4bb4c96ab801ee2bba9422bd091ecc4869659a7ad9d7c2662f9df7ee"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/pf08-lag-50hz.svg",
+          "bytes": 34060,
+          "sha256": "e5682384f35e0f0c3fd69e885608063299adcdd8eb34d1a657aaf3104981184a"
+        }
+      ]
+    },
+    {
+      "id": "pf08-lead-50hz",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "q_lead",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        },
+        {
+          "id": "reactive_tracking_within_5_percent",
+          "passed": true
+        },
+        {
+          "id": "apparent_tracking_within_half_percent",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 10.86076073023943,
+        "current_fundamental_rms_a": 10.860760729814308,
+        "harmonic_2_to_40_thd": 6.58408587229664e-06,
+        "fundamental_phase_error_deg": 0.6058096177221584,
+        "fundamental_current_phase_deg": 37.47570726356618,
+        "requested_current_phase_deg": 36.86989764584402,
+        "mean_requested_reactive_var": -1500.0,
+        "fundamental_reactive_var": -1519.83042436223,
+        "apparent_power_va": 2497.974967955068,
+        "mean_grid_power_w": 1982.4213530994257,
+        "mean_requested_power_w": 2000.0,
+        "mean_expected_power_w": 2000.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 49.99995035266876,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 15.381416877645858,
+        "peak_converter_current_a": 15.515838585368781
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/pf08-lead-50hz.csv.gz",
+          "bytes": 3435171,
+          "sha256": "26b529380c27b643d353fe0b17bda09dfa0bd964b41f36e785db425eeaa0614f"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/pf08-lead-50hz.svg",
+          "bytes": 34061,
+          "sha256": "c9640b44f3dbe0e15633520179ed94dc4d7be9fefc4aab262edbd4739538aef8"
+        }
+      ]
+    },
+    {
+      "id": "pf08-lag-60hz",
+      "nominal_hz": 60,
+      "grid_rms_v": 230,
+      "event": "q_lag",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        },
+        {
+          "id": "reactive_tracking_within_5_percent",
+          "passed": true
+        },
+        {
+          "id": "apparent_tracking_within_half_percent",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.116675,
+        "window_samples": 3333,
+        "grid_current_rms_a": 10.882213854799092,
+        "current_fundamental_rms_a": 10.882376335193433,
+        "harmonic_2_to_40_thd": 0.0007401466876549688,
+        "fundamental_phase_error_deg": 0.7390038620641376,
+        "fundamental_current_phase_deg": -36.13089378377988,
+        "requested_current_phase_deg": -36.86989764584402,
+        "mean_requested_reactive_var": 1500.0,
+        "fundamental_reactive_var": 1475.9648257079923,
+        "apparent_power_va": 2503.159500907512,
+        "mean_grid_power_w": 2021.5609612052021,
+        "mean_requested_power_w": 2000.0,
+        "mean_expected_power_w": 2000.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 60.000426834065244,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 15.918302056822785,
+        "peak_converter_current_a": 15.696681166823954
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/pf08-lag-60hz.csv.gz",
+          "bytes": 3523888,
+          "sha256": "6dcc615865319af369c9662a55a82cb27f2c1fcaef02bdd59ac18095b5efcd83"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/pf08-lag-60hz.svg",
+          "bytes": 34060,
+          "sha256": "369896a24aa5b849576666a666cbfd238c84d2aec16bd55f0b9e1b048745534d"
+        }
+      ]
+    },
+    {
+      "id": "pf08-lead-60hz",
+      "nominal_hz": 60,
+      "grid_rms_v": 230,
+      "event": "q_lead",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        },
+        {
+          "id": "reactive_tracking_within_5_percent",
+          "passed": true
+        },
+        {
+          "id": "apparent_tracking_within_half_percent",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.116675,
+        "window_samples": 3333,
+        "grid_current_rms_a": 10.85967520942471,
+        "current_fundamental_rms_a": 10.859817301785034,
+        "harmonic_2_to_40_thd": 0.0007631119927407464,
+        "fundamental_phase_error_deg": 0.7229101665766966,
+        "fundamental_current_phase_deg": 37.592807812420716,
+        "requested_current_phase_deg": 36.86989764584402,
+        "mean_requested_reactive_var": -1500.0,
+        "fundamental_reactive_var": -1523.8989165385537,
+        "apparent_power_va": 2497.975094034127,
+        "mean_grid_power_w": 1979.1381087514574,
+        "mean_requested_power_w": 2000.0,
+        "mean_expected_power_w": 2000.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 60.000426834065244,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 15.434390357709011,
+        "peak_converter_current_a": 15.594880282033971
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/pf08-lead-60hz.csv.gz",
+          "bytes": 3527387,
+          "sha256": "44d656087adc48c671826294c811f657b2c32a8d4b585e7c1d16b59d503d7d53"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/pf08-lead-60hz.svg",
+          "bytes": 34061,
+          "sha256": "3c8179a78396c209343031ec22a29e9aa2054c14fd9963db8368ab99e5e2aa73"
+        }
+      ]
+    },
+    {
+      "id": "power_step",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "power_step",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 7.826842766813753,
+        "current_fundamental_rms_a": 7.826842766504978,
+        "harmonic_2_to_40_thd": 6.584875922305299e-06,
+        "fundamental_phase_error_deg": 0.5581585089405543,
+        "fundamental_current_phase_deg": 0.5581585089405543,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -17.53648279986972,
+        "apparent_power_va": 1800.1738363671627,
+        "mean_grid_power_w": 1800.0884180106793,
+        "mean_requested_power_w": 1800.0,
+        "mean_expected_power_w": 1800.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 49.99995035266876,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 11.068904946799101,
+        "peak_converter_current_a": 11.073385196195241
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/power_step.csv.gz",
+          "bytes": 3418998,
+          "sha256": "df12acd9446e32f154c4c7607f8ed163a2ba47880c6c266987f74cd1a4b634f7"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/power_step.svg",
+          "bytes": 34057,
+          "sha256": "c8b68832ddd2d0de39db544acf8de98b13591dfea84681fb39efc8dac0674354"
+        }
+      ]
+    },
+    {
+      "id": "frequency_step",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "frequency_step",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1019750000000001,
+        "window_samples": 3921,
+        "grid_current_rms_a": 5.2182058640926865,
+        "current_fundamental_rms_a": 5.2183279802094455,
+        "harmonic_2_to_40_thd": 0.0010561819148007991,
+        "fundamental_phase_error_deg": 0.5094212789606442,
+        "fundamental_current_phase_deg": 0.5094212789606442,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -10.671542404752254,
+        "apparent_power_va": 1200.240573354264,
+        "mean_grid_power_w": 1200.1665116612767,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 51.000283323724304,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 7.465033231276479,
+        "peak_converter_current_a": 7.470936189569123
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/frequency_step.csv.gz",
+          "bytes": 3460395,
+          "sha256": "26574f1464e353335ca16a7e0e83eb765b82f8c1009a636057cb0cd6f773584c"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/frequency_step.svg",
+          "bytes": 34061,
+          "sha256": "798d9e8d3a7f5d19939838d36c5a77939c1052bd456346ac495af3ae500bea98"
+        }
+      ]
+    },
+    {
+      "id": "voltage_sag",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "voltage_sag",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 6.52235110164718,
+        "current_fundamental_rms_a": 6.5223511013428945,
+        "harmonic_2_to_40_thd": 6.833062228031471e-06,
+        "fundamental_phase_error_deg": 0.5620880925567528,
+        "fundamental_current_phase_deg": 0.5620880925567527,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -11.773261297367426,
+        "apparent_power_va": 1200.1126027030812,
+        "mean_grid_power_w": 1200.0548526424957,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 50.000066504478454,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 9.25690034041904,
+        "peak_converter_current_a": 9.25844365898658
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/voltage_sag.csv.gz",
+          "bytes": 3436921,
+          "sha256": "709d94b32603e5f4f52631065f0aedf52a960def7d57c38fea905f38438b4c4d"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/voltage_sag.svg",
+          "bytes": 34058,
+          "sha256": "a8561e2aa6346662d4e78d1a4742b51f229f468b2b9f4382779d884663b020b9"
+        }
+      ]
+    },
+    {
+      "id": "phase_step",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "phase_step",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "fault_latched",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 0.0,
+        "current_fundamental_rms_a": 0.0,
+        "harmonic_2_to_40_thd": 0.0,
+        "fundamental_phase_error_deg": -19.99999999999957,
+        "fundamental_current_phase_deg": -19.99999999999957,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": 0.0,
+        "apparent_power_va": 0.0,
+        "mean_grid_power_w": 0.0,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 0.0,
+        "active_fraction": 0.0,
+        "ever_tripped": true,
+        "peak_grid_current_a": 7.465033231276479,
+        "peak_converter_current_a": 7.470936189569123,
+        "fault_detection_s": 0.003049999999999997
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/phase_step.csv.gz",
+          "bytes": 2278104,
+          "sha256": "a54c2f4d4bdf13e5c97f9ee6034f9bf04fd3fd35aaab1c8b9f04094ac7d2e360"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/phase_step.svg",
+          "bytes": 34057,
+          "sha256": "953c185c1c44c4bb96040c6ab1076d25032b6aec956031b75a48248cc51eb0be"
+        }
+      ]
+    },
+    {
+      "id": "stale_sample",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "stale_sample",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "fault_latched",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 0.0,
+        "current_fundamental_rms_a": 0.0,
+        "harmonic_2_to_40_thd": 0.0,
+        "fundamental_phase_error_deg": 6.4832712113298214e-15,
+        "fundamental_current_phase_deg": 6.4832712113298214e-15,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -0.0,
+        "apparent_power_va": 0.0,
+        "mean_grid_power_w": 0.0,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 0.0,
+        "active_fraction": 0.0,
+        "ever_tripped": true,
+        "peak_grid_current_a": 7.465033231276479,
+        "peak_converter_current_a": 7.470936189569123,
+        "fault_detection_s": 0.0
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/stale_sample.csv.gz",
+          "bytes": 2222573,
+          "sha256": "f0a4630ceef4b71a810b89f994b47e0527eb96cb2def3728ba87611a41705415"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/stale_sample.svg",
+          "bytes": 34059,
+          "sha256": "fe33a0fb2aff4a0c79470a178ed00a7db3496f447aacebd85c671643d3eb56c8"
+        }
+      ]
+    },
+    {
+      "id": "hardware_trip",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "hardware_trip",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "fault_latched",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 0.0,
+        "current_fundamental_rms_a": 0.0,
+        "harmonic_2_to_40_thd": 0.0,
+        "fundamental_phase_error_deg": 6.4832712113298214e-15,
+        "fundamental_current_phase_deg": 6.4832712113298214e-15,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -0.0,
+        "apparent_power_va": 0.0,
+        "mean_grid_power_w": 0.0,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 0.0,
+        "active_fraction": 0.0,
+        "ever_tripped": true,
+        "peak_grid_current_a": 7.465033231276479,
+        "peak_converter_current_a": 7.470936189569123,
+        "fault_detection_s": 0.0
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/hardware_trip.csv.gz",
+          "bytes": 2222573,
+          "sha256": "f0a4630ceef4b71a810b89f994b47e0527eb96cb2def3728ba87611a41705415"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/hardware_trip.svg",
+          "bytes": 34060,
+          "sha256": "47def7c534db40c7b90e61611d904ac04bfc880191b3eee4c57f69c705edb392"
+        }
+      ]
+    },
+    {
+      "id": "peer_lost",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "peer_lost",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "fault_latched",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 0.0,
+        "current_fundamental_rms_a": 0.0,
+        "harmonic_2_to_40_thd": 0.0,
+        "fundamental_phase_error_deg": 6.4832712113298214e-15,
+        "fundamental_current_phase_deg": 6.4832712113298214e-15,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -0.0,
+        "apparent_power_va": 0.0,
+        "mean_grid_power_w": 0.0,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 0.0,
+        "active_fraction": 0.0,
+        "ever_tripped": true,
+        "peak_grid_current_a": 7.465033231276479,
+        "peak_converter_current_a": 7.470936189569123,
+        "fault_detection_s": 0.0
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/peer_lost.csv.gz",
+          "bytes": 2222573,
+          "sha256": "f0a4630ceef4b71a810b89f994b47e0527eb96cb2def3728ba87611a41705415"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/peer_lost.svg",
+          "bytes": 34056,
+          "sha256": "f5d745a44d9a0bfb8c63263640c8fac6ba7c58af3c26d11651200eeabfaa7214"
+        }
+      ]
+    },
+    {
+      "id": "dc_bus_power_step",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "dc_bus_power_step",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        },
+        {
+          "id": "dc_bus_mean_within_2v",
+          "passed": true
+        },
+        {
+          "id": "dc_bus_bounded_380_to_450v",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 6.068224661930591,
+        "current_fundamental_rms_a": 6.068210405463849,
+        "harmonic_2_to_40_thd": 0.00012467075998428108,
+        "fundamental_phase_error_deg": 0.5242785414166343,
+        "fundamental_current_phase_deg": 0.5242785414166343,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -12.77091035529252,
+        "apparent_power_va": 1395.6916722440355,
+        "mean_grid_power_w": 1395.629963464573,
+        "mean_requested_power_w": 1800.0,
+        "mean_expected_power_w": 1400.0,
+        "mean_dc_bus_v": 420.28890553218235,
+        "minimum_dc_bus_v": 411.74473421970674,
+        "maximum_dc_bus_v": 430.61634200126076,
+        "mean_estimated_frequency_hz": 49.99995035266876,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 8.932911274131886,
+        "peak_converter_current_a": 8.93788405171904
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/dc_bus_power_step.csv.gz",
+          "bytes": 3806894,
+          "sha256": "3ecdf2d92d719a9c7f63375b5f47dd3553367a57d2398dd0779205b6c41dd032"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/dc_bus_power_step.svg",
+          "bytes": 34073,
+          "sha256": "9b483379a52b4f164fee30b908929965db9692f17fbb94b8a5ed0b2888151bf7"
+        }
+      ]
+    },
+    {
+      "id": "adc_filter_delay",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "adc_filter_delay",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 5.218036397268549,
+        "current_fundamental_rms_a": 5.218035590260648,
+        "harmonic_2_to_40_thd": 0.00044365712494601396,
+        "fundamental_phase_error_deg": 0.11928655820355037,
+        "fundamental_current_phase_deg": 0.11928655820355037,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": -2.4986385421091253,
+        "apparent_power_va": 1200.148371371766,
+        "mean_grid_power_w": 1200.1455847472562,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 50.00007446289062,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 7.40539832497814,
+        "peak_converter_current_a": 7.409607041758022
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/adc_filter_delay.csv.gz",
+          "bytes": 3790803,
+          "sha256": "81c771d47ad4094533bf2107cf717cef042c7a237fb9a689ea01f48524e2816f"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/adc_filter_delay.svg",
+          "bytes": 34063,
+          "sha256": "976fc5a9774f2e4359774eb16dbc4271083b798cb4c28fc4917eb61f92613045"
+        }
+      ]
+    },
+    {
+      "id": "pwm_epoch_delay",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "pwm_epoch_delay",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 5.218398078594485,
+        "current_fundamental_rms_a": 5.2183972099995835,
+        "harmonic_2_to_40_thd": 0.0004681451811413466,
+        "fundamental_phase_error_deg": -0.2297577684187724,
+        "fundamental_current_phase_deg": -0.2297577684187724,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": 4.81295030374655,
+        "apparent_power_va": 1200.2315580767313,
+        "mean_grid_power_w": 1200.2217082505244,
+        "mean_requested_power_w": 1200.0,
+        "mean_expected_power_w": 1200.0,
+        "mean_dc_bus_v": 420.0,
+        "minimum_dc_bus_v": 420.0,
+        "maximum_dc_bus_v": 420.0,
+        "mean_estimated_frequency_hz": 50.00007446289062,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 7.382180909993119,
+        "peak_converter_current_a": 7.384912344135138
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/pwm_epoch_delay.csv.gz",
+          "bytes": 3794710,
+          "sha256": "64b1118b243125198f75e54e0d88a34eb7ccc286a1a83847c2787b8a520efa40"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/pwm_epoch_delay.svg",
+          "bytes": 34062,
+          "sha256": "84d0b158d2e7ba8e386472d29ada695b5b672810faf11d24e7028c090ebeb3c6"
+        }
+      ]
+    },
+    {
+      "id": "dc_bus_epoch_delay",
+      "nominal_hz": 50,
+      "grid_rms_v": 230,
+      "event": "dc_bus_epoch_delay",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "remains_active",
+          "passed": true
+        },
+        {
+          "id": "current_thd_below_3_percent",
+          "passed": true
+        },
+        {
+          "id": "current_phase_within_3_degrees",
+          "passed": true
+        },
+        {
+          "id": "power_within_10_percent",
+          "passed": true
+        },
+        {
+          "id": "frequency_within_0_2_hz",
+          "passed": true
+        },
+        {
+          "id": "bounded_peak_current",
+          "passed": true
+        },
+        {
+          "id": "dc_bus_mean_within_2v",
+          "passed": true
+        },
+        {
+          "id": "dc_bus_bounded_380_to_450v",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "window_start_s": 1.1,
+        "window_samples": 4000,
+        "grid_current_rms_a": 6.070013928449286,
+        "current_fundamental_rms_a": 6.070002357229704,
+        "harmonic_2_to_40_thd": 0.0004029619414019235,
+        "fundamental_phase_error_deg": -0.1010525447719248,
+        "fundamental_current_phase_deg": -0.10105254477192478,
+        "requested_current_phase_deg": -0.0,
+        "mean_requested_reactive_var": 0.0,
+        "fundamental_reactive_var": 2.4623007244301442,
+        "apparent_power_va": 1396.1032035433354,
+        "mean_grid_power_w": 1396.0983707828382,
+        "mean_requested_power_w": 1800.0,
+        "mean_expected_power_w": 1400.0,
+        "mean_dc_bus_v": 420.23044839307977,
+        "minimum_dc_bus_v": 411.731007068291,
+        "maximum_dc_bus_v": 430.706927152036,
+        "mean_estimated_frequency_hz": 50.00007446289062,
+        "active_fraction": 1.0,
+        "ever_tripped": false,
+        "peak_grid_current_a": 8.924992768116018,
+        "peak_converter_current_a": 8.928739240368213
+      },
+      "trace_rows": 48000,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/dc_bus_epoch_delay.csv.gz",
+          "bytes": 4295091,
+          "sha256": "07a4f3793ebd5d47552f46d410414ad56158b176dfdfa4f90183a123dbfecd64"
+        },
+        {
+          "path": "engineering/projects/neo-reference/grid-sil/dc_bus_epoch_delay.svg",
+          "bytes": 34074,
+          "sha256": "01e61173a22ae73448b36940731c498232351b5db5b45f78b6c0b695dc673041"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-180v.csv.gz",
+      "bytes": 3423506,
+      "sha256": "fe15053de9784f7797d344fda4271a93d912a1a0f7354cf205a525c1f6334e08"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-180v.svg",
+      "bytes": 34061,
+      "sha256": "7306897cadb845dbe2a02e1a7d631b554ca120e7eb6a7a222b7878b69fd03880"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-230v.csv.gz",
+      "bytes": 3415638,
+      "sha256": "701a6d885d0c919d741551f06f0fe1d629a3562d45413522a04c09a14ffc0ca4"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-230v.svg",
+      "bytes": 34061,
+      "sha256": "4ae47f7a35e10fd17acb172a699ea265b5655630cd63b73d455ae45e0fc62984"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-260v.csv.gz",
+      "bytes": 3418999,
+      "sha256": "ae1b8e1e6afe317aed7e4e6ba6863c645b0d8bfc98bca80889c9be852fdbb6ba"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-50hz-260v.svg",
+      "bytes": 34061,
+      "sha256": "b69f41ebc02d2eb3bcf68f167266726b63e977c554b570dfdd383c20b4b4ee5d"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-180v.csv.gz",
+      "bytes": 3517919,
+      "sha256": "81f0a7f5d9dd44e7322d78730e51c82d58793fb3ecde305400d2e0eff0e160be"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-180v.svg",
+      "bytes": 34061,
+      "sha256": "d01567a292690ce16fcca1fba5d4c16be056f75e0708f3b5e234395b02369cfc"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-230v.csv.gz",
+      "bytes": 3505248,
+      "sha256": "dd3a7ae2a193e0d13e8503e4f72a5290854d7a6b9bb14442d33f7367bb344d86"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-230v.svg",
+      "bytes": 34061,
+      "sha256": "a3e6f4b95b37bc74502c455a758dbb625583420635e77bb743c2f7d9598d0b83"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-260v.csv.gz",
+      "bytes": 3508325,
+      "sha256": "7eea4df1be370cc244f1f66ecf91e0f20be3c3e86796d53b75d214a1434ea24a"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/grid-60hz-260v.svg",
+      "bytes": 34061,
+      "sha256": "d9a3dfb92489a8b2c03228a963532f09eaf17d1e8ea2c3e6dbf77e5745aa0fe2"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-180v.csv.gz",
+      "bytes": 3440765,
+      "sha256": "4efd6343bc769f2f5628e72ffd2e6f46392cb377adf4ccb0f1760a5a7a06aaef"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-180v.svg",
+      "bytes": 34062,
+      "sha256": "4c6e8a0271685ab598e725d2fd38f98bb8e8ab784efcf99c4355e941f0163ba2"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-230v.csv.gz",
+      "bytes": 3431771,
+      "sha256": "ef2cf505378ad4470a35f4b42cb764ebc0ec50ce29cf41d5bcb661feab4adeb3"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-230v.svg",
+      "bytes": 34062,
+      "sha256": "17763461080c48454cd7115c840a3d1f4a561774892248c5472556eae4f0e18d"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-260v.csv.gz",
+      "bytes": 3427143,
+      "sha256": "801716f09d86aff6ba24256b77c18ff5bb0468fd65edbcf33ddc0806ebbd701f"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/rated-50hz-260v.svg",
+      "bytes": 34062,
+      "sha256": "78cb59b462e87ca6d5dfbfdb45b12764b2558ca77188c2e9b9c9d83f09fe95a9"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/pf08-lag-50hz.csv.gz",
+      "bytes": 3432115,
+      "sha256": "82f4c39e4bb4c96ab801ee2bba9422bd091ecc4869659a7ad9d7c2662f9df7ee"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/pf08-lag-50hz.svg",
+      "bytes": 34060,
+      "sha256": "e5682384f35e0f0c3fd69e885608063299adcdd8eb34d1a657aaf3104981184a"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/pf08-lead-50hz.csv.gz",
+      "bytes": 3435171,
+      "sha256": "26b529380c27b643d353fe0b17bda09dfa0bd964b41f36e785db425eeaa0614f"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/pf08-lead-50hz.svg",
+      "bytes": 34061,
+      "sha256": "c9640b44f3dbe0e15633520179ed94dc4d7be9fefc4aab262edbd4739538aef8"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/pf08-lag-60hz.csv.gz",
+      "bytes": 3523888,
+      "sha256": "6dcc615865319af369c9662a55a82cb27f2c1fcaef02bdd59ac18095b5efcd83"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/pf08-lag-60hz.svg",
+      "bytes": 34060,
+      "sha256": "369896a24aa5b849576666a666cbfd238c84d2aec16bd55f0b9e1b048745534d"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/pf08-lead-60hz.csv.gz",
+      "bytes": 3527387,
+      "sha256": "44d656087adc48c671826294c811f657b2c32a8d4b585e7c1d16b59d503d7d53"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/pf08-lead-60hz.svg",
+      "bytes": 34061,
+      "sha256": "3c8179a78396c209343031ec22a29e9aa2054c14fd9963db8368ab99e5e2aa73"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/power_step.csv.gz",
+      "bytes": 3418998,
+      "sha256": "df12acd9446e32f154c4c7607f8ed163a2ba47880c6c266987f74cd1a4b634f7"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/power_step.svg",
+      "bytes": 34057,
+      "sha256": "c8b68832ddd2d0de39db544acf8de98b13591dfea84681fb39efc8dac0674354"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/frequency_step.csv.gz",
+      "bytes": 3460395,
+      "sha256": "26574f1464e353335ca16a7e0e83eb765b82f8c1009a636057cb0cd6f773584c"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/frequency_step.svg",
+      "bytes": 34061,
+      "sha256": "798d9e8d3a7f5d19939838d36c5a77939c1052bd456346ac495af3ae500bea98"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/voltage_sag.csv.gz",
+      "bytes": 3436921,
+      "sha256": "709d94b32603e5f4f52631065f0aedf52a960def7d57c38fea905f38438b4c4d"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/voltage_sag.svg",
+      "bytes": 34058,
+      "sha256": "a8561e2aa6346662d4e78d1a4742b51f229f468b2b9f4382779d884663b020b9"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/phase_step.csv.gz",
+      "bytes": 2278104,
+      "sha256": "a54c2f4d4bdf13e5c97f9ee6034f9bf04fd3fd35aaab1c8b9f04094ac7d2e360"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/phase_step.svg",
+      "bytes": 34057,
+      "sha256": "953c185c1c44c4bb96040c6ab1076d25032b6aec956031b75a48248cc51eb0be"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/stale_sample.csv.gz",
+      "bytes": 2222573,
+      "sha256": "f0a4630ceef4b71a810b89f994b47e0527eb96cb2def3728ba87611a41705415"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/stale_sample.svg",
+      "bytes": 34059,
+      "sha256": "fe33a0fb2aff4a0c79470a178ed00a7db3496f447aacebd85c671643d3eb56c8"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/hardware_trip.csv.gz",
+      "bytes": 2222573,
+      "sha256": "f0a4630ceef4b71a810b89f994b47e0527eb96cb2def3728ba87611a41705415"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/hardware_trip.svg",
+      "bytes": 34060,
+      "sha256": "47def7c534db40c7b90e61611d904ac04bfc880191b3eee4c57f69c705edb392"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/peer_lost.csv.gz",
+      "bytes": 2222573,
+      "sha256": "f0a4630ceef4b71a810b89f994b47e0527eb96cb2def3728ba87611a41705415"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/peer_lost.svg",
+      "bytes": 34056,
+      "sha256": "f5d745a44d9a0bfb8c63263640c8fac6ba7c58af3c26d11651200eeabfaa7214"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/dc_bus_power_step.csv.gz",
+      "bytes": 3806894,
+      "sha256": "3ecdf2d92d719a9c7f63375b5f47dd3553367a57d2398dd0779205b6c41dd032"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/dc_bus_power_step.svg",
+      "bytes": 34073,
+      "sha256": "9b483379a52b4f164fee30b908929965db9692f17fbb94b8a5ed0b2888151bf7"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/adc_filter_delay.csv.gz",
+      "bytes": 3790803,
+      "sha256": "81c771d47ad4094533bf2107cf717cef042c7a237fb9a689ea01f48524e2816f"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/adc_filter_delay.svg",
+      "bytes": 34063,
+      "sha256": "976fc5a9774f2e4359774eb16dbc4271083b798cb4c28fc4917eb61f92613045"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/pwm_epoch_delay.csv.gz",
+      "bytes": 3794710,
+      "sha256": "64b1118b243125198f75e54e0d88a34eb7ccc286a1a83847c2787b8a520efa40"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/pwm_epoch_delay.svg",
+      "bytes": 34062,
+      "sha256": "84d0b158d2e7ba8e386472d29ada695b5b672810faf11d24e7028c090ebeb3c6"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/dc_bus_epoch_delay.csv.gz",
+      "bytes": 4295091,
+      "sha256": "07a4f3793ebd5d47552f46d410414ad56158b176dfdfa4f90183a123dbfecd64"
+    },
+    {
+      "path": "engineering/projects/neo-reference/grid-sil/dc_bus_epoch_delay.svg",
+      "bytes": 34074,
+      "sha256": "01e61173a22ae73448b36940731c498232351b5db5b45f78b6c0b695dc673041"
+    }
+  ],
+  "assumptions": [
+    "Averaged full-bridge command held for25us; no transistor switching,deadtime or parasitics.",
+    "RK4 LCL with ideal grid;420VDCbus is ideal except the explicitly declared940uF DC-energy power-step case.",
+    "Instantaneous modeled relay closure with ideally precharged filter; relay switching/inrush/islanding are not qualified.",
+    "Ideal relay opening resets stored LCL states to zero; fault cases verify C trip/latch decisions, not discharge, flyback or relay-opening transients.",
+    "Except declaredADC/epoch cases, delivered DC-power telemetry has no sensor/transport error; dynamic cases use constant1200W then1400W. Before PLL lock the DC link is ideally held precharged.",
+    "The adc_filter_delay case additionally models10us analog RC filtering, one25us measurement-frame delay and declared12bit ADC ranges; these are design assumptions, not measured/calibrated hardware timing.",
+    "The pwm_epoch_delay and dc_bus_epoch_delay cases add another25us command preload delay to that sensor model, with relay closure deferred until the first modeled active PWM epoch. This is a declared conservative transport model, not measured hardware timing.",
+    "Qpositive means inductive/lagging injected current; iref=sqrt2/Vrms*(P*sin(theta)-Q*cos(theta)). PF0.8 cases request2000W+/-1500var at2500VA, not2500W at0.8PF. The0.5percent modeled apparent tracking tolerance is not a hardware rating increase.",
+    "ActualCPLL/PR/buslimit implementation is compiled directly; calibratedtargetISR and physicaltransport remain separate gates."
+  ],
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "physical_validation": "not_performed"
+}

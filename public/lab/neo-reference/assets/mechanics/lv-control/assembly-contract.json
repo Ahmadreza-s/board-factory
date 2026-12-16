@@ -1,0 +1,4848 @@
+{
+  "schema_version": 1,
+  "board_id": "lv-control",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "source_pcb_sha256": "52a472c60c1eb7a7e081ec5caf77f4603eeb55fe347a396121b016f60cceeb94",
+  "source_board_step_sha256": "66e530b01a1a0d5df20b39681fbf3e4558f2e12dd5c8db2469527c943bd36d12",
+  "board_dimensions_mm": [
+    120.0,
+    85.0,
+    1.6
+  ],
+  "components": [
+    {
+      "reference": "J103",
+      "kind": "package-model",
+      "origin_mm": [
+        55.0,
+        13.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          53.73,
+          11.729999999999999,
+          -1.40000000000022
+        ],
+        [
+          63.89,
+          14.27,
+          10.140000000000219
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/a74079b8d06b-PinHeader_1x04_P2.54mm_Vertical.step",
+        "sha256": "a74079b8d06bda78847623b39ee1855ffd1d9a8c1e896b349e4f1dc2056d44d9",
+        "bytes": 145684,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          53.72999954223633,
+          11.729999542236328,
+          -1.399999976158142
+        ],
+        [
+          63.88999938964844,
+          14.270000457763672,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C121",
+      "kind": "package-model",
+      "origin_mm": [
+        76.0,
+        37.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          75.2,
+          36.6,
+          1.6
+        ],
+        [
+          76.8,
+          37.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          75.19999694824219,
+          36.599998474121094,
+          1.600000023841858
+        ],
+        [
+          76.80000305175781,
+          37.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C101",
+      "kind": "package-model",
+      "origin_mm": [
+        13.0,
+        66.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          12.2,
+          65.6,
+          1.6
+        ],
+        [
+          13.8,
+          66.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          12.199999809265137,
+          65.5999984741211,
+          1.600000023841858
+        ],
+        [
+          13.800000190734863,
+          66.4000015258789,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C103",
+      "kind": "package-model",
+      "origin_mm": [
+        47.0,
+        53.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          46.2,
+          52.6,
+          1.6
+        ],
+        [
+          47.8,
+          53.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          46.20000076293945,
+          52.599998474121094,
+          1.600000023841858
+        ],
+        [
+          47.79999923706055,
+          53.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U104",
+      "kind": "package-model",
+      "origin_mm": [
+        96.0,
+        67.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          92.8,
+          64.4999999,
+          1.6
+        ],
+        [
+          99.2,
+          69.5000001,
+          2.6000001
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+        "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+        "bytes": 198789,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+      "mpn": "SN74LVC08APWR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "9",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "10",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "11",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "12",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "13",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "14",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          92.80000305175781,
+          64.5,
+          1.600000023841858
+        ],
+        [
+          99.19999694824219,
+          69.5,
+          2.5999999046325684
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U105",
+      "kind": "package-model",
+      "origin_mm": [
+        96.0,
+        45.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          92.8,
+          42.4999999,
+          1.6
+        ],
+        [
+          99.2,
+          47.5000001,
+          2.6000001
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+        "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+        "bytes": 198789,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+      "mpn": "SN74LVC08APWR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "9",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "10",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "11",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "12",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "13",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "14",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          92.80000305175781,
+          42.5,
+          1.600000023841858
+        ],
+        [
+          99.19999694824219,
+          47.5,
+          2.5999999046325684
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R125",
+      "kind": "package-model",
+      "origin_mm": [
+        88.0,
+        45.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          87.2,
+          44.6,
+          1.6
+        ],
+        [
+          88.8,
+          45.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          87.19999694824219,
+          44.599998474121094,
+          1.600000023841858
+        ],
+        [
+          88.80000305175781,
+          45.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J105",
+      "kind": "package-model",
+      "origin_mm": [
+        111.0,
+        77.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          109.72999999999999,
+          57.95,
+          -1.400000000002443
+        ],
+        [
+          112.27000000000001,
+          78.27000000000001,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step",
+        "sha256": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+        "bytes": 286283,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          109.7300033569336,
+          57.95000076293945,
+          -1.399999976158142
+        ],
+        [
+          112.2699966430664,
+          78.2699966430664,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R117",
+      "kind": "package-model",
+      "origin_mm": [
+        70.0,
+        42.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          69.2,
+          41.6,
+          1.6
+        ],
+        [
+          70.8,
+          42.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0382165848854717
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0382165848854717,
+      "preview_mesh_bounds_mm": [
+        [
+          69.19999694824219,
+          41.599998474121094,
+          1.600000023841858
+        ],
+        [
+          70.80000305175781,
+          42.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R103",
+      "kind": "package-model",
+      "origin_mm": [
+        78.0,
+        60.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          77.2,
+          59.6,
+          1.6
+        ],
+        [
+          78.8,
+          60.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488547158,
+      "preview_mesh_bounds_mm": [
+        [
+          77.19999694824219,
+          59.599998474121094,
+          1.600000023841858
+        ],
+        [
+          78.80000305175781,
+          60.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R109",
+      "kind": "package-model",
+      "origin_mm": [
+        12.0,
+        42.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          11.2,
+          41.6,
+          1.6
+        ],
+        [
+          12.8,
+          42.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.038216584885467995
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.038216584885467995
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.038216584885467995,
+      "preview_mesh_bounds_mm": [
+        [
+          11.199999809265137,
+          41.599998474121094,
+          1.600000023841858
+        ],
+        [
+          12.800000190734863,
+          42.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R130",
+      "kind": "package-model",
+      "origin_mm": [
+        88.0,
+        20.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          87.2,
+          19.6,
+          1.6
+        ],
+        [
+          88.8,
+          20.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          87.19999694824219,
+          19.600000381469727,
+          1.600000023841858
+        ],
+        [
+          88.80000305175781,
+          20.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C118",
+      "kind": "package-model",
+      "origin_mm": [
+        37.0,
+        32.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          36.2,
+          31.599999999999998,
+          1.6
+        ],
+        [
+          37.8,
+          32.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          36.20000076293945,
+          31.600000381469727,
+          1.600000023841858
+        ],
+        [
+          37.79999923706055,
+          32.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R129",
+      "kind": "package-model",
+      "origin_mm": [
+        88.0,
+        25.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          87.2,
+          24.6,
+          1.6
+        ],
+        [
+          88.8,
+          25.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          87.19999694824219,
+          24.600000381469727,
+          1.600000023841858
+        ],
+        [
+          88.80000305175781,
+          25.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J108",
+      "kind": "package-model",
+      "origin_mm": [
+        8.0,
+        17.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          6.7299999999999995,
+          15.729999999999999,
+          -1.400000000002443
+        ],
+        [
+          21.970000000000002,
+          18.27,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/d6113af109a1-PinHeader_1x06_P2.54mm_Vertical.step",
+        "sha256": "d6113af109a14a67c50dcefd1cfc7b43b59b59afa85d808b2319e2452da91318",
+        "bytes": 215953,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          6.730000019073486,
+          15.729999542236328,
+          -1.399999976158142
+        ],
+        [
+          21.969999313354492,
+          18.270000457763672,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R107",
+      "kind": "package-model",
+      "origin_mm": [
+        83.0,
+        50.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          82.2,
+          49.6,
+          1.6
+        ],
+        [
+          83.8,
+          50.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          82.19999694824219,
+          49.599998474121094,
+          1.600000023841858
+        ],
+        [
+          83.80000305175781,
+          50.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R126",
+      "kind": "package-model",
+      "origin_mm": [
+        88.0,
+        40.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          87.2,
+          39.6,
+          1.6
+        ],
+        [
+          88.8,
+          40.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          87.19999694824219,
+          39.599998474121094,
+          1.600000023841858
+        ],
+        [
+          88.80000305175781,
+          40.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R119",
+      "kind": "package-model",
+      "origin_mm": [
+        83.0,
+        45.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          82.2,
+          44.6,
+          1.6
+        ],
+        [
+          83.8,
+          45.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          82.19999694824219,
+          44.599998474121094,
+          1.600000023841858
+        ],
+        [
+          83.80000305175781,
+          45.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R101",
+      "kind": "package-model",
+      "origin_mm": [
+        38.0,
+        58.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          37.199999999999996,
+          57.6,
+          1.6
+        ],
+        [
+          38.800000000000004,
+          58.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546476
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546476
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546476,
+      "preview_mesh_bounds_mm": [
+        [
+          37.20000076293945,
+          57.599998474121094,
+          1.600000023841858
+        ],
+        [
+          38.79999923706055,
+          58.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J102",
+      "kind": "package-model",
+      "origin_mm": [
+        35.0,
+        13.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          33.73,
+          11.729999999999999,
+          -1.400000000002443
+        ],
+        [
+          48.97,
+          14.27,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/d6113af109a1-PinHeader_1x06_P2.54mm_Vertical.step",
+        "sha256": "d6113af109a14a67c50dcefd1cfc7b43b59b59afa85d808b2319e2452da91318",
+        "bytes": 215953,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          33.72999954223633,
+          11.729999542236328,
+          -1.399999976158142
+        ],
+        [
+          48.970001220703125,
+          14.270000457763672,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J106",
+      "kind": "package-model",
+      "origin_mm": [
+        111.0,
+        55.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          109.72999999999999,
+          35.95,
+          -1.400000000002443
+        ],
+        [
+          112.27000000000001,
+          56.27,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step",
+        "sha256": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+        "bytes": 286283,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          109.7300033569336,
+          35.95000076293945,
+          -1.399999976158142
+        ],
+        [
+          112.2699966430664,
+          56.27000045776367,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R102",
+      "kind": "package-model",
+      "origin_mm": [
+        39.0,
+        25.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          38.199999999999996,
+          24.6,
+          1.6
+        ],
+        [
+          39.800000000000004,
+          25.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546476
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546476
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546476,
+      "preview_mesh_bounds_mm": [
+        [
+          38.20000076293945,
+          24.600000381469727,
+          1.600000023841858
+        ],
+        [
+          39.79999923706055,
+          25.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C124",
+      "kind": "package-model",
+      "origin_mm": [
+        102.0,
+        45.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          101.2,
+          44.6,
+          1.6
+        ],
+        [
+          102.8,
+          45.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          101.19999694824219,
+          44.599998474121094,
+          1.600000023841858
+        ],
+        [
+          102.80000305175781,
+          45.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C115",
+      "kind": "package-model",
+      "origin_mm": [
+        37.0,
+        47.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          36.2,
+          46.6,
+          1.6
+        ],
+        [
+          37.8,
+          47.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          36.20000076293945,
+          46.599998474121094,
+          1.600000023841858
+        ],
+        [
+          37.79999923706055,
+          47.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U102",
+      "kind": "package-model",
+      "origin_mm": [
+        18.0,
+        66.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          16.599999999999998,
+          64.5499999,
+          1.6
+        ],
+        [
+          19.400000000000002,
+          67.4500001,
+          3.1500001
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/720a6eab0024-SOT-23-5.step",
+        "sha256": "720a6eab0024069bbee68e7cb4c3ff1149468a34611225cdc852662c5d0ec2b7",
+        "bytes": 87532,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_TO_SOT_SMD__SOT-23-5",
+      "mpn": "TLV75533PDBVR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03319108689265302
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03319108689265302
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.03319108689265302
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.03319108689265302
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.03319108689265302
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03319108689265302,
+      "preview_mesh_bounds_mm": [
+        [
+          16.600000381469727,
+          64.55000305175781,
+          1.600000023841858
+        ],
+        [
+          19.399999618530273,
+          67.44999694824219,
+          3.1500000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R118",
+      "kind": "package-model",
+      "origin_mm": [
+        70.0,
+        37.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          69.2,
+          36.6,
+          1.6
+        ],
+        [
+          70.8,
+          37.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0382165848854717
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0382165848854717,
+      "preview_mesh_bounds_mm": [
+        [
+          69.19999694824219,
+          36.599998474121094,
+          1.600000023841858
+        ],
+        [
+          70.80000305175781,
+          37.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C119",
+      "kind": "package-model",
+      "origin_mm": [
+        76.0,
+        47.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          75.2,
+          46.6,
+          1.6
+        ],
+        [
+          76.8,
+          47.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          75.19999694824219,
+          46.599998474121094,
+          1.600000023841858
+        ],
+        [
+          76.80000305175781,
+          47.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C106",
+      "kind": "package-model",
+      "origin_mm": [
+        46.0,
+        31.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          45.2,
+          30.599999999999998,
+          1.6
+        ],
+        [
+          46.8,
+          31.400000000000002,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          45.20000076293945,
+          30.600000381469727,
+          1.600000023841858
+        ],
+        [
+          46.79999923706055,
+          31.399999618530273,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U106",
+      "kind": "package-model",
+      "origin_mm": [
+        96.0,
+        23.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          92.8,
+          20.4999999,
+          1.6
+        ],
+        [
+          99.2,
+          25.5000001,
+          2.6000001
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+        "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+        "bytes": 198789,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+      "mpn": "SN74LVC08APWR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "9",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "10",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "11",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "12",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "13",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "14",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          92.80000305175781,
+          20.5,
+          1.600000023841858
+        ],
+        [
+          99.19999694824219,
+          25.5,
+          2.5999999046325684
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C104",
+      "kind": "package-model",
+      "origin_mm": [
+        68.0,
+        52.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          67.2,
+          51.6,
+          1.6
+        ],
+        [
+          68.8,
+          52.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          67.19999694824219,
+          51.599998474121094,
+          1.600000023841858
+        ],
+        [
+          68.80000305175781,
+          52.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C112",
+      "kind": "package-model",
+      "origin_mm": [
+        18.0,
+        42.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          17.2,
+          41.6,
+          1.6
+        ],
+        [
+          18.8,
+          42.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          17.200000762939453,
+          41.599998474121094,
+          1.600000023841858
+        ],
+        [
+          18.799999237060547,
+          42.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R110",
+      "kind": "package-model",
+      "origin_mm": [
+        12.0,
+        37.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          11.2,
+          36.6,
+          1.6
+        ],
+        [
+          12.8,
+          37.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.038216584885467995
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.038216584885467995
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.038216584885467995,
+      "preview_mesh_bounds_mm": [
+        [
+          11.199999809265137,
+          36.599998474121094,
+          1.600000023841858
+        ],
+        [
+          12.800000190734863,
+          37.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R108",
+      "kind": "package-model",
+      "origin_mm": [
+        12.0,
+        47.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          11.2,
+          46.6,
+          1.6
+        ],
+        [
+          12.8,
+          47.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.038216584885467995
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.038216584885467995
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.038216584885467995,
+      "preview_mesh_bounds_mm": [
+        [
+          11.199999809265137,
+          46.599998474121094,
+          1.600000023841858
+        ],
+        [
+          12.800000190734863,
+          47.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J110",
+      "kind": "package-model",
+      "origin_mm": [
+        62.0,
+        17.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          60.73,
+          15.729999999999999,
+          -1.400000000002443
+        ],
+        [
+          73.43,
+          18.27,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/f03b716e453f-PinHeader_1x05_P2.54mm_Vertical.step",
+        "sha256": "f03b716e453f6d4f2a111a227c671d96f92708e72a5a663cd4889296d021f4c3",
+        "bytes": 180757,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x05_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          60.72999954223633,
+          15.729999542236328,
+          -1.399999976158142
+        ],
+        [
+          73.43000030517578,
+          18.270000457763672,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R121",
+      "kind": "package-model",
+      "origin_mm": [
+        83.0,
+        35.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          82.2,
+          34.6,
+          1.6
+        ],
+        [
+          83.8,
+          35.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          82.19999694824219,
+          34.599998474121094,
+          1.600000023841858
+        ],
+        [
+          83.80000305175781,
+          35.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C110",
+      "kind": "package-model",
+      "origin_mm": [
+        44.0,
+        25.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          43.2,
+          24.599999999999998,
+          1.6
+        ],
+        [
+          44.8,
+          25.400000000000002,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          43.20000076293945,
+          24.600000381469727,
+          1.600000023841858
+        ],
+        [
+          44.79999923706055,
+          25.399999618530273,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R127",
+      "kind": "package-model",
+      "origin_mm": [
+        88.0,
+        35.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          87.2,
+          34.6,
+          1.6
+        ],
+        [
+          88.8,
+          35.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          87.19999694824219,
+          34.599998474121094,
+          1.600000023841858
+        ],
+        [
+          88.80000305175781,
+          35.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J104",
+      "kind": "package-model",
+      "origin_mm": [
+        89.0,
+        73.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          87.72999999999999,
+          61.57,
+          -1.400000000002443
+        ],
+        [
+          90.27000000000001,
+          74.27000000000001,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/f03b716e453f-PinHeader_1x05_P2.54mm_Vertical.step",
+        "sha256": "f03b716e453f6d4f2a111a227c671d96f92708e72a5a663cd4889296d021f4c3",
+        "bytes": 180757,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x05_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          87.7300033569336,
+          61.56999969482422,
+          -1.399999976158142
+        ],
+        [
+          90.2699966430664,
+          74.2699966430664,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C109",
+      "kind": "package-model",
+      "origin_mm": [
+        41.0,
+        50.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          40.2,
+          49.6,
+          1.6
+        ],
+        [
+          41.8,
+          50.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          40.20000076293945,
+          49.599998474121094,
+          1.600000023841858
+        ],
+        [
+          41.79999923706055,
+          50.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C123",
+      "kind": "package-model",
+      "origin_mm": [
+        102.0,
+        67.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          101.2,
+          66.6,
+          1.6
+        ],
+        [
+          102.8,
+          67.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          101.19999694824219,
+          66.5999984741211,
+          1.600000023841858
+        ],
+        [
+          102.80000305175781,
+          67.4000015258789,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R128",
+      "kind": "package-model",
+      "origin_mm": [
+        88.0,
+        30.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          87.2,
+          29.6,
+          1.6
+        ],
+        [
+          88.8,
+          30.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          87.19999694824219,
+          29.600000381469727,
+          1.600000023841858
+        ],
+        [
+          88.80000305175781,
+          30.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R116",
+      "kind": "package-model",
+      "origin_mm": [
+        70.0,
+        47.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          69.2,
+          46.6,
+          1.6
+        ],
+        [
+          70.8,
+          47.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0382165848854717
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0382165848854717,
+      "preview_mesh_bounds_mm": [
+        [
+          69.19999694824219,
+          46.599998474121094,
+          1.600000023841858
+        ],
+        [
+          70.80000305175781,
+          47.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R113",
+      "kind": "package-model",
+      "origin_mm": [
+        31.0,
+        42.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          30.2,
+          41.6,
+          1.6
+        ],
+        [
+          31.8,
+          42.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546823
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546823
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546823,
+      "preview_mesh_bounds_mm": [
+        [
+          30.200000762939453,
+          41.599998474121094,
+          1.600000023841858
+        ],
+        [
+          31.799999237060547,
+          42.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R112",
+      "kind": "package-model",
+      "origin_mm": [
+        31.0,
+        47.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          30.2,
+          46.6,
+          1.6
+        ],
+        [
+          31.8,
+          47.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546823
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546823
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546823,
+      "preview_mesh_bounds_mm": [
+        [
+          30.200000762939453,
+          46.599998474121094,
+          1.600000023841858
+        ],
+        [
+          31.799999237060547,
+          47.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U101",
+      "kind": "package-model",
+      "origin_mm": [
+        57.0,
+        42.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          49.0,
+          34.0,
+          1.6
+        ],
+        [
+          65.0,
+          50.0,
+          3.1000001000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/51720097260f-LQFP-100_14x14mm_P0.5mm.step",
+        "sha256": "51720097260ffba41c3062f85f67623721102fa535901c47cb555a1f444feeb3",
+        "bytes": 1335919,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_QFP__LQFP-100_14x14mm_P0.5mm",
+      "mpn": "STM32G474VET6",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "2",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "3",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "4",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "5",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "6",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "7",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "8",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "9",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "10",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "11",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "12",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "13",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "14",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "15",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "16",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "17",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "18",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "19",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "20",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "21",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "22",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "23",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "24",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "25",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "26",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "27",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "28",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "29",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "30",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "31",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "32",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "33",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "34",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "35",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "36",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "37",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "38",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "39",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "40",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "41",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "42",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "43",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "44",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "45",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "46",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "47",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "48",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "49",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "50",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "51",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "52",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "53",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "54",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "55",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "56",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "57",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "58",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "59",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "60",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "61",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "62",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "63",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "64",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "65",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "66",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "67",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "68",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "69",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "70",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "71",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "72",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "73",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "74",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "75",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "76",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "77",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "78",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "79",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "80",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "81",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "82",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "83",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "84",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "85",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "86",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "87",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "88",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "89",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "90",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "91",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "92",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "93",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "94",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "95",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "96",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "97",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "98",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "99",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "100",
+          "distance_mm": 2.220446049250313e-16
+        }
+      ],
+      "maximum_native_pad_distance_mm": 2.220446049250313e-16,
+      "preview_mesh_bounds_mm": [
+        [
+          49.0,
+          34.0,
+          1.600000023841858
+        ],
+        [
+          65.0,
+          50.0,
+          3.0999999046325684
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C111",
+      "kind": "package-model",
+      "origin_mm": [
+        18.0,
+        47.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          17.2,
+          46.6,
+          1.6
+        ],
+        [
+          18.8,
+          47.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          17.200000762939453,
+          46.599998474121094,
+          1.600000023841858
+        ],
+        [
+          18.799999237060547,
+          47.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J101",
+      "kind": "package-model",
+      "origin_mm": [
+        8.0,
+        73.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          6.7299999999999995,
+          69.19,
+          -1.40000000000022
+        ],
+        [
+          9.27,
+          74.27000000000001,
+          10.140000000000219
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/ea4d0799007e-PinHeader_1x02_P2.54mm_Vertical.step",
+        "sha256": "ea4d0799007ebdd3945072bf255d673d2fe87eb05fda85fd8d7993ad9397da41",
+        "bytes": 75616,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x02_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          6.730000019073486,
+          69.19000244140625,
+          -1.399999976158142
+        ],
+        [
+          9.270000457763672,
+          74.2699966430664,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R124",
+      "kind": "package-model",
+      "origin_mm": [
+        83.0,
+        20.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          82.2,
+          19.6,
+          1.6
+        ],
+        [
+          83.8,
+          20.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          82.19999694824219,
+          19.600000381469727,
+          1.600000023841858
+        ],
+        [
+          83.80000305175781,
+          20.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R111",
+      "kind": "package-model",
+      "origin_mm": [
+        12.0,
+        32.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          11.2,
+          31.6,
+          1.6
+        ],
+        [
+          12.8,
+          32.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.038216584885467995
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.038216584885467995
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.038216584885467995,
+      "preview_mesh_bounds_mm": [
+        [
+          11.199999809265137,
+          31.600000381469727,
+          1.600000023841858
+        ],
+        [
+          12.800000190734863,
+          32.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R106",
+      "kind": "package-model",
+      "origin_mm": [
+        83.0,
+        55.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          82.2,
+          54.6,
+          1.6
+        ],
+        [
+          83.8,
+          55.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          82.19999694824219,
+          54.599998474121094,
+          1.600000023841858
+        ],
+        [
+          83.80000305175781,
+          55.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C116",
+      "kind": "package-model",
+      "origin_mm": [
+        37.0,
+        42.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          36.2,
+          41.6,
+          1.6
+        ],
+        [
+          37.8,
+          42.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          36.20000076293945,
+          41.599998474121094,
+          1.600000023841858
+        ],
+        [
+          37.79999923706055,
+          42.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C102",
+      "kind": "package-model",
+      "origin_mm": [
+        24.0,
+        66.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          23.2,
+          65.6,
+          1.6
+        ],
+        [
+          24.8,
+          66.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          23.200000762939453,
+          65.5999984741211,
+          1.600000023841858
+        ],
+        [
+          24.799999237060547,
+          66.4000015258789,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R105",
+      "kind": "package-model",
+      "origin_mm": [
+        78.0,
+        55.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          77.2,
+          54.6,
+          1.6
+        ],
+        [
+          78.8,
+          55.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488547158,
+      "preview_mesh_bounds_mm": [
+        [
+          77.19999694824219,
+          54.599998474121094,
+          1.600000023841858
+        ],
+        [
+          78.80000305175781,
+          55.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R115",
+      "kind": "package-model",
+      "origin_mm": [
+        31.0,
+        32.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          30.2,
+          31.6,
+          1.6
+        ],
+        [
+          31.8,
+          32.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546823
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546823
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546823,
+      "preview_mesh_bounds_mm": [
+        [
+          30.200000762939453,
+          31.600000381469727,
+          1.600000023841858
+        ],
+        [
+          31.799999237060547,
+          32.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C117",
+      "kind": "package-model",
+      "origin_mm": [
+        37.0,
+        37.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          36.2,
+          36.6,
+          1.6
+        ],
+        [
+          37.8,
+          37.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          36.20000076293945,
+          36.599998474121094,
+          1.600000023841858
+        ],
+        [
+          37.79999923706055,
+          37.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U103",
+      "kind": "package-model",
+      "origin_mm": [
+        78.0,
+        72.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          74.8,
+          69.4999999,
+          1.6
+        ],
+        [
+          81.2,
+          74.5000001,
+          2.6000001
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+        "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+        "bytes": 198789,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+      "mpn": "SN74LVC08APWR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "9",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "10",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "11",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "12",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "13",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "14",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          74.80000305175781,
+          69.5,
+          1.600000023841858
+        ],
+        [
+          81.19999694824219,
+          74.5,
+          2.5999999046325684
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C114",
+      "kind": "package-model",
+      "origin_mm": [
+        18.0,
+        32.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          17.2,
+          31.599999999999998,
+          1.6
+        ],
+        [
+          18.8,
+          32.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          17.200000762939453,
+          31.600000381469727,
+          1.600000023841858
+        ],
+        [
+          18.799999237060547,
+          32.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C120",
+      "kind": "package-model",
+      "origin_mm": [
+        76.0,
+        42.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          75.2,
+          41.6,
+          1.6
+        ],
+        [
+          76.8,
+          42.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          75.19999694824219,
+          41.599998474121094,
+          1.600000023841858
+        ],
+        [
+          76.80000305175781,
+          42.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C113",
+      "kind": "package-model",
+      "origin_mm": [
+        18.0,
+        37.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          17.2,
+          36.6,
+          1.6
+        ],
+        [
+          18.8,
+          37.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          17.200000762939453,
+          36.599998474121094,
+          1.600000023841858
+        ],
+        [
+          18.799999237060547,
+          37.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J107",
+      "kind": "package-model",
+      "origin_mm": [
+        111.0,
+        33.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          109.72999999999999,
+          13.95,
+          -1.400000000002443
+        ],
+        [
+          112.27000000000001,
+          34.27,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step",
+        "sha256": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+        "bytes": 286283,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          109.7300033569336,
+          13.949999809265137,
+          -1.399999976158142
+        ],
+        [
+          112.2699966430664,
+          34.27000045776367,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C107",
+      "kind": "package-model",
+      "origin_mm": [
+        44.0,
+        42.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          43.2,
+          41.6,
+          1.6
+        ],
+        [
+          44.8,
+          42.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          43.20000076293945,
+          41.599998474121094,
+          1.600000023841858
+        ],
+        [
+          44.79999923706055,
+          42.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C108",
+      "kind": "package-model",
+      "origin_mm": [
+        41.0,
+        55.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          40.2,
+          54.6,
+          1.6
+        ],
+        [
+          41.8,
+          55.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          40.20000076293945,
+          54.599998474121094,
+          1.600000023841858
+        ],
+        [
+          41.79999923706055,
+          55.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C125",
+      "kind": "package-model",
+      "origin_mm": [
+        102.0,
+        23.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          101.2,
+          22.599999999999998,
+          1.6
+        ],
+        [
+          102.8,
+          23.400000000000002,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          101.19999694824219,
+          22.600000381469727,
+          1.600000023841858
+        ],
+        [
+          102.80000305175781,
+          23.399999618530273,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J109",
+      "kind": "package-model",
+      "origin_mm": [
+        35.0,
+        17.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          33.73,
+          15.729999999999999,
+          -1.400000000002443
+        ],
+        [
+          48.97,
+          18.27,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/d6113af109a1-PinHeader_1x06_P2.54mm_Vertical.step",
+        "sha256": "d6113af109a14a67c50dcefd1cfc7b43b59b59afa85d808b2319e2452da91318",
+        "bytes": 215953,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          33.72999954223633,
+          15.729999542236328,
+          -1.399999976158142
+        ],
+        [
+          48.970001220703125,
+          18.270000457763672,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C105",
+      "kind": "package-model",
+      "origin_mm": [
+        68.0,
+        32.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          67.2,
+          31.599999999999998,
+          1.6
+        ],
+        [
+          68.8,
+          32.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          67.19999694824219,
+          31.600000381469727,
+          1.600000023841858
+        ],
+        [
+          68.80000305175781,
+          32.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R123",
+      "kind": "package-model",
+      "origin_mm": [
+        83.0,
+        25.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          82.2,
+          24.6,
+          1.6
+        ],
+        [
+          83.8,
+          25.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          82.19999694824219,
+          24.600000381469727,
+          1.600000023841858
+        ],
+        [
+          83.80000305175781,
+          25.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J111",
+      "kind": "package-model",
+      "origin_mm": [
+        8.0,
+        56.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          6.7299999999999995,
+          42.03,
+          -1.400000000002443
+        ],
+        [
+          9.270000000000001,
+          57.27,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/d6113af109a1-PinHeader_1x06_P2.54mm_Vertical.step",
+        "sha256": "d6113af109a14a67c50dcefd1cfc7b43b59b59afa85d808b2319e2452da91318",
+        "bytes": 215953,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          6.730000019073486,
+          42.029998779296875,
+          -1.399999976158142
+        ],
+        [
+          9.270000457763672,
+          57.27000045776367,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R120",
+      "kind": "package-model",
+      "origin_mm": [
+        83.0,
+        40.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          82.2,
+          39.6,
+          1.6
+        ],
+        [
+          83.8,
+          40.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          82.19999694824219,
+          39.599998474121094,
+          1.600000023841858
+        ],
+        [
+          83.80000305175781,
+          40.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R114",
+      "kind": "package-model",
+      "origin_mm": [
+        31.0,
+        37.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          30.2,
+          36.6,
+          1.6
+        ],
+        [
+          31.8,
+          37.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546823
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546823
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546823,
+      "preview_mesh_bounds_mm": [
+        [
+          30.200000762939453,
+          36.599998474121094,
+          1.600000023841858
+        ],
+        [
+          31.799999237060547,
+          37.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R104",
+      "kind": "package-model",
+      "origin_mm": [
+        83.0,
+        60.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          82.2,
+          59.6,
+          1.6
+        ],
+        [
+          83.8,
+          60.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          82.19999694824219,
+          59.599998474121094,
+          1.600000023841858
+        ],
+        [
+          83.80000305175781,
+          60.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C122",
+      "kind": "package-model",
+      "origin_mm": [
+        84.5,
+        72.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          83.7,
+          71.6,
+          1.6
+        ],
+        [
+          85.3,
+          72.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          83.69999694824219,
+          71.5999984741211,
+          1.600000023841858
+        ],
+        [
+          85.30000305175781,
+          72.4000015258789,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R122",
+      "kind": "package-model",
+      "origin_mm": [
+        83.0,
+        30.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          82.2,
+          29.6,
+          1.6
+        ],
+        [
+          83.8,
+          30.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          82.19999694824219,
+          29.600000381469727,
+          1.600000023841858
+        ],
+        [
+          83.80000305175781,
+          30.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    }
+  ],
+  "mounting_holes": [
+    {
+      "reference": "H2",
+      "x_mm": 116.0,
+      "y_mm": 81.0,
+      "diameter_mm": 3.2
+    },
+    {
+      "reference": "H1",
+      "x_mm": 4.0,
+      "y_mm": 81.0,
+      "diameter_mm": 3.2
+    },
+    {
+      "reference": "H4",
+      "x_mm": 4.0,
+      "y_mm": 4.0,
+      "diameter_mm": 3.2
+    },
+    {
+      "reference": "H3",
+      "x_mm": 116.0,
+      "y_mm": 4.0,
+      "diameter_mm": 3.2
+    }
+  ],
+  "preview_tessellation": {
+    "engine": "FreeCAD MeshPart.meshFromShape",
+    "linear_deflection_mm": 0.05,
+    "angular_deflection_rad": 0.5,
+    "relative": false,
+    "mesh_bounds_tolerance_mm": 0.052,
+    "encoding": "Lossless float32 position/flat-normal vertex indexing and exact buffer reuse; all nondegenerate native faces retained",
+    "maximum_glb_bytes": 12582912,
+    "maximum_decoded_vertices": 1000000
+  },
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design",
+  "contract_hash": "dac2c263cf0478c47a98a2685d3595193132c3554d25c35a99e3fad7d281740a"
+}

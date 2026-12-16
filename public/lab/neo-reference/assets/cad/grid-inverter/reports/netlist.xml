@@ -1,0 +1,2134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_sch</source>
+    <date>2026-12-16T13:37:26</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Independent NEO reference / 650V SiC bridge and external LCL interface</title>
+        <company/>
+        <rev>neo-cad-cf623d7be160dc2bf4b3</rev>
+        <date/>
+        <source>grid-inverter.kicad_sch</source>
+        <comment number="1" value="ENGINEERING DRAFT / NOT GRID OR MANUFACTURING APPROVED"/>
+        <comment number="2" value="Native pin connectivity; unresolved gates recorded in verification.json"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C501">
+      <value>1u/25V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d2e2db64-d869-5ab2-8b6c-2bcfbd68c6b5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C502">
+      <value>1u/25V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c7d8bcf2-6b3e-51a4-be25-aefe8eb48603</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C503">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>302a07f6-e5c9-535d-89c8-b385c932bf23</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C511">
+      <value>1u/25V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>96cdda8f-93c5-5d45-bd85-c6a0dc8e66c1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C512">
+      <value>1u/25V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c8a063b6-a74c-5dee-b03d-49e8274caa57</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C513">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d70873a-bd07-5b0f-a0ef-7009a3b30a56</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C520">
+      <value>2.2u/305VAC FILM TARGET</value>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>00018917-5625-5b76-a17d-daa1727c8d7d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C530">
+      <value>1u/1000V local switching film candidate</value>
+      <footprint>NeoReference:Capacitor_THT__C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4</footprint>
+      <fields>
+        <field name="MPN">MKP4O141006J00KSSD</field>
+        <field name="Footprint">NeoReference:Capacitor_THT__C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="MKP4O141006J00KSSD"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>78afe8ad-0b9c-5308-8d81-04dfe13f670c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C531">
+      <value>1u/1000V local switching film candidate</value>
+      <footprint>NeoReference:Capacitor_THT__C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4</footprint>
+      <fields>
+        <field name="MPN">MKP4O141006J00KSSD</field>
+        <field name="Footprint">NeoReference:Capacitor_THT__C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="MKP4O141006J00KSSD"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>345ac049-b79b-5991-8df5-9c15bebeb28f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C540">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d4bce555-5ade-570b-90da-3e921d857185</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C541">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0cd24785-8785-5033-858e-39d35adabace</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dbc6bfcc-c216-5446-afb2-316af048aa2c</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc145f02-e792-5aab-86ca-aa6ea7e1bd82</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d8c3c1dc-18b7-53e5-95aa-6f52c8d2d246</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b914b2f3-baf5-5b94-956f-08ca24141f30</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J502">
+      <value>GRID CONTROL / HARDWARE MASK</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x08" description="Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>411bea84-82ed-5d3a-9aa7-f08cb9d742d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J503">
+      <value>LOW-SIDE18V BIAS</value>
+      <footprint>NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6e92401b-6d5b-5124-ab64-855d309bd504</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J508">
+      <value>PE / CHASSIS INTERFACE ONLY</value>
+      <footprint>NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>77818bc5-c27d-5447-801e-4babb5bab776</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J509">
+      <value>ISOLATED18V HIGH-SIDE BIAS A</value>
+      <footprint>NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ee34bc12-7cd0-5c2d-b31f-816a322280ba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J510">
+      <value>ISOLATED18V HIGH-SIDE BIAS B</value>
+      <footprint>NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ba3d7fe2-67ad-5f91-a278-c2004dbb2402</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5011">
+      <value>420V DC BUS / RATING UNSELECTED / pole 1</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a91ac71b-8f06-571c-bcaf-dbf7db6cbae0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5012">
+      <value>420V DC BUS / RATING UNSELECTED / pole 2</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2135dace-ca87-5b7c-9421-5bbcc787f7dd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5041">
+      <value>EXTERNAL INVERTER LCL CHOKE / pole 1</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>58586b00-9fb9-5608-9384-f703f1520597</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5042">
+      <value>EXTERNAL INVERTER LCL CHOKE / pole 2</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3dc36914-01f7-5dfa-a7fb-3ba5b3372d8e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5051">
+      <value>EXTERNAL DAMPED FILM BRANCH / pole 1</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0ae08ffc-e053-5548-b749-db906637545a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5052">
+      <value>EXTERNAL DAMPED FILM BRANCH / pole 2</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3f1aeda5-cef3-5818-bc07-7bb9122f41cb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5061">
+      <value>EXTERNAL GRID LCL CHOKE / pole 1</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>99a3f6ab-1181-5221-887f-0dab52b6d4e8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5062">
+      <value>EXTERNAL GRID LCL CHOKE / pole 2</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2dbf201-4121-5fd6-bf62-a732d5a4d368</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5071">
+      <value>GRID INTERFACE DRAFT / NOT A GRID CONNECTION / pole 1</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d1bf400-705e-5dee-b5ec-7f0fc0ae13ef</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5072">
+      <value>GRID INTERFACE DRAFT / NOT A GRID CONNECTION / pole 2</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cd3b0eed-d832-5805-8166-4954819d3c8d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L501">
+      <value>1mH INVERTER LCL TARGET</value>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__L" description="Inductor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>28e335c2-750d-50a8-ab12-77b8526420e6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L502">
+      <value>470uH GRID LCL TARGET</value>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__L" description="Inductor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8168e0f5-342e-53ff-8a94-7f47b7a3cc05</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q501">
+      <value>SCT040H65G3-7</value>
+      <footprint>NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8</footprint>
+      <fields>
+        <field name="MPN">SCT040H65G3-7</field>
+        <field name="Footprint">NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__SCT040H65G3_7" description=""/>
+      <property name="MPN" value="SCT040H65G3-7"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2fb3083b-08b2-5fd9-917b-83759231e8cc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q502">
+      <value>SCT040H65G3-7</value>
+      <footprint>NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8</footprint>
+      <fields>
+        <field name="MPN">SCT040H65G3-7</field>
+        <field name="Footprint">NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__SCT040H65G3_7" description=""/>
+      <property name="MPN" value="SCT040H65G3-7"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>edb5e925-3764-567d-8396-b09f85346e87</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q511">
+      <value>SCT040H65G3-7</value>
+      <footprint>NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8</footprint>
+      <fields>
+        <field name="MPN">SCT040H65G3-7</field>
+        <field name="Footprint">NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__SCT040H65G3_7" description=""/>
+      <property name="MPN" value="SCT040H65G3-7"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d9348e01-a2f7-5786-b71c-4d46f16704f4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q512">
+      <value>SCT040H65G3-7</value>
+      <footprint>NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8</footprint>
+      <fields>
+        <field name="MPN">SCT040H65G3-7</field>
+        <field name="Footprint">NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__SCT040H65G3_7" description=""/>
+      <property name="MPN" value="SCT040H65G3-7"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>854c0334-b435-5c79-8e4f-79fd951675df</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R501">
+      <value>4.7</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>28fe1cfc-3ce8-5ad9-a326-0c83a103e1db</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R502">
+      <value>4.7</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>efba6162-1d42-5591-a192-3ef4b67a15cb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R503">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d1686a69-7acc-5e4d-8642-a1eefd19a1d5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R504">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cb9fdbd0-a4e6-5ff8-8622-34be9b671aec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R505">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>332cfb40-fc1a-5ddd-8acb-49dd6be5173f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R506">
+      <value>20k / 200ns nominal</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae543979-6339-5566-a767-215af259c201</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R507">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7d85de9c-0cf5-5e24-aa55-f8a56609d0d9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R508">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d6b95ce-d7ce-5675-a746-5a20dc66f939</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R511">
+      <value>4.7</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9591e9fa-44c2-52d2-9366-774c6257935e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R512">
+      <value>4.7</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>faa5c8b2-f1e5-5d67-bae5-43824f4c8199</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R513">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>20d2ec8f-73b7-5616-949f-8f9827c96ffe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R514">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e96ae0fe-6b4f-5d90-9322-94945cb8a6d0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R515">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b38138f-3ecd-54d2-9a76-5e4de90190f5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R516">
+      <value>20k / 200ns nominal</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8b986543-64fd-5be5-9fd6-01f9b1b89533</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R517">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c3f1206-8266-5382-8e33-650ff65817b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R518">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>332f9fe7-101b-5267-8d40-0135c92db2a8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R520">
+      <value>4.7ohm DAMPING TARGET</value>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fc96be71-c581-585c-ad8e-a4981b935995</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R540">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9057f55c-7e43-5682-90cb-b8c7c2497d29</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R541">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>803023fa-a2c6-5aaf-aebc-066cdf79007e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R542">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>149de030-5120-5374-b8f1-983634e394a1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U501">
+      <value>UCC21520DWR</value>
+      <footprint>NeoReference:Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm</footprint>
+      <fields>
+        <field name="MPN">UCC21520DWR</field>
+        <field name="Footprint">NeoReference:Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Driver_FET__UCC21520DW" description="Isolated Dual-Channel Gate Driver, Output Current 4.0/6.0A, 5.7kV Isolation, 8V UVLO, SOIC-16W"/>
+      <property name="MPN" value="UCC21520DWR"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="Dual Isolated Gate Driver"/>
+      <property name="ki_fp_filters" value="SOIC*7.5x10.3mm*P1.27mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2c58fbf1-be95-5e6a-92f3-215ec62c7e8a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="7"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="16"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U511">
+      <value>UCC21520DWR</value>
+      <footprint>NeoReference:Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm</footprint>
+      <fields>
+        <field name="MPN">UCC21520DWR</field>
+        <field name="Footprint">NeoReference:Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Driver_FET__UCC21520DW" description="Isolated Dual-Channel Gate Driver, Output Current 4.0/6.0A, 5.7kV Isolation, 8V UVLO, SOIC-16W"/>
+      <property name="MPN" value="UCC21520DWR"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="Dual Isolated Gate Driver"/>
+      <property name="ki_fp_filters" value="SOIC*7.5x10.3mm*P1.27mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a771bad-2683-55ab-b1a4-82152dd4aaf1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="7"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="16"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U520">
+      <value>SN74LVC08APWR</value>
+      <footprint>NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <fields>
+        <field name="MPN">SN74LVC08APWR</field>
+        <field name="Footprint">NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__SN74LVC08APW" description=""/>
+      <property name="MPN" value="SN74LVC08APWR"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d3b63d8-244d-5db3-ae12-512319f96079</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U521">
+      <value>SN74LVC1G04DBVR</value>
+      <footprint>NeoReference:Package_TO_SOT_SMD__SOT-23-5</footprint>
+      <fields>
+        <field name="MPN">SN74LVC1G04DBVR</field>
+        <field name="Footprint">NeoReference:Package_TO_SOT_SMD__SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="74xGxx__74LVC1G04" description="Single NOT Gate, Low-Voltage CMOS"/>
+      <property name="MPN" value="SN74LVC1G04DBVR"/>
+      <property name="Sheetname" value="grid-inverter"/>
+      <property name="Sheetfile" value="grid-inverter.kicad_sch"/>
+      <property name="ki_keywords" value="Single Gate NOT LVC CMOS"/>
+      <property name="ki_fp_filters" value="SOT?23* Texas?R-PDSO-G5?DCK* Texas?R-PDSO-N5?DRL* Texas?X2SON*0.8x0.8mm*P0.48mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a420263b-5d24-5231-89bb-67e054ba4e4f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="NeoReference" part="74xGxx__74LVC1G04">
+      <description>Single NOT Gate, Low-Voltage CMOS</description>
+      <docs>https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf</docs>
+      <footprints>
+        <fp>SOT?23*</fp>
+        <fp>Texas?R-PDSO-G5?DCK*</fp>
+        <fp>Texas?R-PDSO-N5?DRL*</fp>
+        <fp>Texas?X2SON*0.8x0.8mm*P0.48mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">74LVC1G04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf</field>
+        <field name="Description">Single NOT Gate, Low-Voltage CMOS</field>
+      </fields>
+      <pins>
+        <pin num="1" name="NC" type="no_connect"/>
+        <pin num="2" name="" type="input"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="" type="output"/>
+        <pin num="5" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x01">
+      <description>Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x01</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x08">
+      <description>Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x08</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Device__C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Device__L">
+      <description>Inductor</description>
+      <footprints>
+        <fp>Choke_*</fp>
+        <fp>*Coil*</fp>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Inductor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Device__R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Driver_FET__UCC21520DW">
+      <description>Isolated Dual-Channel Gate Driver, Output Current 4.0/6.0A, 5.7kV Isolation, 8V UVLO, SOIC-16W</description>
+      <docs>http://www.ti.com/lit/ds/symlink/ucc21520.pdf</docs>
+      <footprints>
+        <fp>SOIC*7.5x10.3mm*P1.27mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">UCC21520DW</field>
+        <field name="Footprint">Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm</field>
+        <field name="Datasheet">http://www.ti.com/lit/ds/symlink/ucc21520.pdf</field>
+        <field name="Description">Isolated Dual-Channel Gate Driver, Output Current 4.0/6.0A, 5.7kV Isolation, 8V UVLO, SOIC-16W</field>
+      </fields>
+      <pins>
+        <pin num="1" name="INA" type="input"/>
+        <pin num="2" name="INB" type="input"/>
+        <pin num="3" name="VCCI" type="power_in"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="DIS" type="input"/>
+        <pin num="6" name="DT" type="passive"/>
+        <pin num="7" name="NC" type="no_connect"/>
+        <pin num="8" name="VCCI" type="passive"/>
+        <pin num="9" name="VSSB" type="power_in"/>
+        <pin num="10" name="OUTB" type="output"/>
+        <pin num="11" name="VDDB" type="power_in"/>
+        <pin num="12" name="NC" type="no_connect"/>
+        <pin num="13" name="NC" type="no_connect"/>
+        <pin num="14" name="VSSA" type="power_in"/>
+        <pin num="15" name="OUTA" type="output"/>
+        <pin num="16" name="VDDA" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Mechanical__MountingHole">
+      <description>Mounting Hole without connection</description>
+      <footprints>
+        <fp>MountingHole*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole without connection</field>
+      </fields>
+    </libpart>
+    <libpart lib="NeoReference" part="NeoReference__SCT040H65G3_7">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">SCT040H65G3_7</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="passive"/>
+        <pin num="2" name="KELVIN_S" type="passive"/>
+        <pin num="3" name="POWER_S" type="passive"/>
+        <pin num="4" name="POWER_S" type="passive"/>
+        <pin num="5" name="POWER_S" type="passive"/>
+        <pin num="6" name="POWER_S" type="passive"/>
+        <pin num="7" name="POWER_S" type="passive"/>
+        <pin num="8" name="D_TAB" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="NeoReference__SN74LVC08APW">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC08APW</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1A" type="input"/>
+        <pin num="2" name="1B" type="input"/>
+        <pin num="3" name="1Y" type="output"/>
+        <pin num="4" name="2A" type="input"/>
+        <pin num="5" name="2B" type="input"/>
+        <pin num="6" name="2Y" type="output"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="3Y" type="output"/>
+        <pin num="9" name="3A" type="input"/>
+        <pin num="10" name="3B" type="input"/>
+        <pin num="11" name="4Y" type="output"/>
+        <pin num="12" name="4A" type="input"/>
+        <pin num="13" name="4B" type="input"/>
+        <pin num="14" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="NeoReference">
+      <uri>${KIPRJMOD}/lib/NeoReference.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="3V3_HV" class="Default">
+      <node ref="C503" pin="1" pintype="passive"/>
+      <node ref="C513" pin="1" pintype="passive"/>
+      <node ref="C540" pin="1" pintype="passive"/>
+      <node ref="C541" pin="1" pintype="passive"/>
+      <node ref="J502" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="R505" pin="2" pintype="passive"/>
+      <node ref="R515" pin="2" pintype="passive"/>
+      <node ref="U501" pin="3" pinfunction="VCCI_3" pintype="power_in"/>
+      <node ref="U501" pin="8" pinfunction="VCCI_8" pintype="passive"/>
+      <node ref="U511" pin="3" pinfunction="VCCI_3" pintype="power_in"/>
+      <node ref="U511" pin="8" pinfunction="VCCI_8" pintype="passive"/>
+      <node ref="U520" pin="14" pinfunction="VCC_14" pintype="power_in"/>
+      <node ref="U521" pin="5" pinfunction="VCC_5" pintype="power_in"/>
+    </net>
+    <net code="2" name="BIAS18_A" class="Default">
+      <node ref="C501" pin="1" pintype="passive"/>
+      <node ref="J509" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U501" pin="16" pinfunction="VDDA_16" pintype="power_in"/>
+    </net>
+    <net code="3" name="BIAS18_B" class="Default">
+      <node ref="C511" pin="1" pintype="passive"/>
+      <node ref="J510" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U511" pin="16" pinfunction="VDDA_16" pintype="power_in"/>
+    </net>
+    <net code="4" name="BIAS18_LOW" class="Default">
+      <node ref="C502" pin="1" pintype="passive"/>
+      <node ref="C512" pin="1" pintype="passive"/>
+      <node ref="J503" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U501" pin="11" pinfunction="VDDB_11" pintype="power_in"/>
+      <node ref="U511" pin="11" pinfunction="VDDB_11" pintype="power_in"/>
+    </net>
+    <net code="5" name="CF_HIGH" class="Default">
+      <node ref="C520" pin="1" pintype="passive"/>
+      <node ref="R520" pin="2" pintype="passive"/>
+    </net>
+    <net code="6" name="CHASSIS" class="Default">
+      <node ref="J508" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+    </net>
+    <net code="7" name="DT_A" class="Default">
+      <node ref="R506" pin="1" pintype="passive"/>
+      <node ref="U501" pin="6" pinfunction="DT_6" pintype="passive"/>
+    </net>
+    <net code="8" name="DT_B" class="Default">
+      <node ref="R516" pin="1" pintype="passive"/>
+      <node ref="U511" pin="6" pinfunction="DT_6" pintype="passive"/>
+    </net>
+    <net code="9" name="FAULT_N" class="Default">
+      <node ref="J502" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
+      <node ref="R541" pin="1" pintype="passive"/>
+      <node ref="U520" pin="2" pinfunction="1B_2" pintype="input"/>
+    </net>
+    <net code="10" name="GAH" class="Default">
+      <node ref="Q501" pin="1" pinfunction="G_1" pintype="passive"/>
+      <node ref="R501" pin="2" pintype="passive"/>
+      <node ref="R503" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="GAL" class="Default">
+      <node ref="Q502" pin="1" pinfunction="G_1" pintype="passive"/>
+      <node ref="R502" pin="2" pintype="passive"/>
+      <node ref="R504" pin="1" pintype="passive"/>
+    </net>
+    <net code="12" name="GATE_ENABLE" class="Default">
+      <node ref="J502" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
+      <node ref="R540" pin="1" pintype="passive"/>
+      <node ref="U520" pin="1" pinfunction="1A_1" pintype="input"/>
+    </net>
+    <net code="13" name="GBH" class="Default">
+      <node ref="Q511" pin="1" pinfunction="G_1" pintype="passive"/>
+      <node ref="R511" pin="2" pintype="passive"/>
+      <node ref="R513" pin="1" pintype="passive"/>
+    </net>
+    <net code="14" name="GBL" class="Default">
+      <node ref="Q512" pin="1" pinfunction="G_1" pintype="passive"/>
+      <node ref="R512" pin="2" pintype="passive"/>
+      <node ref="R514" pin="1" pintype="passive"/>
+    </net>
+    <net code="15" name="GRID_DISABLE" class="Default">
+      <node ref="R505" pin="1" pintype="passive"/>
+      <node ref="R515" pin="1" pintype="passive"/>
+      <node ref="U501" pin="5" pinfunction="DIS_5" pintype="input"/>
+      <node ref="U511" pin="5" pinfunction="DIS_5" pintype="input"/>
+      <node ref="U521" pin="4" pintype="output"/>
+    </net>
+    <net code="16" name="GRID_L_DRAFT" class="Default">
+      <node ref="J5062" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J5071" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="L502" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="17" name="GRID_PWM_AH_PERMITTED" class="Default">
+      <node ref="J502" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R507" pin="1" pintype="passive"/>
+      <node ref="U501" pin="1" pinfunction="INA_1" pintype="input"/>
+    </net>
+    <net code="18" name="GRID_PWM_AL_PERMITTED" class="Default">
+      <node ref="J502" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="R508" pin="1" pintype="passive"/>
+      <node ref="U501" pin="2" pinfunction="INB_2" pintype="input"/>
+    </net>
+    <net code="19" name="GRID_PWM_BH_PERMITTED" class="Default">
+      <node ref="J502" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="R517" pin="1" pintype="passive"/>
+      <node ref="U511" pin="1" pinfunction="INA_1" pintype="input"/>
+    </net>
+    <net code="20" name="GRID_PWM_BL_PERMITTED" class="Default">
+      <node ref="J502" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="R518" pin="1" pintype="passive"/>
+      <node ref="U511" pin="2" pinfunction="INB_2" pintype="input"/>
+    </net>
+    <net code="21" name="GRID_VALID" class="Default">
+      <node ref="R542" pin="1" pintype="passive"/>
+      <node ref="U520" pin="3" pinfunction="1Y_3" pintype="output"/>
+      <node ref="U521" pin="2" pintype="input"/>
+    </net>
+    <net code="22" name="HV420_P" class="Default">
+      <node ref="C530" pin="1" pintype="passive"/>
+      <node ref="C531" pin="1" pintype="passive"/>
+      <node ref="J5011" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="Q501" pin="8" pinfunction="D_TAB_8" pintype="passive"/>
+      <node ref="Q511" pin="8" pinfunction="D_TAB_8" pintype="passive"/>
+    </net>
+    <net code="23" name="HV_DC_N" class="Default">
+      <node ref="C503" pin="2" pintype="passive"/>
+      <node ref="C513" pin="2" pintype="passive"/>
+      <node ref="C530" pin="2" pintype="passive"/>
+      <node ref="C531" pin="2" pintype="passive"/>
+      <node ref="C540" pin="2" pintype="passive"/>
+      <node ref="C541" pin="2" pintype="passive"/>
+      <node ref="J5012" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J502" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J503" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="Q502" pin="3" pinfunction="POWER_S_3" pintype="passive"/>
+      <node ref="Q502" pin="4" pinfunction="POWER_S_4" pintype="passive"/>
+      <node ref="Q502" pin="5" pinfunction="POWER_S_5" pintype="passive"/>
+      <node ref="Q502" pin="6" pinfunction="POWER_S_6" pintype="passive"/>
+      <node ref="Q502" pin="7" pinfunction="POWER_S_7" pintype="passive"/>
+      <node ref="Q512" pin="3" pinfunction="POWER_S_3" pintype="passive"/>
+      <node ref="Q512" pin="4" pinfunction="POWER_S_4" pintype="passive"/>
+      <node ref="Q512" pin="5" pinfunction="POWER_S_5" pintype="passive"/>
+      <node ref="Q512" pin="6" pinfunction="POWER_S_6" pintype="passive"/>
+      <node ref="Q512" pin="7" pinfunction="POWER_S_7" pintype="passive"/>
+      <node ref="R506" pin="2" pintype="passive"/>
+      <node ref="R507" pin="2" pintype="passive"/>
+      <node ref="R508" pin="2" pintype="passive"/>
+      <node ref="R516" pin="2" pintype="passive"/>
+      <node ref="R517" pin="2" pintype="passive"/>
+      <node ref="R518" pin="2" pintype="passive"/>
+      <node ref="R540" pin="2" pintype="passive"/>
+      <node ref="R541" pin="2" pintype="passive"/>
+      <node ref="R542" pin="2" pintype="passive"/>
+      <node ref="U501" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U511" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U520" pin="10" pinfunction="3B_10" pintype="input"/>
+      <node ref="U520" pin="12" pinfunction="4A_12" pintype="input"/>
+      <node ref="U520" pin="13" pinfunction="4B_13" pintype="input"/>
+      <node ref="U520" pin="4" pinfunction="2A_4" pintype="input"/>
+      <node ref="U520" pin="5" pinfunction="2B_5" pintype="input"/>
+      <node ref="U520" pin="7" pinfunction="GND_7" pintype="power_in"/>
+      <node ref="U520" pin="9" pinfunction="3A_9" pintype="input"/>
+      <node ref="U521" pin="3" pinfunction="GND_3" pintype="power_in"/>
+    </net>
+    <net code="24" name="H_A" class="Default">
+      <node ref="J5041" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="L501" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="Q501" pin="3" pinfunction="POWER_S_3" pintype="passive"/>
+      <node ref="Q501" pin="4" pinfunction="POWER_S_4" pintype="passive"/>
+      <node ref="Q501" pin="5" pinfunction="POWER_S_5" pintype="passive"/>
+      <node ref="Q501" pin="6" pinfunction="POWER_S_6" pintype="passive"/>
+      <node ref="Q501" pin="7" pinfunction="POWER_S_7" pintype="passive"/>
+      <node ref="Q502" pin="8" pinfunction="D_TAB_8" pintype="passive"/>
+    </net>
+    <net code="25" name="H_B" class="Default">
+      <node ref="C520" pin="2" pintype="passive"/>
+      <node ref="J5052" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J5072" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="Q511" pin="3" pinfunction="POWER_S_3" pintype="passive"/>
+      <node ref="Q511" pin="4" pinfunction="POWER_S_4" pintype="passive"/>
+      <node ref="Q511" pin="5" pinfunction="POWER_S_5" pintype="passive"/>
+      <node ref="Q511" pin="6" pinfunction="POWER_S_6" pintype="passive"/>
+      <node ref="Q511" pin="7" pinfunction="POWER_S_7" pintype="passive"/>
+      <node ref="Q512" pin="8" pinfunction="D_TAB_8" pintype="passive"/>
+    </net>
+    <net code="26" name="K_A" class="Default">
+      <node ref="C501" pin="2" pintype="passive"/>
+      <node ref="J509" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="Q501" pin="2" pinfunction="KELVIN_S_2" pintype="passive"/>
+      <node ref="R503" pin="2" pintype="passive"/>
+      <node ref="U501" pin="14" pinfunction="VSSA_14" pintype="power_in"/>
+    </net>
+    <net code="27" name="K_B" class="Default">
+      <node ref="C511" pin="2" pintype="passive"/>
+      <node ref="J510" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="Q511" pin="2" pinfunction="KELVIN_S_2" pintype="passive"/>
+      <node ref="R513" pin="2" pintype="passive"/>
+      <node ref="U511" pin="14" pinfunction="VSSA_14" pintype="power_in"/>
+    </net>
+    <net code="28" name="K_NA" class="Default">
+      <node ref="C502" pin="2" pintype="passive"/>
+      <node ref="Q502" pin="2" pinfunction="KELVIN_S_2" pintype="passive"/>
+      <node ref="R504" pin="2" pintype="passive"/>
+      <node ref="U501" pin="9" pinfunction="VSSB_9" pintype="power_in"/>
+    </net>
+    <net code="29" name="K_NB" class="Default">
+      <node ref="C512" pin="2" pintype="passive"/>
+      <node ref="Q512" pin="2" pinfunction="KELVIN_S_2" pintype="passive"/>
+      <node ref="R514" pin="2" pintype="passive"/>
+      <node ref="U511" pin="9" pinfunction="VSSB_9" pintype="power_in"/>
+    </net>
+    <net code="30" name="LCL_MID" class="Default">
+      <node ref="J5042" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J5051" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J5061" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="L501" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="L502" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R520" pin="1" pintype="passive"/>
+    </net>
+    <net code="31" name="OUT_AH" class="Default">
+      <node ref="R501" pin="1" pintype="passive"/>
+      <node ref="U501" pin="15" pinfunction="OUTA_15" pintype="output"/>
+    </net>
+    <net code="32" name="OUT_AL" class="Default">
+      <node ref="R502" pin="1" pintype="passive"/>
+      <node ref="U501" pin="10" pinfunction="OUTB_10" pintype="output"/>
+    </net>
+    <net code="33" name="OUT_BH" class="Default">
+      <node ref="R511" pin="1" pintype="passive"/>
+      <node ref="U511" pin="15" pinfunction="OUTA_15" pintype="output"/>
+    </net>
+    <net code="34" name="OUT_BL" class="Default">
+      <node ref="R512" pin="1" pintype="passive"/>
+      <node ref="U511" pin="10" pinfunction="OUTB_10" pintype="output"/>
+    </net>
+    <net code="35" name="PE" class="Default">
+      <node ref="J508" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="36" name="unconnected-(U501-NC-Pad7)" class="Default">
+      <node ref="U501" pin="7" pinfunction="NC_7" pintype="no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U501-NC-Pad12)" class="Default">
+      <node ref="U501" pin="12" pinfunction="NC_12" pintype="no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U501-NC-Pad13)" class="Default">
+      <node ref="U501" pin="13" pinfunction="NC_13" pintype="no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U511-NC-Pad7)" class="Default">
+      <node ref="U511" pin="7" pinfunction="NC_7" pintype="no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U511-NC-Pad12)" class="Default">
+      <node ref="U511" pin="12" pinfunction="NC_12" pintype="no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U511-NC-Pad13)" class="Default">
+      <node ref="U511" pin="13" pinfunction="NC_13" pintype="no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U520-2Y-Pad6)" class="Default">
+      <node ref="U520" pin="6" pinfunction="2Y_6" pintype="output+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(U520-3Y-Pad8)" class="Default">
+      <node ref="U520" pin="8" pinfunction="3Y_8" pintype="output+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U520-4Y-Pad11)" class="Default">
+      <node ref="U520" pin="11" pinfunction="4Y_11" pintype="output+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(U521-NC-Pad1)" class="Default">
+      <node ref="U521" pin="1" pinfunction="NC_1" pintype="no_connect"/>
+    </net>
+  </nets>
+</export>

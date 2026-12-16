@@ -1,0 +1,2088 @@
+{
+  "schema_version": 1,
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "source_spec_sha256": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836",
+  "input_sha256": {
+    "engineering/projects/neo-reference/specification.json": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836",
+    "scripts/lab/neo-reference-cad.py": "19fe90c0bb1a237458a3d0d0831061540ebbf19eb422aeaefd37c5f3134b1149",
+    "engineering/projects/neo-reference/cad/mcu-pin-map.json": "fef109636724b516c5ab4091bd5e6a26de6f05107e064da5250c34722d7b06dc",
+    "engineering/projects/neo-reference/component-evidence.json": "926f1fc61e9f49d160be87857c4707625731344ec96642e0acb60c8a2d78a4ce"
+  },
+  "scope": "Independent modular engineering reference with detailed native controller CAD and explicitly qualified/partial power module drafts",
+  "status": "engineering-reference-not-factory-approved",
+  "factory_approved": false,
+  "grid_approved": false,
+  "boards": [
+    {
+      "source_schematic_path": "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_sch",
+      "source_pcb_path": "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_pcb",
+      "schematic_regions_path": "engineering/projects/neo-reference/cad/lv-control/preview/schematic-regions.json",
+      "external_component_count": 0,
+      "id": "lv-control",
+      "label": "LV domain STM32G474 controller",
+      "title": "LV domain STM32G474 controller",
+      "purpose": "Detailed domain-referenced controller and signal/auxiliary interfaces; external power stages and auxiliary supply required.",
+      "domain": "LV_GND",
+      "quantity": 1,
+      "status": "native-cad-checked-reference",
+      "basis": "Actual native KiCad symbol/pad/net objects and exported verification reports",
+      "dimensions_mm": [
+        120,
+        85,
+        1.6
+      ],
+      "component_count": 72,
+      "counts": {
+        "capacitors": 25,
+        "connectors": 11,
+        "resistors": 30,
+        "ics": 6,
+        "populated_parts": 72,
+        "mounting_features": 4
+      },
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/preview/schematic.svg",
+          "sha256": "cefebd0fac71465f621824f2c0cdda80427c11d3c48db942a2413e886dbcc702",
+          "bytes": 2576445,
+          "board_id": "lv-control",
+          "preview_kind": "schematic",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/preview/pcb-top.svg",
+          "sha256": "63aa481494543228e631ec6b783315cd993b8b84f7e94af25c3c6bc2e793504f",
+          "bytes": 290687,
+          "board_id": "lv-control",
+          "preview_kind": "pcb",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/preview/pcb-bottom.svg",
+          "sha256": "e1a64f1cc1368525314c897d47fb81891855bff783ca397228e3e9b72eeeb5bc",
+          "bytes": 27999,
+          "board_id": "lv-control",
+          "preview_kind": "pcb_back",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_sch",
+          "sha256": "d8894707ef4c05177146ab67e302a790c5e3e4316a8af51dba0dcfba505e9c02",
+          "bytes": 247211,
+          "board_id": "lv-control",
+          "artifact_role": "native-schematic",
+          "media_type": "application/x-kicad-schematic"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_pcb",
+          "sha256": "52a472c60c1eb7a7e081ec5caf77f4603eeb55fe347a396121b016f60cceeb94",
+          "bytes": 483463,
+          "board_id": "lv-control",
+          "artifact_role": "native-pcb",
+          "media_type": "application/x-kicad-pcb"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/preview/schematic-regions.json",
+          "sha256": "a5a14e2a8649dba29844d889448478d54e57078e9cfbe0206637ac4d022a95b0",
+          "bytes": 16682,
+          "board_id": "lv-control",
+          "artifact_role": "schematic-regions",
+          "media_type": "application/json"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Cu.gbr",
+          "sha256": "db3c4ec9bfd8c7c6b650817a4b16332519d4a38b07ac675ea1812138fe7ccfa3",
+          "bytes": 10996,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Mask.gbr",
+          "sha256": "c422ba12c5568d3d1a6d31178759dea157a81a988aa0eee14c96e0e0bd513819",
+          "bytes": 2642,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Paste.gbr",
+          "sha256": "0e95b88e2d56b4bbe2346f0e5718b39723ef9d2b6487671b65310b2b9ee9d33a",
+          "bytes": 455,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Silkscreen.gbr",
+          "sha256": "92fb06ec73af9a242555c00a56a731b64c0d5a39762d6165cf629f167b037815",
+          "bytes": 456,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-Edge_Cuts.gbr",
+          "sha256": "a57946c814f54a367be352e1f70f5c7a8ad600a22196fa34ff9d954d6da7f9d9",
+          "bytes": 685,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Cu.gbr",
+          "sha256": "c3d8c943aa8cc7af7e85da9eb79308fb16c7fa81dd4a7d76a192b6ba3d111f1a",
+          "bytes": 50817,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Mask.gbr",
+          "sha256": "1034dc0355810e1995233b2272aa5fef9d3340d26f62e77d04bcaabef07b8a5b",
+          "bytes": 11932,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Paste.gbr",
+          "sha256": "984b353002227244a109ea717ceda9c3b2aeb1bddeb696352302d319cf7069c3",
+          "bytes": 9705,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Silkscreen.gbr",
+          "sha256": "5f7ea5ec3ef9c6d98969bb643ecbef7ddf7c0652117f37ad02edb2f627d97e98",
+          "bytes": 126858,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-In1_Cu.gbr",
+          "sha256": "d6d8a09e16c6ed42df34af14e6ebf75b8243fb57dfe0d51d2fea0753e956819a",
+          "bytes": 21312,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-In2_Cu.gbr",
+          "sha256": "673c18124b0a8e9b4a847c4cfc026126bc24b34de6b74b3854dac16324b240d8",
+          "bytes": 20018,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-NPTH.drl",
+          "sha256": "e430a8066fff9ede02dfccf2aff336e991e792f602b52468fdbfbb5bddab4f5c",
+          "bytes": 380,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-PTH.drl",
+          "sha256": "3224a86c3846e7c5ebeabd890fb0e80d681d18cef21be44dc27d6c171ef9fbfb",
+          "bytes": 3512,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-job.gbrjob",
+          "sha256": "4238b708ef01b6280a0016e2c0eed67d882b4fe5da7df5e0b716d9828b6c846f",
+          "bytes": 3587,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/lv-control/cam/inspection-proof.json",
+          "sha256": "b7371ead37b118af3c88db10dc67447857c2c51300df52ef8e64b196b57dd7fd",
+          "bytes": 7385,
+          "board_id": "lv-control",
+          "artifact_role": "controller-cam-inspection-proof",
+          "media_type": "application/json",
+          "inspection_only": true
+        }
+      ],
+      "design_path": "engineering/projects/neo-reference/cad/lv-control/design.json",
+      "parts_path": "engineering/projects/neo-reference/cad/lv-control/parts.json",
+      "verification_path": "engineering/projects/neo-reference/cad/lv-control/verification.json",
+      "unresolved_gates": [
+        "PWM/ADC/PLL and grid-control firmware is not commissioned.",
+        "No physical, EMC, thermal, surge or isolation qualification.",
+        "Value/package-only passives and headers need procurement selection."
+      ]
+    },
+    {
+      "source_schematic_path": "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_sch",
+      "source_pcb_path": "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pcb",
+      "schematic_regions_path": "engineering/projects/neo-reference/cad/hv-control/preview/schematic-regions.json",
+      "external_component_count": 0,
+      "id": "hv-control",
+      "label": "HV domain STM32G474 controller",
+      "title": "HV domain STM32G474 controller",
+      "purpose": "Detailed domain-referenced controller and signal/auxiliary interfaces; external power stages and auxiliary supply required.",
+      "domain": "HV_GND",
+      "quantity": 1,
+      "status": "native-cad-checked-reference",
+      "basis": "Actual native KiCad symbol/pad/net objects and exported verification reports",
+      "dimensions_mm": [
+        120,
+        85,
+        1.6
+      ],
+      "component_count": 50,
+      "counts": {
+        "capacitors": 19,
+        "connectors": 9,
+        "resistors": 17,
+        "ics": 5,
+        "populated_parts": 50,
+        "mounting_features": 4
+      },
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/preview/schematic.svg",
+          "sha256": "0b6ee1b54d24f6bc846c499641d352679f2aa24abf95a9c3ead0a2db2badb1be",
+          "bytes": 1983860,
+          "board_id": "hv-control",
+          "preview_kind": "schematic",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/preview/pcb-top.svg",
+          "sha256": "18337f3cf8c5a83cb1f81dc6f2cbdf57ee7613000cdf29bcfa0d3fd80a58ad91",
+          "bytes": 226158,
+          "board_id": "hv-control",
+          "preview_kind": "pcb",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/preview/pcb-bottom.svg",
+          "sha256": "b3d954621384072d5ceedcc6e38eb5b1ae56ab5bb940ed757a8bbdc21be56cc8",
+          "bytes": 19986,
+          "board_id": "hv-control",
+          "preview_kind": "pcb_back",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_sch",
+          "sha256": "cad25637686387494b006d07aca1716ac90962afc4ee9b65f1d339df9c97c888",
+          "bytes": 209441,
+          "board_id": "hv-control",
+          "artifact_role": "native-schematic",
+          "media_type": "application/x-kicad-schematic"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pcb",
+          "sha256": "3f3a0386c6df8d306067c083721e30d4abd90edf70eefed63fd161a670c1689e",
+          "bytes": 352952,
+          "board_id": "hv-control",
+          "artifact_role": "native-pcb",
+          "media_type": "application/x-kicad-pcb"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/preview/schematic-regions.json",
+          "sha256": "a90f18cbd6aed90c9190f1bf701a573b4c2cbcfa078d4d1bd5b3ab91c6ad78fc",
+          "bytes": 12304,
+          "board_id": "hv-control",
+          "artifact_role": "schematic-regions",
+          "media_type": "application/json"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Cu.gbr",
+          "sha256": "e603f8bff1b6700504779e755b2a1ecac5c998bae40b62126144b98fbe34de6c",
+          "bytes": 7438,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Mask.gbr",
+          "sha256": "91b01a6119569efa8fc93ac9b69ecddccc58d3ff9040b7ea940c7626cc6a409a",
+          "bytes": 2054,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Paste.gbr",
+          "sha256": "1007825140dc9cb18419137efccf7f1e325bbf9d7de15f97e95e4b2164b8580f",
+          "bytes": 455,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Silkscreen.gbr",
+          "sha256": "6a8899af57eba5811efb8863c7d7c8a741fe86af6595e26c9a4b5cdc3869c09e",
+          "bytes": 456,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-Edge_Cuts.gbr",
+          "sha256": "84c844bb4e9639d9c80f1307b4c7d9cf6670916711d8cc370536d1639e1ffe9c",
+          "bytes": 685,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Cu.gbr",
+          "sha256": "c4cd0f1d506f4d1e8d9659cc4266efd8c5de6e37473a5ce0a9472a4403230ff9",
+          "bytes": 37759,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Mask.gbr",
+          "sha256": "c59c513b128d9ff783e101484b6e28044121931a9bfa2af2adcd17435e374666",
+          "bytes": 9840,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Paste.gbr",
+          "sha256": "5b1c946a19ecf8c5389ca9e86b7032cc09a747dcbb05583e06ae4da19cc77d62",
+          "bytes": 8221,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Silkscreen.gbr",
+          "sha256": "006815dc4f61702ac201bd6a03b16b5af095a06e695f4ced2fe48348022dd79f",
+          "bytes": 98858,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-In1_Cu.gbr",
+          "sha256": "ea881fc74fee1cc8b2b929e15b132a0ed1bae1d2a8d42c7b2ebffb41abb57e7b",
+          "bytes": 17093,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-In2_Cu.gbr",
+          "sha256": "0fa674891081bce7406240f71cb00b525740ee488fc01f6d9b711bdf785b2324",
+          "bytes": 12783,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-NPTH.drl",
+          "sha256": "426a2385d0cf12bebeb48fbe0b8c49e7677f9ac780dc0657fcffea83b8b4ac30",
+          "bytes": 380,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-PTH.drl",
+          "sha256": "506c61f2bca2fdd04deb557ff89370c3ac57f25b663edff2d603240f328d8fd8",
+          "bytes": 2589,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-job.gbrjob",
+          "sha256": "ac52da13ed43b2ea947266dee9ca33a23157b8f37fa69e88613b4b249f9effac",
+          "bytes": 3587,
+          "media_type": "application/octet-stream",
+          "artifact_role": "controller-cam-inspection",
+          "inspection_only": true
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/hv-control/cam/inspection-proof.json",
+          "sha256": "3d93f7b2b49b228d5f4218f473d7cee9a54abc89422862d0d1466ed9b7fe6f96",
+          "bytes": 7382,
+          "board_id": "hv-control",
+          "artifact_role": "controller-cam-inspection-proof",
+          "media_type": "application/json",
+          "inspection_only": true
+        }
+      ],
+      "design_path": "engineering/projects/neo-reference/cad/hv-control/design.json",
+      "parts_path": "engineering/projects/neo-reference/cad/hv-control/parts.json",
+      "verification_path": "engineering/projects/neo-reference/cad/hv-control/verification.json",
+      "unresolved_gates": [
+        "PWM/ADC/PLL and grid-control firmware is not commissioned.",
+        "No physical, EMC, thermal, surge or isolation qualification.",
+        "Value/package-only passives and headers need procurement selection.",
+        "ISO7742 barrier layout and creepage/clearance under applicable safety conditions require independent review."
+      ]
+    },
+    {
+      "source_schematic_path": "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_sch",
+      "source_pcb_path": "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_pcb",
+      "schematic_regions_path": "engineering/projects/neo-reference/cad/mppt-boost/preview/schematic-regions.json",
+      "external_component_count": 3,
+      "id": "mppt-boost",
+      "label": "Single-channel synchronous MPPT boost card",
+      "title": "Single-channel synchronous MPPT boost card",
+      "purpose": "Native editable power circuit with real placed selected semiconductor packages and deliberate copper attempts; incomplete power engineering remains explicitly blocked.",
+      "domain": "LV_GND",
+      "quantity": 4,
+      "status": "native-cad-checked-reference",
+      "basis": "Actual native KiCad symbol/pad/net objects and exported verification reports",
+      "dimensions_mm": [
+        120,
+        100,
+        1.6
+      ],
+      "component_count": 25,
+      "counts": {
+        "capacitors": 4,
+        "connectors": 7,
+        "transistors": 2,
+        "resistors": 10,
+        "ics": 2,
+        "populated_parts": 25,
+        "mounting_features": 4
+      },
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/cad/mppt-boost/preview/schematic.svg",
+          "sha256": "11bd66c94e9cc60ca0dba42103d27710ff3e0cc6fe2be2222a3881830bf2d71f",
+          "bytes": 1105447,
+          "board_id": "mppt-boost",
+          "preview_kind": "schematic",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/mppt-boost/preview/pcb-top.svg",
+          "sha256": "13a2985b5ab305b70e8cc8fe93e8ef8e443591abf020aca7a9a70bfdef94eb4b",
+          "bytes": 103939,
+          "board_id": "mppt-boost",
+          "preview_kind": "pcb",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/mppt-boost/preview/pcb-bottom.svg",
+          "sha256": "d3fcc28baf5fb79b97de625653ff477d9d13ad99bc4af0ef2865f364adb83c6d",
+          "bytes": 27623,
+          "board_id": "mppt-boost",
+          "preview_kind": "pcb_back",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_sch",
+          "sha256": "ba4ad4a7ee912d54e25c0a003c5fc1e1881371a4e20ffe0fcf7a0ccf3b6f89b4",
+          "bytes": 82383,
+          "board_id": "mppt-boost",
+          "artifact_role": "native-schematic",
+          "media_type": "application/x-kicad-schematic"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_pcb",
+          "sha256": "1565ccada1c4836a66525de4085098ce7881f611a15276836f5b6f9116f7a4c1",
+          "bytes": 475718,
+          "board_id": "mppt-boost",
+          "artifact_role": "native-pcb",
+          "media_type": "application/x-kicad-pcb"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/mppt-boost/preview/schematic-regions.json",
+          "sha256": "541fdc129ee17b7980455ffa751666c1a6767470dcd33d8251c0445d48d7d342",
+          "bytes": 7242,
+          "board_id": "mppt-boost",
+          "artifact_role": "schematic-regions",
+          "media_type": "application/json"
+        }
+      ],
+      "design_path": "engineering/projects/neo-reference/cad/mppt-boost/design.json",
+      "parts_path": "engineering/projects/neo-reference/cad/mppt-boost/parts.json",
+      "verification_path": "engineering/projects/neo-reference/cad/mppt-boost/verification.json",
+      "unresolved_gates": [
+        "Native power copper is a review candidate; current sharing, commutation loops, thermal paths, snubbers and protection require independent physical qualification.",
+        "Power auxiliary/bias supplies, sensing, precharge and disconnect hardware remain unqualified.",
+        "Custom magnetics and external capacitor banks have no approved physical pin map or winding/thermal design.",
+        "No grid, manufacturing, EMC, surge or isolation authorization.",
+        "Via-in-pad cap/fill, solder voiding, barrel plating and copper weights are declared process candidates, not an approved board-factory stack-up."
+      ]
+    },
+    {
+      "source_schematic_path": "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_sch",
+      "source_pcb_path": "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_pcb",
+      "schematic_regions_path": "engineering/projects/neo-reference/cad/isolated-psfb/preview/schematic-regions.json",
+      "external_component_count": 8,
+      "id": "isolated-psfb",
+      "label": "Isolated PSFB primary and secondary reference",
+      "title": "Isolated PSFB primary and secondary reference",
+      "purpose": "Native editable power circuit with real placed selected semiconductor packages and deliberate copper attempts; incomplete power engineering remains explicitly blocked.",
+      "domain": "LV_GND / isolated HV_DC_N",
+      "quantity": 1,
+      "status": "native-cad-checked-reference",
+      "basis": "Actual native KiCad symbol/pad/net objects and exported verification reports",
+      "dimensions_mm": [
+        225,
+        150,
+        1.6
+      ],
+      "component_count": 57,
+      "counts": {
+        "capacitors": 8,
+        "diodes": 4,
+        "connectors": 15,
+        "transistors": 4,
+        "resistors": 22,
+        "ics": 4,
+        "populated_parts": 57,
+        "mounting_features": 4
+      },
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/cad/isolated-psfb/preview/schematic.svg",
+          "sha256": "3614d4c6064bcf2810877f2e49e3ed61fa48caa7553b56aba9e97365075c62b5",
+          "bytes": 1898806,
+          "board_id": "isolated-psfb",
+          "preview_kind": "schematic",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/isolated-psfb/preview/pcb-top.svg",
+          "sha256": "cb39f51750216339b9f496a74df912440bcaa1baea7f3eba73a7a92fab4e6887",
+          "bytes": 212474,
+          "board_id": "isolated-psfb",
+          "preview_kind": "pcb",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/isolated-psfb/preview/pcb-bottom.svg",
+          "sha256": "b16d845d229cec4e098548f827f41e9359f46fd3ac6fcc33617a9cf56a9992ee",
+          "bytes": 58212,
+          "board_id": "isolated-psfb",
+          "preview_kind": "pcb_back",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_sch",
+          "sha256": "7d7b927232734951963c3e7e9ffedf63f9fbf095c8e3c0c64f6207329bd1dba5",
+          "bytes": 156253,
+          "board_id": "isolated-psfb",
+          "artifact_role": "native-schematic",
+          "media_type": "application/x-kicad-schematic"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_pcb",
+          "sha256": "7b1cf57c582fce0da923a6ce9c38c28c81e967dccede5aa7925e4d806b67a131",
+          "bytes": 1086234,
+          "board_id": "isolated-psfb",
+          "artifact_role": "native-pcb",
+          "media_type": "application/x-kicad-pcb"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/isolated-psfb/preview/schematic-regions.json",
+          "sha256": "6a66637b1dae8c1c3920a3f2c73273749c9ea8c226118f33afa647d464628788",
+          "bytes": 15060,
+          "board_id": "isolated-psfb",
+          "artifact_role": "schematic-regions",
+          "media_type": "application/json"
+        }
+      ],
+      "design_path": "engineering/projects/neo-reference/cad/isolated-psfb/design.json",
+      "parts_path": "engineering/projects/neo-reference/cad/isolated-psfb/parts.json",
+      "verification_path": "engineering/projects/neo-reference/cad/isolated-psfb/verification.json",
+      "unresolved_gates": [
+        "Native power copper is a review candidate; current sharing, commutation loops, thermal paths, snubbers and protection require independent physical qualification.",
+        "Power auxiliary/bias supplies, sensing, precharge and disconnect hardware remain unqualified.",
+        "Custom magnetics and external capacitor banks have no approved physical pin map or winding/thermal design.",
+        "No grid, manufacturing, EMC, surge or isolation authorization.",
+        "Via-in-pad cap/fill, solder voiding, barrel plating and copper weights are declared process candidates, not an approved board-factory stack-up.",
+        "Rectifier metal cases are cathode nets: D401/D402=RECT_P, D403=SEC_A, D404=SEC_B. A common bare heatsink shorts switching nodes; insulation/thermal construction is mandatory and unqualified."
+      ]
+    },
+    {
+      "source_schematic_path": "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_sch",
+      "source_pcb_path": "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_pcb",
+      "schematic_regions_path": "engineering/projects/neo-reference/cad/grid-inverter/preview/schematic-regions.json",
+      "external_component_count": 4,
+      "id": "grid-inverter",
+      "label": "650V SiC bridge and external LCL interface",
+      "title": "650V SiC bridge and external LCL interface",
+      "purpose": "Native editable power circuit with real placed selected semiconductor packages and deliberate copper attempts; incomplete power engineering remains explicitly blocked.",
+      "domain": "HV_DC_N / grid-interface-draft",
+      "quantity": 1,
+      "status": "partial-native-draft",
+      "basis": "Actual native KiCad symbol/pad/net objects and exported verification reports",
+      "dimensions_mm": [
+        200,
+        145,
+        1.6
+      ],
+      "component_count": 52,
+      "counts": {
+        "capacitors": 10,
+        "connectors": 15,
+        "transistors": 4,
+        "resistors": 19,
+        "ics": 4,
+        "populated_parts": 52,
+        "mounting_features": 4
+      },
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/cad/grid-inverter/preview/schematic.svg",
+          "sha256": "c13953cf004a92d8f5a9b15bccce72eef6ccc78469c7f35ee4b51acdea9baa53",
+          "bytes": 1897128,
+          "board_id": "grid-inverter",
+          "preview_kind": "schematic",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/grid-inverter/preview/pcb-top.svg",
+          "sha256": "17c5806c9a553ee49553c46bc9f65becc6eedc9bdb391621fe9510391af72669",
+          "bytes": 215958,
+          "board_id": "grid-inverter",
+          "preview_kind": "pcb",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/grid-inverter/preview/pcb-bottom.svg",
+          "sha256": "f0b46015ed230da512e67b6520780e45c4a71cfebd1af3a135e811be1437f067",
+          "bytes": 60953,
+          "board_id": "grid-inverter",
+          "preview_kind": "pcb_back",
+          "media_type": "image/svg+xml"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_sch",
+          "sha256": "c545ec340ffec2adba5d4095bf3dd0a72fa59e850144285974feeab6ee687301",
+          "bytes": 152320,
+          "board_id": "grid-inverter",
+          "artifact_role": "native-schematic",
+          "media_type": "application/x-kicad-schematic"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_pcb",
+          "sha256": "950a7d982345e638e6db203829d15777aef01342b59b713c8d634687bdc8efa4",
+          "bytes": 1012426,
+          "board_id": "grid-inverter",
+          "artifact_role": "native-pcb",
+          "media_type": "application/x-kicad-pcb"
+        },
+        {
+          "path": "engineering/projects/neo-reference/cad/grid-inverter/preview/schematic-regions.json",
+          "sha256": "5b9d65a3e03d129c03ec516dc0a8cbb885a617a5dade4a695b51bfad66dcdeef",
+          "bytes": 13152,
+          "board_id": "grid-inverter",
+          "artifact_role": "schematic-regions",
+          "media_type": "application/json"
+        }
+      ],
+      "design_path": "engineering/projects/neo-reference/cad/grid-inverter/design.json",
+      "parts_path": "engineering/projects/neo-reference/cad/grid-inverter/parts.json",
+      "verification_path": "engineering/projects/neo-reference/cad/grid-inverter/verification.json",
+      "unresolved_gates": [
+        "Native power copper is a review candidate; current sharing, commutation loops, thermal paths, snubbers and protection require independent physical qualification.",
+        "Power auxiliary/bias supplies, sensing, precharge and disconnect hardware remain unqualified.",
+        "Custom magnetics and external capacitor banks have no approved physical pin map or winding/thermal design.",
+        "No grid, manufacturing, EMC, surge or isolation authorization.",
+        "Via-in-pad cap/fill, solder voiding, barrel plating and copper weights are declared process candidates, not an approved board-factory stack-up.",
+        "Actual default-high hardware disable logic is present. Startup, fault latency, deadtime, isolated bias, PE/chassis bond, precharge and grid disconnect/protection still require physical qualification."
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/inspection-proof.json",
+      "sha256": "b7371ead37b118af3c88db10dc67447857c2c51300df52ef8e64b196b57dd7fd",
+      "bytes": 7385
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Cu.gbr",
+      "sha256": "db3c4ec9bfd8c7c6b650817a4b16332519d4a38b07ac675ea1812138fe7ccfa3",
+      "bytes": 10996
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Mask.gbr",
+      "sha256": "c422ba12c5568d3d1a6d31178759dea157a81a988aa0eee14c96e0e0bd513819",
+      "bytes": 2642
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Paste.gbr",
+      "sha256": "0e95b88e2d56b4bbe2346f0e5718b39723ef9d2b6487671b65310b2b9ee9d33a",
+      "bytes": 455
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Silkscreen.gbr",
+      "sha256": "92fb06ec73af9a242555c00a56a731b64c0d5a39762d6165cf629f167b037815",
+      "bytes": 456
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-Edge_Cuts.gbr",
+      "sha256": "a57946c814f54a367be352e1f70f5c7a8ad600a22196fa34ff9d954d6da7f9d9",
+      "bytes": 685
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Cu.gbr",
+      "sha256": "c3d8c943aa8cc7af7e85da9eb79308fb16c7fa81dd4a7d76a192b6ba3d111f1a",
+      "bytes": 50817
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Mask.gbr",
+      "sha256": "1034dc0355810e1995233b2272aa5fef9d3340d26f62e77d04bcaabef07b8a5b",
+      "bytes": 11932
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Paste.gbr",
+      "sha256": "984b353002227244a109ea717ceda9c3b2aeb1bddeb696352302d319cf7069c3",
+      "bytes": 9705
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Silkscreen.gbr",
+      "sha256": "5f7ea5ec3ef9c6d98969bb643ecbef7ddf7c0652117f37ad02edb2f627d97e98",
+      "bytes": 126858
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-In1_Cu.gbr",
+      "sha256": "d6d8a09e16c6ed42df34af14e6ebf75b8243fb57dfe0d51d2fea0753e956819a",
+      "bytes": 21312
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-In2_Cu.gbr",
+      "sha256": "673c18124b0a8e9b4a847c4cfc026126bc24b34de6b74b3854dac16324b240d8",
+      "bytes": 20018
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-NPTH.drl",
+      "sha256": "e430a8066fff9ede02dfccf2aff336e991e792f602b52468fdbfbb5bddab4f5c",
+      "bytes": 380
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-PTH.drl",
+      "sha256": "3224a86c3846e7c5ebeabd890fb0e80d681d18cef21be44dc27d6c171ef9fbfb",
+      "bytes": 3512
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-job.gbrjob",
+      "sha256": "4238b708ef01b6280a0016e2c0eed67d882b4fe5da7df5e0b716d9828b6c846f",
+      "bytes": 3587
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/design.json",
+      "sha256": "501161902cdc25204f4b15fa30c8894be30aa1b62fb0474f93c85581d8430644",
+      "bytes": 263928
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/fp-lib-table",
+      "sha256": "358d43bb3085d4e731ba71f9f2dbb28d4b39ab1e1aacc5ccf85e680f96381745",
+      "bytes": 185
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.kicad_sym",
+      "sha256": "04dfbacb7b7eb4d08c20713257158c652c33c6615809246151ba69fec370b030",
+      "bytes": 78267
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Capacitor_SMD__C_0603_1608Metric.kicad_mod",
+      "sha256": "0aca0a212eca3023888b6afbe66cc257e2929733e10e8bc459be5159f30072cb",
+      "bytes": 1666
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x02_P2.54mm_Vertical.kicad_mod",
+      "sha256": "f3c98380fbf17befe4c2b5fb79877dbc7b4c426d2b6e25f0cc6cf87fd657efcd",
+      "bytes": 2372
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical.kicad_mod",
+      "sha256": "45f0027f2197ec20331d8257bf21d515d435eb54bd845db4b97e4ddc9abe2526",
+      "bytes": 2588
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x05_P2.54mm_Vertical.kicad_mod",
+      "sha256": "3bc37dea9fbe822e552b9233ccc5e354282d0f364c2d2e7700464287ced439dc",
+      "bytes": 2728
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical.kicad_mod",
+      "sha256": "01c292cbfbc7f2202f1e72e7d92bcfb2eeba43f95a282366b87f24f3c9a223c5",
+      "bytes": 2843
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical.kicad_mod",
+      "sha256": "c7813974ed560fe5d1a6ab1ebe092c0f062e15439c8369102516d9645882f882",
+      "bytes": 3075
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/MountingHole__MountingHole_3.2mm_M3.kicad_mod",
+      "sha256": "fbfbf1fd838faea96bb513a93da7b670a169ca545d9ce9acef7cfb126b0b1565",
+      "bytes": 1113
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Package_QFP__LQFP-100_14x14mm_P0.5mm.kicad_mod",
+      "sha256": "09e9bd0aee6a8804c44f75a19e0ab582ac75f64e049d78af7baab613ec390dd6",
+      "bytes": 15272
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Package_SO__TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "sha256": "eb1798e27c940abc1ea6193243d697491fe66cc8b4a74b61bc3bcf062df6f4fd",
+      "bytes": 4643
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Package_TO_SOT_SMD__SOT-23-5.kicad_mod",
+      "sha256": "4ab4357c8c2faa51d682baddc47bf68de6e6d9d4e1ddff14247532f6819ce7b0",
+      "bytes": 3999
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Resistor_SMD__R_0603_1608Metric.kicad_mod",
+      "sha256": "9a577efa624abe7b960e4cc5f9ee32c42d7069ef90d0ed30115095e4fa4abd21",
+      "bytes": 1682
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/licenses/CC-BY-SA-4.0.txt",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "bytes": 20138
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/licenses/KiCad-LIBRARY-LICENSE.md",
+      "sha256": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+      "bytes": 2101
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step",
+      "sha256": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+      "bytes": 286283
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+      "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+      "bytes": 40618
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+      "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+      "bytes": 198789
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+      "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+      "bytes": 43450
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/51720097260f-LQFP-100_14x14mm_P0.5mm.step",
+      "sha256": "51720097260ffba41c3062f85f67623721102fa535901c47cb555a1f444feeb3",
+      "bytes": 1335919
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/720a6eab0024-SOT-23-5.step",
+      "sha256": "720a6eab0024069bbee68e7cb4c3ff1149468a34611225cdc852662c5d0ec2b7",
+      "bytes": 87532
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/a74079b8d06b-PinHeader_1x04_P2.54mm_Vertical.step",
+      "sha256": "a74079b8d06bda78847623b39ee1855ffd1d9a8c1e896b349e4f1dc2056d44d9",
+      "bytes": 145684
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/d6113af109a1-PinHeader_1x06_P2.54mm_Vertical.step",
+      "sha256": "d6113af109a14a67c50dcefd1cfc7b43b59b59afa85d808b2319e2452da91318",
+      "bytes": 215953
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/ea4d0799007e-PinHeader_1x02_P2.54mm_Vertical.step",
+      "sha256": "ea4d0799007ebdd3945072bf255d673d2fe87eb05fda85fd8d7993ad9397da41",
+      "bytes": 75616
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/models/f03b716e453f-PinHeader_1x05_P2.54mm_Vertical.step",
+      "sha256": "f03b716e453f6d4f2a111a227c671d96f92708e72a5a663cd4889296d021f4c3",
+      "bytes": 180757
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lib/provenance.json",
+      "sha256": "26699c0b94e2feba794371d20795656706fa464222bd48e6331c85866d1f6397",
+      "bytes": 20908
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_pcb",
+      "sha256": "52a472c60c1eb7a7e081ec5caf77f4603eeb55fe347a396121b016f60cceeb94",
+      "bytes": 483463
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_prl",
+      "sha256": "b9bc89ab59b80d418aebf395f76eb03c97b912e9cc0bd079795d665f771ac105",
+      "bytes": 2297
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_pro",
+      "sha256": "caf3e155f93057637302ccfed84499d1559a4ecc7d7f77bc9d263ecadb28c918",
+      "bytes": 681
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_sch",
+      "sha256": "d8894707ef4c05177146ab67e302a790c5e3e4316a8af51dba0dcfba505e9c02",
+      "bytes": 247211
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/parts.json",
+      "sha256": "0a3d43ca84da24627098086b754edd36edb392a7fd9872900fcb47ed216ab506",
+      "bytes": 262691
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/preview/pcb-bottom.svg",
+      "sha256": "e1a64f1cc1368525314c897d47fb81891855bff783ca397228e3e9b72eeeb5bc",
+      "bytes": 27999
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/preview/pcb-top.svg",
+      "sha256": "63aa481494543228e631ec6b783315cd993b8b84f7e94af25c3c6bc2e793504f",
+      "bytes": 290687
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/preview/schematic-regions.json",
+      "sha256": "a5a14e2a8649dba29844d889448478d54e57078e9cfbe0206637ac4d022a95b0",
+      "bytes": 16682
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/preview/schematic.svg",
+      "sha256": "cefebd0fac71465f621824f2c0cdda80427c11d3c48db942a2413e886dbcc702",
+      "bytes": 2576445
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/reports/connectivity.json",
+      "sha256": "52085e81fa84a5d1863e931a810e565573344ef925987164b55c1a934fc17582",
+      "bytes": 212
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/reports/drc.json",
+      "sha256": "132b9ab75d9139860d789d42c7fd99e076bc2b3a8df0149980ba7068740f14b7",
+      "bytes": 1067
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/reports/erc.json",
+      "sha256": "5a2c7dce7933d9dac3922d20eff36ba15788c63f0f537a013da34b9a3fd9ea11",
+      "bytes": 983
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/reports/netlist.xml",
+      "sha256": "53631ebccfc1663907c2990585832a923b18df092420d95742c801cd02777561",
+      "bytes": 128170
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/reports/pcb-readback.json",
+      "sha256": "501161902cdc25204f4b15fa30c8894be30aa1b62fb0474f93c85581d8430644",
+      "bytes": 263928
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/reports/routing-status.json",
+      "sha256": "eddd674c5a7e0ce9c08de4cc4855a146ec1da5cd5612dd6777543b0d3016595d",
+      "bytes": 184
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/schematic-positions.json",
+      "sha256": "2d1e54e06e24ecf01d627d2656734c8bb235256ff949d8c676c7613a9f28ca9a",
+      "bytes": 6618
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/sym-lib-table",
+      "sha256": "9ddcc657a7c06d15bf0bd8b43a5f2ce2dbc36c84cc6ead597fcf4039fcfc137d",
+      "bytes": 189
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/verification.json",
+      "sha256": "54c2d38ee1bec4c01c50c8b72ffb1d0064c0c81e8dc0358e3835cde30ccfd86c",
+      "bytes": 1406
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Cu.gbr",
+      "sha256": "e603f8bff1b6700504779e755b2a1ecac5c998bae40b62126144b98fbe34de6c",
+      "bytes": 7438
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Mask.gbr",
+      "sha256": "91b01a6119569efa8fc93ac9b69ecddccc58d3ff9040b7ea940c7626cc6a409a",
+      "bytes": 2054
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Paste.gbr",
+      "sha256": "1007825140dc9cb18419137efccf7f1e325bbf9d7de15f97e95e4b2164b8580f",
+      "bytes": 455
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Silkscreen.gbr",
+      "sha256": "6a8899af57eba5811efb8863c7d7c8a741fe86af6595e26c9a4b5cdc3869c09e",
+      "bytes": 456
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-Edge_Cuts.gbr",
+      "sha256": "84c844bb4e9639d9c80f1307b4c7d9cf6670916711d8cc370536d1639e1ffe9c",
+      "bytes": 685
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Cu.gbr",
+      "sha256": "c4cd0f1d506f4d1e8d9659cc4266efd8c5de6e37473a5ce0a9472a4403230ff9",
+      "bytes": 37759
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Mask.gbr",
+      "sha256": "c59c513b128d9ff783e101484b6e28044121931a9bfa2af2adcd17435e374666",
+      "bytes": 9840
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Paste.gbr",
+      "sha256": "5b1c946a19ecf8c5389ca9e86b7032cc09a747dcbb05583e06ae4da19cc77d62",
+      "bytes": 8221
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Silkscreen.gbr",
+      "sha256": "006815dc4f61702ac201bd6a03b16b5af095a06e695f4ced2fe48348022dd79f",
+      "bytes": 98858
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-In1_Cu.gbr",
+      "sha256": "ea881fc74fee1cc8b2b929e15b132a0ed1bae1d2a8d42c7b2ebffb41abb57e7b",
+      "bytes": 17093
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-In2_Cu.gbr",
+      "sha256": "0fa674891081bce7406240f71cb00b525740ee488fc01f6d9b711bdf785b2324",
+      "bytes": 12783
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-NPTH.drl",
+      "sha256": "426a2385d0cf12bebeb48fbe0b8c49e7677f9ac780dc0657fcffea83b8b4ac30",
+      "bytes": 380
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-PTH.drl",
+      "sha256": "506c61f2bca2fdd04deb557ff89370c3ac57f25b663edff2d603240f328d8fd8",
+      "bytes": 2589
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-job.gbrjob",
+      "sha256": "ac52da13ed43b2ea947266dee9ca33a23157b8f37fa69e88613b4b249f9effac",
+      "bytes": 3587
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/cam/inspection-proof.json",
+      "sha256": "3d93f7b2b49b228d5f4218f473d7cee9a54abc89422862d0d1466ed9b7fe6f96",
+      "bytes": 7382
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/design.json",
+      "sha256": "ccf1106458358595acde3e90ca886a996840d6b9ab30c000f6bf665d0870c18b",
+      "bytes": 196523
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/fp-lib-table",
+      "sha256": "358d43bb3085d4e731ba71f9f2dbb28d4b39ab1e1aacc5ccf85e680f96381745",
+      "bytes": 185
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pcb",
+      "sha256": "3f3a0386c6df8d306067c083721e30d4abd90edf70eefed63fd161a670c1689e",
+      "bytes": 352952
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_prl",
+      "sha256": "62888652507cc952037dc424f3f28937be79c3de53a427dcb106f8817304199d",
+      "bytes": 2297
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pro",
+      "sha256": "a19b548ac8d2eb61078c75a928c6c37f2badd17f68cd75b5f7a6a8dfd3494025",
+      "bytes": 681
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_sch",
+      "sha256": "cad25637686387494b006d07aca1716ac90962afc4ee9b65f1d339df9c97c888",
+      "bytes": 209441
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.kicad_sym",
+      "sha256": "2e6f63d63d11b6f999f4bda9ddce32baf182c1da97c35b2d9c89f0db3797671c",
+      "bytes": 83139
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Capacitor_SMD__C_0603_1608Metric.kicad_mod",
+      "sha256": "0aca0a212eca3023888b6afbe66cc257e2929733e10e8bc459be5159f30072cb",
+      "bytes": 1666
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x02_P2.54mm_Vertical.kicad_mod",
+      "sha256": "f3c98380fbf17befe4c2b5fb79877dbc7b4c426d2b6e25f0cc6cf87fd657efcd",
+      "bytes": 2372
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x03_P2.54mm_Vertical.kicad_mod",
+      "sha256": "d349e9baeb143f3e006436835bf673564e8014db9fb71ea29b3a3cbc62bf04b4",
+      "bytes": 2487
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical.kicad_mod",
+      "sha256": "45f0027f2197ec20331d8257bf21d515d435eb54bd845db4b97e4ddc9abe2526",
+      "bytes": 2588
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x05_P2.54mm_Vertical.kicad_mod",
+      "sha256": "3bc37dea9fbe822e552b9233ccc5e354282d0f364c2d2e7700464287ced439dc",
+      "bytes": 2728
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical.kicad_mod",
+      "sha256": "01c292cbfbc7f2202f1e72e7d92bcfb2eeba43f95a282366b87f24f3c9a223c5",
+      "bytes": 2843
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical.kicad_mod",
+      "sha256": "c7813974ed560fe5d1a6ab1ebe092c0f062e15439c8369102516d9645882f882",
+      "bytes": 3075
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/MountingHole__MountingHole_3.2mm_M3.kicad_mod",
+      "sha256": "fbfbf1fd838faea96bb513a93da7b670a169ca545d9ce9acef7cfb126b0b1565",
+      "bytes": 1113
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Package_QFP__LQFP-100_14x14mm_P0.5mm.kicad_mod",
+      "sha256": "09e9bd0aee6a8804c44f75a19e0ab582ac75f64e049d78af7baab613ec390dd6",
+      "bytes": 15272
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm.kicad_mod",
+      "sha256": "2e5eaa99575451f5370c14e856b69c22cea43f60cf9ff0ace7a3654f567d1cb2",
+      "bytes": 4777
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Package_SO__TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "sha256": "eb1798e27c940abc1ea6193243d697491fe66cc8b4a74b61bc3bcf062df6f4fd",
+      "bytes": 4643
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Package_TO_SOT_SMD__SOT-23-5.kicad_mod",
+      "sha256": "4ab4357c8c2faa51d682baddc47bf68de6e6d9d4e1ddff14247532f6819ce7b0",
+      "bytes": 3999
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Resistor_SMD__R_0603_1608Metric.kicad_mod",
+      "sha256": "9a577efa624abe7b960e4cc5f9ee32c42d7069ef90d0ed30115095e4fa4abd21",
+      "bytes": 1682
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/licenses/CC-BY-SA-4.0.txt",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "bytes": 20138
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/licenses/KiCad-LIBRARY-LICENSE.md",
+      "sha256": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+      "bytes": 2101
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step",
+      "sha256": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+      "bytes": 286283
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/159663ceb2b4-SOIC-16W_7.5x10.3mm_P1.27mm.step",
+      "sha256": "159663ceb2b4996b1b89d3111e4a355fc27de3e24d3570f50e5ed9086e0d73af",
+      "bytes": 223477
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/1875571c326d-R_0603_1608Metric.step",
+      "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+      "bytes": 40618
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+      "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+      "bytes": 198789
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+      "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+      "bytes": 43450
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/51720097260f-LQFP-100_14x14mm_P0.5mm.step",
+      "sha256": "51720097260ffba41c3062f85f67623721102fa535901c47cb555a1f444feeb3",
+      "bytes": 1335919
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/720a6eab0024-SOT-23-5.step",
+      "sha256": "720a6eab0024069bbee68e7cb4c3ff1149468a34611225cdc852662c5d0ec2b7",
+      "bytes": 87532
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/a74079b8d06b-PinHeader_1x04_P2.54mm_Vertical.step",
+      "sha256": "a74079b8d06bda78847623b39ee1855ffd1d9a8c1e896b349e4f1dc2056d44d9",
+      "bytes": 145684
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/b91b4ac5acf1-PinHeader_1x03_P2.54mm_Vertical.step",
+      "sha256": "b91b4ac5acf1a0d28a676703db972d17b8f11ef26a85b58d60786a69246b921b",
+      "bytes": 110633
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/d6113af109a1-PinHeader_1x06_P2.54mm_Vertical.step",
+      "sha256": "d6113af109a14a67c50dcefd1cfc7b43b59b59afa85d808b2319e2452da91318",
+      "bytes": 215953
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/ea4d0799007e-PinHeader_1x02_P2.54mm_Vertical.step",
+      "sha256": "ea4d0799007ebdd3945072bf255d673d2fe87eb05fda85fd8d7993ad9397da41",
+      "bytes": 75616
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/models/f03b716e453f-PinHeader_1x05_P2.54mm_Vertical.step",
+      "sha256": "f03b716e453f6d4f2a111a227c671d96f92708e72a5a663cd4889296d021f4c3",
+      "bytes": 180757
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/lib/provenance.json",
+      "sha256": "6365585d9241e032c390a8bf0c92e1a539040b95ed3b5d4412319b06f2fb4df2",
+      "bytes": 15131
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/parts.json",
+      "sha256": "ce77d66fbbe40ae7fc4ab9a886bf0cf079d3f4a9f8d682348450bcf27509db51",
+      "bytes": 194625
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/preview/pcb-bottom.svg",
+      "sha256": "b3d954621384072d5ceedcc6e38eb5b1ae56ab5bb940ed757a8bbdc21be56cc8",
+      "bytes": 19986
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/preview/pcb-top.svg",
+      "sha256": "18337f3cf8c5a83cb1f81dc6f2cbdf57ee7613000cdf29bcfa0d3fd80a58ad91",
+      "bytes": 226158
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/preview/schematic-regions.json",
+      "sha256": "a90f18cbd6aed90c9190f1bf701a573b4c2cbcfa078d4d1bd5b3ab91c6ad78fc",
+      "bytes": 12304
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/preview/schematic.svg",
+      "sha256": "0b6ee1b54d24f6bc846c499641d352679f2aa24abf95a9c3ead0a2db2badb1be",
+      "bytes": 1983860
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/reports/connectivity.json",
+      "sha256": "560efcec40c2f5df92ffe0bda60bc282dc4276f1a0ef5b8bbd46be4949e74326",
+      "bytes": 212
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/reports/drc.json",
+      "sha256": "b32a85fc800c916a91b0aedaf8dea1abd06eb334e3e7c0b0fd977ed05711e22a",
+      "bytes": 1067
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/reports/erc.json",
+      "sha256": "95535b63e1045ab8bd17064e96ed84ba1e573ccfd35b33c4a96d1f17a110f4bf",
+      "bytes": 983
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/reports/netlist.xml",
+      "sha256": "0af0d8ee89b5f29debcc3fbd473349d3f2094a03db8ac2aba7bc026f6659cfb5",
+      "bytes": 103314
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/reports/pcb-readback.json",
+      "sha256": "ccf1106458358595acde3e90ca886a996840d6b9ab30c000f6bf665d0870c18b",
+      "bytes": 196523
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/reports/routing-status.json",
+      "sha256": "eddd674c5a7e0ce9c08de4cc4855a146ec1da5cd5612dd6777543b0d3016595d",
+      "bytes": 184
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/schematic-positions.json",
+      "sha256": "a30f7a80948b690693c4b894472c8c3f6abdd5a6b4ca54f4e7b002adc0f2661d",
+      "bytes": 4780
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/sym-lib-table",
+      "sha256": "9ddcc657a7c06d15bf0bd8b43a5f2ce2dbc36c84cc6ead597fcf4039fcfc137d",
+      "bytes": 189
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/verification.json",
+      "sha256": "a6fd414e3dbde06021605efca67015daa4429d00fc4c64c85acf7d600607545b",
+      "bytes": 1523
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/design.json",
+      "sha256": "f214929209f1fc098c57d35d34f51efb90af2e20bafd5fe83a790ecaefeac8d3",
+      "bytes": 87180
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/fp-lib-table",
+      "sha256": "358d43bb3085d4e731ba71f9f2dbb28d4b39ab1e1aacc5ccf85e680f96381745",
+      "bytes": 185
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.kicad_sym",
+      "sha256": "10060c830dcb5907ff775b074e3d1c9edf265d90c71e1041d5ae7c21867bce55",
+      "bytes": 20325
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Capacitor_SMD__C_0603_1608Metric.kicad_mod",
+      "sha256": "0aca0a212eca3023888b6afbe66cc257e2929733e10e8bc459be5159f30072cb",
+      "bytes": 1666
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical.kicad_mod",
+      "sha256": "c7813974ed560fe5d1a6ab1ebe092c0f062e15439c8369102516d9645882f882",
+      "bytes": 3075
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/MountingHole__MountingHole_3.2mm_M3.kicad_mod",
+      "sha256": "fbfbf1fd838faea96bb513a93da7b670a169ca545d9ce9acef7cfb126b0b1565",
+      "bytes": 1113
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm.kicad_mod",
+      "sha256": "071c53603981c97959947db1dd6288c9871c280b910fc5e852d765c2ef46e36a",
+      "bytes": 3277
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Package_SO__TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "sha256": "eb1798e27c940abc1ea6193243d697491fe66cc8b4a74b61bc3bcf062df6f4fd",
+      "bytes": 4643
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1.kicad_mod",
+      "sha256": "63b0ee8f4395f2ddb2bea5415d1037ca071d10b0bcbe05a5d4b4828d64133377",
+      "bytes": 9987
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Resistor_SMD__R_0603_1608Metric.kicad_mod",
+      "sha256": "9a577efa624abe7b960e4cc5f9ee32c42d7069ef90d0ed30115095e4fa4abd21",
+      "bytes": 1682
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.kicad_mod",
+      "sha256": "2c5af89d0ca591c8c3334a0ac2efb15ec1ab889daa20d0ae0bce81e0addd2363",
+      "bytes": 6156
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/licenses/CC-BY-SA-4.0.txt",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "bytes": 20138
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/licenses/KiCad-LIBRARY-LICENSE.md",
+      "sha256": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+      "bytes": 2101
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/0652e8cdd874-Infineon_PG-HSOF-8-1.step",
+      "sha256": "0652e8cdd874cda4aea35fe725bb43e669be09363cb60ad1e7000fe2e3e588d6",
+      "bytes": 114374
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step",
+      "sha256": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+      "bytes": 286283
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+      "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+      "bytes": 420297
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+      "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+      "bytes": 40618
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+      "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+      "bytes": 198789
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+      "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+      "bytes": 43450
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/5d00b3b9ec21-WSON-8_4x4mm_P0.8mm.step",
+      "sha256": "5d00b3b9ec212d15aae0b4defc46fef11777f05b27fa55a6aff06bfa447b2986",
+      "bytes": 99660
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/provenance.json",
+      "sha256": "54537d1ffac6248f3cd324aebffe3dc24edb3af0737432a7abfc5d514b189059",
+      "bytes": 8616
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_pcb",
+      "sha256": "1565ccada1c4836a66525de4085098ce7881f611a15276836f5b6f9116f7a4c1",
+      "bytes": 475718
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_prl",
+      "sha256": "1833bcb3036a695b1fa52e56c718015b47bbc5d5afb3ee5b56fb7d7d20c2b866",
+      "bytes": 2297
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_pro",
+      "sha256": "0b6a54c148f8d5d341c644c815fdea03f295a5f0d0726f763d178d7e71f07f4f",
+      "bytes": 681
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_sch",
+      "sha256": "ba4ad4a7ee912d54e25c0a003c5fc1e1881371a4e20ffe0fcf7a0ccf3b6f89b4",
+      "bytes": 82383
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/parts.json",
+      "sha256": "c2e805f41aa76d89f93d82914398b4cb47da258512b2283f97c5d594f47e66b4",
+      "bytes": 85535
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/power-conductor-screen.json",
+      "sha256": "44f79d1f1ceb53da94cd8817042019a4c7b4e084a8ee328b31978321f51ebceb",
+      "bytes": 25062
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/power-copper-plan.json",
+      "sha256": "e3871f55e91daaac701a9ce600b425a96a2c04a864bc87b6d6b0343c1a1bf4de",
+      "bytes": 11205
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/preview/pcb-bottom.svg",
+      "sha256": "d3fcc28baf5fb79b97de625653ff477d9d13ad99bc4af0ef2865f364adb83c6d",
+      "bytes": 27623
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/preview/pcb-top.svg",
+      "sha256": "13a2985b5ab305b70e8cc8fe93e8ef8e443591abf020aca7a9a70bfdef94eb4b",
+      "bytes": 103939
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/preview/schematic-regions.json",
+      "sha256": "541fdc129ee17b7980455ffa751666c1a6767470dcd33d8251c0445d48d7d342",
+      "bytes": 7242
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/preview/schematic.svg",
+      "sha256": "11bd66c94e9cc60ca0dba42103d27710ff3e0cc6fe2be2222a3881830bf2d71f",
+      "bytes": 1105447
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/reports/connectivity.json",
+      "sha256": "e8886dfc50c7010fd2a3e0e07742aa1b232a248bda3de5167f94d3f5b454a7c9",
+      "bytes": 208
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/reports/drc.json",
+      "sha256": "e645ca74ceb0f2d6aac0ef88ad55c4e9d43aad09a145c9c25ae653b8dd23c32b",
+      "bytes": 1067
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/reports/erc.json",
+      "sha256": "0be5b4d86c16a5a1aa4823b49bc184e9e354f321ef1747caa63d1e398ff9d529",
+      "bytes": 983
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/reports/netlist.xml",
+      "sha256": "2be962d3ea07378498ef630c7652f8e444a9b5694c44efe13556121c43c68549",
+      "bytes": 47366
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/reports/pcb-readback.json",
+      "sha256": "f214929209f1fc098c57d35d34f51efb90af2e20bafd5fe83a790ecaefeac8d3",
+      "bytes": 87180
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/reports/removed-track-stubs.json",
+      "sha256": "fb99e189623bfb55aaa86e9fd88a0706b637ca8d05995f36c80d538638183907",
+      "bytes": 204
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/reports/routing-status.json",
+      "sha256": "5656235d369304ace45becc0967a0b6b83aa2516f92b0ccf2d2da51897aa9aa2",
+      "bytes": 184
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/reports/signal-routing-policy.json",
+      "sha256": "b8f6a0e2b6b46b81b0ab08358cfa93c67c960877ce1777762abb306009b1a210",
+      "bytes": 7452
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/reports/stub-inspection-0.json",
+      "sha256": "ae0ddd24677cb54f7cf8a6f2cd3f32b79a98d07e9f6f67bc9eb862161f15460a",
+      "bytes": 1067
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/reports/via-annular-reinforcement.json",
+      "sha256": "7104436211d3e256d0fd8216269af13723b1a2c1314bb924f069ae7f84c61f0d",
+      "bytes": 20
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/schematic-positions.json",
+      "sha256": "0f4429138205179ae60170df79e07be3da0c161fde211731531d7058b6aa0e4b",
+      "bytes": 2978
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/sym-lib-table",
+      "sha256": "9ddcc657a7c06d15bf0bd8b43a5f2ce2dbc36c84cc6ead597fcf4039fcfc137d",
+      "bytes": 189
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/verification.json",
+      "sha256": "c856d1ac723420d3758b3e3d21aeecf92184fa417e5e7bc11836c1116f930cb2",
+      "bytes": 1841
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/design.json",
+      "sha256": "6bd217bc14834ee09e51954fc5099d5456bd7db3267f2056406bd5e925d4c1a0",
+      "bytes": 196332
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/fp-lib-table",
+      "sha256": "358d43bb3085d4e731ba71f9f2dbb28d4b39ab1e1aacc5ccf85e680f96381745",
+      "bytes": 185
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_pcb",
+      "sha256": "7b1cf57c582fce0da923a6ce9c38c28c81e967dccede5aa7925e4d806b67a131",
+      "bytes": 1086234
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_prl",
+      "sha256": "982cfb9f150c477a641cd900f015e5a672415273cac974d4f98ab8592abed621",
+      "bytes": 2300
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_pro",
+      "sha256": "0e64065ddd75f8fde739d3ca410e494a20b2ab3da2d05165c2cd2868217e8cd7",
+      "bytes": 684
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_sch",
+      "sha256": "7d7b927232734951963c3e7e9ffedf63f9fbf095c8e3c0c64f6207329bd1dba5",
+      "bytes": 156253
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.kicad_sym",
+      "sha256": "b6bdb66203f882a2d4757bdd23d6876fe2c13b1017d25007aedaed0293d59cda",
+      "bytes": 26445
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Capacitor_SMD__C_0603_1608Metric.kicad_mod",
+      "sha256": "0aca0a212eca3023888b6afbe66cc257e2929733e10e8bc459be5159f30072cb",
+      "bytes": 1666
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x10_P2.54mm_Vertical.kicad_mod",
+      "sha256": "67b75c0fdc03fd70da8ba229052428da5303a75dfe1c06fddf4a846d65b1a1fa",
+      "bytes": 3309
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/MountingHole__MountingHole_3.2mm_M3.kicad_mod",
+      "sha256": "fbfbf1fd838faea96bb513a93da7b670a169ca545d9ce9acef7cfb126b0b1565",
+      "bytes": 1113
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm.kicad_mod",
+      "sha256": "071c53603981c97959947db1dd6288c9871c280b910fc5e852d765c2ef46e36a",
+      "bytes": 3277
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Package_SO__TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "sha256": "eb1798e27c940abc1ea6193243d697491fe66cc8b4a74b61bc3bcf062df6f4fd",
+      "bytes": 4643
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1.kicad_mod",
+      "sha256": "63b0ee8f4395f2ddb2bea5415d1037ca071d10b0bcbe05a5d4b4828d64133377",
+      "bytes": 9987
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Package_TO_SOT_THT__TO-247-2_Vertical.kicad_mod",
+      "sha256": "ea8b9cdd3eb75c08ae98ca704c5ab5cbede8b9abdb9787efe2a4b8bdf4fb3d9e",
+      "bytes": 2423
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Resistor_SMD__R_0603_1608Metric.kicad_mod",
+      "sha256": "9a577efa624abe7b960e4cc5f9ee32c42d7069ef90d0ed30115095e4fa4abd21",
+      "bytes": 1682
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Resistor_THT__R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal.kicad_mod",
+      "sha256": "45c4b2ae336c092ae7e3d8012d14c400a15081cfeb949f57ca6c9a1a43a3dfaa",
+      "bytes": 2005
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.kicad_mod",
+      "sha256": "2c5af89d0ca591c8c3334a0ac2efb15ec1ab889daa20d0ae0bce81e0addd2363",
+      "bytes": 6156
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/licenses/CC-BY-SA-4.0.txt",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "bytes": 20138
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/licenses/KiCad-LIBRARY-LICENSE.md",
+      "sha256": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+      "bytes": 2101
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/0652e8cdd874-Infineon_PG-HSOF-8-1.step",
+      "sha256": "0652e8cdd874cda4aea35fe725bb43e669be09363cb60ad1e7000fe2e3e588d6",
+      "bytes": 114374
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+      "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+      "bytes": 420297
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/1875571c326d-R_0603_1608Metric.step",
+      "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+      "bytes": 40618
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+      "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+      "bytes": 198789
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+      "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+      "bytes": 43450
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/5d00b3b9ec21-WSON-8_4x4mm_P0.8mm.step",
+      "sha256": "5d00b3b9ec212d15aae0b4defc46fef11777f05b27fa55a6aff06bfa447b2986",
+      "bytes": 99660
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/893d74ddf887-TO-247-2_Vertical.step",
+      "sha256": "893d74ddf8871c7c8b80ebd737622fd0a977d5b20e0e15104d8433b9f0b699b0",
+      "bytes": 95135
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/a2f7a9c513c3-PinHeader_1x10_P2.54mm_Vertical.step",
+      "sha256": "a2f7a9c513c3be0cbd5de8cdd22fdbf1c2e3510c72d682fd089d252fe71b9dc7",
+      "bytes": 356629
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/be0f51563189-R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal.step",
+      "sha256": "be0f515631891f3cd1f9591c8d71132684131337f901f23ee56d7887f477d710",
+      "bytes": 24503
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/lib/provenance.json",
+      "sha256": "88fba3be7282bf1d7c7fb3cb89f71212d7c4f5831961aaf8a040ef3237d9ea4d",
+      "bytes": 18503
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/parts.json",
+      "sha256": "e5973682f150ada704dd91b83e8932e77ac09aa9f54d1efe7f69f16792e1463e",
+      "bytes": 193955
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/power-conductor-screen.json",
+      "sha256": "f827c7027733316dd2aa472ef3baf6b94d23f5354e39ee7ff5e2904efaba65c5",
+      "bytes": 39956
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/power-copper-plan.json",
+      "sha256": "3d92781dd968b4a77db7e2f227fb63da06c2ad67e974c1dbd5f8e4487c517574",
+      "bytes": 26948
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/preview/pcb-bottom.svg",
+      "sha256": "b16d845d229cec4e098548f827f41e9359f46fd3ac6fcc33617a9cf56a9992ee",
+      "bytes": 58212
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/preview/pcb-top.svg",
+      "sha256": "cb39f51750216339b9f496a74df912440bcaa1baea7f3eba73a7a92fab4e6887",
+      "bytes": 212474
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/preview/schematic-regions.json",
+      "sha256": "6a66637b1dae8c1c3920a3f2c73273749c9ea8c226118f33afa647d464628788",
+      "bytes": 15060
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/preview/schematic.svg",
+      "sha256": "3614d4c6064bcf2810877f2e49e3ed61fa48caa7553b56aba9e97365075c62b5",
+      "bytes": 1898806
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/connectivity.json",
+      "sha256": "e266627dc428068e17f89d222ec749056126e497594d6d0e1a65dd27e44c7059",
+      "bytes": 212
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/drc.json",
+      "sha256": "4085259bcffbe091b300c11ca16c3aa2409ef6ec0f906703c5be57128f6f71af",
+      "bytes": 1070
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/erc.json",
+      "sha256": "7cbe8873c32ccf11d192d4444729345bf4abca4e67fb8800ac97e9abb97a1a5a",
+      "bytes": 986
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/netlist.xml",
+      "sha256": "1ef775c1ec181dd085d9bc2de5621af8c9c1179e086e0566a2ada913a45356e8",
+      "bytes": 94592
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/pcb-readback.json",
+      "sha256": "6bd217bc14834ee09e51954fc5099d5456bd7db3267f2056406bd5e925d4c1a0",
+      "bytes": 196332
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/removed-track-stubs.json",
+      "sha256": "0f09ffc423456e5c179aa1364e38c3a6234084b53e1b3ba6a5ed8150b58c8645",
+      "bytes": 464
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/routing-status.json",
+      "sha256": "5656235d369304ace45becc0967a0b6b83aa2516f92b0ccf2d2da51897aa9aa2",
+      "bytes": 184
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/signal-routing-policy.json",
+      "sha256": "43404e3da81d857588202e12d086f05aead0586d21b65618e3bb9995a1180267",
+      "bytes": 15201
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/stub-inspection-0.json",
+      "sha256": "53eaab5800001dac7423f599b7ca697ee6932ec8b431c4c9d65c44dc039cfd3e",
+      "bytes": 1571
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/stub-inspection-1.json",
+      "sha256": "da6cb096e3035540e8dc4425bdc5090749307fcfdfc98b6c385e9d899b487dcc",
+      "bytes": 1070
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/reports/via-annular-reinforcement.json",
+      "sha256": "7104436211d3e256d0fd8216269af13723b1a2c1314bb924f069ae7f84c61f0d",
+      "bytes": 20
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/schematic-positions.json",
+      "sha256": "1034b91a2787849e48734312e8f9eccfc06b8b82af912d9d69d675732d0ec6a7",
+      "bytes": 6082
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/sym-lib-table",
+      "sha256": "9ddcc657a7c06d15bf0bd8b43a5f2ce2dbc36c84cc6ead597fcf4039fcfc137d",
+      "bytes": 189
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/verification.json",
+      "sha256": "a9ecba30ab6c211f616f825e13e2cf8207fa835f06e6b98d0b5f97fcac106cab",
+      "bytes": 2048
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/design.json",
+      "sha256": "46d3238fc2c16940babc829b671943f88e436278585a1bdf729950fb650dc8d5",
+      "bytes": 181133
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/fp-lib-table",
+      "sha256": "358d43bb3085d4e731ba71f9f2dbb28d4b39ab1e1aacc5ccf85e680f96381745",
+      "bytes": 185
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_pcb",
+      "sha256": "950a7d982345e638e6db203829d15777aef01342b59b713c8d634687bdc8efa4",
+      "bytes": 1012426
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_prl",
+      "sha256": "7b8126dc04eb2782032d263522f952f8b84a868a47c3dbf3531a2b791db797c6",
+      "bytes": 2300
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_pro",
+      "sha256": "086d54e9eb2fa79addf44b81f78c5b23a290efb3028fef1bf81fdec3589bd6ed",
+      "bytes": 684
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_sch",
+      "sha256": "c545ec340ffec2adba5d4095bf3dd0a72fa59e850144285974feeab6ee687301",
+      "bytes": 152320
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.kicad_sym",
+      "sha256": "498e9bdbe3fd03f4c803925f52132f68c52f194b63fb8b3c79d233bac3236721",
+      "bytes": 30707
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Capacitor_SMD__C_0603_1608Metric.kicad_mod",
+      "sha256": "0aca0a212eca3023888b6afbe66cc257e2929733e10e8bc459be5159f30072cb",
+      "bytes": 1666
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Capacitor_THT__C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4.kicad_mod",
+      "sha256": "816e7431843852eb0dfbf00bb4416d5afe99f68bbeabafd57da54fcaa808a745",
+      "bytes": 1759
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical.kicad_mod",
+      "sha256": "c7813974ed560fe5d1a6ab1ebe092c0f062e15439c8369102516d9645882f882",
+      "bytes": 3075
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/MountingHole__MountingHole_3.2mm_M3.kicad_mod",
+      "sha256": "fbfbf1fd838faea96bb513a93da7b670a169ca545d9ce9acef7cfb126b0b1565",
+      "bytes": 1113
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm.kicad_mod",
+      "sha256": "2e5eaa99575451f5370c14e856b69c22cea43f60cf9ff0ace7a3654f567d1cb2",
+      "bytes": 4777
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Package_SO__TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "sha256": "eb1798e27c940abc1ea6193243d697491fe66cc8b4a74b61bc3bcf062df6f4fd",
+      "bytes": 4643
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Package_TO_SOT_SMD__SOT-23-5.kicad_mod",
+      "sha256": "4ab4357c8c2faa51d682baddc47bf68de6e6d9d4e1ddff14247532f6819ce7b0",
+      "bytes": 3999
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Package_TO_SOT_SMD__TO-263-7_TabPin8.kicad_mod",
+      "sha256": "31dc883e29a402e0728ab2aab7d0fea3b596633c1238120edf028bae322afb69",
+      "bytes": 5393
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/Resistor_SMD__R_0603_1608Metric.kicad_mod",
+      "sha256": "9a577efa624abe7b960e4cc5f9ee32c42d7069ef90d0ed30115095e4fa4abd21",
+      "bytes": 1682
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.kicad_mod",
+      "sha256": "57667ee25bdc5944af6a55ab01249520655c083035881e079db1332018769273",
+      "bytes": 3824
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/NeoReference.pretty/TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.kicad_mod",
+      "sha256": "2c5af89d0ca591c8c3334a0ac2efb15ec1ab889daa20d0ae0bce81e0addd2363",
+      "bytes": 6156
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/licenses/CC-BY-SA-4.0.txt",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "bytes": 20138
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/licenses/KiCad-LIBRARY-LICENSE.md",
+      "sha256": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+      "bytes": 2101
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step",
+      "sha256": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+      "bytes": 286283
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/159663ceb2b4-SOIC-16W_7.5x10.3mm_P1.27mm.step",
+      "sha256": "159663ceb2b4996b1b89d3111e4a355fc27de3e24d3570f50e5ed9086e0d73af",
+      "bytes": 223477
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+      "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+      "bytes": 420297
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+      "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+      "bytes": 40618
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/2684469b03d2-TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step",
+      "sha256": "2684469b03d2dd46f26862eb86eb283215344c311dd485db877e7139b5381497",
+      "bytes": 70419
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/34b8121b216e-TO-263-7_TabPin8.step",
+      "sha256": "34b8121b216e7b6490402befe573a69b06919acafd33d6e8da88bd238574da52",
+      "bytes": 244220
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+      "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+      "bytes": 198789
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+      "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+      "bytes": 43450
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/720a6eab0024-SOT-23-5.step",
+      "sha256": "720a6eab0024069bbee68e7cb4c3ff1149468a34611225cdc852662c5d0ec2b7",
+      "bytes": 87532
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/provenance.json",
+      "sha256": "daad1b51945c7186a4734d9e46e59c5facd709def34e151f013d56624717b97a",
+      "bytes": 17337
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/parts.json",
+      "sha256": "1605a3b9203b73a7589d01afe920111b17dae7f76a3c903ecb74c7184da26b18",
+      "bytes": 179254
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/power-conductor-screen.json",
+      "sha256": "8d2d94668fae5a326447f730a404dee68b3ab410bb218a18e41dd0b36e238156",
+      "bytes": 52614
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/power-copper-plan.json",
+      "sha256": "ae25e7ffc4c2d98b3e6eeb8a868be112e0d360255f2e531b6ee7db06f95561b5",
+      "bytes": 25325
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/preview/pcb-bottom.svg",
+      "sha256": "f0b46015ed230da512e67b6520780e45c4a71cfebd1af3a135e811be1437f067",
+      "bytes": 60953
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/preview/pcb-top.svg",
+      "sha256": "17c5806c9a553ee49553c46bc9f65becc6eedc9bdb391621fe9510391af72669",
+      "bytes": 215958
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/preview/schematic-regions.json",
+      "sha256": "5b9d65a3e03d129c03ec516dc0a8cbb885a617a5dade4a695b51bfad66dcdeef",
+      "bytes": 13152
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/preview/schematic.svg",
+      "sha256": "c13953cf004a92d8f5a9b15bccce72eef6ccc78469c7f35ee4b51acdea9baa53",
+      "bytes": 1897128
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/reports/connectivity.json",
+      "sha256": "239d4408ce50f5be97f23b5a5be387a61e4f0d1d269416ae9ed073b983c8748d",
+      "bytes": 212
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/reports/drc.json",
+      "sha256": "6431d4800b3454032444ac7f270b5c59174bc63e617f6a89ff4f8a6a4c49fc04",
+      "bytes": 1070
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/reports/erc.json",
+      "sha256": "87b3cd1e17c4f950bdcf76476a29103825a7a14b78201ae427d49a009e46f7ca",
+      "bytes": 2205
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/reports/netlist.xml",
+      "sha256": "1dda355595e4b0d667b367fc001f37526627d06409d1b2892a93e28dc1576d78",
+      "bytes": 88551
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/reports/pcb-readback.json",
+      "sha256": "46d3238fc2c16940babc829b671943f88e436278585a1bdf729950fb650dc8d5",
+      "bytes": 181133
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/reports/removed-track-stubs.json",
+      "sha256": "f9bce834d680b9239da94f1324863966dc6ab17717e9a4247fd6fa7f0a8e2e5a",
+      "bytes": 204
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/reports/routing-status.json",
+      "sha256": "5656235d369304ace45becc0967a0b6b83aa2516f92b0ccf2d2da51897aa9aa2",
+      "bytes": 184
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/reports/signal-routing-policy.json",
+      "sha256": "f683685ac622f05d7eb30a1e0a4d333f57a5f242234be8c1829b159d68d917ac",
+      "bytes": 15580
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/reports/stub-inspection-0.json",
+      "sha256": "61e28eb5866f21689a80d44a61048b8c0824902a9ca0799c1fa2986a8924f86a",
+      "bytes": 1070
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/reports/via-annular-reinforcement.json",
+      "sha256": "7104436211d3e256d0fd8216269af13723b1a2c1314bb924f069ae7f84c61f0d",
+      "bytes": 20
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/schematic-positions.json",
+      "sha256": "ef3e28ef722816fd44612be9f1b11e5aa0ce2e9cbe48d1934791df786e342dab",
+      "bytes": 5313
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/sym-lib-table",
+      "sha256": "9ddcc657a7c06d15bf0bd8b43a5f2ce2dbc36c84cc6ead597fcf4039fcfc137d",
+      "bytes": 189
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/verification.json",
+      "sha256": "5c00e4fadc4e47a57556bfec50f4f19aeee1d71d6247c17501a28b8af100cba9",
+      "bytes": 2049
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/cad-input.json",
+      "sha256": "a8fd13fa7650cc42724cc76d157657aa8e664e65fb9d16b39a7f2488a446feba",
+      "bytes": 833311
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/harness-contract.json",
+      "sha256": "44866a055405bd1bfdd3974e0eb2946b9dba9377577ddc97e9bf5a15898d4ac9",
+      "bytes": 21330
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/power-circuits.json",
+      "sha256": "1b4835ec332c0ff124365e6e2ebc3acddbcabb65eb967341fefb78866204804b",
+      "bytes": 45447
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mcu-pin-map.json",
+      "sha256": "fef109636724b516c5ab4091bd5e6a26de6f05107e064da5250c34722d7b06dc",
+      "bytes": 12328
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/NOTICE.md",
+      "sha256": "bf2a6e954049ead828f29d6dd358d6b5ee80fa4b31199cae80fd80c1197e5068",
+      "bytes": 6409
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/licenses/CC-BY-SA-4.0.txt",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "bytes": 20138
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/licenses/KiCad-LIBRARY-LICENSE.md",
+      "sha256": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+      "bytes": 2101
+    }
+  ],
+  "unresolved_gates": [
+    "No grid connection, product equivalence, certification or manufacturing authorization.",
+    "Independent thermal/EMI/surge/protection/magnetics design and physical validation remain required."
+  ]
+}

@@ -1,0 +1,915 @@
+{
+  "schema_version": 1,
+  "board_id": "isolated-psfb",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "preview_sha256": "3614d4c6064bcf2810877f2e49e3ed61fa48caa7553b56aba9e97365075c62b5",
+  "schematic_sha256": "7d7b927232734951963c3e7e9ffedf63f9fbf095c8e3c0c64f6207329bd1dba5",
+  "paper": "A2",
+  "view_box": [
+    0.0,
+    0.0,
+    594.0044,
+    419.989
+  ],
+  "default_region_id": "part-q401",
+  "regions": [
+    {
+      "id": "part-j4011",
+      "title": "J4011 / 80V BUS / RATING UNSELECTED / pole 1",
+      "bounds": [
+        26.51,
+        42.96,
+        36,
+        27
+      ],
+      "references": [
+        "J4011"
+      ]
+    },
+    {
+      "id": "part-j4012",
+      "title": "J4012 / 80V BUS / RATING UNSELECTED / pole 2",
+      "bounds": [
+        95.09,
+        42.96,
+        36,
+        27
+      ],
+      "references": [
+        "J4012"
+      ]
+    },
+    {
+      "id": "part-q401",
+      "title": "Q401 / IPT034N15NM6",
+      "bounds": [
+        164.39,
+        41.75,
+        36,
+        38.42
+      ],
+      "references": [
+        "Q401"
+      ]
+    },
+    {
+      "id": "part-q402",
+      "title": "Q402 / IPT034N15NM6",
+      "bounds": [
+        232.97,
+        41.75,
+        36,
+        38.42
+      ],
+      "references": [
+        "Q402"
+      ]
+    },
+    {
+      "id": "part-u401",
+      "title": "U401 / UCC27211ADRMR",
+      "bounds": [
+        284.91,
+        42.96,
+        70.26,
+        27
+      ],
+      "references": [
+        "U401"
+      ]
+    },
+    {
+      "id": "part-u402",
+      "title": "U402 / SN74LVC08APWR",
+      "bounds": [
+        351.33,
+        42.96,
+        70.26,
+        31.62
+      ],
+      "references": [
+        "U402"
+      ]
+    },
+    {
+      "id": "part-r401",
+      "title": "R401 / 4.7",
+      "bounds": [
+        451.2,
+        42.96,
+        36,
+        35.22
+      ],
+      "references": [
+        "R401"
+      ]
+    },
+    {
+      "id": "part-r402",
+      "title": "R402 / 4.7",
+      "bounds": [
+        519.78,
+        42.96,
+        36,
+        35.22
+      ],
+      "references": [
+        "R402"
+      ]
+    },
+    {
+      "id": "part-r403",
+      "title": "R403 / 10k",
+      "bounds": [
+        39.72,
+        74.71,
+        36,
+        35.94
+      ],
+      "references": [
+        "R403"
+      ]
+    },
+    {
+      "id": "part-r404",
+      "title": "R404 / 10k",
+      "bounds": [
+        108.3,
+        74.71,
+        36,
+        35.94
+      ],
+      "references": [
+        "R404"
+      ]
+    },
+    {
+      "id": "part-r405",
+      "title": "R405 / 10k",
+      "bounds": [
+        176.88,
+        66.85,
+        36,
+        43.8
+      ],
+      "references": [
+        "R405"
+      ]
+    },
+    {
+      "id": "part-r406",
+      "title": "R406 / 10k",
+      "bounds": [
+        245.46,
+        66.85,
+        36,
+        43.8
+      ],
+      "references": [
+        "R406"
+      ]
+    },
+    {
+      "id": "part-r407",
+      "title": "R407 / 10k",
+      "bounds": [
+        314.04,
+        71.17,
+        36,
+        39.48
+      ],
+      "references": [
+        "R407"
+      ]
+    },
+    {
+      "id": "part-r408",
+      "title": "R408 / 10k",
+      "bounds": [
+        382.62,
+        74.05,
+        36,
+        36.6
+      ],
+      "references": [
+        "R408"
+      ]
+    },
+    {
+      "id": "part-r409",
+      "title": "R409 / 10k",
+      "bounds": [
+        451.2,
+        69.01,
+        36,
+        41.64
+      ],
+      "references": [
+        "R409"
+      ]
+    },
+    {
+      "id": "part-r4010",
+      "title": "R4010 / 10k",
+      "bounds": [
+        519.78,
+        69.01,
+        36,
+        41.64
+      ],
+      "references": [
+        "R4010"
+      ]
+    },
+    {
+      "id": "part-c401",
+      "title": "C401 / 1u/25V effective>=0.7u",
+      "bounds": [
+        39.72,
+        106.46,
+        36,
+        35.94
+      ],
+      "references": [
+        "C401"
+      ]
+    },
+    {
+      "id": "part-c402",
+      "title": "C402 / 1u/25V",
+      "bounds": [
+        108.3,
+        104.36,
+        36,
+        38.04
+      ],
+      "references": [
+        "C402"
+      ]
+    },
+    {
+      "id": "part-c403",
+      "title": "C403 / 100n/25V",
+      "bounds": [
+        176.88,
+        104.36,
+        36,
+        38.04
+      ],
+      "references": [
+        "C403"
+      ]
+    },
+    {
+      "id": "part-c404",
+      "title": "C404 / 100n/10V",
+      "bounds": [
+        245.46,
+        106.46,
+        36,
+        35.94
+      ],
+      "references": [
+        "C404"
+      ]
+    },
+    {
+      "id": "part-q411",
+      "title": "Q411 / IPT034N15NM6",
+      "bounds": [
+        301.55,
+        105.25,
+        36,
+        38.42
+      ],
+      "references": [
+        "Q411"
+      ]
+    },
+    {
+      "id": "part-q412",
+      "title": "Q412 / IPT034N15NM6",
+      "bounds": [
+        370.13,
+        105.25,
+        36,
+        38.42
+      ],
+      "references": [
+        "Q412"
+      ]
+    },
+    {
+      "id": "part-u411",
+      "title": "U411 / UCC27211ADRMR",
+      "bounds": [
+        422.07,
+        106.46,
+        70.26,
+        27
+      ],
+      "references": [
+        "U411"
+      ]
+    },
+    {
+      "id": "part-u412",
+      "title": "U412 / SN74LVC08APWR",
+      "bounds": [
+        488.49,
+        106.46,
+        70.26,
+        31.62
+      ],
+      "references": [
+        "U412"
+      ]
+    },
+    {
+      "id": "part-r411",
+      "title": "R411 / 4.7",
+      "bounds": [
+        39.72,
+        138.21,
+        36,
+        35.22
+      ],
+      "references": [
+        "R411"
+      ]
+    },
+    {
+      "id": "part-r412",
+      "title": "R412 / 4.7",
+      "bounds": [
+        108.3,
+        138.21,
+        36,
+        35.22
+      ],
+      "references": [
+        "R412"
+      ]
+    },
+    {
+      "id": "part-r413",
+      "title": "R413 / 10k",
+      "bounds": [
+        176.88,
+        138.21,
+        36,
+        35.94
+      ],
+      "references": [
+        "R413"
+      ]
+    },
+    {
+      "id": "part-r414",
+      "title": "R414 / 10k",
+      "bounds": [
+        245.46,
+        138.21,
+        36,
+        35.94
+      ],
+      "references": [
+        "R414"
+      ]
+    },
+    {
+      "id": "part-r415",
+      "title": "R415 / 10k",
+      "bounds": [
+        314.04,
+        130.35,
+        36,
+        43.8
+      ],
+      "references": [
+        "R415"
+      ]
+    },
+    {
+      "id": "part-r416",
+      "title": "R416 / 10k",
+      "bounds": [
+        382.62,
+        130.35,
+        36,
+        43.8
+      ],
+      "references": [
+        "R416"
+      ]
+    },
+    {
+      "id": "part-r417",
+      "title": "R417 / 10k",
+      "bounds": [
+        451.2,
+        134.67,
+        36,
+        39.48
+      ],
+      "references": [
+        "R417"
+      ]
+    },
+    {
+      "id": "part-r418",
+      "title": "R418 / 10k",
+      "bounds": [
+        519.78,
+        137.55,
+        36,
+        36.6
+      ],
+      "references": [
+        "R418"
+      ]
+    },
+    {
+      "id": "part-r419",
+      "title": "R419 / 10k",
+      "bounds": [
+        39.72,
+        164.26,
+        36,
+        41.64
+      ],
+      "references": [
+        "R419"
+      ]
+    },
+    {
+      "id": "part-r4110",
+      "title": "R4110 / 10k",
+      "bounds": [
+        108.3,
+        164.26,
+        36,
+        41.64
+      ],
+      "references": [
+        "R4110"
+      ]
+    },
+    {
+      "id": "part-c411",
+      "title": "C411 / 1u/25V effective>=0.7u",
+      "bounds": [
+        176.88,
+        169.96,
+        36,
+        35.94
+      ],
+      "references": [
+        "C411"
+      ]
+    },
+    {
+      "id": "part-c412",
+      "title": "C412 / 1u/25V",
+      "bounds": [
+        245.46,
+        167.86,
+        36,
+        38.04
+      ],
+      "references": [
+        "C412"
+      ]
+    },
+    {
+      "id": "part-c413",
+      "title": "C413 / 100n/25V",
+      "bounds": [
+        314.04,
+        167.86,
+        36,
+        38.04
+      ],
+      "references": [
+        "C413"
+      ]
+    },
+    {
+      "id": "part-c414",
+      "title": "C414 / 100n/10V",
+      "bounds": [
+        382.62,
+        169.96,
+        36,
+        35.94
+      ],
+      "references": [
+        "C414"
+      ]
+    },
+    {
+      "id": "part-j402",
+      "title": "J402 / PSFB CONTROL / BIAS",
+      "bounds": [
+        430.07,
+        169.96,
+        36,
+        36.7
+      ],
+      "references": [
+        "J402"
+      ]
+    },
+    {
+      "id": "part-c420",
+      "title": "C420 / 100uF160V60Arms target; bank MPN pending",
+      "bounds": [
+        519.78,
+        169.96,
+        36,
+        35.22
+      ],
+      "references": [
+        "C420"
+      ]
+    },
+    {
+      "id": "part-j4031",
+      "title": "J4031 / EXTERNAL DC-BLOCK BANK / pole 1",
+      "bounds": [
+        26.51,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J4031"
+      ]
+    },
+    {
+      "id": "part-j4032",
+      "title": "J4032 / EXTERNAL DC-BLOCK BANK / pole 2",
+      "bounds": [
+        95.81,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J4032"
+      ]
+    },
+    {
+      "id": "part-t401",
+      "title": "T401 / CUSTOM ISOLATING TRANSFORMER 4:40",
+      "bounds": [
+        158.59,
+        201.71,
+        47.86,
+        29.08
+      ],
+      "references": [
+        "T401"
+      ]
+    },
+    {
+      "id": "part-j4041",
+      "title": "J4041 / EXTERNAL PRIMARY WINDING / pole 1",
+      "bounds": [
+        232.97,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J4041"
+      ]
+    },
+    {
+      "id": "part-j4042",
+      "title": "J4042 / EXTERNAL PRIMARY WINDING / pole 2",
+      "bounds": [
+        300.83,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J4042"
+      ]
+    },
+    {
+      "id": "part-j4051",
+      "title": "J4051 / EXTERNAL SECONDARY WINDING / pole 1",
+      "bounds": [
+        370.13,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J4051"
+      ]
+    },
+    {
+      "id": "part-j4052",
+      "title": "J4052 / EXTERNAL SECONDARY WINDING / pole 2",
+      "bounds": [
+        438.71,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J4052"
+      ]
+    },
+    {
+      "id": "part-d401",
+      "title": "D401 / C6D10170H",
+      "bounds": [
+        507.84,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "D401"
+      ]
+    },
+    {
+      "id": "part-d402",
+      "title": "D402 / C6D10170H",
+      "bounds": [
+        27.78,
+        233.46,
+        36,
+        27
+      ],
+      "references": [
+        "D402"
+      ]
+    },
+    {
+      "id": "part-d403",
+      "title": "D403 / C6D10170H",
+      "bounds": [
+        97.08,
+        233.46,
+        36,
+        27
+      ],
+      "references": [
+        "D403"
+      ]
+    },
+    {
+      "id": "part-d404",
+      "title": "D404 / C6D10170H",
+      "bounds": [
+        165.66,
+        233.46,
+        36,
+        27
+      ],
+      "references": [
+        "D404"
+      ]
+    },
+    {
+      "id": "part-l401",
+      "title": "L401 / 1mH >=10Arms >=15A saturation OUTPUT CHOKE TARGET",
+      "bounds": [
+        245.46,
+        233.46,
+        36,
+        36.66
+      ],
+      "references": [
+        "L401"
+      ]
+    },
+    {
+      "id": "part-j4061",
+      "title": "J4061 / EXTERNAL DC OUTPUT CHOKE / pole 1",
+      "bounds": [
+        300.83,
+        233.46,
+        36,
+        27
+      ],
+      "references": [
+        "J4061"
+      ]
+    },
+    {
+      "id": "part-j4062",
+      "title": "J4062 / EXTERNAL DC OUTPUT CHOKE / pole 2",
+      "bounds": [
+        368.69,
+        233.46,
+        36,
+        27
+      ],
+      "references": [
+        "J4062"
+      ]
+    },
+    {
+      "id": "part-c430",
+      "title": "C430 / 470u/500V TARGET",
+      "bounds": [
+        451.2,
+        232.8,
+        36,
+        37.32
+      ],
+      "references": [
+        "C430"
+      ]
+    },
+    {
+      "id": "part-r430",
+      "title": "R430 / 470k/2W >=500V TARGET",
+      "bounds": [
+        519.78,
+        232.8,
+        36,
+        37.32
+      ],
+      "references": [
+        "R430"
+      ]
+    },
+    {
+      "id": "part-c431",
+      "title": "C431 / 470u/500V TARGET",
+      "bounds": [
+        39.72,
+        264.55,
+        36,
+        37.32
+      ],
+      "references": [
+        "C431"
+      ]
+    },
+    {
+      "id": "part-r431",
+      "title": "R431 / 470k/2W >=500V TARGET",
+      "bounds": [
+        108.3,
+        264.55,
+        36,
+        37.32
+      ],
+      "references": [
+        "R431"
+      ]
+    },
+    {
+      "id": "part-j4071",
+      "title": "J4071 / 420V BUS / RATING UNSELECTED / pole 1",
+      "bounds": [
+        162.95,
+        265.21,
+        36,
+        27
+      ],
+      "references": [
+        "J4071"
+      ]
+    },
+    {
+      "id": "part-j4072",
+      "title": "J4072 / 420V BUS / RATING UNSELECTED / pole 2",
+      "bounds": [
+        231.53,
+        265.21,
+        36,
+        27
+      ],
+      "references": [
+        "J4072"
+      ]
+    },
+    {
+      "id": "part-c440",
+      "title": "C440 / 2200u/125V minimum SHARED LV BUS TARGET",
+      "bounds": [
+        314.04,
+        265.21,
+        36,
+        35.94
+      ],
+      "references": [
+        "C440"
+      ]
+    },
+    {
+      "id": "part-j4081",
+      "title": "J4081 / EXTERNAL SHARED LV BUS CAPACITOR BANK / pole 1",
+      "bounds": [
+        369.41,
+        265.21,
+        36,
+        27
+      ],
+      "references": [
+        "J4081"
+      ]
+    },
+    {
+      "id": "part-j4082",
+      "title": "J4082 / EXTERNAL SHARED LV BUS CAPACITOR BANK / pole 2",
+      "bounds": [
+        437.99,
+        265.21,
+        36,
+        27
+      ],
+      "references": [
+        "J4082"
+      ]
+    },
+    {
+      "id": "part-r450",
+      "title": "R450 / 330ohm pulse bank TARGET",
+      "bounds": [
+        519.78,
+        265.21,
+        36,
+        39.54
+      ],
+      "references": [
+        "R450"
+      ]
+    },
+    {
+      "id": "part-c450",
+      "title": "C450 / 330pF >=2kV pulse TARGET",
+      "bounds": [
+        39.72,
+        293.42,
+        36,
+        38.76
+      ],
+      "references": [
+        "C450"
+      ]
+    },
+    {
+      "id": "part-h1",
+      "title": "H1 / Mounting hole 3.2mm",
+      "bounds": [
+        108.3,
+        296.96,
+        36,
+        27
+      ],
+      "references": [
+        "H1"
+      ]
+    },
+    {
+      "id": "part-h2",
+      "title": "H2 / Mounting hole 3.2mm",
+      "bounds": [
+        176.88,
+        296.96,
+        36,
+        27
+      ],
+      "references": [
+        "H2"
+      ]
+    },
+    {
+      "id": "part-h3",
+      "title": "H3 / Mounting hole 3.2mm",
+      "bounds": [
+        245.46,
+        296.96,
+        36,
+        27
+      ],
+      "references": [
+        "H3"
+      ]
+    },
+    {
+      "id": "part-h4",
+      "title": "H4 / Mounting hole 3.2mm",
+      "bounds": [
+        314.04,
+        296.96,
+        36,
+        27
+      ],
+      "references": [
+        "H4"
+      ]
+    }
+  ],
+  "basis": "Bounds derived from exact native symbol/pin/wire-label authoring coordinates, clipped to actual exported SVG viewBox; no browser inferred coordinates."
+}

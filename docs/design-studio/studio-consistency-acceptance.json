@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
-  "status": "local_ui_and_source_study_passed",
+  "status": "ui_and_source_study_passed",
   "branch": "studio-consistency",
   "application_commit": "1b6eeb04ac5a32d709c880c7ef51cd9ca45fcbba",
   "checked_at": "2026-12-16T07:38:03.903Z",
-  "publication_status": "pending",
-  "expanded_power_electronics_engineering_goal": "pending_scope_and_native_evidence",
+  "publication_status": "published_https_verified",
+  "expanded_power_electronics_engineering_goal": "independent_design_in_progress_separate_native_evidence_required",
   "runs": [
     {
       "origin": "http://127.0.0.1:4173/",
       "status": "passed",
+      "checked_at": "2026-12-16T07:38:03.903Z",
       "evidence": "work/studio-consistency-local-final/acceptance.json",
       "project_layouts": 50,
       "library_layouts": 5,
@@ -18,7 +19,38 @@
       "accessibility_scans": 22,
       "accessibility_findings": 0,
       "project_writes": 0,
-      "page_errors": 0
+      "page_errors": 0,
+      "protected_login_recovery": null
+    },
+    {
+      "origin": "http://127.0.0.1:4192/board-factory-preview/",
+      "status": "passed",
+      "checked_at": "2026-12-16T08:08:16.178Z",
+      "evidence": "work/studio-consistency-protected-final/acceptance.json",
+      "project_layouts": 50,
+      "library_layouts": 5,
+      "native_views": 30,
+      "sidebar_checks": 14,
+      "accessibility_scans": 22,
+      "accessibility_findings": 0,
+      "project_writes": 0,
+      "page_errors": 0,
+      "protected_login_recovery": true
+    },
+    {
+      "origin": "https://ahmadreza-s.github.io/board-factory-preview/",
+      "status": "passed",
+      "checked_at": "2026-12-16T08:13:20.538Z",
+      "evidence": "work/studio-consistency-live-final/acceptance.json",
+      "project_layouts": 50,
+      "library_layouts": 5,
+      "native_views": 30,
+      "sidebar_checks": 14,
+      "accessibility_scans": 22,
+      "accessibility_findings": 0,
+      "project_writes": 0,
+      "page_errors": 0,
+      "protected_login_recovery": true
     }
   ],
   "projects": {
@@ -238,5 +270,11 @@
     "physical_validation": "not_performed",
     "engineering_approved": false,
     "manufacturing_ready": false
+  },
+  "publication": {
+    "url": "https://ahmadreza-s.github.io/board-factory-preview/",
+    "source_ui_commit": "c7939b62b25425f6023c4ac739a32ff39825b8ca",
+    "pages_branch": "studio-consistency",
+    "pages_commit": "4bfc7f4"
   }
 }

@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "NeoReference") (type "KiCad") (uri "${KIPRJMOD}/lib/NeoReference.kicad_sym") (options "") (descr "Independent reference controlled native library")))

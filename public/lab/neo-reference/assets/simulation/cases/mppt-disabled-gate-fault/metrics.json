@@ -1,0 +1,116 @@
+{
+  "id": "mppt-disabled-gate-fault",
+  "stage": "mppt",
+  "status": "passed",
+  "expected_outcome": "fault_detected",
+  "parameters": {
+    "voltages": [
+      30
+    ],
+    "irradiance": [
+      1
+    ],
+    "enabled": false
+  },
+  "measurement": {
+    "start_s": 0.007,
+    "stop_s": 0.008,
+    "maximum_step_s": 2.5e-08,
+    "aliases": [
+      "pv1_v",
+      "pv1_a",
+      "l1_a",
+      "out1_a",
+      "gate1_lo",
+      "gate1_hi"
+    ],
+    "plot": [
+      "pv1_v",
+      "l1_a"
+    ],
+    "boundary": "Stiff ideal 80 V sink; PV1..4 voltage loops independent; MPP targets supplied, P&O firmware not modeled.",
+    "actual_samples": 43500,
+    "published_sampling": {
+      "method": "uniform-time linear interpolation between actual adaptive ngspice samples; not an averaged behavioral replacement",
+      "samples": 10000,
+      "published_vectors": [
+        "time",
+        "pv1_v",
+        "pv1_a",
+        "l1_a",
+        "out1_a",
+        "gate1_lo",
+        "gate1_hi"
+      ],
+      "step_s": 1e-07,
+      "value_significant_digits": 10,
+      "time_significant_digits": 17,
+      "edge_window_s": [
+        0.0078063184,
+        0.007822293400000005
+      ],
+      "edge_stress_window_s": null,
+      "edge_method": "actual adaptive points around largest observed converter current; all gate-overlap checks still use entire private adaptive trace",
+      "audit_limitations": "Fixed-time samples can alias narrow switching input-current pulses. Exact power/edge measurements use full adaptive trace; reproduce or inspect private original for strict audit."
+    }
+  },
+  "metrics": {
+    "channels": [
+      {
+        "channel": 1,
+        "target_vmp_v": 30,
+        "synthetic_peak_power_w": 540,
+        "pv_mean_v": 32.71103222889948,
+        "input_power_w": 0.001065242731780001,
+        "output_power_w": -3.791495738572089e-05,
+        "capture_fraction": 1.9726717255185205e-06,
+        "measured_stage_efficiency": null,
+        "inductor_peak_a": 1.4579582537140864e-07,
+        "gate_overlap": false,
+        "minimum_gate_deadtime_s": null
+      }
+    ],
+    "input_power_w": 0.001065242731780001,
+    "output_power_w": -3.791495738572089e-05,
+    "conditional_ac_budget_w": 487.49904000000004
+  },
+  "checks": [
+    {
+      "id": "channel-1-no-overlap",
+      "actual": false,
+      "passed": true,
+      "criterion": "No simultaneous high/low gate commands in actual samples"
+    },
+    {
+      "id": "inhibited-power",
+      "actual": -3.791495738572089e-05,
+      "passed": true,
+      "criterion": "Externally inhibited bridge transfers less than0.5W"
+    },
+    {
+      "id": "fault-rejects-normal-operation",
+      "actual": -3.791495738572089e-05,
+      "passed": true,
+      "criterion": "Disabled gate fault cannot satisfy normal30V power transfer"
+    }
+  ],
+  "private_adaptive_trace": {
+    "path": "dist/lab/neo-reference-raw/neo-switching-xd3w8fm6/mppt-disabled-gate-fault/native.tsv.gz",
+    "bytes": 718863,
+    "sha256": "6e53fd6cb3ec95775bbd80dbd9f924556d6755f5f3c6819e2df1e411de56e3be",
+    "uncompressed_bytes": 7656176,
+    "uncompressed_sha256": "a7087c710bfc7f4163ac07a1ff1425765dc95d5e7de1a33da408e03ac8c482e0",
+    "published": false,
+    "reproduce_command": "python3 scripts/lab/neo-reference-simulate.py --case mppt-disabled-gate-fault --output dist/lab/neo-reference-reproduce/mppt-disabled-gate-fault"
+  },
+  "raw_trace_sha256": "a7087c710bfc7f4163ac07a1ff1425765dc95d5e7de1a33da408e03ac8c482e0",
+  "files": {
+    "deck": "cases/mppt-disabled-gate-fault/circuit.cir",
+    "log": "cases/mppt-disabled-gate-fault/ngspice.log",
+    "waveform": "cases/mppt-disabled-gate-fault/waveform.csv",
+    "raw_waveform": "cases/mppt-disabled-gate-fault/audit-waveform.tsv.gz",
+    "edge_waveform": "cases/mppt-disabled-gate-fault/edge-waveform.tsv.gz",
+    "metrics": "cases/mppt-disabled-gate-fault/metrics.json",
+    "plot": "cases/mppt-disabled-gate-fault/waveform.svg"
+  }
+}

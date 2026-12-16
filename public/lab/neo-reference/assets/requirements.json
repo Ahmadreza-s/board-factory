@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "family_id": "neo-independent-2500",
+  "design_revision": "neo-independent-v1",
+  "scope": "Independent digital engineering candidate; physical power-product qualification remains pending.",
+  "requirements": [
+    {
+      "id": "NR-IDENTITY",
+      "label": "Independent reference identity",
+      "status": "specified",
+      "detail": "Keep the source study and new reference design distinct. No commercial internal design or TI reference CAD is represented as original new work.",
+      "basis": "User selected an independent design based on the source requirements.",
+      "verification": "Check family/revision/source hashes and compare the immutable original source study.",
+      "evidence": ["specification.json", "../neo-x2-wifi.analysis.json"]
+    },
+    {
+      "id": "NR-PV",
+      "label": "Four independent PV input functions",
+      "status": "specified_not_hardware_verified",
+      "detail": "PV operating 16–55V, maximum 60V, startup 20V, maximum 18A per channel. Source 20A short-circuit figure is not an arbitrary working-current or hardware-trip setting.",
+      "basis": "Source PDF pages 1–2; independent engineering profile.",
+      "verification": "Inspect all four circuit channels and real switching scenarios; obtain PV/module curves and calibrated protection evidence.",
+      "evidence": ["specification.json", "cad/", "simulation/"]
+    },
+    {
+      "id": "NR-POWER",
+      "label": "Power derating and 2.5 kW upper target",
+      "status": "analytical_target",
+      "detail": "Do not claim 2.5 kW at 16 V. The explicit cascade budget is 0.902776; firmware 0.900 sets an upper PV request-permission envelope, not measured available or delivered power. Actual model efficiency and storage-energy change are reported separately.",
+      "basis": "Energy/current limits and declared analyst stage budgets.",
+      "verification": "Independently recompute voltage/current/efficiency/PF/currentcap limits; compare real simulation outputs and explicit assumptions.",
+      "evidence": ["specification.json", "simulation/", "firmware/"]
+    },
+    {
+      "id": "NR-PSFB",
+      "label": "Isolated converter duty and flux margins",
+      "status": "analytical_target",
+      "detail": "Single PSFB100kHz,4:40 candidate turns. Maximumcommand.94 includes deadtime/otherreserve; .32 leakage budget leaves .62 usable effective duty. Use actual ratio-dependent current,0.8 uH leakage, hotdiodes and HVripple/input corners.",
+      "basis": "Declared drop/timing budgets; source-backed core geometry, not a qualified winding.",
+      "verification": "Recompute fullcorner including hot diode drop, primary/copper losses, flux, leakage sensitivity and actual switched waveforms.",
+      "evidence": ["specification.json", "component-evidence.json", "simulation/"]
+    },
+    {
+      "id": "NR-HV-LINK",
+      "label": "DC-link energy and single-phase ripple",
+      "status": "analytical_target",
+      "detail": "420V/940uF candidate;500V capacitor minimum. Ripple budget uses 2500/.98W. Stored energy and actual load/control assumptions remain visible.",
+      "basis": "Energy balance; independent design values.",
+      "verification": "Independently recompute exact capacitor-energy extrema at50/60Hz and compare real deck voltage/current.",
+      "evidence": ["specification.json", "simulation/"]
+    },
+    {
+      "id": "NR-GRID",
+      "label": "Bounded candidate grid envelope",
+      "status": "partial_source_envelope",
+      "detail": "Candidate 180–260Vrms, nominal 230V50/60Hz; stage simulation 220/230/240V. Source 260–275V corner is not met by this 420 V/.95-modulation design.",
+      "basis": "Source 180–275V and independent 15V peak filter/control reserve.",
+      "verification": "Check minimumDCbus modulation, current/PF derating and configurablefrequency gates; higher range requires redesigned and reverified bus/stage.",
+      "evidence": ["specification.json", "simulation/", "firmware/"]
+    },
+    {
+      "id": "NR-LCL",
+      "label": "Output filter and stability",
+      "status": "analytical_model",
+      "detail": "LCL1mH/2.2uF/.47mH with 4.7ohm series capacitor damping; resonance≈6kHz. Grid-impedance and digital-loop stability are not established by a resistive-load stage test.",
+      "basis": "Independent filter model parameters.",
+      "verification": "Recompute resonance/fundamental current, sweep damping and grid impedance; design real controller and magnetic/current/thermal parts.",
+      "evidence": ["specification.json", "simulation/"]
+    },
+    {
+      "id": "NR-PARTS",
+      "label": "Authoritative candidate device pins and ratings",
+      "status": "source_reviewed",
+      "detail": "Every selected active component has primary datasheet/page references and explicit physical-to-native pin mapping. Component ratings are conditional, not system approval.",
+      "basis": "ST/TI/Infineon/Wolfspeed/TDK primary documents.",
+      "verification": "Compare generated native pads/netlist with pin contracts and datasheet package drawings; reconcile actual CAD BOM.",
+      "evidence": ["component-evidence.json", "cad/mcu-pin-map.json", "cad/"]
+    },
+    {
+      "id": "NR-CONTROLLER-CAD",
+      "label": "Actual native controller boards",
+      "status": "pending_native_acceptance",
+      "detail": "Two new STM32G474VET6 boards,120×85mm/4layers, domain-referenced interfaces and defaultoff outputs. No F030 substitution.",
+      "basis": "Independent controller architecture; official G474 pin/AF evidence.",
+      "verification": "Reopen native KiCad, check ERC/DRC, pin/net fingerprints, actual routing/connectivity, placement, decoupling and isolation geometry. Reconcile PF0 and PC1 sense inputs and the hardware gate-disable logic.",
+      "evidence": ["cad/", "mechanics/"]
+    },
+    {
+      "id": "NR-POWER-CAD",
+      "label": "Native power circuits and layout attempts",
+      "status": "draft_qualification_pending",
+      "detail": "One single-channel MPPT power-card design instantiated four times, one isolated PSFB board and one H-bridge/LCL board must be actual editable circuits with placement/routing evidence. Custom magnetics, high-current copper and protection gaps remain explicit.",
+      "basis": "Independent source-backed component/net contracts.",
+      "verification": "Count native parts/pins/nets/tracks, reconcile module interfaces and classify real ERC/DRC/unrouted/power-layout issues without suppressing them.",
+      "evidence": ["component-evidence.json", "cad/"]
+    },
+    {
+      "id": "NR-SIM",
+      "label": "Reproducible switching simulations",
+      "status": "pending_results",
+      "detail": "Run actual ngspice transient stages with explicit ideal switch/linear transformer boundaries. Produce raw decks/CSV/plots/metrics and negative tests. Do not call this an integrated device-accurate model.",
+      "basis": "Independent circuit/model assumptions, not manufacturer SPICE qualification.",
+      "verification": "Rerun tool, inspect finite time-series, thresholds, energy/current/voltage/fault outcomes and source/model hashes.",
+      "evidence": ["simulation/"]
+    },
+    {
+      "id": "NR-FIRMWARE",
+      "label": "Native firmware and reproducible supervisory/control tests",
+      "status": "pending_results",
+      "detail": "Two actual G474 ARM images, deterministic MPPT/state/limits/communication logic and portable closed-loop candidates. Physical arming remains factory-disabled; actual ADC/PWM source must be reconciled with official pins, calibration, timing and independent shutdown before hardware use.",
+      "basis": "Selected G474 controller platform and independent control contract.",
+      "verification": "Check ELF target, reset-off bindings, actual DMA/ADC and control input plumbing, host/control-SIL results, faults/permits/timeouts, calibration and hardware gates.",
+      "evidence": ["firmware/", "cad/mcu-pin-map.json"]
+    },
+    {
+      "id": "NR-MECHANICS",
+      "label": "Native3D and placement evidence",
+      "status": "pending_results",
+      "detail": "Generate real board/component geometry from current CAD, with sourced package models. Commercial 396×270×45mm external size does not prove internal fit.",
+      "basis": "Actual native CAD and independent assembly choices.",
+      "verification": "Compare footprint/GLB transforms and bounds, mechanical collisions/mount access and declared board separation; report missing thermal/winding/enclosure construction.",
+      "evidence": ["mechanics/", "cad/"]
+    },
+    {
+      "id": "NR-MAGNETICS",
+      "label": "Finished magnetic component design",
+      "status": "pending",
+      "detail": "Core/bobbin geometry and 4:40 flux/current/window arithmetic are available; wire/foil/litz construction, insulation, leakage/capacitance, saturation, loss and thermal validation remain pending.",
+      "basis": "TDK core geometry plus independent design targets.",
+      "verification": "Review complete construction and supplier models; bench measure magnetics, insulation and hot-current behavior.",
+      "evidence": ["component-evidence.json", "specification.json"]
+    },
+    {
+      "id": "NR-PROTECTION",
+      "label": "Complete power protection and auxiliary interfaces",
+      "status": "pending",
+      "detail": "Actual sensing/isolatedauxrails, independent hardware current shutdown, precharge/disconnection, discharge paths, fuses/surge/EMI/leakage and isolation monitoring remain explicit design work.",
+      "basis": "Required power-system behavior; not disclosed by source PDF.",
+      "verification": "Verify exact circuits, faults, interlock/reset timing, stress/thermal behavior and applicable requirements.",
+      "evidence": ["specification.json", "component-evidence.json", "cad/"]
+    },
+    {
+      "id": "NR-QUALIFICATION",
+      "label": "Physical and manufacturing readiness",
+      "status": "pending",
+      "detail": "Native circuit/model/host successes do not establish assembled 2.5kW performance, thermal/IP67, insulation/EMI/surge/anti-islanding/grid qualification or manufacturing readiness.",
+      "basis": "No prototype or measured qualification records exist.",
+      "verification": "Require reviewed full native power design, actual magnetics/BOM/build, measured verification and authorized release.",
+      "evidence": ["requirements.json", "acceptance.json"]
+    },
+    {
+      "id": "NR-RECTIFIER",
+      "label": "Rectifier redesign and snubber evidence",
+      "status": "source_verified_new_corner_runs_pending",
+      "detail": "Wolfspeed C6D10170H at 1700 V replaces the actually overstressed 1200 V candidate. The original 150 ohm / 220 pF RC also failed the unchanged 1400 V tolerance target; selected 330 ohm / 330 pF passed focused 25 ns combined-load-step characterization. Require fresh final-source diode K-A, RC pulse/thermal and current evidence; physical parasitic qualification remains pending.",
+      "basis": "Wolfspeed Rev1 August2024 p1/2/5 plus preserved failed native characterization.",
+      "verification": "Independently read actual diode K-A traces, source/hash identities, resistor mean/peak/pulse energy and current constraints; physical parasitic/hot validation still pending.",
+      "evidence": ["specification.json", "component-evidence.json", "simulation/"]
+    },
+    {
+      "id": "NR-DELIVERED-POWER",
+      "label": "Measured delivered DC input power",
+      "status": "interface_specified_hardware_calibration_pending",
+      "detail": "HV PC1/ADC1_IN7 physical pin16 receives domain-referenced bipolar DC_I_SENSE. Candidate0..3.3V,1.65Vzero,±25A scenario. Delivered input power is measuredVdc*measuredIdc, never the potential PV power limit.",
+      "basis": "Official G474 pin mapping and independent energy-balance control contract.",
+      "verification": "Reconcile actual ADC scan/DMA index and CAD conditioned connector, signed-current conversion and calibrationCRC; fail physical arming when calibration is invalid. The independent local LV PSFB DC-current channel is a separate feedback path.",
+      "evidence": [
+        "specification.json",
+        "cad/mcu-pin-map.json",
+        "cad/",
+        "firmware/",
+        "control-sil/"
+      ]
+    },
+    {
+      "id": "NR-POWER-INTERFACES",
+      "label": "Rated power terminals and conductors",
+      "status": "redesign_pending",
+      "detail": "Select real connectors/busbars/cables for PV18A, primary60Arms,420VDC and actual environmental/category requirements. The initial17.5A/400V categoryIII/2 terminal candidate is insufficient.",
+      "basis": "Primary connector data and actual power/current domains.",
+      "verification": "Check contact hot-current derating, fault/current rating, voltage/category creepage, wire/busbar and mounting geometry against each actual interface.",
+      "evidence": ["cad/", "procurement/", "specification.json"]
+    },
+    {
+      "id": "NR-LV-FEEDBACK",
+      "label": "Measured local LV closed-loop feedback",
+      "status": "software_model_candidate_hardware_pending",
+      "detail": "Actual 50 kHz C boost PV-voltage/current and PSFB 80 V/current PI candidates use the local PF0 / ADC1_IN10 / pin 12 PSFB_I_SENSE input. The conditioned filtered DC-current scenario is +/-60 A with a 55 A software-trip candidate; a separate primary AC cycle-current trip at 80 A is a hardware function.",
+      "basis": "Official G474 p58/native pin mapping and independent averaged C-in-the-loop model; no HSE oscillator on PF0.",
+      "verification": "Verify actual ADC scan/DMA and PI wiring; reproduce irradiance, curtailment, current-limit, quantization and fault cases with 10 us filter / 20 us delay. Qualify external AFE pulse headroom/calibration and independent fast shutdown physically. Cold startup and integrated switching coupling remain unproved.",
+      "evidence": [
+        "specification.json",
+        "cad/mcu-pin-map.json",
+        "firmware/src/lv.c",
+        "firmware/include/neo_lv.h",
+        "lv-sil/report.json"
+      ]
+    },
+    {
+      "id": "NR-KELVIN-ENABLE",
+      "label": "Actual Kelvin returns and default-disable logic",
+      "status": "source_verified_native_verification_pending",
+      "detail": "SCT pin2 driver-return nets remain distinct from power-source3..7 copper, with intrinsic package connectivity explicit. Hardware AND followed by SN74LVC1G04 inverter drives grid DIS_A/B; missing permit defaults to disable.",
+      "basis": "Official ST DS14383 p1 source-sense drawing and TI SCES214AF p3/p10 pins/truth table.",
+      "verification": "Read native pads/netlists and actual routed driver/decoupler returns; no external Kelvin/power net-tie. Verify reset/disconnected inputs/rail sequencing and independent fault timing.",
+      "evidence": ["component-evidence.json", "cad/", "firmware/"]
+    }
+  ],
+  "agent_plan": [
+    {
+      "role": "Requirements and architecture",
+      "label": "Independent power/control contract and evidence",
+      "status": "specified_with_open_physical_gates",
+      "observations": [
+        "Four-MPPT topology and derivative equations supplied.",
+        "Primary component pin/rating sources recorded.",
+        "PDFuppergridrange and full-power-lowPV are explicitly unmet/derated."
+      ]
+    },
+    {
+      "role": "Native CAD",
+      "label": "Two controllers and three power-circuit/layout candidates",
+      "status": "in_progress_native_evidence_required",
+      "observations": [
+        "Source-verified newG474 pin map; no oldF030 fixture reuse.",
+        "Power circuits/placement attempts must retain actual ERC/DRC/unrouted results."
+      ]
+    },
+    {
+      "role": "Simulation",
+      "label": "Actual stage-level ngspice and negative cases",
+      "status": "in_progress",
+      "observations": [
+        "Ideal/linear model boundaries and measured model efficiency must be explicit.",
+        "No full integrated closed-loop or manufacturer device-model claim."
+      ]
+    },
+    {
+      "role": "Firmware",
+      "label": "Portable supervisory logic and inert ARM builds",
+      "status": "in_progress",
+      "observations": [
+        "Actual G474 target and defaultoff gate/relay outputs.",
+        "Real PWM/ADC/PLL/current-loop drivers remain a separate physical-control gate."
+      ]
+    },
+    {
+      "role": "Mechanical",
+      "label": "Actual board/package geometry and native fit checks",
+      "status": "in_progress",
+      "observations": [
+        "Only source exterior size exists for the commercial product.",
+        "Independent board assembly dimensions and missing magnetics/heatsink construction remain explicit."
+      ]
+    },
+    {
+      "role": "Independent verification",
+      "label": "Separate calculator and native-artifact acceptance",
+      "status": "in_progress",
+      "observations": [
+        "Check exact generated files and quantitative corners independently.",
+        "Physical/manufacturing approval cannot be inferred from software checks."
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "POWER-CAD",
+      "status": "pending",
+      "detail": "Full high-current power PCB layout, current density, snubbers, Kelvin paths and stackup verification."
+    },
+    {
+      "id": "MAGNETICS",
+      "status": "pending",
+      "detail": "Custom magnetics construction, losses, saturation/leakage and insulation validation."
+    },
+    {
+      "id": "AUX-SENSING",
+      "status": "pending",
+      "detail": "Actual isolated auxiliary supplies, calibrated conditioning, protection/currentlimit and interface wiring."
+    },
+    {
+      "id": "CONTROL",
+      "status": "pending",
+      "detail": "Real-time PWM/ADC/hardware fault timing, closed-loop/grid synchronization and stability."
+    },
+    {
+      "id": "PHYSICAL",
+      "status": "pending",
+      "detail": "Bench build/test, switching/thermal/insulation/EMI/surge/grid anti-islanding and enclosure/IPqualification."
+    },
+    {
+      "id": "GRID-275",
+      "status": "unsupported_corner",
+      "detail": "Source 180–275V range is not achievedbythis 420 V/.95modulationcandidate. Candidateoperatingwindow 180–260V; independent simulationscover 220/230/240V. Higher-gridcornerrequiresredesign andfreshverification."
+    }
+  ],
+  "completed_all_hardware_design": false,
+  "manufacturing_ready": false
+}

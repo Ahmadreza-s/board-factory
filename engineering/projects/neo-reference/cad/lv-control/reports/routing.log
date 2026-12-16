@@ -1,0 +1,35 @@
+2026-12-16 13:35:31.209 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-16 13:35:31.212 INFO   Hardware: 12 CPU cores, 29491 MB RAM
+2026-12-16 13:35:31.214 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2026-12-16 13:35:31.214 WARN   The '-mt' command-line flag is deprecated and will be removed in a future release; use '--router.max_threads=<n>' instead.
+2026-12-16 13:35:31.482 INFO   [578A58\88A498] Loading board file 'routing.dsn'...
+2026-12-16 13:35:31.520 INFO   [578A58\88A498] Job '578A58\88A498' started at 2026-12-16T10:05:31.520092Z.
+2026-12-16 13:35:31.539 INFO   [578A58\88A498] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.
+2026-12-16 13:35:31.542 INFO   [578A58\88A498] Fanout stage started on board 'f5713129b43f6b2e067c648c2e59557e' with 219 of 271 SMD pins needing fanout (52 already connected, 0 netless, 0 ignored).
+2026-12-16 13:35:31.542 INFO   BGA detector: evaluated 61 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-16 13:35:31.542 INFO   [578A58\88A498] BGA detector: evaluated 61 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-16 13:35:32.015 INFO   [578A58\88A498] Fanout pass #1 on board '5caff81414d6d2659d3efca48c45e899' completed in 0.47 seconds with 219 SMD pins fanouted, 0 not routed, 0 insert errors, +135 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-16 13:35:32.068 INFO   [578A58\88A498] Fanout pass #2 on board 'b0097bf1a79f80d20132083c3faa28ba' completed in 0.05 seconds with 10 SMD pins fanouted, 0 not routed, 0 insert errors, +8 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-16 13:35:32.094 INFO   [578A58\88A498] Fanout pass #3 on board '3f6b383fd41d46a469026d3bf1ec8d5e' completed in 0.02 seconds with 3 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-16 13:35:32.125 INFO   [578A58\88A498] Fanout pass #4 on board '2f47ddc9b9783094e113791b19b9221e' completed in 0.03 seconds with 3 SMD pins fanouted, 0 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=400).
+2026-12-16 13:35:32.146 INFO   [578A58\88A498] Fanout pass #5 on board '2ce7c0629b727e35c01076dc3116cbf4' completed in 0.02 seconds with 2 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+2026-12-16 13:35:32.168 INFO   [578A58\88A498] Fanout pass #6 on board 'b424ed92e40df7d4700014288dd22e50' completed in 0.02 seconds with 2 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2026-12-16 13:35:32.189 INFO   [578A58\88A498] Fanout pass #7 on board '81943360f4934ed5b28af47458097aca' completed in 0.02 seconds with 2 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=700).
+2026-12-16 13:35:32.211 INFO   [578A58\88A498] Fanout pass #8 on board '601cd5448abf7b5ef235066383aca96f' completed in 0.02 seconds with 2 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=800).
+2026-12-16 13:35:32.211 INFO   Fanout stopped after 8 passes: no progress for 3 consecutive passes.
+2026-12-16 13:35:32.213 INFO   [578A58\88A498] Fanout stage completed: started with 271 total SMD pins, completed in 0.67 seconds, escaped pins: 218/271 (80.4%), using 0.67 total CPU seconds, 1.02 GB total allocated, and 111.5 MB peak heap usage.
+2026-12-16 13:35:32.222 INFO   [578A58\88A498] Auto-routing stage started on board '601cd5448abf7b5ef235066383aca96f' with baseline score 226.30 for 144 unrouted items.
+2026-12-16 13:35:34.378 INFO   [578A58\88A498] Auto-routing pass #1 on board '601cd5448abf7b5ef235066383aca96f' was completed in 2.15 seconds with score 914.37 (14 unrouted and 0 violations).
+2026-12-16 13:35:35.106 INFO   [578A58\88A498] Auto-routing pass #2 on board '22d8c1fb1a0b708e8511ef09df5d1a55' was completed in 0.71 seconds with score 993.88 (1 unrouted and 0 violations).
+2026-12-16 13:35:35.229 INFO   [578A58\88A498] Auto-routing pass #3 on board '8f42528cd1bb3062e810d009399e64ad' was completed in 0.10 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-16 13:35:35.259 INFO   [578A58\88A498] Auto-routing pass #4 on board 'f6e67594be116158dd41301940b6586d' was completed in 0.01 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-16 13:35:35.313 INFO   [578A58\88A498] Auto-routing stage completed: started with 218 unrouted nets, completed in 3.76 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 37.8 MB peak heap usage.
+2026-12-16 13:35:35.334 INFO   [578A58\88A498] Optimization stage started on board 'e051689f77b347b2883a8ec58f54a565'. Baseline router score: 1000.00, optimizer score: 542.36, incomplete connections: 0, clearance violations: 0.
+2026-12-16 13:35:47.739 INFO   [578A58\88A498] Optimizer pass #1 on board 'd0f81d5f95aae7277bdcc3d3ac9452cc' was completed in 12.36 seconds with the score of 550.42 (0 unrouted and 0 violations).
+2026-12-16 13:35:47.756 INFO   [578A58\88A498] Optimizer pass #1: optimizer score 542.36 -> 550.42 (IMPROVED, 1.4867%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-16 13:35:47.756 INFO   [578A58\88A498] Stopping optimizer because the improvement in this pass (1.4867%) is below the threshold (2.50%).
+2026-12-16 13:35:47.894 INFO   [578A58\88A498] Step slide: 3 of 267 tried moves kept in 2 passes, trace length 3467.53 -> 3467.11 mm, bends 457 -> 455, vias 139 -> 139, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.13 seconds using 0.13 CPU seconds.
+2026-12-16 13:35:47.914 INFO   [578A58\88A498] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 542.36, final router score: 1000.00, final optimizer score: 551.31, completed in 12.57 seconds, using 22.12 total CPU seconds, 30.05 GB total allocated, and 143.6 MB peak heap usage.
+2026-12-16 13:35:47.918 INFO   [578A58\88A498] Job '578A58\88A498' finished with state: COMPLETED (elapsed: 16.40 seconds, finished at UTC: 2026-12-16T10:05:47.918527Z).
+2026-12-16 13:35:47.968 INFO   Saving output file '/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/lv-control/reports/routing.ses' (SES)...
+2026-12-16 13:35:47.968 INFO   Successfully saved output file '/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/lv-control/reports/routing.ses' (75586 bytes).

@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "board_id": "mppt-boost",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "preview_sha256": "11bd66c94e9cc60ca0dba42103d27710ff3e0cc6fe2be2222a3881830bf2d71f",
+  "schematic_sha256": "ba4ad4a7ee912d54e25c0a003c5fc1e1881371a4e20ffe0fcf7a0ccf3b6f89b4",
+  "paper": "A2",
+  "view_box": [
+    0.0,
+    0.0,
+    594.0044,
+    419.989
+  ],
+  "default_region_id": "part-q301",
+  "regions": [
+    {
+      "id": "part-j3011",
+      "title": "J3011 / PV INPUT / RATING UNSELECTED / pole 1",
+      "bounds": [
+        27.95,
+        42.96,
+        36,
+        27
+      ],
+      "references": [
+        "J3011"
+      ]
+    },
+    {
+      "id": "part-j3012",
+      "title": "J3012 / PV INPUT / RATING UNSELECTED / pole 2",
+      "bounds": [
+        95.09,
+        42.96,
+        36,
+        27
+      ],
+      "references": [
+        "J3012"
+      ]
+    },
+    {
+      "id": "part-j3021",
+      "title": "J3021 / 80V BUS / RATING UNSELECTED / pole 1",
+      "bounds": [
+        163.67,
+        42.96,
+        36,
+        27
+      ],
+      "references": [
+        "J3021"
+      ]
+    },
+    {
+      "id": "part-j3022",
+      "title": "J3022 / 80V BUS / RATING UNSELECTED / pole 2",
+      "bounds": [
+        232.25,
+        42.96,
+        36,
+        27
+      ],
+      "references": [
+        "J3022"
+      ]
+    },
+    {
+      "id": "part-j3031",
+      "title": "J3031 / EXTERNAL 47uH WINDING INTERFACE / pole 1",
+      "bounds": [
+        302.27,
+        42.96,
+        36,
+        27
+      ],
+      "references": [
+        "J3031"
+      ]
+    },
+    {
+      "id": "part-j3032",
+      "title": "J3032 / EXTERNAL 47uH WINDING INTERFACE / pole 2",
+      "bounds": [
+        367.97,
+        42.96,
+        36,
+        27
+      ],
+      "references": [
+        "J3032"
+      ]
+    },
+    {
+      "id": "part-l301",
+      "title": "L301 / 47uH / >=25A saturation TARGET",
+      "bounds": [
+        451.2,
+        42.96,
+        36,
+        37.38
+      ],
+      "references": [
+        "L301"
+      ]
+    },
+    {
+      "id": "part-q301",
+      "title": "Q301 / IPT034N15NM6",
+      "bounds": [
+        507.29,
+        41.75,
+        36,
+        39.86
+      ],
+      "references": [
+        "Q301"
+      ]
+    },
+    {
+      "id": "part-q302",
+      "title": "Q302 / IPT034N15NM6",
+      "bounds": [
+        27.23,
+        72.06,
+        36,
+        39.86
+      ],
+      "references": [
+        "Q302"
+      ]
+    },
+    {
+      "id": "part-u301",
+      "title": "U301 / UCC27211ADRMR",
+      "bounds": [
+        79.17,
+        74.71,
+        70.26,
+        27
+      ],
+      "references": [
+        "U301"
+      ]
+    },
+    {
+      "id": "part-u302",
+      "title": "U302 / SN74LVC08APWR",
+      "bounds": [
+        147.03,
+        74.71,
+        68.82,
+        31.62
+      ],
+      "references": [
+        "U302"
+      ]
+    },
+    {
+      "id": "part-r301",
+      "title": "R301 / 4.7",
+      "bounds": [
+        245.46,
+        74.71,
+        36,
+        35.22
+      ],
+      "references": [
+        "R301"
+      ]
+    },
+    {
+      "id": "part-r302",
+      "title": "R302 / 4.7",
+      "bounds": [
+        314.04,
+        74.71,
+        36,
+        35.22
+      ],
+      "references": [
+        "R302"
+      ]
+    },
+    {
+      "id": "part-r303",
+      "title": "R303 / 10k",
+      "bounds": [
+        382.62,
+        74.71,
+        36,
+        37.38
+      ],
+      "references": [
+        "R303"
+      ]
+    },
+    {
+      "id": "part-r304",
+      "title": "R304 / 10k",
+      "bounds": [
+        451.2,
+        74.71,
+        36,
+        35.94
+      ],
+      "references": [
+        "R304"
+      ]
+    },
+    {
+      "id": "part-r305",
+      "title": "R305 / 10k",
+      "bounds": [
+        519.78,
+        68.29,
+        36,
+        42.36
+      ],
+      "references": [
+        "R305"
+      ]
+    },
+    {
+      "id": "part-r306",
+      "title": "R306 / 10k",
+      "bounds": [
+        39.72,
+        100.04,
+        36,
+        42.36
+      ],
+      "references": [
+        "R306"
+      ]
+    },
+    {
+      "id": "part-r307",
+      "title": "R307 / 10k",
+      "bounds": [
+        108.3,
+        102.92,
+        36,
+        39.48
+      ],
+      "references": [
+        "R307"
+      ]
+    },
+    {
+      "id": "part-r308",
+      "title": "R308 / 10k",
+      "bounds": [
+        176.88,
+        105.8,
+        36,
+        36.6
+      ],
+      "references": [
+        "R308"
+      ]
+    },
+    {
+      "id": "part-r309",
+      "title": "R309 / 10k",
+      "bounds": [
+        245.46,
+        100.76,
+        36,
+        41.64
+      ],
+      "references": [
+        "R309"
+      ]
+    },
+    {
+      "id": "part-r3010",
+      "title": "R3010 / 10k",
+      "bounds": [
+        314.04,
+        100.76,
+        36,
+        41.64
+      ],
+      "references": [
+        "R3010"
+      ]
+    },
+    {
+      "id": "part-c301",
+      "title": "C301 / 1u/25V effective>=0.7u",
+      "bounds": [
+        382.62,
+        106.46,
+        36,
+        37.38
+      ],
+      "references": [
+        "C301"
+      ]
+    },
+    {
+      "id": "part-c302",
+      "title": "C302 / 1u/25V",
+      "bounds": [
+        451.2,
+        104.36,
+        36,
+        38.04
+      ],
+      "references": [
+        "C302"
+      ]
+    },
+    {
+      "id": "part-c303",
+      "title": "C303 / 100n/25V",
+      "bounds": [
+        519.78,
+        104.36,
+        36,
+        38.04
+      ],
+      "references": [
+        "C303"
+      ]
+    },
+    {
+      "id": "part-c304",
+      "title": "C304 / 100n/10V",
+      "bounds": [
+        39.72,
+        138.21,
+        36,
+        35.94
+      ],
+      "references": [
+        "C304"
+      ]
+    },
+    {
+      "id": "part-j304",
+      "title": "J304 / CONTROL / AUXILIARY",
+      "bounds": [
+        88.61,
+        138.21,
+        36,
+        34.16
+      ],
+      "references": [
+        "J304"
+      ]
+    },
+    {
+      "id": "part-c305",
+      "title": "C305 / 470u/160V TARGET",
+      "bounds": [
+        176.88,
+        138.21,
+        36,
+        35.94
+      ],
+      "references": [
+        "C305"
+      ]
+    },
+    {
+      "id": "part-c306",
+      "title": "C306 / 470u/100V TARGET",
+      "bounds": [
+        245.46,
+        138.21,
+        36,
+        35.94
+      ],
+      "references": [
+        "C306"
+      ]
+    },
+    {
+      "id": "part-h1",
+      "title": "H1 / Mounting hole 3.2mm",
+      "bounds": [
+        314.04,
+        138.21,
+        36,
+        27
+      ],
+      "references": [
+        "H1"
+      ]
+    },
+    {
+      "id": "part-h2",
+      "title": "H2 / Mounting hole 3.2mm",
+      "bounds": [
+        382.62,
+        138.21,
+        36,
+        27
+      ],
+      "references": [
+        "H2"
+      ]
+    },
+    {
+      "id": "part-h3",
+      "title": "H3 / Mounting hole 3.2mm",
+      "bounds": [
+        451.2,
+        138.21,
+        36,
+        27
+      ],
+      "references": [
+        "H3"
+      ]
+    },
+    {
+      "id": "part-h4",
+      "title": "H4 / Mounting hole 3.2mm",
+      "bounds": [
+        519.78,
+        138.21,
+        36,
+        27
+      ],
+      "references": [
+        "H4"
+      ]
+    }
+  ],
+  "basis": "Bounds derived from exact native symbol/pin/wire-label authoring coordinates, clipped to actual exported SVG viewBox; no browser inferred coordinates."
+}

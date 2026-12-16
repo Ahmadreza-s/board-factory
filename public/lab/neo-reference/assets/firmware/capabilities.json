@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "partial",
+  "summary": "ARM firmware candidate with executable digital control; physical power outputs remain disabled.",
+  "part": "STM32G474VET6",
+  "domains": ["lv-control", "hv-control"],
+  "build_evidence": "build/firmware-build.json",
+  "independent_grid_model_evidence": "../grid-sil/report.json",
+  "implemented": [
+    "Freestanding Cortex-M4F startup, actual DMA/UART interrupt vectors and two ELF/BIN/MAP builds",
+    "128 MHz clock, HRTIM complementary/deadtime/default-off, repetition preload and unblanked external fault configuration",
+    "HRTIM-triggered 11-channel LV/5-channel HV sequential ADC1 ping-pong DMA with overrun detection",
+    "CRC-checked physical-unit calibration gate; factory record invalid and model calibration target-blocked",
+    "Four P&O trackers, explicit upper power permission, bounded unloaded-PV probing, READY/ARM and latched faults",
+    "40 kHz target-bound SOGI PLL, PR current and bus-control candidate using actual DC V/I measurement",
+    "50 kHz target-bound PV-voltage/current and PSFB-bus/current candidate with shadow duty/phase transport",
+    "Interrupt UART queues, CRC/replay-checked debug commands and 100 Hz measured peer protocol",
+    "Coherent high-priority SysTick epoch, DWT body-budget latch and foreground-progress IWDG path",
+    "Signed reactive-power command, 2500 VA apparent envelope and real-power curtailment with Q-aware current reference"
+  ],
+  "verification_scope": {
+    "build_and_host_tests": "Require matching passed build evidence and exact source/artifact hashes.",
+    "closed_loop_models": "Require matching passed independent model reports; averaged software plants only.",
+    "physical_outputs_enabled": false,
+    "board_flashed": false,
+    "hardware_hil": false,
+    "engineering_approved": false,
+    "physical_factory_calibration_valid": false,
+    "physical_output_arming_compile_flag": 0,
+    "host_register_injection_is_hardware_emulation": false,
+    "physical_reactive_power_qualified": false
+  },
+  "pending": [
+    "Physical sensor calibration, analog front-end selection/settling and measured ADC timing",
+    "Measured target ISR timing, switching deadtime, fault latency and isolated UART electrical behavior",
+    "Cold-start auxiliaries, precharge/contactors and complete coupled converter validation",
+    "Physical power-stage stability, insulation, protection and anti-islanding qualification"
+  ]
+}

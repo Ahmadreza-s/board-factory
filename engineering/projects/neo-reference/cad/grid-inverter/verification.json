@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "board_id": "grid-inverter",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "status": "partial-native-draft",
+  "native_checks_passed": false,
+  "factory_approved": false,
+  "grid_approved": false,
+  "physical_testing": "not-performed",
+  "counts": {
+    "erc_errors": 0,
+    "erc_warnings": 2,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "unconnected_items": 0,
+    "schematic_parity_issues": 0,
+    "component_count": 52,
+    "mounting_features": 4,
+    "tracks": 265,
+    "vias": 241,
+    "copper_length_mm": 1899.419188827827,
+    "layers": 4
+  },
+  "connectivity": {
+    "intended_node_count": 165,
+    "schematic_node_count": 165,
+    "pcb_node_count": 157,
+    "expected_placed_node_count": 157,
+    "schematic_matches_intent": true,
+    "pcb_matches_intent": true,
+    "mismatches": []
+  },
+  "unresolved_gates": [
+    "Native power copper is a review candidate; current sharing, commutation loops, thermal paths, snubbers and protection require independent physical qualification.",
+    "Power auxiliary/bias supplies, sensing, precharge and disconnect hardware remain unqualified.",
+    "Custom magnetics and external capacitor banks have no approved physical pin map or winding/thermal design.",
+    "No grid, manufacturing, EMC, surge or isolation authorization.",
+    "Via-in-pad cap/fill, solder voiding, barrel plating and copper weights are declared process candidates, not an approved board-factory stack-up.",
+    "Actual default-high hardware disable logic is present. Startup, fault latency, deadtime, isolated bias, PE/chassis bond, precharge and grid disconnect/protection still require physical qualification."
+  ],
+  "scope": "Native editable power circuit with real placed selected semiconductor packages and deliberate copper attempts; incomplete power engineering remains explicitly blocked.",
+  "source_pcb_sha256": "950a7d982345e638e6db203829d15777aef01342b59b713c8d634687bdc8efa4",
+  "source_schematic_sha256": "c545ec340ffec2adba5d4095bf3dd0a72fa59e850144285974feeab6ee687301"
+}

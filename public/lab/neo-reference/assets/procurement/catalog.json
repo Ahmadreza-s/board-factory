@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-16",
+  "status": "datasheet_backed_candidates_not_procurement_release",
+  "sources": [
+    {
+      "id": "vishay-crcw",
+      "manufacturer": "Vishay",
+      "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "document": "20035, revision 14-Apr-2026",
+      "pages": [1, 2, 3, 5, 6, 11],
+      "download_sha256": "a3d1423888ca9e9e88afd12d23ee8b71900e64f2be2c0a6dc9bd6ef6065e942d",
+      "download_bytes": 150402,
+      "review": "Standard-mode CRCW0603 rating is 0.1W at70C,75V; ordering and dimension tables reviewed. Extended-mode0.125W is not used as the design rating."
+    },
+    {
+      "id": "murata-mlcc-list",
+      "manufacturer": "Murata",
+      "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2608.ashx?cvid=20261106010000000000&la=en-gb",
+      "document": "Part Number List: MLCC, edition2608",
+      "pages": [188, 189, 190, 191],
+      "download_sha256": "7f336abcb29584923ed609fd5383c737013cc6b5bfad6831f2972b1f88898513",
+      "download_bytes": 8933033,
+      "review": "Manufacturer list verifies base ordering codes, nominal values, voltage, dielectric,1608M size and tolerance. D reel suffix follows Murata ordering convention; lifecycle and application approval remain unverified."
+    },
+    {
+      "id": "samtec-tsw-spec",
+      "manufacturer": "Samtec",
+      "url": "https://suddendocs.samtec.com/productspecs/tsw-sxx.pdf",
+      "document": "SSW/TSW product specification RevC,2023-02-08",
+      "pages": [2],
+      "download_sha256": "73a73af3cfa2808a4a0626349af3f4e41ae4f6c9ffab70b31166931a739e0d6f",
+      "download_bytes": 475879,
+      "review": "4.7A test is one powered pin per row; do not extend it to all contacts. Gold-plated temperature range is-55..125C. No cable or system insulation approval is inferred."
+    },
+    {
+      "id": "samtec-tsw-print",
+      "manufacturer": "Samtec",
+      "url": "https://suddendocs.samtec.com/prints/tsw-xxx-xx-xxx-x-xx-xxx-mkt.pdf",
+      "document": "TSW series print RevDS",
+      "pages": [1, 2, 3],
+      "download_sha256": "047ecedcc921fb0aed7127f08b9ba0fc1200d92d33fb7ded1b311d0ed8f42063",
+      "download_bytes": 1075572,
+      "review": "Ordering construction supports single-row01..50positions,2.54mm pitch,.635mm square posts. The vendor drawing itself is not redistributed."
+    },
+    {
+      "id": "phoenix-1715721",
+      "manufacturer": "Phoenix Contact",
+      "url": "https://www.phoenixcontact.com/en-nl/products/pcb-terminal-block-mkds-15-2-508-1715721",
+      "document": "Current official product record,2026-12-16",
+      "pages": [],
+      "download_sha256": null,
+      "download_bytes": null,
+      "review": "Primary web record reviewed. Nominal17.5A;400V III/2,250V III/3,630V II/2. Local binary endpoint returned403; no empty-file hash is substituted."
+    },
+    {
+      "id": "phoenix-1868076",
+      "manufacturer": "Phoenix Contact",
+      "url": "https://www.phoenixcontact.com/en-de/products/pcb-terminal-block-mkds-5-2-762-1868076",
+      "document": "Current official product record,2026-12-16",
+      "pages": [],
+      "download_sha256": null,
+      "download_bytes": null,
+      "review": "32A,630V III/2,7.62mm pitch,15.24mm width,12.5mm length,21.5mm installed height,5.1mm tails,1.3mm holes. UL groupB300V30A is a different approval envelope, not630V UL."
+    },
+    {
+      "id": "wurth-74650194",
+      "manufacturer": "Wurth Elektronik",
+      "url": "https://www.we-online.com/components/products/datasheet/74650194.pdf",
+      "document": "WP-THRBU74650194 Rev002.002,2022-08-01",
+      "pages": [1, 2, 3, 4],
+      "download_sha256": null,
+      "download_bytes": null,
+      "review": "Primary PDF reviewed:85A maximum at20C, explicitly dependent onPCB,lug,cable. M4 blind thread,1.2Nm,10mm square body,9THRcontacts,1.6..2mmPCB. No hot-current or insulation-system rating is inferred."
+    },
+    {
+      "id": "vishay-pr02",
+      "manufacturer": "Vishay",
+      "url": "https://www.vishay.com/docs/28729/pr010203.pdf",
+      "document": "28729 Rev08-Jul-2025",
+      "pages": [1, 2, 3, 16],
+      "download_sha256": "1b65216400497850afb3e740f378a10a77cd584809e647ae7fcdb707d9b6a2bc",
+      "download_bytes": 227845,
+      "review": "PR02 Cu-lead family2W at70C/500V;PR01 is350V and unsuitable directly across450V. Ordering table supports470k5%Cu-lead ammo candidate; actual body/lead clearances remain to be checked."
+    },
+    {
+      "id": "wima-2026",
+      "manufacturer": "WIMA",
+      "url": "https://www.wima.de/wp-content/uploads/media/WIMA_Main_Catalogue_2026.pdf",
+      "document": "Main Catalogue edition2026",
+      "pages": [3, 46, 48, 49, 131],
+      "download_sha256": "227aad3c4d8c453991b5cb4788e1bdcf0a3c5cdfb1b1c3247cfaba39d407c416",
+      "download_bytes": 3945280,
+      "review": "MKP4 1uF630V and1000V nominal candidates and actual dimensions.150V/us catalog pulse criterion is specified below40C; it is not a repetitive hot40kHz ripple-current guarantee."
+    },
+    {
+      "id": "chemi-con-kmq",
+      "manufacturer": "Nippon Chemi-Con",
+      "url": "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/KMQLL-e.PDF",
+      "document": "KMQ, CAT.No.E1001A2026",
+      "pages": [1, 2, 3],
+      "download_sha256": "75bc889a3fe520f987db5d6f90a88036159d3c27490ad62eecadd204767bc7c3",
+      "download_bytes": 217783,
+      "review": "160 V / 470 uF radial example: actualD18 x 40 mm / P7.5; rated855mArms105C120Hz. Frequency factors are not hot250kHz qualification."
+    },
+    {
+      "id": "chemi-con-kze",
+      "manufacturer": "Nippon Chemi-Con",
+      "url": "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/KZELL-e.PDF",
+      "document": "KZE, CAT.No.E1001A2026",
+      "pages": [1, 2, 3],
+      "download_sha256": "46db79a2b486f4eb657869eb03a2e04bc79a3644a71716d68f699d9a668c637f",
+      "download_bytes": 220550,
+      "review": "100 V / 470 uF low-impedance example:D16 x 31.5 mm / P7.5,1.85Arms105C100kHz.32mohm is maximum impedance20C100kHz, not a guaranteed ESR/lifetime substitute."
+    },
+    {
+      "id": "chemi-con-khs",
+      "manufacturer": "Nippon Chemi-Con",
+      "url": "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/KHSN-e.PDF",
+      "document": "KHS, CAT.No.E1001A2026",
+      "pages": [1, 2, 3],
+      "download_sha256": "9256153d17f39818ff0e5080ade56b03289e4509a05ece42bdbc57ae4cc16a91",
+      "download_bytes": 230450,
+      "review": "500 V / 470 uF snap-in example:D35 x 50 mm / P10,1.95Arms105C120Hz. Maxbody D36 / L52.5 requires separate vent/stand-off clearance; generic35mm-tall model is insufficient."
+    },
+    {
+      "id": "ti-boost-cap-current",
+      "manufacturer": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/lm2698.pdf",
+      "document": "LM2698,SNVS153F,September2016",
+      "pages": [11, 12],
+      "download_sha256": "c554f42194c6d5038293e8636f3cc09436753c43fbc0e7a8d965834c99cd4b7c",
+      "download_bytes": 1070648,
+      "review": "Equations9-11 supply generic CCM boost input/output-capacitor RMS equations. The LM2698 itself is not a selected device or a suitable power controller for this reference."
+    }
+  ],
+  "parts": [
+    {
+      "id": "r10k",
+      "mpn": "CRCW060310K0FKEA",
+      "manufacturer": "Vishay",
+      "kind": "resistor",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "value_ohm": 10000,
+      "tolerance_percent": 1,
+      "power_standard_w_at_70c": 0.1,
+      "element_voltage_max_v": 75,
+      "source_ids": ["vishay-crcw"]
+    },
+    {
+      "id": "r1k",
+      "mpn": "CRCW06031K00FKEA",
+      "manufacturer": "Vishay",
+      "kind": "resistor",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "value_ohm": 1000,
+      "tolerance_percent": 1,
+      "power_standard_w_at_70c": 0.1,
+      "element_voltage_max_v": 75,
+      "source_ids": ["vishay-crcw"]
+    },
+    {
+      "id": "r20k",
+      "mpn": "CRCW060320K0FKEA",
+      "manufacturer": "Vishay",
+      "kind": "resistor",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "value_ohm": 20000,
+      "tolerance_percent": 1,
+      "power_standard_w_at_70c": 0.1,
+      "element_voltage_max_v": 75,
+      "source_ids": ["vishay-crcw"]
+    },
+    {
+      "id": "r4r7",
+      "mpn": "CRCW06034R70FKEA",
+      "manufacturer": "Vishay",
+      "kind": "resistor",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "value_ohm": 4.7,
+      "tolerance_percent": 1,
+      "power_standard_w_at_70c": 0.1,
+      "element_voltage_max_v": 75,
+      "source_ids": ["vishay-crcw"]
+    },
+    {
+      "id": "r4r7-large",
+      "mpn": "CRCW12064R70FKEA",
+      "manufacturer": "Vishay",
+      "kind": "resistor",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "value_ohm": 4.7,
+      "tolerance_percent": 1,
+      "power_standard_w_at_70c": 0.25,
+      "element_voltage_max_v": 200,
+      "source_ids": ["vishay-crcw"]
+    },
+    {
+      "id": "c100n",
+      "mpn": "GRM188R71H104KA93D",
+      "manufacturer": "Murata",
+      "kind": "capacitor",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "capacitance_f": 1e-7,
+      "rated_dc_v": 50,
+      "dielectric": "X7R",
+      "tolerance_percent": 10,
+      "height_max_mm": 0.9,
+      "source_ids": ["murata-mlcc-list"]
+    },
+    {
+      "id": "c10n",
+      "mpn": "GRM188R71H103KA01D",
+      "manufacturer": "Murata",
+      "kind": "capacitor",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "capacitance_f": 1e-8,
+      "rated_dc_v": 50,
+      "dielectric": "X7R",
+      "tolerance_percent": 10,
+      "height_max_mm": 0.9,
+      "source_ids": ["murata-mlcc-list"]
+    },
+    {
+      "id": "c1u",
+      "mpn": "GRM188R71E105KA12D",
+      "manufacturer": "Murata",
+      "kind": "capacitor",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "capacitance_f": 1e-6,
+      "rated_dc_v": 25,
+      "dielectric": "X7R",
+      "tolerance_percent": 10,
+      "height_max_mm": 0.9,
+      "source_ids": ["murata-mlcc-list"]
+    },
+    {
+      "id": "c4u7",
+      "mpn": "GRM188C71C475KE21D",
+      "manufacturer": "Murata",
+      "kind": "capacitor",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "capacitance_f": 4.7e-6,
+      "rated_dc_v": 16,
+      "dielectric": "X7S",
+      "tolerance_percent": 10,
+      "height_max_mm": 1.0,
+      "source_ids": ["murata-mlcc-list"]
+    },
+    {
+      "id": "phoenix-generic",
+      "mpn": "1715721",
+      "manufacturer": "Phoenix Contact",
+      "kind": "terminal",
+      "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      "current_nominal_a": 17.5,
+      "voltage_iii_2_v": 400,
+      "pitch_mm": 5.08,
+      "source_ids": ["phoenix-1715721"]
+    },
+    {
+      "id": "phoenix-power-redesign",
+      "mpn": "1868076",
+      "manufacturer": "Phoenix Contact",
+      "kind": "terminal",
+      "footprint": null,
+      "current_nominal_a": 32,
+      "voltage_iii_2_v": 630,
+      "pitch_mm": 7.62,
+      "source_ids": ["phoenix-1868076"]
+    },
+    {
+      "id": "wurth-cube",
+      "mpn": "74650194",
+      "manufacturer": "Wurth Elektronik",
+      "kind": "single_pole_terminal",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "current_max_a_at_20c": 85,
+      "hot_current_qualified": false,
+      "source_ids": ["wurth-74650194"]
+    },
+    {
+      "id": "r470k-hv",
+      "mpn": "PR02000204703JA100",
+      "manufacturer": "Vishay",
+      "kind": "resistor",
+      "footprint": null,
+      "value_ohm": 470000,
+      "tolerance_percent": 5,
+      "power_standard_w_at_70c": 2,
+      "element_voltage_max_v": 500,
+      "source_ids": ["vishay-pr02"]
+    },
+    {
+      "id": "dc-film-630",
+      "mpn": "MKP4J041006D00KSSD",
+      "manufacturer": "WIMA",
+      "kind": "capacitor",
+      "footprint": null,
+      "capacitance_f": 1e-6,
+      "rated_dc_v": 630,
+      "dielectric": "polypropylene",
+      "tolerance_percent": 10,
+      "dimensions_lwh_mm": [31.5, 13, 24],
+      "pitch_mm": 27.5,
+      "pulse_v_per_us_below_40c": 150,
+      "hot_ripple_current_qualified": false,
+      "source_ids": ["wima-2026"]
+    },
+    {
+      "id": "dc-film-1000",
+      "mpn": "MKP4O141006J00KSSD",
+      "manufacturer": "WIMA",
+      "kind": "capacitor",
+      "footprint": null,
+      "capacitance_f": 1e-6,
+      "rated_dc_v": 1000,
+      "dielectric": "polypropylene",
+      "tolerance_percent": 10,
+      "dimensions_lwh_mm": [31.5, 20, 39.5],
+      "pitch_mm": 27.5,
+      "pulse_v_per_us_below_40c": 150,
+      "hot_ripple_current_qualified": false,
+      "source_ids": ["wima-2026"]
+    },
+    {
+      "id": "bulk-160-geometry",
+      "mpn": "EKMQ161ELL471MM40S",
+      "rated_dc_v": 160,
+      "dimensions_dh_mm": [18, 40],
+      "body_max_dh_mm": [18.5, 41.5],
+      "pitch_mm": 7.5,
+      "lead_diameter_mm": 0.8,
+      "ripple_rms_a": 0.855,
+      "ripple_frequency_hz": 120,
+      "ripple_multipliers": {
+        "50": 0.8,
+        "120": 1.0,
+        "300": 1.15,
+        "1000": 1.3,
+        "10000": 1.4,
+        "100000": 1.5
+      },
+      "endurance_h_at_105c": 2000,
+      "source_ids": ["chemi-con-kmq"],
+      "manufacturer": "Nippon Chemi-Con",
+      "kind": "electrolytic_geometry_and_ripple_example",
+      "footprint": null,
+      "capacitance_f": 0.00047,
+      "tolerance_percent": 20,
+      "ripple_temperature_c": 105,
+      "selected_for_design": false,
+      "bank_qualified": false
+    },
+    {
+      "id": "bulk-100-geometry",
+      "mpn": "EKZE101ELL471MLN3S",
+      "rated_dc_v": 100,
+      "dimensions_dh_mm": [16, 31.5],
+      "body_max_dh_mm": [16.5, 33],
+      "pitch_mm": 7.5,
+      "lead_diameter_mm": 0.8,
+      "ripple_rms_a": 1.85,
+      "ripple_frequency_hz": 100000,
+      "ripple_multipliers": {
+        "120": 0.5,
+        "1000": 0.85,
+        "10000": 0.94,
+        "100000": 1.0
+      },
+      "impedance_max_ohm_at_20c_100khz": 0.032,
+      "endurance_h_at_105c": 5000,
+      "source_ids": ["chemi-con-kze"],
+      "manufacturer": "Nippon Chemi-Con",
+      "kind": "electrolytic_geometry_and_ripple_example",
+      "footprint": null,
+      "capacitance_f": 0.00047,
+      "tolerance_percent": 20,
+      "ripple_temperature_c": 105,
+      "selected_for_design": false,
+      "bank_qualified": false
+    },
+    {
+      "id": "bulk-500-geometry",
+      "mpn": "EKHS501VSN471MA50S",
+      "rated_dc_v": 500,
+      "dimensions_dh_mm": [35, 50],
+      "body_max_dh_mm": [36, 52.5],
+      "pitch_mm": 10,
+      "recommended_hole_diameter_mm": 2,
+      "ripple_rms_a": 1.95,
+      "ripple_frequency_hz": 120,
+      "ripple_multipliers": {
+        "50": 0.7,
+        "120": 1.0,
+        "300": 1.16,
+        "1000": 1.3,
+        "10000": 1.41,
+        "50000": 1.43
+      },
+      "endurance_h_at_105c": 3000,
+      "source_ids": ["chemi-con-khs"],
+      "manufacturer": "Nippon Chemi-Con",
+      "kind": "electrolytic_geometry_and_ripple_example",
+      "footprint": null,
+      "capacitance_f": 0.00047,
+      "tolerance_percent": 20,
+      "ripple_temperature_c": 105,
+      "selected_for_design": false,
+      "bank_qualified": false
+    }
+  ],
+  "header_family": {
+    "manufacturer": "Samtec",
+    "pattern": "TSW-1{positions:02d}-07-G-S",
+    "positions_min": 1,
+    "positions_max": 50,
+    "pitch_mm": 2.54,
+    "post_square_mm": 0.635,
+    "source_ids": ["samtec-tsw-print", "samtec-tsw-spec"],
+    "scope": "Low-current domain-referenced signal/auxiliary headers only. Cable,mating connector,aggregate powered-pin current and isolation are not qualified."
+  },
+  "limitations": [
+    "Candidate part numbers are not promoted into the native CAD automatically.",
+    "No order,price,availability,lifecycle or supplier authenticity check is claimed.",
+    "Manufacturer numerical limits are not whole-board manufacturing,thermal,insulation or grid qualification.",
+    "Effective MLCC capacitance must includeDCbias,tolerance,temperature and aging; nominal1uF cannot proveeffective0.7uF.",
+    "Physical magnetics,banks,busbars,lugs,harnesses,PE/protection and safety components remain separate unresolved engineering work.",
+    "Capacitor geometry/ripple examples remain unselected. External bank logical instances have unknown physical purchase quantities; no parallel count or lifetime qualification is inferred."
+  ],
+  "capacitor_bank_reviews": [
+    {
+      "id": "mppt-output-bank",
+      "board_id": "mppt-boost",
+      "references": ["C305"],
+      "role": "boost_output_bulk_bank",
+      "status": "requires_bank_design",
+      "source_ids": ["chemi-con-kmq", "ti-boost-cap-current"],
+      "geometry_example_ids": ["bulk-160-geometry"],
+      "conditions": [
+        "The native value is an electrical bank target, not a selected 470 uF can or physical purchase quantity.",
+        "The historical D12.5 x 12.5 mm / P5 model cannot represent the sourced D18 x 40 mm / P7.5 example; the final reference uses an external, unselected bank.",
+        "The standalone CCM output-bank screen is approximately 7-9 Arms at the declared current and voltage scenarios before triangle correction, independently of nominal capacitance.",
+        "Four independent MPPT paths do not establish 90 degree interleaving or current cancellation. Determine local and shared bank currents from actual phase, ESR, ESL and interconnect impedance.",
+        "Use measured or simulated capacitor spectral current, manufacturer frequency factors, hot spot temperature, lifetime and voltage margin. Moving bulk capacitance offboard does not establish a short commutation loop."
+      ]
+    },
+    {
+      "id": "mppt-input-bank",
+      "board_id": "mppt-boost",
+      "references": ["C306"],
+      "role": "pv_input_bulk_bank",
+      "status": "requires_bank_design",
+      "source_ids": ["chemi-con-kze", "ti-boost-cap-current"],
+      "geometry_example_ids": ["bulk-100-geometry"],
+      "conditions": [
+        "The 100 V / 470 uF example supplies geometry and ripple evidence; it is not an approved substitution or a physical bank count.",
+        "The historical D12.5 x 12.5 mm / P5 model cannot represent the D16 x 31.5 mm / P7.5 example.",
+        "Input-capacitor triangular current differs from the boost output ripple of 7-9 Arms. Input cable and control transients and EMI currents require additional evaluation.",
+        "A 1.85 Arms rating at 105 C / 100 kHz cannot be extrapolated to arbitrary temperature, 250 kHz, surge conditions or the required lifetime."
+      ]
+    },
+    {
+      "id": "psfb-hv-bulk",
+      "board_id": "isolated-psfb",
+      "references": ["C430", "C431"],
+      "role": "shared_high_voltage_dc_link_bank",
+      "status": "requires_bank_design",
+      "source_ids": ["chemi-con-khs"],
+      "geometry_example_ids": ["bulk-500-geometry"],
+      "conditions": [
+        "Each logical 470 uF / 500 V reference represents an unselected bank with unknown physical component count.",
+        "The historical D35 x 35 mm model is 15 mm shorter than the nominal D35 x 50 mm / 500 V example, before body tolerances and vent clearance.",
+        "The single-phase constant-input-power ripple screen is P/(sqrt(2)*Vdc). The source loss-adjusted power budget and a lower DC voltage increase that current.",
+        "Two examples rated 1.95 Arms at 105 C / 120 Hz do not satisfy even the 2500 W / 420 V aggregate line-component screen of 4.21 Arms before switching ripple; no parallel quantity is approved.",
+        "Combine actual 100/120 Hz and switching spectral currents using manufacturer frequency factors. Verify current sharing, ESR heating, lifetime, voltage and mechanics. PSFB simulation into a DC load omits grid power pulsation."
+      ]
+    },
+    {
+      "id": "psfb-shared-lv-bulk",
+      "board_id": "isolated-psfb",
+      "references": ["C440"],
+      "role": "shared_low_voltage_dc_link_bank",
+      "status": "requires_bank_design",
+      "source_ids": ["ti-boost-cap-current"],
+      "geometry_example_ids": [],
+      "conditions": [
+        "The minimum 2200 uF / 125 V rating is an aggregate electrical target. No bank construction or physical capacitor quantity is selected.",
+        "Account for four boost outputs, the switched PSFB input, cable and busbar impedance and actual phase alignment. Capacitance addition and assumed interleaving do not qualify ripple sharing.",
+        "Boost simulations terminated by a stiff 80 V boundary cannot demonstrate real current through this bank."
+      ]
+    },
+    {
+      "id": "psfb-series-block-bank",
+      "board_id": "isolated-psfb",
+      "references": ["C420"],
+      "role": "primary_series_dc_block_bank",
+      "status": "requires_bank_design",
+      "source_ids": [],
+      "geometry_example_ids": [],
+      "conditions": [
+        "The primary series capacitor requires a physical film bank with actual RMS current, pulse voltage, dielectric loss and temperature evaluation. The target capacitance and nominal voltage do not qualify it.",
+        "Neither the 160 V electrolytic nor the 1 uF / 1000 V bypass example is promoted to this high-current series application."
+      ]
+    },
+    {
+      "id": "psfb-secondary-snubber",
+      "board_id": "isolated-psfb",
+      "references": ["C450", "R450"],
+      "role": "secondary_series_rc_pulse_assembly",
+      "status": "requires_bank_design",
+      "source_ids": [],
+      "geometry_example_ids": [],
+      "conditions": [
+        "The nominal 330 ohm / 330 pF series RC branch requires a capacitor rated at least 2 kV with actual pulse current, dV/dt and lifetime evaluation. Its resistor requires a thermal and pulse-rated physical assembly.",
+        "Read the source-bound RC corner measurements in bom.json. An ordinary 0603 resistor and a physical parallel quantity remain unselected.",
+        "Different simulation corners can control average power, peak power, transient energy and voltage. The separate 35 W steady LV control loss model does not bound physical all-corner snubber dissipation."
+      ]
+    }
+  ],
+  "engineering_metric_inputs": [
+    {
+      "id": "selected_rc_rhi_chi",
+      "path": "engineering/projects/neo-reference/simulation/cases/psfb-tolerance-rhi-chi/metrics.json",
+      "review_id": "psfb-secondary-snubber",
+      "scope": "Actual selected330 ohm / 330 pF branch atR+5%/C+20% corner; source metrics bind thermal/pulse evidence, not physical qualification."
+    }
+  ]
+}

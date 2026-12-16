@@ -1,0 +1,110 @@
+{
+  "id": "mppt-16v-cold-inhibit",
+  "stage": "mppt",
+  "status": "passed",
+  "expected_outcome": "inhibited",
+  "parameters": {
+    "voltages": [
+      16
+    ],
+    "irradiance": [
+      1
+    ],
+    "enabled": false
+  },
+  "measurement": {
+    "start_s": 0.007,
+    "stop_s": 0.008,
+    "maximum_step_s": 2.5e-08,
+    "aliases": [
+      "pv1_v",
+      "pv1_a",
+      "l1_a",
+      "out1_a",
+      "gate1_lo",
+      "gate1_hi"
+    ],
+    "plot": [
+      "pv1_v",
+      "l1_a"
+    ],
+    "boundary": "Stiff ideal 80 V sink; PV1..4 voltage loops independent; MPP targets supplied, P&O firmware not modeled.",
+    "actual_samples": 43500,
+    "published_sampling": {
+      "method": "uniform-time linear interpolation between actual adaptive ngspice samples; not an averaged behavioral replacement",
+      "samples": 10000,
+      "published_vectors": [
+        "time",
+        "pv1_v",
+        "pv1_a",
+        "l1_a",
+        "out1_a",
+        "gate1_lo",
+        "gate1_hi"
+      ],
+      "step_s": 1e-07,
+      "value_significant_digits": 10,
+      "time_significant_digits": 17,
+      "edge_window_s": [
+        0.007817986,
+        0.007833986000000001
+      ],
+      "edge_stress_window_s": null,
+      "edge_method": "actual adaptive points around largest observed converter current; all gate-overlap checks still use entire private adaptive trace",
+      "audit_limitations": "Fixed-time samples can alias narrow switching input-current pulses. Exact power/edge measurements use full adaptive trace; reproduce or inspect private original for strict audit."
+    }
+  },
+  "metrics": {
+    "channels": [
+      {
+        "channel": 1,
+        "target_vmp_v": 16,
+        "synthetic_peak_power_w": 288,
+        "pv_mean_v": 17.44588419097161,
+        "input_power_w": 0.0002964886028816671,
+        "output_power_w": -5.012829683593297e-05,
+        "capture_fraction": 1.0294743155613441e-06,
+        "measured_stage_efficiency": null,
+        "inductor_peak_a": 4.511287872937826e-07,
+        "gate_overlap": false,
+        "minimum_gate_deadtime_s": null
+      }
+    ],
+    "input_power_w": 0.0002964886028816671,
+    "output_power_w": -5.012829683593297e-05,
+    "conditional_ac_budget_w": 259.999488
+  },
+  "checks": [
+    {
+      "id": "channel-1-no-overlap",
+      "actual": false,
+      "passed": true,
+      "criterion": "No simultaneous high/low gate commands in actual samples"
+    },
+    {
+      "id": "inhibited-power",
+      "actual": -5.012829683593297e-05,
+      "passed": true,
+      "criterion": "Externally inhibited bridge transfers less than0.5W"
+    }
+  ],
+  "private_adaptive_trace": {
+    "path": "dist/lab/neo-reference-raw/neo-switching-xd3w8fm6/mppt-16v-cold-inhibit/native.tsv.gz",
+    "bytes": 667864,
+    "sha256": "94ef4594378f92aa2d4040d061603407cc164ae66056eb2e7ad9ec913e5ffa30",
+    "uncompressed_bytes": 7656176,
+    "uncompressed_sha256": "a5fb054e1cb90802e1be8235e4a5b3d71a127dfef0eaa9a3a6a23ad7f22bf470",
+    "published": false,
+    "reproduce_command": "python3 scripts/lab/neo-reference-simulate.py --case mppt-16v-cold-inhibit --output dist/lab/neo-reference-reproduce/mppt-16v-cold-inhibit"
+  },
+  "raw_trace_sha256": "a5fb054e1cb90802e1be8235e4a5b3d71a127dfef0eaa9a3a6a23ad7f22bf470",
+  "files": {
+    "deck": "cases/mppt-16v-cold-inhibit/circuit.cir",
+    "log": "cases/mppt-16v-cold-inhibit/ngspice.log",
+    "waveform": "cases/mppt-16v-cold-inhibit/waveform.csv",
+    "raw_waveform": "cases/mppt-16v-cold-inhibit/audit-waveform.tsv.gz",
+    "edge_waveform": "cases/mppt-16v-cold-inhibit/edge-waveform.tsv.gz",
+    "metrics": "cases/mppt-16v-cold-inhibit/metrics.json",
+    "plot": "cases/mppt-16v-cold-inhibit/waveform.svg"
+  }
+}

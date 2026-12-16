@@ -1,10 +1,12 @@
 # Studio consistency acceptance report
 
-Status: local UI and source-study acceptance passed against application commit `1b6eeb0` on `studio-consistency`. Encrypted-local and published HTTPS verification are pending the integration owner's release. The expanded request for a new power-electronics design remains a separate pending engineering objective.
+Status: UI and source-study acceptance passed locally and on both actual encrypted-local and published HTTPS builds. The local application was `1b6eeb0`; published UI source was `c7939b6` and the Pages publication was `4bfc7f4` on `studio-consistency`. The newly selected independent power-electronics design remains a separate engineering task in progress.
 
 ## Observed production result
 
 The focused [consistency runner](../../scripts/lab/test-studio-consistency.mjs) passed against the actual production application at `http://127.0.0.1:4173/`. Canonical evidence is `work/studio-consistency-local-final/acceptance.json`, checked at `2026-12-16T07:38:03.903Z`. The run made no non-GET/HEAD requests, left both actual projects unchanged, and recorded no browser JavaScript errors.
+
+The same complete suite also passed against the actual encrypted preview at `http://127.0.0.1:4192/board-factory-preview/` (`work/studio-consistency-protected-final/acceptance.json`) and [the published HTTPS build](https://ahmadreza-s.github.io/board-factory-preview/) (`work/studio-consistency-live-final/acceptance.json`, checked at `2026-12-16T08:13:20.538Z`). Each environment passed all 50 page layouts, 30 native views, 14 sidebar checks and five actual study downloads. Both protected runs passed logout/login recovery without project writes. All five archive hashes and the source-study candidate fingerprint matched across all three environments.
 
 The representative native project was Sensor & Control, `ffea69f761834fbcad5c8ebd23b46d88`, brief v3. The persisted NEO reference was `8778c73f3fc3443cbae4a549a31d3b21`, brief v1, with no native runs.
 
@@ -44,7 +46,7 @@ Two independent negative cases used isolated browser GET-response fixtures, with
 
 ## Accessibility and evidence
 
-Twenty-two strict WCAG 2 A/AA and 2.1 A/AA audits passed with zero findings and no exclusions. These covered all ten native/reference workflow pages at desktop/mobile, plus completed numerical execution and reviewed downloads.
+Twenty-two strict WCAG 2 A/AA and 2.1 A/AA audits per environment passed with zero findings and no exclusions, for 66 audits across the three final environments. These covered all ten native/reference workflow pages at desktop/mobile, plus completed numerical execution and reviewed downloads.
 
 Final screenshots and saved test archives are beside the canonical JSON: `native-1440-assembly.png`, `native-390-pcb.png`, `native-1440-schematic.png`, `sidebar-1440x600.png`, `reference-functional-1440.png`, `reference-functional-390.png`, `reference-execution-1440.png` and `reference-deliverables-1440.png`. Two earlier harness iterations remain separately preserved: the runner first needed explicit selection of All five models and then a new review after the first stale case correctly revoked consent. Neither required a production code change.
 
@@ -52,7 +54,7 @@ Independent owners also retained layout qualification in `dist/lab/studio-consis
 
 ## Remaining engineering scope
 
-This report accepts the UI correction, existing native STM32 inspection and qualified source-study outputs. It does not complete the user's subsequent request for actual new power-electronics design, native PCB/circuit/device simulation, an internal component BOM or physical test/debug results. That engineering scope remains pending the selected design boundary and its own native evidence. No source-study download or numerical check grants engineering approval, hardware qualification or manufacturing readiness.
+This report accepts the UI correction, existing native STM32 inspection and qualified source-study outputs. It does not complete the user's subsequent request for actual new power-electronics design, native PCB/circuit/device simulation, an internal component BOM or physical test/debug results. The user selected a new independent design; its implementation and native evidence are tracked separately in [neo-reference-status.md](neo-reference-status.md). No source-study download or numerical check grants engineering approval, hardware qualification or manufacturing readiness.
 
 ## Reproduction
 

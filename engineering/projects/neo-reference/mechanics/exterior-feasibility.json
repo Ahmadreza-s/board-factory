@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-16T10:10:13.946622+00:00",
+  "kind": "exterior_only_feasibility_screen",
+  "source": {
+    "document": "NEO 1600~2500M-X2-WiFi 2026.5 Update.pdf",
+    "pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb",
+    "url": "https://en.growatt.com/upload/file/NEO%201600~2500M-X2-WiFi%202026.5%20Update.pdf",
+    "page": 2,
+    "status": "source_claim"
+  },
+  "external_dimensions_mm": [
+    396.0,
+    270.0,
+    45.0
+  ],
+  "exterior_bounding_footprint_mm2": 106920.0,
+  "exterior_bounding_volume_mm3": 4811400.0,
+  "exterior_bounding_volume_l": 4.8114,
+  "interior_dimensions_mm": null,
+  "interior_free_volume_l": null,
+  "orientation_assumption": "Proposed PCB XY parallel to the 396x270 mm source face; necessary screen only, not inferred commercial mounting orientation",
+  "proposed_boards": [
+    {
+      "id": "lv-control",
+      "dimensions_mm": [
+        120,
+        85,
+        1.6
+      ],
+      "area_fraction_of_external_face": 0.09539842873176206
+    },
+    {
+      "id": "hv-control",
+      "dimensions_mm": [
+        120,
+        85,
+        1.6
+      ],
+      "area_fraction_of_external_face": 0.09539842873176206
+    },
+    {
+      "id": "mppt-boost",
+      "dimensions_mm": null,
+      "area_fraction_of_external_face": null
+    },
+    {
+      "id": "isolated-psfb",
+      "dimensions_mm": null,
+      "area_fraction_of_external_face": null
+    },
+    {
+      "id": "grid-inverter",
+      "dimensions_mm": null,
+      "area_fraction_of_external_face": null
+    }
+  ],
+  "full_power_geometry": "pending: custom magnetics, unselected external input/DC-link capacitor banks and ripple-qualified mounting, heatsink/thermal interface, mains/PV connectors, mounting, wire bend radii, insulation geometry and enclosure internals",
+  "native_board_envelopes": [
+    {
+      "id": "lv-control",
+      "quantity": 1,
+      "dimensions_mm": [
+        120.0,
+        85.0,
+        1.6
+      ],
+      "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "source_pcb_sha256": "52a472c60c1eb7a7e081ec5caf77f4603eeb55fe347a396121b016f60cceeb94",
+      "quantity_weighted_board_area_mm2": 10200.0
+    },
+    {
+      "id": "hv-control",
+      "quantity": 1,
+      "dimensions_mm": [
+        120.0,
+        85.0,
+        1.6
+      ],
+      "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "source_pcb_sha256": "3f3a0386c6df8d306067c083721e30d4abd90edf70eefed63fd161a670c1689e",
+      "quantity_weighted_board_area_mm2": 10200.0
+    },
+    {
+      "id": "mppt-boost",
+      "quantity": 4,
+      "dimensions_mm": [
+        120.0,
+        100.0,
+        1.6
+      ],
+      "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "source_pcb_sha256": "1565ccada1c4836a66525de4085098ce7881f611a15276836f5b6f9116f7a4c1",
+      "quantity_weighted_board_area_mm2": 48000.0
+    },
+    {
+      "id": "isolated-psfb",
+      "quantity": 1,
+      "dimensions_mm": [
+        225.0,
+        150.0,
+        1.6
+      ],
+      "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "source_pcb_sha256": "7b1cf57c582fce0da923a6ce9c38c28c81e967dccede5aa7925e4d806b67a131",
+      "quantity_weighted_board_area_mm2": 33750.0
+    },
+    {
+      "id": "grid-inverter",
+      "quantity": 1,
+      "dimensions_mm": [
+        200.0,
+        145.0,
+        1.6
+      ],
+      "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "source_pcb_sha256": "950a7d982345e638e6db203829d15777aef01342b59b713c8d634687bdc8efa4",
+      "quantity_weighted_board_area_mm2": 29000.0
+    }
+  ],
+  "coplanar_population_screen": {
+    "assumption": "All declared PCB instances lie without overlap in one XY plane parallel to source396x270mm face; this is an independent proposal, not inferred commercial architecture",
+    "all_planned_board_types_measured": true,
+    "quantity_weighted_pcb_area_mm2": 131150.0,
+    "fraction_of_source_external_face": 1.2266180321735878,
+    "single_coplanar_arrangement_ruled_out_by_area": true,
+    "interior_fit_verified": false
+  },
+  "interior_fit_verified": false,
+  "insulation_qualified": false,
+  "thermal_qualified": false,
+  "ip67_qualified": false,
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "physical_testing": "pending",
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design"
+}

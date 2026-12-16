@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "part": "STM32G474VET6",
+  "symbol": "MCU_ST_STM32G4:STM32G474VETx",
+  "footprint": "Package_QFP:LQFP-100_14x14mm_P0.5mm",
+  "source": {
+    "url": "https://www.st.com/resource/en/datasheet/stm32g474ve.pdf",
+    "document": "DS12288 Rev 6",
+    "pinout_page": 52,
+    "alternate_function_pages": [
+      73,
+      74,
+      75,
+      76
+    ],
+    "download_sha256": "b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add",
+    "installed_symbol_library_sha256": "6fb7bed43ed1f05870782b0253972ca0affe8a178365b76d1b06d2cc7d2db3fb"
+  },
+  "notes": [
+    "PC8/PC9 HRTIM1_CHE1/CHE2 use AF3; other selected HRTIM outputs use AF13.",
+    "No VCAP pins exist in this selected device symbol. Unused GPIOs remain native no-connect.",
+    "Pin assignments are verified; high-energy PWM/ADC/PLL control firmware and physical tests are not qualified.",
+    "PF0 pin12 ADC1_IN10 is an analog input only with HSE unused; official ST DS12288 Rev6 Table12 p58. Conditioned current inputs use analyst scale assumptions, not valid factory calibration."
+  ],
+  "power": {
+    "VDD": [
+      "24",
+      "49",
+      "64",
+      "75",
+      "100"
+    ],
+    "VBAT": [
+      "6"
+    ],
+    "VDDA": [
+      "37"
+    ],
+    "VREF+": [
+      "36"
+    ],
+    "VSS": [
+      "23",
+      "48",
+      "63",
+      "74",
+      "99"
+    ],
+    "VSSA": [
+      "35"
+    ]
+  },
+  "controllers": {
+    "lv-control": {
+      "alias": "U_LV",
+      "reference": "U101",
+      "bindings": [
+        {
+          "role": "GATE_ENABLE",
+          "gpio": "PD2",
+          "pin": "84",
+          "alternate_function": null,
+          "function": "output-low"
+        },
+        {
+          "role": "HW_ARM",
+          "gpio": "PD3",
+          "pin": "85",
+          "alternate_function": null,
+          "function": "input-pulldown"
+        },
+        {
+          "role": "PERMIT_TX",
+          "gpio": "PD7",
+          "pin": "89",
+          "alternate_function": null,
+          "function": "output-low"
+        },
+        {
+          "role": "PERMIT_RX",
+          "gpio": "PE0",
+          "pin": "97",
+          "alternate_function": null,
+          "function": "input-pulldown"
+        },
+        {
+          "role": "FAULT_N",
+          "gpio": "PA12",
+          "pin": "73",
+          "alternate_function": 13,
+          "function": "active-low-input-pulldown"
+        },
+        {
+          "role": "DEBUG_TX",
+          "gpio": "PD8",
+          "pin": "55",
+          "alternate_function": 7,
+          "function": "usart3-tx"
+        },
+        {
+          "role": "DEBUG_RX",
+          "gpio": "PD9",
+          "pin": "56",
+          "alternate_function": 7,
+          "function": "usart3-rx"
+        },
+        {
+          "role": "LINK_TX",
+          "gpio": "PD5",
+          "pin": "87",
+          "alternate_function": 7,
+          "function": "usart2-tx"
+        },
+        {
+          "role": "LINK_RX",
+          "gpio": "PD6",
+          "pin": "88",
+          "alternate_function": 7,
+          "function": "usart2-rx"
+        },
+        {
+          "role": "SWDIO",
+          "gpio": "PA13",
+          "pin": "76",
+          "alternate_function": 0,
+          "function": "debug"
+        },
+        {
+          "role": "SWCLK",
+          "gpio": "PA14",
+          "pin": "77",
+          "alternate_function": 0,
+          "function": "debug"
+        },
+        {
+          "role": "RESET_N",
+          "gpio": "PG10",
+          "pin": "14",
+          "alternate_function": null,
+          "function": "reset"
+        },
+        {
+          "role": "BUS_SENSE",
+          "gpio": "PB0",
+          "pin": "32",
+          "alternate_function": null,
+          "function": "ADC1_IN15"
+        },
+        {
+          "role": "TEMP_SENSE",
+          "gpio": "PB1",
+          "pin": "33",
+          "alternate_function": null,
+          "function": "ADC1_IN12"
+        },
+        {
+          "role": "BOOST1_PWM_H",
+          "gpio": "PA8",
+          "pin": "69",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHA1"
+        },
+        {
+          "role": "BOOST1_PWM_L",
+          "gpio": "PA9",
+          "pin": "70",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHA2"
+        },
+        {
+          "role": "BOOST2_PWM_H",
+          "gpio": "PA10",
+          "pin": "71",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHB1"
+        },
+        {
+          "role": "BOOST2_PWM_L",
+          "gpio": "PA11",
+          "pin": "72",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHB2"
+        },
+        {
+          "role": "BOOST3_PWM_H",
+          "gpio": "PB12",
+          "pin": "51",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHC1"
+        },
+        {
+          "role": "BOOST3_PWM_L",
+          "gpio": "PB13",
+          "pin": "52",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHC2"
+        },
+        {
+          "role": "BOOST4_PWM_H",
+          "gpio": "PB14",
+          "pin": "53",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHD1"
+        },
+        {
+          "role": "BOOST4_PWM_L",
+          "gpio": "PB15",
+          "pin": "54",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHD2"
+        },
+        {
+          "role": "PSFB_PWM_AH",
+          "gpio": "PC8",
+          "pin": "67",
+          "alternate_function": 3,
+          "function": "HRTIM1_CHE1"
+        },
+        {
+          "role": "PSFB_PWM_AL",
+          "gpio": "PC9",
+          "pin": "68",
+          "alternate_function": 3,
+          "function": "HRTIM1_CHE2"
+        },
+        {
+          "role": "PSFB_PWM_BH",
+          "gpio": "PC6",
+          "pin": "65",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHF1"
+        },
+        {
+          "role": "PSFB_PWM_BL",
+          "gpio": "PC7",
+          "pin": "66",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHF2"
+        },
+        {
+          "role": "PV1_V_SENSE",
+          "gpio": "PC0",
+          "pin": "15",
+          "alternate_function": null,
+          "function": "ADC1_IN6"
+        },
+        {
+          "role": "PV2_V_SENSE",
+          "gpio": "PC1",
+          "pin": "16",
+          "alternate_function": null,
+          "function": "ADC1_IN7"
+        },
+        {
+          "role": "PV3_V_SENSE",
+          "gpio": "PC2",
+          "pin": "17",
+          "alternate_function": null,
+          "function": "ADC1_IN8"
+        },
+        {
+          "role": "PV4_V_SENSE",
+          "gpio": "PC3",
+          "pin": "18",
+          "alternate_function": null,
+          "function": "ADC1_IN9"
+        },
+        {
+          "role": "PV1_I_SENSE",
+          "gpio": "PA0",
+          "pin": "20",
+          "alternate_function": null,
+          "function": "ADC1_IN1"
+        },
+        {
+          "role": "PV2_I_SENSE",
+          "gpio": "PA1",
+          "pin": "21",
+          "alternate_function": null,
+          "function": "ADC1_IN2"
+        },
+        {
+          "role": "PV3_I_SENSE",
+          "gpio": "PA2",
+          "pin": "22",
+          "alternate_function": null,
+          "function": "ADC1_IN3"
+        },
+        {
+          "role": "PV4_I_SENSE",
+          "gpio": "PA3",
+          "pin": "25",
+          "alternate_function": null,
+          "function": "ADC1_IN4"
+        },
+        {
+          "role": "PSFB_I_SENSE",
+          "gpio": "PF0",
+          "pin": "12",
+          "alternate_function": null,
+          "function": "ADC1_IN10",
+          "conditioned_input": {
+            "span_v": [
+              0,
+              3.3
+            ],
+            "zero_v": 1.65,
+            "current_span_a": [
+              -60,
+              60
+            ],
+            "software_dc_trip_a": 55,
+            "physical_calibration_valid": false,
+            "scope": "Local PSFB input DC current; separate from 80A primary AC-cycle fast hardware trip. HSI clock required; PF0 HSE oscillator disabled."
+          }
+        }
+      ]
+    },
+    "hv-control": {
+      "alias": "U_HV",
+      "reference": "U201",
+      "bindings": [
+        {
+          "role": "GATE_ENABLE",
+          "gpio": "PD2",
+          "pin": "84",
+          "alternate_function": null,
+          "function": "output-low"
+        },
+        {
+          "role": "HW_ARM",
+          "gpio": "PD3",
+          "pin": "85",
+          "alternate_function": null,
+          "function": "input-pulldown"
+        },
+        {
+          "role": "PERMIT_TX",
+          "gpio": "PD7",
+          "pin": "89",
+          "alternate_function": null,
+          "function": "output-low"
+        },
+        {
+          "role": "PERMIT_RX",
+          "gpio": "PE0",
+          "pin": "97",
+          "alternate_function": null,
+          "function": "input-pulldown"
+        },
+        {
+          "role": "FAULT_N",
+          "gpio": "PA12",
+          "pin": "73",
+          "alternate_function": 13,
+          "function": "active-low-input-pulldown"
+        },
+        {
+          "role": "DEBUG_TX",
+          "gpio": "PD8",
+          "pin": "55",
+          "alternate_function": 7,
+          "function": "usart3-tx"
+        },
+        {
+          "role": "DEBUG_RX",
+          "gpio": "PD9",
+          "pin": "56",
+          "alternate_function": 7,
+          "function": "usart3-rx"
+        },
+        {
+          "role": "LINK_TX",
+          "gpio": "PD5",
+          "pin": "87",
+          "alternate_function": 7,
+          "function": "usart2-tx"
+        },
+        {
+          "role": "LINK_RX",
+          "gpio": "PD6",
+          "pin": "88",
+          "alternate_function": 7,
+          "function": "usart2-rx"
+        },
+        {
+          "role": "SWDIO",
+          "gpio": "PA13",
+          "pin": "76",
+          "alternate_function": 0,
+          "function": "debug"
+        },
+        {
+          "role": "SWCLK",
+          "gpio": "PA14",
+          "pin": "77",
+          "alternate_function": 0,
+          "function": "debug"
+        },
+        {
+          "role": "RESET_N",
+          "gpio": "PG10",
+          "pin": "14",
+          "alternate_function": null,
+          "function": "reset"
+        },
+        {
+          "role": "BUS_SENSE",
+          "gpio": "PB0",
+          "pin": "32",
+          "alternate_function": null,
+          "function": "ADC1_IN15"
+        },
+        {
+          "role": "TEMP_SENSE",
+          "gpio": "PB1",
+          "pin": "33",
+          "alternate_function": null,
+          "function": "ADC1_IN12"
+        },
+        {
+          "role": "GRID_PWM_AH",
+          "gpio": "PA8",
+          "pin": "69",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHA1"
+        },
+        {
+          "role": "GRID_PWM_AL",
+          "gpio": "PA9",
+          "pin": "70",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHA2"
+        },
+        {
+          "role": "GRID_PWM_BH",
+          "gpio": "PA10",
+          "pin": "71",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHB1"
+        },
+        {
+          "role": "GRID_PWM_BL",
+          "gpio": "PA11",
+          "pin": "72",
+          "alternate_function": 13,
+          "function": "HRTIM1_CHB2"
+        },
+        {
+          "role": "GRID_V_SENSE",
+          "gpio": "PC0",
+          "pin": "15",
+          "alternate_function": null,
+          "function": "ADC1_IN6"
+        },
+        {
+          "role": "GRID_I_SENSE",
+          "gpio": "PA0",
+          "pin": "20",
+          "alternate_function": null,
+          "function": "ADC1_IN1"
+        },
+        {
+          "role": "RELAY_ENABLE",
+          "gpio": "PD4",
+          "pin": "86",
+          "alternate_function": null,
+          "function": "output-low"
+        },
+        {
+          "role": "DC_I_SENSE",
+          "gpio": "PC1",
+          "pin": "16",
+          "alternate_function": null,
+          "function": "ADC1_IN7",
+          "conditioned_input": {
+            "span_v": [
+              0,
+              3.3
+            ],
+            "zero_v": 1.65,
+            "current_span_a": [
+              -25,
+              25
+            ],
+            "physical_calibration_valid": false,
+            "scope": "Measured HV DC-link input current. Analog front-end, gain, offset and physical calibration unqualified."
+          }
+        }
+      ]
+    }
+  }
+}

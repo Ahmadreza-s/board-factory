@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "pll_50_60hz_180_230_260v_cases": 6,
+  "stale_trip_nan_latch": true,
+  "bounded_modulation": true,
+  "zero_delivery_does_not_dispatch_permission": true,
+  "measured_delivery_ramp": true,
+  "reactive_50_60_leading_lagging_cases": 4,
+  "apparent_power_and_invalid_q_limit": true,
+  "physical_hil": false,
+  "closed_loop_lcl_test": "separate_root_grid_sil"
+}

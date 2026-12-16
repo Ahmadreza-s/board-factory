@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "board_id": "lv-control",
+  "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "source_pcb_sha256": "52a472c60c1eb7a7e081ec5caf77f4603eeb55fe347a396121b016f60cceeb94",
+  "recorded_at": "2026-12-16T10:10:07.460766+00:00",
+  "status": "geometry_checked",
+  "native_geometry_passed": true,
+  "native_readback": {
+    "kicad_version": "10.0.8",
+    "native_reference_count": 76,
+    "board_dimensions_mm": [
+      120.0,
+      85.0,
+      1.6
+    ]
+  },
+  "preview": {
+    "status": "passed",
+    "source_pcb_sha256": "52a472c60c1eb7a7e081ec5caf77f4603eeb55fe347a396121b016f60cceeb94",
+    "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+    "mesh_nodes": 73,
+    "component_count": 72,
+    "package_model_count": 72,
+    "envelope_count": 0,
+    "vertices": 100467,
+    "triangles": 52516,
+    "mounting_holes_open": 4,
+    "self_contained": true,
+    "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design"
+  },
+  "placement": {
+    "status": "geometry_checked",
+    "method": "Conservative native courtyard AABBs, exact native anchors/mount bores and declared rule-area copper geometry; not assembly qualification",
+    "outside_board_courtyards": [],
+    "courtyard_aabb_overlaps": [],
+    "minimum_courtyard_aabb_gap_mm": 0.46000000000000085,
+    "mounting_clearances": [
+      {
+        "reference": "H2",
+        "x_mm": 116.0,
+        "y_mm": 81.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J105",
+        "courtyard_from_bore_edge_mm": 2.3250222929303273,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H1",
+        "x_mm": 4.0,
+        "y_mm": 81.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J101",
+        "courtyard_from_bore_edge_mm": 5.017083949898176,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H4",
+        "x_mm": 4.0,
+        "y_mm": 4.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J108",
+        "courtyard_from_bore_edge_mm": 9.849270719133163,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H3",
+        "x_mm": 116.0,
+        "y_mm": 4.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J107",
+        "courtyard_from_bore_edge_mm": 8.38676123675739,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      }
+    ],
+    "isolation": {
+      "status": "not_claimed_on_this_board",
+      "safety_qualified": false,
+      "native_rule_areas": 0,
+      "physical_insulation_testing": "pending"
+    },
+    "declared_rule_area_checks": [],
+    "board_dimensions_mm": [
+      120.0,
+      85.0,
+      1.6
+    ],
+    "source_package_xy_outside_native_courtyard": []
+  },
+  "assembly_bounds_mm": [
+    [
+      0,
+      0,
+      -1.400000000002443
+    ],
+    [
+      120.0,
+      85.0,
+      10.140000000002443
+    ]
+  ],
+  "assembly_dimensions_mm": [
+    120.0,
+    85.0,
+    11.540000000004886
+  ],
+  "exterior_only_screen": {
+    "source_exterior_dimensions_mm": [
+      396.0,
+      270.0,
+      45.0
+    ],
+    "axis_aligned_bounding_box_within_source_exterior": true,
+    "interior_dimensions_mm": null,
+    "interior_fit_verified": false,
+    "scope": "Necessary bounding arithmetic only; exterior is not usable interior and no full-power arrangement is qualified"
+  },
+  "maximum_package_height_mm": 8.540000000002443,
+  "package_frame_checked_count": 72,
+  "maximum_native_pad_frame_distance_mm": 0.0382165848854717,
+  "native_pad_frame_distance_screen_limit_mm": 1.0,
+  "source_fingerprints": {
+    "engineering/projects/neo-reference/cad/lv-control/cam/inspection-proof.json": "b7371ead37b118af3c88db10dc67447857c2c51300df52ef8e64b196b57dd7fd",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Cu.gbr": "db3c4ec9bfd8c7c6b650817a4b16332519d4a38b07ac675ea1812138fe7ccfa3",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Mask.gbr": "c422ba12c5568d3d1a6d31178759dea157a81a988aa0eee14c96e0e0bd513819",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Paste.gbr": "0e95b88e2d56b4bbe2346f0e5718b39723ef9d2b6487671b65310b2b9ee9d33a",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-B_Silkscreen.gbr": "92fb06ec73af9a242555c00a56a731b64c0d5a39762d6165cf629f167b037815",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-Edge_Cuts.gbr": "a57946c814f54a367be352e1f70f5c7a8ad600a22196fa34ff9d954d6da7f9d9",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Cu.gbr": "c3d8c943aa8cc7af7e85da9eb79308fb16c7fa81dd4a7d76a192b6ba3d111f1a",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Mask.gbr": "1034dc0355810e1995233b2272aa5fef9d3340d26f62e77d04bcaabef07b8a5b",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Paste.gbr": "984b353002227244a109ea717ceda9c3b2aeb1bddeb696352302d319cf7069c3",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-F_Silkscreen.gbr": "5f7ea5ec3ef9c6d98969bb643ecbef7ddf7c0652117f37ad02edb2f627d97e98",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-In1_Cu.gbr": "d6d8a09e16c6ed42df34af14e6ebf75b8243fb57dfe0d51d2fea0753e956819a",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-In2_Cu.gbr": "673c18124b0a8e9b4a847c4cfc026126bc24b34de6b74b3854dac16324b240d8",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-NPTH.drl": "e430a8066fff9ede02dfccf2aff336e991e792f602b52468fdbfbb5bddab4f5c",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-PTH.drl": "3224a86c3846e7c5ebeabd890fb0e80d681d18cef21be44dc27d6c171ef9fbfb",
+    "engineering/projects/neo-reference/cad/lv-control/cam/lv-control-job.gbrjob": "4238b708ef01b6280a0016e2c0eed67d882b4fe5da7df5e0b716d9828b6c846f",
+    "engineering/projects/neo-reference/cad/lv-control/design.json": "501161902cdc25204f4b15fa30c8894be30aa1b62fb0474f93c85581d8430644",
+    "engineering/projects/neo-reference/cad/lv-control/fp-lib-table": "358d43bb3085d4e731ba71f9f2dbb28d4b39ab1e1aacc5ccf85e680f96381745",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.kicad_sym": "04dfbacb7b7eb4d08c20713257158c652c33c6615809246151ba69fec370b030",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Capacitor_SMD__C_0603_1608Metric.kicad_mod": "0aca0a212eca3023888b6afbe66cc257e2929733e10e8bc459be5159f30072cb",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x02_P2.54mm_Vertical.kicad_mod": "f3c98380fbf17befe4c2b5fb79877dbc7b4c426d2b6e25f0cc6cf87fd657efcd",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical.kicad_mod": "45f0027f2197ec20331d8257bf21d515d435eb54bd845db4b97e4ddc9abe2526",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x05_P2.54mm_Vertical.kicad_mod": "3bc37dea9fbe822e552b9233ccc5e354282d0f364c2d2e7700464287ced439dc",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical.kicad_mod": "01c292cbfbc7f2202f1e72e7d92bcfb2eeba43f95a282366b87f24f3c9a223c5",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical.kicad_mod": "c7813974ed560fe5d1a6ab1ebe092c0f062e15439c8369102516d9645882f882",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/MountingHole__MountingHole_3.2mm_M3.kicad_mod": "fbfbf1fd838faea96bb513a93da7b670a169ca545d9ce9acef7cfb126b0b1565",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Package_QFP__LQFP-100_14x14mm_P0.5mm.kicad_mod": "09e9bd0aee6a8804c44f75a19e0ab582ac75f64e049d78af7baab613ec390dd6",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Package_SO__TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": "eb1798e27c940abc1ea6193243d697491fe66cc8b4a74b61bc3bcf062df6f4fd",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Package_TO_SOT_SMD__SOT-23-5.kicad_mod": "4ab4357c8c2faa51d682baddc47bf68de6e6d9d4e1ddff14247532f6819ce7b0",
+    "engineering/projects/neo-reference/cad/lv-control/lib/NeoReference.pretty/Resistor_SMD__R_0603_1608Metric.kicad_mod": "9a577efa624abe7b960e4cc5f9ee32c42d7069ef90d0ed30115095e4fa4abd21",
+    "engineering/projects/neo-reference/cad/lv-control/lib/licenses/CC-BY-SA-4.0.txt": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+    "engineering/projects/neo-reference/cad/lv-control/lib/licenses/KiCad-LIBRARY-LICENSE.md": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+    "engineering/projects/neo-reference/cad/lv-control/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+    "engineering/projects/neo-reference/cad/lv-control/lib/models/1875571c326d-R_0603_1608Metric.step": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+    "engineering/projects/neo-reference/cad/lv-control/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+    "engineering/projects/neo-reference/cad/lv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+    "engineering/projects/neo-reference/cad/lv-control/lib/models/51720097260f-LQFP-100_14x14mm_P0.5mm.step": "51720097260ffba41c3062f85f67623721102fa535901c47cb555a1f444feeb3",
+    "engineering/projects/neo-reference/cad/lv-control/lib/models/720a6eab0024-SOT-23-5.step": "720a6eab0024069bbee68e7cb4c3ff1149468a34611225cdc852662c5d0ec2b7",
+    "engineering/projects/neo-reference/cad/lv-control/lib/models/a74079b8d06b-PinHeader_1x04_P2.54mm_Vertical.step": "a74079b8d06bda78847623b39ee1855ffd1d9a8c1e896b349e4f1dc2056d44d9",
+    "engineering/projects/neo-reference/cad/lv-control/lib/models/d6113af109a1-PinHeader_1x06_P2.54mm_Vertical.step": "d6113af109a14a67c50dcefd1cfc7b43b59b59afa85d808b2319e2452da91318",
+    "engineering/projects/neo-reference/cad/lv-control/lib/models/ea4d0799007e-PinHeader_1x02_P2.54mm_Vertical.step": "ea4d0799007ebdd3945072bf255d673d2fe87eb05fda85fd8d7993ad9397da41",
+    "engineering/projects/neo-reference/cad/lv-control/lib/models/f03b716e453f-PinHeader_1x05_P2.54mm_Vertical.step": "f03b716e453f6d4f2a111a227c671d96f92708e72a5a663cd4889296d021f4c3",
+    "engineering/projects/neo-reference/cad/lv-control/lib/provenance.json": "26699c0b94e2feba794371d20795656706fa464222bd48e6331c85866d1f6397",
+    "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_pcb": "52a472c60c1eb7a7e081ec5caf77f4603eeb55fe347a396121b016f60cceeb94",
+    "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_prl": "b9bc89ab59b80d418aebf395f76eb03c97b912e9cc0bd079795d665f771ac105",
+    "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_pro": "caf3e155f93057637302ccfed84499d1559a4ecc7d7f77bc9d263ecadb28c918",
+    "engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_sch": "d8894707ef4c05177146ab67e302a790c5e3e4316a8af51dba0dcfba505e9c02",
+    "engineering/projects/neo-reference/cad/lv-control/parts.json": "0a3d43ca84da24627098086b754edd36edb392a7fd9872900fcb47ed216ab506",
+    "engineering/projects/neo-reference/cad/lv-control/preview/pcb-bottom.svg": "e1a64f1cc1368525314c897d47fb81891855bff783ca397228e3e9b72eeeb5bc",
+    "engineering/projects/neo-reference/cad/lv-control/preview/pcb-top.svg": "63aa481494543228e631ec6b783315cd993b8b84f7e94af25c3c6bc2e793504f",
+    "engineering/projects/neo-reference/cad/lv-control/preview/schematic-regions.json": "a5a14e2a8649dba29844d889448478d54e57078e9cfbe0206637ac4d022a95b0",
+    "engineering/projects/neo-reference/cad/lv-control/preview/schematic.svg": "cefebd0fac71465f621824f2c0cdda80427c11d3c48db942a2413e886dbcc702",
+    "engineering/projects/neo-reference/cad/lv-control/reports/cam-drill.command.json": "a46cad374854cb60e8968ab682f3d84c9a6a8253dcae741ade33b7ee7f04ba90",
+    "engineering/projects/neo-reference/cad/lv-control/reports/cam-drill.log": "c9d890bb913a9ed69f0fff3813818797ea956256b82f3cec7046463e456407a5",
+    "engineering/projects/neo-reference/cad/lv-control/reports/cam-gerber.command.json": "f955d36abe3af3e209638c11435c5049666667af109ee098afbfea8bb0f9464f",
+    "engineering/projects/neo-reference/cad/lv-control/reports/cam-gerber.log": "e171b447f9ded17b934a426d1221b19b3e23cae20bc694189f5db1ecab6a4950",
+    "engineering/projects/neo-reference/cad/lv-control/reports/connectivity.json": "52085e81fa84a5d1863e931a810e565573344ef925987164b55c1a934fc17582",
+    "engineering/projects/neo-reference/cad/lv-control/reports/drc.command.json": "206343c1baa7c4807c188d895f65f1775f64ab397fd47c13b10451e96880d66c",
+    "engineering/projects/neo-reference/cad/lv-control/reports/drc.json": "132b9ab75d9139860d789d42c7fd99e076bc2b3a8df0149980ba7068740f14b7",
+    "engineering/projects/neo-reference/cad/lv-control/reports/drc.log": "6483dd14ed9ce6243c767bc3decfbdb8da314a24bcd4ffee6d38b6ccd2527803",
+    "engineering/projects/neo-reference/cad/lv-control/reports/erc.command.json": "ddda4cd72c2adb0bd8aa5a47b70689d874ddce24f985b8a5cd23ec4476417887",
+    "engineering/projects/neo-reference/cad/lv-control/reports/erc.json": "5a2c7dce7933d9dac3922d20eff36ba15788c63f0f537a013da34b9a3fd9ea11",
+    "engineering/projects/neo-reference/cad/lv-control/reports/erc.log": "e0df868768e47cb5650c3a1be91e54882be6630bdfe1a94fd85e23b68ce28522",
+    "engineering/projects/neo-reference/cad/lv-control/reports/netlist.command.json": "1a6ed20ccb1406ebaf88f234b506c28c6182fcb837f297f0a97792f1a0707bbe",
+    "engineering/projects/neo-reference/cad/lv-control/reports/netlist.log": "ab0c2a8aec9bf3f0b80c9efdeff9eee52c377a6d3a4b37632e89621ce1015cec",
+    "engineering/projects/neo-reference/cad/lv-control/reports/netlist.xml": "53631ebccfc1663907c2990585832a923b18df092420d95742c801cd02777561",
+    "engineering/projects/neo-reference/cad/lv-control/reports/pcb-readback.json": "501161902cdc25204f4b15fa30c8894be30aa1b62fb0474f93c85581d8430644",
+    "engineering/projects/neo-reference/cad/lv-control/reports/preview-bottom.command.json": "a376c9c926f78d3dc7763c8bd1f208f8e01388be454b2f322f22fee09fb236f9",
+    "engineering/projects/neo-reference/cad/lv-control/reports/preview-bottom.log": "30044329e1dabc784901170f7e4f0f08eb0fdd79e9c8f887b235a05210878c79",
+    "engineering/projects/neo-reference/cad/lv-control/reports/preview-schematic.command.json": "672c9c4f5496cf3061e0c13de14304c5657cec0ad253389c9be77686e3f03ec3",
+    "engineering/projects/neo-reference/cad/lv-control/reports/preview-schematic.log": "7c8158e2e14c8a99400101626af1c2591d588bc9fe03135f791f1a2ff066db5c",
+    "engineering/projects/neo-reference/cad/lv-control/reports/preview-top.command.json": "25d4fb8b84050bee8bb9628f5bfc928ba120f52f401ecebd42f0333d4f0fe626",
+    "engineering/projects/neo-reference/cad/lv-control/reports/preview-top.log": "fcee2d8123db8cfb4b14bf0c9ee72fd1928a48163c33339a326a5f0e2dcc69fb",
+    "engineering/projects/neo-reference/cad/lv-control/reports/routing-status.json": "eddd674c5a7e0ce9c08de4cc4855a146ec1da5cd5612dd6777543b0d3016595d",
+    "engineering/projects/neo-reference/cad/lv-control/reports/routing.command.json": "fd7f5721bc5ced28d924666e18e2e8f54e83f0fd48d399f6934f3c09922d94b2",
+    "engineering/projects/neo-reference/cad/lv-control/reports/routing.dsn": "0952ead7f0dc7cf410b1833b522e8b2cffed9fe033bd8889b3a6e8ef3ef5db85",
+    "engineering/projects/neo-reference/cad/lv-control/reports/routing.log": "94e77446c6367b0229d75486212644292315ec4718854344cea30099fa014cc3",
+    "engineering/projects/neo-reference/cad/lv-control/reports/routing.ses": "cde9871ee59af84cab24fe7456405774f1bf1d6f6f9c68e45bbf9f3d56b33e9c",
+    "engineering/projects/neo-reference/cad/lv-control/schematic-positions.json": "2d1e54e06e24ecf01d627d2656734c8bb235256ff949d8c676c7613a9f28ca9a",
+    "engineering/projects/neo-reference/cad/lv-control/sym-lib-table": "9ddcc657a7c06d15bf0bd8b43a5f2ce2dbc36c84cc6ead597fcf4039fcfc137d",
+    "engineering/projects/neo-reference/cad/lv-control/verification.json": "54c2d38ee1bec4c01c50c8b72ffb1d0064c0c81e8dc0358e3835cde30ccfd86c",
+    "engineering/projects/neo-reference/specification.json": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836",
+    "scripts/engineering/assembly_preview.py": "40330c29de9dce7dce68660b0b79d2308a48944af46d714cb909b9c3b95f6a02",
+    "scripts/engineering/common.py": "1e442c09d5b6773ae8ba251d1e43c08e9b408f48a5eeb59743cb8c26d4d5c924",
+    "scripts/engineering/pilot_sexpr.py": "63c7fd10591a5f666f0774d2a9e6b7b065a50ee5b8124f31d4ccbc04bb9fa6d9",
+    "scripts/lab/neo-reference-mechanics.py": "fc58cbddcca834ab4ecb81d8a2b1d18f9f406ab3d219a8849ba380628f4b2638"
+  },
+  "artifacts": [
+    {
+      "path": "mechanics/lv-control/board-assembly.glb",
+      "board_id": "lv-control",
+      "bytes": 2203472,
+      "sha256": "e3f67aa02228688fd3cf98841c08b56dfc16459489c28f20b635e371164e85b8",
+      "media_type": "model/gltf-binary",
+      "public": true,
+      "preview_kind": "assembly"
+    },
+    {
+      "path": "mechanics/lv-control/board.step",
+      "board_id": "lv-control",
+      "bytes": 263763,
+      "sha256": "d368be4c16c10f0e90ea223cd662b8f2853de1159237168e4b372a74696afa52",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/lv-control/assembly.step",
+      "board_id": "lv-control",
+      "bytes": 8032343,
+      "sha256": "29f260937cfdf2b53f6ddf7afeba5c78642a7ea8c67a1e822c1b0df9382b86a7",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/lv-control/board.stl",
+      "board_id": "lv-control",
+      "bytes": 1095884,
+      "sha256": "dec24cbec9fe00fdfd71d2328ca0ef2f5381b21a4895c5dca9cd497ba88ea574",
+      "media_type": "model/stl",
+      "public": true,
+      "preview_kind": "stl"
+    },
+    {
+      "path": "mechanics/lv-control/native-board.step",
+      "board_id": "lv-control",
+      "bytes": 114502,
+      "sha256": "66e530b01a1a0d5df20b39681fbf3e4558f2e12dd5c8db2469527c943bd36d12",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/lv-control/assembly.FCStd",
+      "board_id": "lv-control",
+      "bytes": 778616,
+      "sha256": "8937e32d2aa7cc217572ae0dc83e0a932cc7856f82d6928b8c1b097406ea84e8",
+      "media_type": "application/x-freecad",
+      "public": false,
+      "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+    },
+    {
+      "path": "mechanics/lv-control/assembly-contract.json",
+      "board_id": "lv-control",
+      "bytes": 125015,
+      "sha256": "c477d10640e22ba009899a7fecd4e9b33ae2c658baf6313e86680e4f857443d4",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/lv-control/native-readback.json",
+      "board_id": "lv-control",
+      "bytes": 370851,
+      "sha256": "a52033a797fd3fb5b598d08fd88e7926c1aee431e343d61875a314fce74b1bac",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/lv-control/native-render.json",
+      "board_id": "lv-control",
+      "bytes": 1212,
+      "sha256": "67fd4539d9d21cd7dffec7a8ab221ed7b36284cec0ed33bb71c0a2e542525455",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/lv-control/modeled-boq.csv",
+      "board_id": "lv-control",
+      "bytes": 27754,
+      "sha256": "37de877fc14a87ac1e5fa1a8d0679172e2e1435eebbee31ff1e3880834384a38",
+      "media_type": "text/csv",
+      "public": true
+    },
+    {
+      "path": "mechanics/lv-control/README.md",
+      "board_id": "lv-control",
+      "bytes": 1829,
+      "sha256": "269e49ec9e9c7776d8e1033c3c9dd3641a16f12514aeea7197a42026fc9128ae",
+      "media_type": "text/markdown",
+      "public": true
+    }
+  ],
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design",
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "grid_approved": false,
+  "thermal_qualified": false,
+  "insulation_qualified": false,
+  "ip67_qualified": false,
+  "physical_testing": "pending"
+}

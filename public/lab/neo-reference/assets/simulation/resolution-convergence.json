@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "native-resolution-convergence",
+  "status": "passed",
+  "source": {
+    "spec_path": "engineering/projects/neo-reference/specification.json",
+    "spec_sha256": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836",
+    "pipeline_sha256": "6199dc6a6c7590532f30c252a67a977135a3d769b51c4c6bc194ec9321f9bf4c",
+    "design_revision": "neo-independent-v1",
+    "source_pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb"
+  },
+  "tool_sha256": "9ccc39c9b87a717db0244770596eeb01fc51e635f39dc32d77b3dc9ce4e17922",
+  "electrical_deck_sha256": "a13ace2370d9dbf9147754f8b50d08dd72b361adbd05bb0ff88b702a6d5f8c75",
+  "coarse": {
+    "case_id": "bridge-220v-50hz",
+    "maximum_step_s": 2.5e-07,
+    "raw": {
+      "path": "dist/lab/neo-reference-raw/neo-switching-xd3w8fm6/bridge-220v-50hz/native.tsv.gz",
+      "bytes": 50503873,
+      "sha256": "f768b036a1d7093ad839223f42142420d4ceee6ea7dc6ff7cabae18a7afe5960",
+      "uncompressed_bytes": 163163222,
+      "uncompressed_sha256": "e7aabfa9fd6055067e29fe6193aa0606da78651500cbc347681b9cb2ad450522",
+      "published": false,
+      "reproduce_command": "python3 scripts/lab/neo-reference-simulate.py --case bridge-220v-50hz --output dist/lab/neo-reference-reproduce/bridge-220v-50hz"
+    }
+  },
+  "reference": {
+    "case_id": "bridge-220v-50hz-convergence-50ns",
+    "maximum_step_s": 5e-08,
+    "raw": {
+      "path": "dist/lab/neo-reference-raw/neo-switching-xd3w8fm6/bridge-220v-50hz-convergence-50ns/native.tsv.gz",
+      "bytes": 152282604,
+      "sha256": "f864a93b6fd258e2c831958389d6ff816d6d8931f23b96850187131697f6945f",
+      "uncompressed_bytes": 532785593,
+      "uncompressed_sha256": "c141b67a6f53c013c91b2b8722a8dceb7c204d7bd80adc647f04842191d8dece",
+      "published": false,
+      "reproduce_command": "python3 scripts/lab/neo-reference-simulate.py --case bridge-220v-50hz-convergence-50ns --output dist/lab/neo-reference-reproduce/bridge-220v-50hz-convergence-50ns"
+    }
+  },
+  "comparisons": [
+    {
+      "metric": "output_power_w",
+      "coarse": 2463.9564040243586,
+      "reference": 2465.009812559726,
+      "error": 0.00042734456065859135,
+      "error_kind": "relative",
+      "bound": 0.01,
+      "passed": true
+    },
+    {
+      "metric": "input_power_w",
+      "coarse": 2499.806605688731,
+      "reference": 2494.957416017855,
+      "error": 0.001943596167110435,
+      "error_kind": "relative",
+      "bound": 0.01,
+      "passed": true
+    },
+    {
+      "metric": "grid_rms_a",
+      "coarse": 11.201612980163343,
+      "reference": 11.206097516007159,
+      "error": 0.0004001871157563454,
+      "error_kind": "relative",
+      "bound": 0.01,
+      "passed": true
+    },
+    {
+      "metric": "power_factor",
+      "coarse": 0.9998382965226004,
+      "reference": 0.9998654611923863,
+      "error": 2.716466978591736e-05,
+      "error_kind": "absolute",
+      "bound": 0.001,
+      "passed": true
+    },
+    {
+      "metric": "current_phase_degrees",
+      "coarse": -0.825249102702736,
+      "reference": -0.7989417857946347,
+      "error": 0.026307316908101286,
+      "error_kind": "absolute",
+      "bound": 1.0,
+      "passed": true
+    },
+    {
+      "metric": "residual_distortion_ratio",
+      "coarse": 0.01076764522901327,
+      "reference": 0.008638140470509521,
+      "error": 0.0021295047585037485,
+      "error_kind": "absolute",
+      "bound": 0.01,
+      "passed": true
+    },
+    {
+      "metric": "converter_peak_a",
+      "coarse": 16.497165294406205,
+      "reference": 16.425664505025527,
+      "error": 0.0715007893806785,
+      "error_kind": "absolute",
+      "bound": 1.0,
+      "passed": true
+    }
+  ],
+  "scope": "Functional switched-stage numerical screening. Residual distortion uses a1-percentage-point convergence band and is not tight standardizedTHD, EMI or grid-code evidence. Gate gaps use independent25ns replays in both cases."
+}

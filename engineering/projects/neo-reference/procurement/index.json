@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "status": "partial",
+  "kind": "procurement_candidate_index",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "python_version": "3.12.16",
+  "inputs": [
+    {
+      "path": "scripts/lab/neo-reference-bom.py",
+      "bytes": 36749,
+      "sha256": "944f2e4ee155520476ab00ec7639bf2b72b7c939e17635d1a7d398add5d7e94f"
+    },
+    {
+      "path": "engineering/projects/neo-reference/procurement/catalog.json",
+      "bytes": 22361,
+      "sha256": "24f382e9295ec1ed0efc6ce9f509d72db3f0aee8d1f63226d4cc9a59e36e541a"
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/manifest.json",
+      "bytes": 95748,
+      "sha256": "40d45fd2907040581c718094ae34bebf05bdd4ee7713e3e043b1f447fdf0cb15"
+    },
+    {
+      "path": "engineering/projects/neo-reference/specification.json",
+      "bytes": 38156,
+      "sha256": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836"
+    },
+    {
+      "path": "engineering/projects/neo-reference/component-evidence.json",
+      "bytes": 25289,
+      "sha256": "926f1fc61e9f49d160be87857c4707625731344ec96642e0acb60c8a2d78a4ce"
+    },
+    {
+      "path": "engineering/projects/neo-reference/simulation/cases/psfb-tolerance-rhi-chi/metrics.json",
+      "bytes": 6766,
+      "sha256": "6f9e2170988a119e65ddda8f079e4aeaa2084454ef11f1bd338db4f972508c6b"
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/lv-control/parts.json",
+      "bytes": 262691,
+      "sha256": "0a3d43ca84da24627098086b754edd36edb392a7fd9872900fcb47ed216ab506"
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/hv-control/parts.json",
+      "bytes": 194625,
+      "sha256": "ce77d66fbbe40ae7fc4ab9a886bf0cf079d3f4a9f8d682348450bcf27509db51"
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/mppt-boost/parts.json",
+      "bytes": 85535,
+      "sha256": "c2e805f41aa76d89f93d82914398b4cb47da258512b2283f97c5d594f47e66b4"
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/isolated-psfb/parts.json",
+      "bytes": 193955,
+      "sha256": "e5973682f150ada704dd91b83e8932e77ac09aa9f54d1efe7f69f16792e1463e"
+    },
+    {
+      "path": "engineering/projects/neo-reference/cad/grid-inverter/parts.json",
+      "bytes": 179254,
+      "sha256": "1605a3b9203b73a7589d01afe920111b17dae7f76a3c903ecb74c7184da26b18"
+    }
+  ],
+  "system": {
+    "board_instances": 8,
+    "placed_component_count": 331,
+    "unique_board_references": 256,
+    "categories": {
+      "capacitors": 78,
+      "connectors": 78,
+      "diodes": 4,
+      "ics": 27,
+      "resistors": 128,
+      "transistors": 16
+    },
+    "selection_counts": {
+      "cad_selected_candidate": 97,
+      "proposed_datasheet_candidate": 209,
+      "requires_effective_capacitance_review": 6,
+      "requires_gate_pulse_validation": 16,
+      "requires_package_and_voltage_review": 2,
+      "requires_protective_earth_review": 1
+    },
+    "original_cad_mpn_instances": 97,
+    "new_candidate_mpn_instances": 233,
+    "mounting_features_excluded": 32,
+    "logical_external_instances": 24,
+    "physical_external_component_count": null,
+    "logical_external_categories": {
+      "capacitors": 14,
+      "magnetics": 8,
+      "resistors": 2
+    },
+    "logical_reviewed_capacitor_bank_instances": 13
+  },
+  "artifacts": [
+    {
+      "path": "engineering/projects/neo-reference/procurement/bom.json",
+      "bytes": 238981,
+      "sha256": "516495937017ee546cf6e5fc2ff595260c67cbe11c992ffbc1252ee0c50f5bcd"
+    },
+    {
+      "path": "engineering/projects/neo-reference/procurement/bom.csv",
+      "bytes": 89334,
+      "sha256": "cd09502baec161038fec29f05a3761768e13445ee28b86707aa53df9de242f00"
+    },
+    {
+      "path": "engineering/projects/neo-reference/procurement/external-assemblies.csv",
+      "bytes": 8132,
+      "sha256": "bcf32a0edf82c9c20d1923965c9cd9920bf2840ea6f0fe121738dbfd36789e88"
+    },
+    {
+      "path": "engineering/projects/neo-reference/procurement/README.md",
+      "bytes": 7540,
+      "sha256": "b00e1c69e2b15286f904f6cb287fd48962fade4afb48889277b06ef221dcd015"
+    }
+  ],
+  "engineering_approved": false,
+  "manufacturing_ready": false
+}

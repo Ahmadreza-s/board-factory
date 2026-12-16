@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "sch",
+    "export",
+    "svg",
+    "--output",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/grid-inverter/preview",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_sch"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.33
+}

@@ -1,0 +1,90 @@
+Independent 420 V SPWM Hbridge with LCL and ideal voltage-grid boundary
+Vdc bus 0 420
+* Stiff ideal DC-link boundary; its parallel capacitance would be redundant here.
+Vgrid grd b SIN(0 325.26911934581187 50)
+Rgrid grid grd 0.025
+L2 c grid 0.00047 ic=0
+L1 a lx 0.001 ic=0
+Rl lx c 0.05
+Rcf c cf 4.7
+Cf cf b 2.2e-06 ic=0
+BaH bus a I=v(bus,a)*(1e-8+(15.873015873015873-1e-8)*.5*(1+tanh(4*(v(gah)-2.5))))
+BaL a 0 I=v(a)*(1e-8+(15.873015873015873-1e-8)*.5*(1+tanh(4*(v(gal)-2.5))))
+BbH bus b I=v(bus,b)*(1e-8+(15.873015873015873-1e-8)*.5*(1+tanh(4*(v(gbh)-2.5))))
+BbL b 0 I=v(b)*(1e-8+(15.873015873015873-1e-8)*.5*(1+tanh(4*(v(gbl)-2.5))))
+* Constant high-bias per-device Coss94pF, not a nonlinear vendor charge model.
+CaH bus a 94p ic=210
+CaL a 0 94p ic=210
+CbH bus b 94p ic=210
+CbL b 0 94p ic=210
+DaH a bus DHV
+DaL 0 a DHV
+DbH b bus DHV
+DbL 0 b DHV
+Vcarrier car 0 PULSE(-1 1 0 1.248e-05 1.248e-05 2e-08 2.5e-05)
+Bref ref 0 V=min(1,time/.01)*6.3946922111245357*1*sin(2*pi*50*time)
+Bint 0 integ I=.008*(v(ref)-i(L2))
+Cint integ 0 1u ic=0
+Rint integ 0 1e15
+Bcmd cmd 0 V=min(.95,max(-.95,(v(grd,b)+0.075*v(ref)+0.00147*6.3946922111245357*2*pi*50*cos(2*pi*50*time)*min(1,time/.01)*1+25*(v(ref)-i(L2))+v(integ))/420))
+* Functional turn-on delay / fast reset; not physical gate-driver components.
+Breq_gah req_gah 0 V=2.5*(1+tanh(150*(v(cmd)-v(car))))
+Rdelay_gah req_gah delay_gah 1000
+Cdelay_gah delay_gah 0 2.8853900817779272e-10 ic=0
+Breset_gah delay_gah req_gah I=(v(delay_gah,req_gah)+sqrt(v(delay_gah,req_gah)^2+1e-10))/20
+Bgah gah 0 V=2.5*1*(1+tanh(10*(v(delay_gah)-2.5)))
+
+* Functional turn-on delay / fast reset; not physical gate-driver components.
+Breq_gal req_gal 0 V=2.5*(1+tanh(150*(-v(cmd)+v(car))))
+Rdelay_gal req_gal delay_gal 1000
+Cdelay_gal delay_gal 0 2.8853900817779272e-10 ic=0
+Breset_gal delay_gal req_gal I=(v(delay_gal,req_gal)+sqrt(v(delay_gal,req_gal)^2+1e-10))/20
+Bgal gal 0 V=2.5*1*(1+tanh(10*(v(delay_gal)-2.5)))
+
+* Functional turn-on delay / fast reset; not physical gate-driver components.
+Breq_gbh req_gbh 0 V=2.5*(1+tanh(150*(-v(cmd)-v(car))))
+Rdelay_gbh req_gbh delay_gbh 1000
+Cdelay_gbh delay_gbh 0 2.8853900817779272e-10 ic=0
+Breset_gbh delay_gbh req_gbh I=(v(delay_gbh,req_gbh)+sqrt(v(delay_gbh,req_gbh)^2+1e-10))/20
+Bgbh gbh 0 V=2.5*1*(1+tanh(10*(v(delay_gbh)-2.5)))
+
+* Functional turn-on delay / fast reset; not physical gate-driver components.
+Breq_gbl req_gbl 0 V=2.5*(1+tanh(150*(v(cmd)+v(car))))
+Rdelay_gbl req_gbl delay_gbl 1000
+Cdelay_gbl delay_gbl 0 2.8853900817779272e-10 ic=0
+Breset_gbl delay_gbl req_gbl I=(v(delay_gbl,req_gbl)+sqrt(v(delay_gbl,req_gbl)^2+1e-10))/20
+Bgbl gbl 0 V=2.5*1*(1+tanh(10*(v(delay_gbl)-2.5)))
+
+.model DHV D(Is=2.4976474409956e-16 N=2 Rs=0.04 Tnom=25)
+.temp 25
+.options reltol=.002 abstol=1n method=gear
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=17
+tran 2.5e-07 0.08 0.04 2.5e-07 uic
+let grid_v = v(grd)-v(b)
+let grid_a = i(L2)
+let reference_a = v(ref)
+let filter_v = v(c)-v(b)
+let cap_v = v(cf)-v(b)
+let control_integral_v = v(integ)
+let carrier_v = v(car)
+let leg_a_v = v(a)
+let leg_b_v = v(b)
+let delay_gah_v = v(delay_gah)
+let delay_gal_v = v(delay_gal)
+let delay_gbh_v = v(delay_gbh)
+let delay_gbl_v = v(delay_gbl)
+let bridge_v = v(a)-v(b)
+let converter_a = i(L1)
+let input_a = i(Vdc)
+let modulation = v(cmd)
+let gate_a_hi = v(gah)
+let gate_a_lo = v(gal)
+let gate_b_hi = v(gbh)
+let gate_b_lo = v(gbl)
+wrdata native.tsv grid_v grid_a reference_a filter_v cap_v control_integral_v carrier_v leg_a_v leg_b_v delay_gah_v delay_gal_v delay_gbh_v delay_gbl_v bridge_v converter_a input_a modulation gate_a_hi gate_a_lo gate_b_hi gate_b_lo
+quit
+.endc
+.end

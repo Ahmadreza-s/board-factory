@@ -1,0 +1,821 @@
+{
+  "schema_version": 1,
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "factory_approved": false,
+  "logic_links": [
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-1",
+        "reference": "J304",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "2",
+        "native_net": "LV_GND"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-1",
+        "reference": "J304",
+        "pin": "2",
+        "native_net": "LV_GND"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "3",
+        "native_net": "LV_BOOST1_PWM_H_PERMITTED"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-1",
+        "reference": "J304",
+        "pin": "3",
+        "native_net": "PWM_H_PERMITTED"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "4",
+        "native_net": "LV_BOOST1_PWM_L_PERMITTED"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-1",
+        "reference": "J304",
+        "pin": "4",
+        "native_net": "PWM_L_PERMITTED"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "7",
+        "native_net": "LV_GATE_ENABLE"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-1",
+        "reference": "J304",
+        "pin": "5",
+        "native_net": "GATE_ENABLE"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "8",
+        "native_net": "LV_FAULT_N"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-1",
+        "reference": "J304",
+        "pin": "6",
+        "native_net": "FAULT_N"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-2",
+        "reference": "J304",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "2",
+        "native_net": "LV_GND"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-2",
+        "reference": "J304",
+        "pin": "2",
+        "native_net": "LV_GND"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "5",
+        "native_net": "LV_BOOST2_PWM_H_PERMITTED"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-2",
+        "reference": "J304",
+        "pin": "3",
+        "native_net": "PWM_H_PERMITTED"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "6",
+        "native_net": "LV_BOOST2_PWM_L_PERMITTED"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-2",
+        "reference": "J304",
+        "pin": "4",
+        "native_net": "PWM_L_PERMITTED"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "7",
+        "native_net": "LV_GATE_ENABLE"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-2",
+        "reference": "J304",
+        "pin": "5",
+        "native_net": "GATE_ENABLE"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J105",
+        "pin": "8",
+        "native_net": "LV_FAULT_N"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-2",
+        "reference": "J304",
+        "pin": "6",
+        "native_net": "FAULT_N"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-3",
+        "reference": "J304",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "2",
+        "native_net": "LV_GND"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-3",
+        "reference": "J304",
+        "pin": "2",
+        "native_net": "LV_GND"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "3",
+        "native_net": "LV_BOOST3_PWM_H_PERMITTED"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-3",
+        "reference": "J304",
+        "pin": "3",
+        "native_net": "PWM_H_PERMITTED"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "4",
+        "native_net": "LV_BOOST3_PWM_L_PERMITTED"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-3",
+        "reference": "J304",
+        "pin": "4",
+        "native_net": "PWM_L_PERMITTED"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "7",
+        "native_net": "LV_GATE_ENABLE"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-3",
+        "reference": "J304",
+        "pin": "5",
+        "native_net": "GATE_ENABLE"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "8",
+        "native_net": "LV_FAULT_N"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-3",
+        "reference": "J304",
+        "pin": "6",
+        "native_net": "FAULT_N"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-4",
+        "reference": "J304",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "2",
+        "native_net": "LV_GND"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-4",
+        "reference": "J304",
+        "pin": "2",
+        "native_net": "LV_GND"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "5",
+        "native_net": "LV_BOOST4_PWM_H_PERMITTED"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-4",
+        "reference": "J304",
+        "pin": "3",
+        "native_net": "PWM_H_PERMITTED"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "6",
+        "native_net": "LV_BOOST4_PWM_L_PERMITTED"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-4",
+        "reference": "J304",
+        "pin": "4",
+        "native_net": "PWM_L_PERMITTED"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "7",
+        "native_net": "LV_GATE_ENABLE"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-4",
+        "reference": "J304",
+        "pin": "5",
+        "native_net": "GATE_ENABLE"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J106",
+        "pin": "8",
+        "native_net": "LV_FAULT_N"
+      },
+      "target": {
+        "board_id": "mppt-boost",
+        "instance": "mppt-boost-4",
+        "reference": "J304",
+        "pin": "6",
+        "native_net": "FAULT_N"
+      },
+      "scope": "Explicit two-card fanout; not a straight-through eight-pin cable."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J107",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      },
+      "target": {
+        "board_id": "isolated-psfb",
+        "instance": "isolated-psfb",
+        "reference": "J402",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      }
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J107",
+        "pin": "2",
+        "native_net": "LV_GND"
+      },
+      "target": {
+        "board_id": "isolated-psfb",
+        "instance": "isolated-psfb",
+        "reference": "J402",
+        "pin": "2",
+        "native_net": "LV_GND"
+      }
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J107",
+        "pin": "3",
+        "native_net": "LV_PSFB_PWM_AH_PERMITTED"
+      },
+      "target": {
+        "board_id": "isolated-psfb",
+        "instance": "isolated-psfb",
+        "reference": "J402",
+        "pin": "3",
+        "native_net": "PSFB_AH_PERMITTED"
+      }
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J107",
+        "pin": "4",
+        "native_net": "LV_PSFB_PWM_AL_PERMITTED"
+      },
+      "target": {
+        "board_id": "isolated-psfb",
+        "instance": "isolated-psfb",
+        "reference": "J402",
+        "pin": "4",
+        "native_net": "PSFB_AL_PERMITTED"
+      }
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J107",
+        "pin": "5",
+        "native_net": "LV_PSFB_PWM_BH_PERMITTED"
+      },
+      "target": {
+        "board_id": "isolated-psfb",
+        "instance": "isolated-psfb",
+        "reference": "J402",
+        "pin": "5",
+        "native_net": "PSFB_BH_PERMITTED"
+      }
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J107",
+        "pin": "6",
+        "native_net": "LV_PSFB_PWM_BL_PERMITTED"
+      },
+      "target": {
+        "board_id": "isolated-psfb",
+        "instance": "isolated-psfb",
+        "reference": "J402",
+        "pin": "6",
+        "native_net": "PSFB_BL_PERMITTED"
+      }
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J107",
+        "pin": "7",
+        "native_net": "LV_GATE_ENABLE"
+      },
+      "target": {
+        "board_id": "isolated-psfb",
+        "instance": "isolated-psfb",
+        "reference": "J402",
+        "pin": "7",
+        "native_net": "GATE_ENABLE"
+      }
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J107",
+        "pin": "8",
+        "native_net": "LV_FAULT_N"
+      },
+      "target": {
+        "board_id": "isolated-psfb",
+        "instance": "isolated-psfb",
+        "reference": "J402",
+        "pin": "8",
+        "native_net": "FAULT_N"
+      }
+    },
+    {
+      "source": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J205",
+        "pin": "1",
+        "native_net": "3V3_HV"
+      },
+      "target": {
+        "board_id": "grid-inverter",
+        "instance": "grid-inverter",
+        "reference": "J502",
+        "pin": "1",
+        "native_net": "3V3_HV"
+      }
+    },
+    {
+      "source": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J205",
+        "pin": "2",
+        "native_net": "HV_GND"
+      },
+      "target": {
+        "board_id": "grid-inverter",
+        "instance": "grid-inverter",
+        "reference": "J502",
+        "pin": "2",
+        "native_net": "HV_DC_N"
+      }
+    },
+    {
+      "source": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J205",
+        "pin": "3",
+        "native_net": "HV_GRID_PWM_AH_PERMITTED"
+      },
+      "target": {
+        "board_id": "grid-inverter",
+        "instance": "grid-inverter",
+        "reference": "J502",
+        "pin": "3",
+        "native_net": "GRID_PWM_AH_PERMITTED"
+      }
+    },
+    {
+      "source": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J205",
+        "pin": "4",
+        "native_net": "HV_GRID_PWM_AL_PERMITTED"
+      },
+      "target": {
+        "board_id": "grid-inverter",
+        "instance": "grid-inverter",
+        "reference": "J502",
+        "pin": "4",
+        "native_net": "GRID_PWM_AL_PERMITTED"
+      }
+    },
+    {
+      "source": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J205",
+        "pin": "5",
+        "native_net": "HV_GRID_PWM_BH_PERMITTED"
+      },
+      "target": {
+        "board_id": "grid-inverter",
+        "instance": "grid-inverter",
+        "reference": "J502",
+        "pin": "5",
+        "native_net": "GRID_PWM_BH_PERMITTED"
+      }
+    },
+    {
+      "source": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J205",
+        "pin": "6",
+        "native_net": "HV_GRID_PWM_BL_PERMITTED"
+      },
+      "target": {
+        "board_id": "grid-inverter",
+        "instance": "grid-inverter",
+        "reference": "J502",
+        "pin": "6",
+        "native_net": "GRID_PWM_BL_PERMITTED"
+      }
+    },
+    {
+      "source": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J205",
+        "pin": "7",
+        "native_net": "HV_GATE_ENABLE"
+      },
+      "target": {
+        "board_id": "grid-inverter",
+        "instance": "grid-inverter",
+        "reference": "J502",
+        "pin": "7",
+        "native_net": "GATE_ENABLE"
+      }
+    },
+    {
+      "source": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J205",
+        "pin": "8",
+        "native_net": "HV_FAULT_N"
+      },
+      "target": {
+        "board_id": "grid-inverter",
+        "instance": "grid-inverter",
+        "reference": "J502",
+        "pin": "8",
+        "native_net": "FAULT_N"
+      }
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J111",
+        "pin": "1",
+        "native_net": "3V3_LV"
+      },
+      "target": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J208",
+        "pin": "1",
+        "native_net": "3V3_LV_LINK"
+      },
+      "scope": "Six-wire LV-domain link to the isolator LV island; never joins LV_GND to HV_GND/HV_DC_N."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J111",
+        "pin": "2",
+        "native_net": "LV_GND"
+      },
+      "target": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J208",
+        "pin": "2",
+        "native_net": "LV_GND_LINK"
+      },
+      "scope": "Six-wire LV-domain link to the isolator LV island; never joins LV_GND to HV_GND/HV_DC_N."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J111",
+        "pin": "3",
+        "native_net": "LV_UART_TX"
+      },
+      "target": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J208",
+        "pin": "3",
+        "native_net": "LV_UART_TX"
+      },
+      "scope": "Six-wire LV-domain link to the isolator LV island; never joins LV_GND to HV_GND/HV_DC_N."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J111",
+        "pin": "4",
+        "native_net": "LV_UART_RX"
+      },
+      "target": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J208",
+        "pin": "4",
+        "native_net": "LV_UART_RX"
+      },
+      "scope": "Six-wire LV-domain link to the isolator LV island; never joins LV_GND to HV_GND/HV_DC_N."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J111",
+        "pin": "5",
+        "native_net": "LV_PERMIT_TX"
+      },
+      "target": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J208",
+        "pin": "5",
+        "native_net": "LV_PERMIT_TX"
+      },
+      "scope": "Six-wire LV-domain link to the isolator LV island; never joins LV_GND to HV_GND/HV_DC_N."
+    },
+    {
+      "source": {
+        "board_id": "lv-control",
+        "instance": "lv-control",
+        "reference": "J111",
+        "pin": "6",
+        "native_net": "LV_PERMIT_RX"
+      },
+      "target": {
+        "board_id": "hv-control",
+        "instance": "hv-control",
+        "reference": "J208",
+        "pin": "6",
+        "native_net": "LV_PERMIT_RX"
+      },
+      "scope": "Six-wire LV-domain link to the isolator LV island; never joins LV_GND to HV_GND/HV_DC_N."
+    }
+  ],
+  "separate_auxiliary_interfaces": [
+    {
+      "board_id": "mppt-boost",
+      "instances": 4,
+      "reference": "J304",
+      "pins": {
+        "7": "BIAS12_LV",
+        "8": "LV_GND"
+      }
+    },
+    {
+      "board_id": "isolated-psfb",
+      "instances": 1,
+      "reference": "J402",
+      "pins": {
+        "9": "BIAS12_LV",
+        "10": "LV_GND"
+      }
+    },
+    {
+      "board_id": "grid-inverter",
+      "instances": 1,
+      "reference": "J503",
+      "pins": {
+        "1": "BIAS18_LOW",
+        "2": "HV_DC_N"
+      }
+    },
+    {
+      "board_id": "grid-inverter",
+      "instances": 1,
+      "reference": "J509",
+      "pins": {
+        "1": "BIAS18_A",
+        "2": "K_A"
+      }
+    },
+    {
+      "board_id": "grid-inverter",
+      "instances": 1,
+      "reference": "J510",
+      "pins": {
+        "1": "BIAS18_B",
+        "2": "K_B"
+      }
+    }
+  ],
+  "scope": "Logical inter-board source/target pin contract read from actual authored native objects. Cable/connector mechanics, edge timing, bias supplies and insulation remain unqualified. Dedicated fast hardware trips are required."
+}

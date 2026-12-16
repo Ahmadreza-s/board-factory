@@ -62,8 +62,13 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (path.endsWith('/')) path += 'index.html';
+    // This formatter profile is an explicitly indexed public reference asset.
+    // Other hidden files remain inaccessible, including private configuration.
+    const publicReferenceProfile = path === '/lab/neo-reference/assets/firmware/.clang-format';
     if (
-      path.split('/').some((part) => part.startsWith('.') || part.includes('\\')) ||
+      path
+        .split('/')
+        .some((part) => (!publicReferenceProfile && part.startsWith('.')) || part.includes('\\')) ||
       path.includes('\0')
     ) {
       res.writeHead(404).end();

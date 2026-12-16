@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "kind": "superseded-native-design-failures",
+  "original_evidence_sha256": "04559221e401d769645667dc725d8e6f2a3d9f1bf7a741745426dd6428dd5a43",
+  "source": {
+    "spec_path": "engineering/projects/neo-reference/specification.json",
+    "spec_sha256": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836",
+    "pipeline_sha256": "bc9558d9db2aa5fd8b8f1b05312d04237857c5d164decc9692237da8fba6b5d3",
+    "design_revision": "neo-independent-v1",
+    "source_pdf_sha256": "5696ad8437a15cc1371237033d75aa95bab271f761e0c069165c9ac55fee48eb"
+  },
+  "tool_sha256": "9ccc39c9b87a717db0244770596eeb01fc51e635f39dc32d77b3dc9ce4e17922",
+  "summary": {
+    "cases_executed": 38,
+    "required_cases": 38,
+    "checks_passed": 249,
+    "checks_total": 252,
+    "expected_faults_detected": 4,
+    "failed_cases": [
+      "bridge-220v-60hz",
+      "bridge-240v-60hz",
+      "bridge-hot-ron-corner"
+    ],
+    "unselected_characterizations": [
+      "psfb-snubber-baseline",
+      "psfb-snubber-470p",
+      "psfb-snubber-1n",
+      "psfb-snubber-2p2n",
+      "psfb-snubber-330r-1n"
+    ],
+    "characterizations_failing_old_design_target": [
+      "psfb-snubber-baseline",
+      "psfb-snubber-470p",
+      "psfb-snubber-1n"
+    ]
+  },
+  "failed_cases": [
+    {
+      "id": "bridge-220v-60hz",
+      "stage": "bridge",
+      "status": "failed",
+      "expected_outcome": "pass",
+      "parameters": {
+        "grid": 220,
+        "hz": 60,
+        "power": 2500,
+        "load_step": false,
+        "inhibit": false
+      },
+      "measurement": {
+        "start_s": 0.03333333333333333,
+        "stop_s": 0.06666666666666667,
+        "maximum_step_s": 2.5e-07,
+        "aliases": [
+          "grid_v",
+          "grid_a",
+          "reference_a",
+          "filter_v",
+          "cap_v",
+          "control_integral_v",
+          "carrier_v",
+          "leg_a_v",
+          "leg_b_v",
+          "delay_gah_v",
+          "delay_gal_v",
+          "delay_gbh_v",
+          "delay_gbl_v",
+          "bridge_v",
+          "converter_a",
+          "input_a",
+          "modulation",
+          "gate_a_hi",
+          "gate_a_lo",
+          "gate_b_hi",
+          "gate_b_lo"
+        ],
+        "plot": [
+          "grid_v",
+          "grid_a"
+        ],
+        "boundary": "Ideal stiff420V link and ideal sinusoidal voltage-grid source; continuous PI/feedforward current loop, exact phase reference, no PLL, digitaldelay, impedance sweep or anti-islanding validation."
+      },
+      "metrics": {},
+      "checks": [
+        {
+          "id": "native-execution",
+          "actual": "Native ngspice timed out: bridge-220v-60hz",
+          "passed": false,
+          "criterion": "ngspice must execute successfully and return a fresh complete finite waveform"
+        }
+      ],
+      "files": {
+        "deck": "cases/bridge-220v-60hz/circuit.cir",
+        "log": "cases/bridge-220v-60hz/ngspice.log",
+        "metrics": "cases/bridge-220v-60hz/metrics.json"
+      }
+    },
+    {
+      "id": "bridge-240v-60hz",
+      "stage": "bridge",
+      "status": "failed",
+      "expected_outcome": "pass",
+      "parameters": {
+        "grid": 240,
+        "hz": 60,
+        "power": 2500,
+        "load_step": false,
+        "inhibit": false
+      },
+      "measurement": {
+        "start_s": 0.03333333333333333,
+        "stop_s": 0.06666666666666667,
+        "maximum_step_s": 2.5e-07,
+        "aliases": [
+          "grid_v",
+          "grid_a",
+          "reference_a",
+          "filter_v",
+          "cap_v",
+          "control_integral_v",
+          "carrier_v",
+          "leg_a_v",
+          "leg_b_v",
+          "delay_gah_v",
+          "delay_gal_v",
+          "delay_gbh_v",
+          "delay_gbl_v",
+          "bridge_v",
+          "converter_a",
+          "input_a",
+          "modulation",
+          "gate_a_hi",
+          "gate_a_lo",
+          "gate_b_hi",
+          "gate_b_lo"
+        ],
+        "plot": [
+          "grid_v",
+          "grid_a"
+        ],
+        "boundary": "Ideal stiff420V link and ideal sinusoidal voltage-grid source; continuous PI/feedforward current loop, exact phase reference, no PLL, digitaldelay, impedance sweep or anti-islanding validation."
+      },
+      "metrics": {},
+      "checks": [
+        {
+          "id": "native-execution",
+          "actual": "Native ngspice timed out: bridge-240v-60hz",
+          "passed": false,
+          "criterion": "ngspice must execute successfully and return a fresh complete finite waveform"
+        }
+      ],
+      "files": {
+        "deck": "cases/bridge-240v-60hz/circuit.cir",
+        "log": "cases/bridge-240v-60hz/ngspice.log",
+        "metrics": "cases/bridge-240v-60hz/metrics.json"
+      }
+    },
+    {
+      "id": "bridge-hot-ron-corner",
+      "stage": "bridge",
+      "status": "failed",
+      "expected_outcome": "pass",
+      "parameters": {
+        "grid": 230,
+        "hz": 50,
+        "power": 2500,
+        "on_resistance_ohm": 0.1,
+        "load_step": false,
+        "inhibit": false
+      },
+      "measurement": {
+        "start_s": 0.04,
+        "stop_s": 0.08,
+        "maximum_step_s": 2.5e-07,
+        "aliases": [
+          "grid_v",
+          "grid_a",
+          "reference_a",
+          "filter_v",
+          "cap_v",
+          "control_integral_v",
+          "carrier_v",
+          "leg_a_v",
+          "leg_b_v",
+          "delay_gah_v",
+          "delay_gal_v",
+          "delay_gbh_v",
+          "delay_gbl_v",
+          "bridge_v",
+          "converter_a",
+          "input_a",
+          "modulation",
+          "gate_a_hi",
+          "gate_a_lo",
+          "gate_b_hi",
+          "gate_b_lo"
+        ],
+        "plot": [
+          "grid_v",
+          "grid_a"
+        ],
+        "boundary": "Ideal stiff420V link and ideal sinusoidal voltage-grid source; continuous PI/feedforward current loop, exact phase reference, no PLL, digitaldelay, impedance sweep or anti-islanding validation."
+      },
+      "metrics": {},
+      "checks": [
+        {
+          "id": "native-execution",
+          "actual": "Native ngspice timed out: bridge-hot-ron-corner",
+          "passed": false,
+          "criterion": "ngspice must execute successfully and return a fresh complete finite waveform"
+        }
+      ],
+      "files": {
+        "deck": "cases/bridge-hot-ron-corner/circuit.cir",
+        "log": "cases/bridge-hot-ron-corner/ngspice.log",
+        "metrics": "cases/bridge-hot-ron-corner/metrics.json"
+      }
+    }
+  ],
+  "scope": "Historical failed native models/timeouts are preserved as failures; their source identity is not rebound to this release."
+}

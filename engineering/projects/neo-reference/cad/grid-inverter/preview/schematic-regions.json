@@ -1,0 +1,798 @@
+{
+  "schema_version": 1,
+  "board_id": "grid-inverter",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "preview_sha256": "c13953cf004a92d8f5a9b15bccce72eef6ccc78469c7f35ee4b51acdea9baa53",
+  "schematic_sha256": "c545ec340ffec2adba5d4095bf3dd0a72fa59e850144285974feeab6ee687301",
+  "paper": "A2",
+  "view_box": [
+    0.0,
+    0.0,
+    594.0044,
+    419.989
+  ],
+  "default_region_id": "part-q501",
+  "regions": [
+    {
+      "id": "part-j5011",
+      "title": "J5011 / 420V DC BUS / RATING UNSELECTED / pole 1",
+      "bounds": [
+        25.79,
+        42.96,
+        36,
+        27
+      ],
+      "references": [
+        "J5011"
+      ]
+    },
+    {
+      "id": "part-j5012",
+      "title": "J5012 / 420V DC BUS / RATING UNSELECTED / pole 2",
+      "bounds": [
+        94.37,
+        42.96,
+        36,
+        27
+      ],
+      "references": [
+        "J5012"
+      ]
+    },
+    {
+      "id": "part-q501",
+      "title": "Q501 / SCT040H65G3-7",
+      "bounds": [
+        155.67,
+        42.96,
+        57.3,
+        27
+      ],
+      "references": [
+        "Q501"
+      ]
+    },
+    {
+      "id": "part-q502",
+      "title": "Q502 / SCT040H65G3-7",
+      "bounds": [
+        221.37,
+        42.96,
+        60.18,
+        27
+      ],
+      "references": [
+        "Q502"
+      ]
+    },
+    {
+      "id": "part-u501",
+      "title": "U501 / UCC21520DWR",
+      "bounds": [
+        282.41,
+        42.96,
+        67.34,
+        34.16
+      ],
+      "references": [
+        "U501"
+      ]
+    },
+    {
+      "id": "part-r501",
+      "title": "R501 / 4.7",
+      "bounds": [
+        382.62,
+        42.96,
+        36,
+        33.78
+      ],
+      "references": [
+        "R501"
+      ]
+    },
+    {
+      "id": "part-r502",
+      "title": "R502 / 4.7",
+      "bounds": [
+        451.2,
+        42.96,
+        36,
+        33.78
+      ],
+      "references": [
+        "R502"
+      ]
+    },
+    {
+      "id": "part-r503",
+      "title": "R503 / 10k",
+      "bounds": [
+        519.78,
+        42.96,
+        36,
+        33.78
+      ],
+      "references": [
+        "R503"
+      ]
+    },
+    {
+      "id": "part-r504",
+      "title": "R504 / 10k",
+      "bounds": [
+        39.72,
+        74.71,
+        36,
+        34.5
+      ],
+      "references": [
+        "R504"
+      ]
+    },
+    {
+      "id": "part-r505",
+      "title": "R505 / 10k",
+      "bounds": [
+        108.3,
+        70.45,
+        36,
+        40.2
+      ],
+      "references": [
+        "R505"
+      ]
+    },
+    {
+      "id": "part-r506",
+      "title": "R506 / 20k / 200ns nominal",
+      "bounds": [
+        176.88,
+        74.71,
+        36,
+        36.66
+      ],
+      "references": [
+        "R506"
+      ]
+    },
+    {
+      "id": "part-r507",
+      "title": "R507 / 10k",
+      "bounds": [
+        245.46,
+        63.97,
+        36,
+        47.4
+      ],
+      "references": [
+        "R507"
+      ]
+    },
+    {
+      "id": "part-r508",
+      "title": "R508 / 10k",
+      "bounds": [
+        314.04,
+        63.97,
+        36,
+        47.4
+      ],
+      "references": [
+        "R508"
+      ]
+    },
+    {
+      "id": "part-c501",
+      "title": "C501 / 1u/25V",
+      "bounds": [
+        382.62,
+        73.33,
+        36,
+        35.16
+      ],
+      "references": [
+        "C501"
+      ]
+    },
+    {
+      "id": "part-c502",
+      "title": "C502 / 1u/25V",
+      "bounds": [
+        451.2,
+        71.89,
+        36,
+        37.32
+      ],
+      "references": [
+        "C502"
+      ]
+    },
+    {
+      "id": "part-c503",
+      "title": "C503 / 100n/10V",
+      "bounds": [
+        519.78,
+        74.71,
+        36,
+        36.66
+      ],
+      "references": [
+        "C503"
+      ]
+    },
+    {
+      "id": "part-j509",
+      "title": "J509 / ISOLATED18V HIGH-SIDE BIAS A",
+      "bounds": [
+        25.07,
+        106.46,
+        36,
+        27
+      ],
+      "references": [
+        "J509"
+      ]
+    },
+    {
+      "id": "part-q511",
+      "title": "Q511 / SCT040H65G3-7",
+      "bounds": [
+        87.09,
+        106.46,
+        57.3,
+        27
+      ],
+      "references": [
+        "Q511"
+      ]
+    },
+    {
+      "id": "part-q512",
+      "title": "Q512 / SCT040H65G3-7",
+      "bounds": [
+        152.79,
+        106.46,
+        60.18,
+        27
+      ],
+      "references": [
+        "Q512"
+      ]
+    },
+    {
+      "id": "part-u511",
+      "title": "U511 / UCC21520DWR",
+      "bounds": [
+        213.83,
+        106.46,
+        67.34,
+        34.16
+      ],
+      "references": [
+        "U511"
+      ]
+    },
+    {
+      "id": "part-r511",
+      "title": "R511 / 4.7",
+      "bounds": [
+        314.04,
+        106.46,
+        36,
+        33.78
+      ],
+      "references": [
+        "R511"
+      ]
+    },
+    {
+      "id": "part-r512",
+      "title": "R512 / 4.7",
+      "bounds": [
+        382.62,
+        106.46,
+        36,
+        33.78
+      ],
+      "references": [
+        "R512"
+      ]
+    },
+    {
+      "id": "part-r513",
+      "title": "R513 / 10k",
+      "bounds": [
+        451.2,
+        106.46,
+        36,
+        33.78
+      ],
+      "references": [
+        "R513"
+      ]
+    },
+    {
+      "id": "part-r514",
+      "title": "R514 / 10k",
+      "bounds": [
+        519.78,
+        106.46,
+        36,
+        34.5
+      ],
+      "references": [
+        "R514"
+      ]
+    },
+    {
+      "id": "part-r515",
+      "title": "R515 / 10k",
+      "bounds": [
+        39.72,
+        133.95,
+        36,
+        40.2
+      ],
+      "references": [
+        "R515"
+      ]
+    },
+    {
+      "id": "part-r516",
+      "title": "R516 / 20k / 200ns nominal",
+      "bounds": [
+        108.3,
+        138.21,
+        36,
+        36.66
+      ],
+      "references": [
+        "R516"
+      ]
+    },
+    {
+      "id": "part-r517",
+      "title": "R517 / 10k",
+      "bounds": [
+        176.88,
+        127.47,
+        36,
+        47.4
+      ],
+      "references": [
+        "R517"
+      ]
+    },
+    {
+      "id": "part-r518",
+      "title": "R518 / 10k",
+      "bounds": [
+        245.46,
+        127.47,
+        36,
+        47.4
+      ],
+      "references": [
+        "R518"
+      ]
+    },
+    {
+      "id": "part-c511",
+      "title": "C511 / 1u/25V",
+      "bounds": [
+        314.04,
+        136.83,
+        36,
+        35.16
+      ],
+      "references": [
+        "C511"
+      ]
+    },
+    {
+      "id": "part-c512",
+      "title": "C512 / 1u/25V",
+      "bounds": [
+        382.62,
+        135.39,
+        36,
+        37.32
+      ],
+      "references": [
+        "C512"
+      ]
+    },
+    {
+      "id": "part-c513",
+      "title": "C513 / 100n/10V",
+      "bounds": [
+        451.2,
+        138.21,
+        36,
+        36.66
+      ],
+      "references": [
+        "C513"
+      ]
+    },
+    {
+      "id": "part-j510",
+      "title": "J510 / ISOLATED18V HIGH-SIDE BIAS B",
+      "bounds": [
+        505.13,
+        138.21,
+        36,
+        27
+      ],
+      "references": [
+        "J510"
+      ]
+    },
+    {
+      "id": "part-j502",
+      "title": "J502 / GRID CONTROL / HARDWARE MASK",
+      "bounds": [
+        15.71,
+        169.96,
+        36.01,
+        34.16
+      ],
+      "references": [
+        "J502"
+      ]
+    },
+    {
+      "id": "part-j503",
+      "title": "J503 / LOW-SIDE18V BIAS",
+      "bounds": [
+        92.21,
+        169.96,
+        36,
+        27
+      ],
+      "references": [
+        "J503"
+      ]
+    },
+    {
+      "id": "part-l501",
+      "title": "L501 / 1mH INVERTER LCL TARGET",
+      "bounds": [
+        176.88,
+        169.96,
+        36,
+        36.66
+      ],
+      "references": [
+        "L501"
+      ]
+    },
+    {
+      "id": "part-r520",
+      "title": "R520 / 4.7ohm DAMPING TARGET",
+      "bounds": [
+        245.46,
+        169.3,
+        36,
+        37.32
+      ],
+      "references": [
+        "R520"
+      ]
+    },
+    {
+      "id": "part-c520",
+      "title": "C520 / 2.2u/305VAC FILM TARGET",
+      "bounds": [
+        314.04,
+        169.3,
+        36,
+        34.44
+      ],
+      "references": [
+        "C520"
+      ]
+    },
+    {
+      "id": "part-l502",
+      "title": "L502 / 470uH GRID LCL TARGET",
+      "bounds": [
+        382.62,
+        169.3,
+        36,
+        40.92
+      ],
+      "references": [
+        "L502"
+      ]
+    },
+    {
+      "id": "part-j5041",
+      "title": "J5041 / EXTERNAL INVERTER LCL CHOKE / pole 1",
+      "bounds": [
+        440.15,
+        169.96,
+        36,
+        27
+      ],
+      "references": [
+        "J5041"
+      ]
+    },
+    {
+      "id": "part-j5042",
+      "title": "J5042 / EXTERNAL INVERTER LCL CHOKE / pole 2",
+      "bounds": [
+        505.85,
+        169.96,
+        36,
+        27
+      ],
+      "references": [
+        "J5042"
+      ]
+    },
+    {
+      "id": "part-j5051",
+      "title": "J5051 / EXTERNAL DAMPED FILM BRANCH / pole 1",
+      "bounds": [
+        25.79,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J5051"
+      ]
+    },
+    {
+      "id": "part-j5052",
+      "title": "J5052 / EXTERNAL DAMPED FILM BRANCH / pole 2",
+      "bounds": [
+        97.25,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J5052"
+      ]
+    },
+    {
+      "id": "part-j5061",
+      "title": "J5061 / EXTERNAL GRID LCL CHOKE / pole 1",
+      "bounds": [
+        162.95,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J5061"
+      ]
+    },
+    {
+      "id": "part-j5062",
+      "title": "J5062 / EXTERNAL GRID LCL CHOKE / pole 2",
+      "bounds": [
+        227.93,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J5062"
+      ]
+    },
+    {
+      "id": "part-j5071",
+      "title": "J5071 / GRID INTERFACE DRAFT / NOT A GRID CONNECTION / pole 1",
+      "bounds": [
+        296.51,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J5071"
+      ]
+    },
+    {
+      "id": "part-j5072",
+      "title": "J5072 / GRID INTERFACE DRAFT / NOT A GRID CONNECTION / pole 2",
+      "bounds": [
+        371.57,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J5072"
+      ]
+    },
+    {
+      "id": "part-j508",
+      "title": "J508 / PE / CHASSIS INTERFACE ONLY",
+      "bounds": [
+        437.27,
+        201.71,
+        36,
+        27
+      ],
+      "references": [
+        "J508"
+      ]
+    },
+    {
+      "id": "part-c530",
+      "title": "C530 / 1u/1000V local switching film candidate",
+      "bounds": [
+        519.78,
+        201.05,
+        36,
+        37.32
+      ],
+      "references": [
+        "C530"
+      ]
+    },
+    {
+      "id": "part-c531",
+      "title": "C531 / 1u/1000V local switching film candidate",
+      "bounds": [
+        39.72,
+        232.8,
+        36,
+        37.32
+      ],
+      "references": [
+        "C531"
+      ]
+    },
+    {
+      "id": "part-u520",
+      "title": "U520 / SN74LVC08APWR",
+      "bounds": [
+        81.33,
+        233.46,
+        63.06,
+        31.62
+      ],
+      "references": [
+        "U520"
+      ]
+    },
+    {
+      "id": "part-u521",
+      "title": "U521 / SN74LVC1G04DBVR",
+      "bounds": [
+        150.63,
+        227.17,
+        63.4,
+        49.3
+      ],
+      "references": [
+        "U521"
+      ]
+    },
+    {
+      "id": "part-r540",
+      "title": "R540 / 10k",
+      "bounds": [
+        245.46,
+        229.92,
+        36,
+        40.2
+      ],
+      "references": [
+        "R540"
+      ]
+    },
+    {
+      "id": "part-r541",
+      "title": "R541 / 10k",
+      "bounds": [
+        314.04,
+        232.8,
+        36,
+        37.32
+      ],
+      "references": [
+        "R541"
+      ]
+    },
+    {
+      "id": "part-r542",
+      "title": "R542 / 10k",
+      "bounds": [
+        382.62,
+        230.64,
+        36,
+        39.48
+      ],
+      "references": [
+        "R542"
+      ]
+    },
+    {
+      "id": "part-c540",
+      "title": "C540 / 100n/10V",
+      "bounds": [
+        451.2,
+        233.46,
+        36,
+        36.66
+      ],
+      "references": [
+        "C540"
+      ]
+    },
+    {
+      "id": "part-c541",
+      "title": "C541 / 100n/10V",
+      "bounds": [
+        519.78,
+        233.46,
+        36,
+        36.66
+      ],
+      "references": [
+        "C541"
+      ]
+    },
+    {
+      "id": "part-h1",
+      "title": "H1 / Mounting hole 3.2mm",
+      "bounds": [
+        39.72,
+        265.21,
+        36,
+        27
+      ],
+      "references": [
+        "H1"
+      ]
+    },
+    {
+      "id": "part-h2",
+      "title": "H2 / Mounting hole 3.2mm",
+      "bounds": [
+        108.3,
+        265.21,
+        36,
+        27
+      ],
+      "references": [
+        "H2"
+      ]
+    },
+    {
+      "id": "part-h3",
+      "title": "H3 / Mounting hole 3.2mm",
+      "bounds": [
+        176.88,
+        265.21,
+        36,
+        27
+      ],
+      "references": [
+        "H3"
+      ]
+    },
+    {
+      "id": "part-h4",
+      "title": "H4 / Mounting hole 3.2mm",
+      "bounds": [
+        245.46,
+        265.21,
+        36,
+        27
+      ],
+      "references": [
+        "H4"
+      ]
+    }
+  ],
+  "basis": "Bounds derived from exact native symbol/pin/wire-label authoring coordinates, clipped to actual exported SVG viewBox; no browser inferred coordinates."
+}

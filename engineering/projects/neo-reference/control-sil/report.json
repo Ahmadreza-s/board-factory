@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "kind": "control_software_in_loop",
+  "status": "passed",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "python_version": "3.12.16",
+  "inputs": [
+    {
+      "path": "scripts/lab/neo-reference-sil.py",
+      "bytes": 16062,
+      "sha256": "7fdbe306748ad94d83c6c51bc02c08b0f08247ff20d14b2de3cfc200f06e0de4"
+    },
+    {
+      "path": "engineering/projects/neo-reference/firmware/include/neo_control.h",
+      "bytes": 2028,
+      "sha256": "69b07c41e2dd2a6f780f99c336a0759022aad7e21b0c5a561fc7eb79124552dd"
+    },
+    {
+      "path": "engineering/projects/neo-reference/firmware/src/control.c",
+      "bytes": 7606,
+      "sha256": "096523268bca4c6efaa5c0f6e4938561d65e5873f6463a787d2663ee28d48ada"
+    },
+    {
+      "path": "engineering/projects/neo-reference/firmware/src/protocol.c",
+      "bytes": 2096,
+      "sha256": "edfada946aa7e7409c601b752a4f3ef17d37f9cc80492715128748c103921fb9"
+    },
+    {
+      "path": "engineering/projects/neo-reference/specification.json",
+      "bytes": 38156,
+      "sha256": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "engineering/projects/neo-reference/control-sil/pv-control.csv",
+      "bytes": 276862,
+      "sha256": "487548f0cdb0e929ce5e1aa3faa4564b3c1b25aa2ead82d023099c4e3d3b8bae"
+    },
+    {
+      "path": "engineering/projects/neo-reference/control-sil/pv-control.svg",
+      "bytes": 56657,
+      "sha256": "34f84b81e43a840ec1101bf6a261269f7738c56f59d0784cdc8fff179da14e24"
+    }
+  ],
+  "trace_rows": 1001,
+  "tracking_windows": [
+    {
+      "window_s": [
+        8,
+        9.98
+      ],
+      "mean_tracking_ratio_by_channel": [
+        0.9998194983431982,
+        0.9997958655023075,
+        0.9998372753279787,
+        0.9999206858758936
+      ],
+      "minimum_required": 0.985
+    },
+    {
+      "window_s": [
+        18,
+        20
+      ],
+      "mean_tracking_ratio_by_channel": [
+        0.9996560906259259,
+        0.9997276110759391,
+        0.9994521062787002,
+        0.9998154702947992
+      ],
+      "minimum_required": 0.985
+    }
+  ],
+  "fault_cases": [
+    {
+      "id": "lv_bus_undervoltage",
+      "status": "passed",
+      "software_response_bound_ms": 5,
+      "latched_mask": 32
+    },
+    {
+      "id": "hv_bus_overvoltage",
+      "status": "passed",
+      "software_response_bound_ms": 5,
+      "latched_mask": 64
+    },
+    {
+      "id": "lost_peer",
+      "status": "passed",
+      "software_response_bound_ms": 5,
+      "latched_mask": 4
+    },
+    {
+      "id": "lost_grid_synchronization",
+      "status": "passed",
+      "software_response_bound_ms": 5,
+      "latched_mask": 128
+    },
+    {
+      "id": "unsupported_275vac",
+      "status": "passed",
+      "software_response_bound_ms": 5,
+      "latched_mask": 128
+    }
+  ],
+  "power_cap_cases": [
+    {
+      "id": "nameplate_cap",
+      "status": "passed",
+      "pv_voltage_v": 55.0,
+      "pv_current_a": 18.0,
+      "grid_voltage_v": 230.0,
+      "actual_limit_w": 2500.0,
+      "expected_limit_w": 2500.0
+    },
+    {
+      "id": "low_pv_derating",
+      "status": "passed",
+      "pv_voltage_v": 16.0,
+      "pv_current_a": 18.0,
+      "grid_voltage_v": 230.0,
+      "actual_limit_w": 1036.8,
+      "expected_limit_w": 1036.8
+    },
+    {
+      "id": "ac_current_cap",
+      "status": "passed",
+      "pv_voltage_v": 55.0,
+      "pv_current_a": 18.0,
+      "grid_voltage_v": 180.0,
+      "actual_limit_w": 2044.8,
+      "expected_limit_w": 2044.8
+    }
+  ],
+  "assumptions": [
+    "Synthetic nonlinear PV I=Isc*(1-(V/Voc)^10); no claimed named-module performance.",
+    "Ideal first-order voltage actuator follows the actual C voltage-reference request; no switching converter/bus regulator simulated.",
+    "80/420V buses and grid RMS/frequency/synchronization are externally provided ideal measurements.",
+    "Software fault response sampled at5ms does not establish hardware protection latency.",
+    "The supervisor limit is an upper permission envelope fromPVvoltage*18A*0.900, not actual available or delivered power. ActualDCpower feedback and energy dispatch are tested separately."
+  ],
+  "not_verified": [
+    "grid_PLL",
+    "PR_current_loop",
+    "bus_regulation",
+    "converter_closed_loop_stability",
+    "physical_hardware",
+    "grid_connection"
+  ],
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "physical_validation": "not_performed"
+}

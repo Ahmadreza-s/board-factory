@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "pcb",
+    "export",
+    "step",
+    "--force",
+    "--board-only",
+    "--output",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/mechanics/grid-inverter/native-board.step",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_pcb"
+  ],
+  "returncode": 0
+}

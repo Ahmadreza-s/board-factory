@@ -1,0 +1,215 @@
+{
+  "scope": "Official installed KiCad symbols/footprints and generic package models; custom ISO7742 symbol from cited TI pinout.",
+  "parts": [
+    {
+      "reference": "J3011",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "footprint_sha256": "74c5bccf7986210c3494182a9dd284db1e8d77d65611b038df77c629da53fcef",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "J3012",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "footprint_sha256": "74c5bccf7986210c3494182a9dd284db1e8d77d65611b038df77c629da53fcef",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "J3021",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "footprint_sha256": "74c5bccf7986210c3494182a9dd284db1e8d77d65611b038df77c629da53fcef",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "J3022",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "footprint_sha256": "74c5bccf7986210c3494182a9dd284db1e8d77d65611b038df77c629da53fcef",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "J3031",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "footprint_sha256": "74c5bccf7986210c3494182a9dd284db1e8d77d65611b038df77c629da53fcef",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "J3032",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "footprint_sha256": "74c5bccf7986210c3494182a9dd284db1e8d77d65611b038df77c629da53fcef",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "Q301",
+      "symbol": "NeoReference:IPT034N15NM6",
+      "footprint": "Package_TO_SOT_SMD:Infineon_PG-HSOF-8-1",
+      "footprint_sha256": "6bd7c60ff0af4b6abfc500030782824e7516e9b77b97e921be2bdef417516d35",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "Q302",
+      "symbol": "NeoReference:IPT034N15NM6",
+      "footprint": "Package_TO_SOT_SMD:Infineon_PG-HSOF-8-1",
+      "footprint_sha256": "6bd7c60ff0af4b6abfc500030782824e7516e9b77b97e921be2bdef417516d35",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "U301",
+      "symbol": "NeoReference:UCC27211ADRM",
+      "footprint": "Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm",
+      "footprint_sha256": "f2ca265e23a9c51a81fde605b60f25a64f878d0831c1d21345bf383ba4d688e4",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "U302",
+      "symbol": "NeoReference:SN74LVC08APW",
+      "footprint": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+      "footprint_sha256": "e4bf82cea6d3b3259ddf42469b1407628ad1181a28ae6f3f340190c0cca31ccd",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "R301",
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "footprint_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "R302",
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "footprint_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "R303",
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "footprint_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "R304",
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "footprint_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "R305",
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "footprint_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "R306",
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "footprint_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "R307",
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "footprint_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "R308",
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "footprint_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "R309",
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "footprint_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "R3010",
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "footprint_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "C301",
+      "symbol": "Device:C",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "footprint_sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "C302",
+      "symbol": "Device:C",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "footprint_sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "C303",
+      "symbol": "Device:C",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "footprint_sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "C304",
+      "symbol": "Device:C",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "footprint_sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "J304",
+      "symbol": "Connector_Generic:Conn_01x08",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+      "footprint_sha256": "a3487a12dc87702385d7c9d219d8e1dff23f5bd4d263be9d8ce0507ebf77b0df",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "H1",
+      "symbol": "Mechanical:MountingHole",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "footprint_sha256": "b83ec84428449465df3b459f1bc24b285045c812102a2052b1b7ce0f67e018f2",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "H2",
+      "symbol": "Mechanical:MountingHole",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "footprint_sha256": "b83ec84428449465df3b459f1bc24b285045c812102a2052b1b7ce0f67e018f2",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "H3",
+      "symbol": "Mechanical:MountingHole",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "footprint_sha256": "b83ec84428449465df3b459f1bc24b285045c812102a2052b1b7ce0f67e018f2",
+      "local_land_pattern_override": null
+    },
+    {
+      "reference": "H4",
+      "symbol": "Mechanical:MountingHole",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "footprint_sha256": "b83ec84428449465df3b459f1bc24b285045c812102a2052b1b7ce0f67e018f2",
+      "local_land_pattern_override": null
+    }
+  ],
+  "source_repositories": [
+    "https://gitlab.com/kicad/libraries/kicad-symbols",
+    "https://gitlab.com/kicad/libraries/kicad-footprints",
+    "https://gitlab.com/kicad/libraries/kicad-packages3D"
+  ],
+  "snapshot": "Installed KiCad10.0.8 distribution, exactfileSHA256 recorded; no upstream Git revision invented",
+  "license": "CC-BY-SA-4.0 with KiCad electronic-design exception; redistributable selected library subsets retain this license and upstream attribution."
+}

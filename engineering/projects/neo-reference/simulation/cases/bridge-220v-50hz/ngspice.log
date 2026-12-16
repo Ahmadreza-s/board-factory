@@ -1,0 +1,60 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: independent 420 v spwm hbridge with lcl and ideal voltage-grid boundary
+
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  4.00000e-02
+ Reference value :  4.08078e-02
+ Reference value :  4.16832e-02
+ Reference value :  4.25723e-02
+ Reference value :  4.34669e-02
+ Reference value :  4.43986e-02
+ Reference value :  4.52875e-02
+ Reference value :  4.61609e-02
+ Reference value :  4.70601e-02
+ Reference value :  4.79468e-02
+ Reference value :  4.88206e-02
+ Reference value :  4.96445e-02
+ Reference value :  5.04824e-02
+ Reference value :  5.13335e-02
+ Reference value :  5.22095e-02
+ Reference value :  5.31104e-02
+ Reference value :  5.40125e-02
+ Reference value :  5.48767e-02
+ Reference value :  5.57585e-02
+ Reference value :  5.66501e-02
+ Reference value :  5.75360e-02
+ Reference value :  5.83962e-02
+ Reference value :  5.92451e-02
+ Reference value :  6.00690e-02
+ Reference value :  6.08875e-02
+ Reference value :  6.17660e-02
+ Reference value :  6.26500e-02
+ Reference value :  6.34983e-02
+ Reference value :  6.44011e-02
+ Reference value :  6.53034e-02
+ Reference value :  6.62021e-02
+ Reference value :  6.70910e-02
+ Reference value :  6.79717e-02
+ Reference value :  6.88297e-02
+ Reference value :  6.96559e-02
+ Reference value :  7.04949e-02
+ Reference value :  7.13580e-02
+ Reference value :  7.22592e-02
+ Reference value :  7.31524e-02
+ Reference value :  7.40610e-02
+ Reference value :  7.49615e-02
+ Reference value :  7.58518e-02
+ Reference value :  7.67353e-02
+ Reference value :  7.76039e-02
+ Reference value :  7.84962e-02
+ Reference value :  7.93553e-02
+No. of Data Rows : 296121
+ngspice-47 done
+

@@ -1,6 +1,6 @@
 # Studio consistency acceptance plan
 
-Status: implementation in progress; final production acceptance pending. Branch: `studio-consistency`.
+Status: UI and source-study acceptance complete across local, encrypted-local and published HTTPS builds. Branch: `studio-consistency`.
 
 ## Intended outcome
 
@@ -8,7 +8,7 @@ Native engineering projects and source-backed reference projects use the same fi
 
 The NEO reference gains a deeper, reproducible numerical study and five useful downloadable study packages. Its source-derived calculations and analysis remain distinct from missing native CAD, internal component quantities, firmware, licensed-tool execution and physical engineering evidence.
 
-This acceptance scope does not complete the subsequent request for an actual new power-electronics design. That work requires its own selected design boundary, native implementation and engineering evidence. Source-study packages cannot substitute for those outputs.
+This acceptance scope does not complete the subsequent request for an actual new power-electronics design. The user has selected a new independent design; that work is in progress under its own native implementation and engineering evidence gates. Source-study packages cannot substitute for those outputs.
 
 ## Baseline observation
 

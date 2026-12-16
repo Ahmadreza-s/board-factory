@@ -1,0 +1,45 @@
+2026-12-16 13:37:15.376 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-16 13:37:15.377 INFO   Hardware: 12 CPU cores, 29491 MB RAM
+2026-12-16 13:37:15.377 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2026-12-16 13:37:15.377 WARN   The '-mt' command-line flag is deprecated and will be removed in a future release; use '--router.max_threads=<n>' instead.
+2026-12-16 13:37:15.636 INFO   [641A1A\D7AF0E] Loading board file 'signal-routing.dsn'...
+2026-12-16 13:37:15.649 INFO   The board's own vias decide: router.autorouter.via_in_pad = true.
+2026-12-16 13:37:15.650 INFO   [641A1A\D7AF0E] Job '641A1A\D7AF0E' started at 2026-12-16T10:07:15.650540Z.
+2026-12-16 13:37:15.658 WARN   Design Warning: Board has 152 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 152 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 152 fixed trace/via clearance violations (first 5 shown):
+          - FixedVia#1170 [net H_B] <-> Q512.8
+          - FixedVia#1169 [net H_B] <-> Q512.8
+          - FixedVia#1168 [net H_B] <-> Q512.8
+          - FixedVia#1167 [net H_B] <-> Q512.8
+          - FixedVia#1166 [net H_B] <-> Q512.8
+          ... and 147 more
+  - 0 potentially fixable violations
+Notice: Freerouting does not modify component placement, board outlines, or fixed items.
+Resolving these 152 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2026-12-16 13:37:15.660 INFO   [641A1A\D7AF0E] Exit stubs: 6 fine-pitch pins whose way out meets the clearances exactly get 6 stubs (0 inward to a pad of their net, 4 bent in a fan; U520 6), router.autorouter.exit_stubs=true.
+2026-12-16 13:37:15.667 INFO   [641A1A\D7AF0E] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.
+2026-12-16 13:37:15.682 INFO   [641A1A\D7AF0E] Fanout stage started on board '4f46b2dba24fdaeb0a4c5f969381342e' with 95 of 137 SMD pins needing fanout (8 already connected, 34 netless, 0 ignored).
+2026-12-16 13:37:15.683 INFO   BGA detector: evaluated 35 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-16 13:37:15.683 INFO   [641A1A\D7AF0E] BGA detector: evaluated 35 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-16 13:37:15.832 INFO   [641A1A\D7AF0E] Fanout pass #1 on board '9a13df11938bf7954cea6aa202dff425' completed in 0.15 seconds with 83 SMD pins fanouted, 0 not routed, 0 insert errors, +58 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-16 13:37:15.841 INFO   [641A1A\D7AF0E] Fanout pass #2 on board '9a13df11938bf7954cea6aa202dff425' completed in 0.01 seconds with 0 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-16 13:37:15.842 INFO   [641A1A\D7AF0E] Fanout stage completed: started with 103 total SMD pins, completed in 0.16 seconds, escaped pins: 62/103 (60.2%), using 0.16 total CPU seconds, 0.24 GB total allocated, and 54.4 MB peak heap usage.
+2026-12-16 13:37:15.852 INFO   [641A1A\D7AF0E] Auto-routing stage started on board '9a13df11938bf7954cea6aa202dff425' with baseline score 386.43 for 52 unrouted items.
+2026-12-16 13:37:16.460 INFO   [641A1A\D7AF0E] Auto-routing pass #1 on board '9a13df11938bf7954cea6aa202dff425' was completed in 0.60 seconds with score 988.20 (1 unrouted and 152 violations).
+2026-12-16 13:37:16.549 INFO   [641A1A\D7AF0E] Auto-routing pass #2 on board '730b9070abddb83a823dff33ec18c8c9' was completed in 0.08 seconds with score 988.20 (1 unrouted and 152 violations).
+2026-12-16 13:37:16.809 INFO   [641A1A\D7AF0E] Auto-routing pass #3 on board '27a395fbe652b5d7042aefc3b2ebcdfe' was completed in 0.24 seconds with score 1000.00 (0 unrouted and 152 violations).
+2026-12-16 13:37:16.831 INFO   [641A1A\D7AF0E] Auto-routing pass #4 on board '3cb2c0bffbaee5ce267cdb4fb74e9bd1' was completed in 0.01 seconds with score 1000.00 (0 unrouted and 152 violations).
+2026-12-16 13:37:16.865 INFO   [641A1A\D7AF0E] Auto-routing stage completed: started with 77 unrouted nets, completed in 1.19 seconds, final score: 1000.00 (0 unrouted and 152 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 123.8 MB peak heap usage.
+2026-12-16 13:37:16.880 INFO   [641A1A\D7AF0E] Optimization stage started on board '1f8fed83268fe48afc897ba58712d700'. Baseline router score: 1000.00, optimizer score: -330.94, incomplete connections: 0, clearance violations: 152.
+2026-12-16 13:37:19.232 INFO   [641A1A\D7AF0E] Optimizer pass #1 on board '4edf1166406e64117be50b7a374478e2' was completed in 2.32 seconds with the score of -294.51 (0 unrouted and 152 violations).
+2026-12-16 13:37:19.262 INFO   [641A1A\D7AF0E] Optimizer pass #1: optimizer score -330.94 -> -294.51 (IMPROVED, 2.7371% of the excess), router score: 1000.00, incomplete connections: 0, clearance violations: 152.
+2026-12-16 13:37:22.446 INFO   [641A1A\D7AF0E] Optimizer pass #2 on board 'de2f27cfd8bc84d45d0462fc1aa68029' was completed in 3.16 seconds with the score of -280.84 (0 unrouted and 152 violations).
+2026-12-16 13:37:22.470 INFO   [641A1A\D7AF0E] Optimizer pass #2: optimizer score -294.51 -> -280.84 (IMPROVED, 1.0566% of the excess), router score: 1000.00, incomplete connections: 0, clearance violations: 152.
+2026-12-16 13:37:22.470 INFO   [641A1A\D7AF0E] Stopping optimizer because the improvement in this pass (1.0566%) is below the threshold (2.50%).
+2026-12-16 13:37:22.484 INFO   [641A1A\D7AF0E] Step slide: 0 of 0 tried moves kept in 0 passes, trace length 1905.98 -> 1905.98 mm, bends 136 -> 136, vias 241 -> 241, incomplete connections 0 -> 0, clearance violations 152 -> 152, in 0.01 seconds using 0.01 CPU seconds.
+2026-12-16 13:37:22.489 INFO   [641A1A\D7AF0E] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: -330.94, final router score: 1000.00, final optimizer score: 0.00, completed in 5.61 seconds, using 9.51 total CPU seconds, 12.28 GB total allocated, and 162.9 MB peak heap usage.
+2026-12-16 13:37:22.491 INFO   [641A1A\D7AF0E] Exit stubs: 6 released as ordinary copper, 1 split where routes join them, 6 unused pieces removed; 0 connection(s) of their nets open.
+2026-12-16 13:37:22.492 INFO   [641A1A\D7AF0E] Job '641A1A\D7AF0E' finished with state: COMPLETED (elapsed: 6.84 seconds, finished at UTC: 2026-12-16T10:07:22.492802Z).
+2026-12-16 13:37:22.527 INFO   Saving output file '/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/grid-inverter/reports/signal-routing.ses' (SES)...
+2026-12-16 13:37:22.527 INFO   Successfully saved output file '/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/grid-inverter/reports/signal-routing.ses' (44339 bytes).

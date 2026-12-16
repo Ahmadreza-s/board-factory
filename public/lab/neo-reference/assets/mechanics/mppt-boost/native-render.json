@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "freecad_version": "26.3.0",
+  "preview": {
+    "status": "passed",
+    "source_pcb_sha256": "1565ccada1c4836a66525de4085098ce7881f611a15276836f5b6f9116f7a4c1",
+    "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+    "mesh_nodes": 26,
+    "component_count": 25,
+    "package_model_count": 25,
+    "envelope_count": 0,
+    "vertices": 142674,
+    "triangles": 56006,
+    "mounting_holes_open": 4,
+    "self_contained": true,
+    "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design"
+  },
+  "native_document_reopened": true,
+  "board_step_and_assembly_reimported": true,
+  "board_stl_reimported": true,
+  "native_pcb_dielectric_thickness_mm": 1.4608,
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design",
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "physical_testing": "pending"
+}

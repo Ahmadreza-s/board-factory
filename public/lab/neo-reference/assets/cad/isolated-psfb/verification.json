@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "board_id": "isolated-psfb",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "status": "native-cad-checked-reference",
+  "native_checks_passed": true,
+  "factory_approved": false,
+  "grid_approved": false,
+  "physical_testing": "not-performed",
+  "counts": {
+    "erc_errors": 0,
+    "erc_warnings": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "unconnected_items": 0,
+    "schematic_parity_issues": 0,
+    "component_count": 57,
+    "mounting_features": 4,
+    "tracks": 344,
+    "vias": 163,
+    "copper_length_mm": 1512.8047341544113,
+    "layers": 4
+  },
+  "connectivity": {
+    "intended_node_count": 166,
+    "schematic_node_count": 166,
+    "pcb_node_count": 148,
+    "expected_placed_node_count": 148,
+    "schematic_matches_intent": true,
+    "pcb_matches_intent": true,
+    "mismatches": []
+  },
+  "unresolved_gates": [
+    "Native power copper is a review candidate; current sharing, commutation loops, thermal paths, snubbers and protection require independent physical qualification.",
+    "Power auxiliary/bias supplies, sensing, precharge and disconnect hardware remain unqualified.",
+    "Custom magnetics and external capacitor banks have no approved physical pin map or winding/thermal design.",
+    "No grid, manufacturing, EMC, surge or isolation authorization.",
+    "Via-in-pad cap/fill, solder voiding, barrel plating and copper weights are declared process candidates, not an approved board-factory stack-up.",
+    "Rectifier metal cases are cathode nets: D401/D402=RECT_P, D403=SEC_A, D404=SEC_B. A common bare heatsink shorts switching nodes; insulation/thermal construction is mandatory and unqualified."
+  ],
+  "scope": "Native editable power circuit with real placed selected semiconductor packages and deliberate copper attempts; incomplete power engineering remains explicitly blocked.",
+  "source_pcb_sha256": "7b1cf57c582fce0da923a6ce9c38c28c81e967dccede5aa7925e4d806b67a131",
+  "source_schematic_sha256": "7d7b927232734951963c3e7e9ffedf63f9fbf095c8e3c0c64f6207329bd1dba5"
+}

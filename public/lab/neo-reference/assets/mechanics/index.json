@@ -1,0 +1,1184 @@
+{
+  "schema_version": 1,
+  "project_id": "neo-independent-2500",
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design",
+  "boards": [
+    {
+      "id": "grid-inverter",
+      "board_id": "grid-inverter",
+      "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "source_pcb_path": "cad/grid-inverter/grid-inverter.kicad_pcb",
+      "source_pcb_sha256": "950a7d982345e638e6db203829d15777aef01342b59b713c8d634687bdc8efa4",
+      "dimensions_mm": [
+        200.0,
+        145.0,
+        1.6
+      ],
+      "status": "requires_review",
+      "reference_count": 56,
+      "component_count": 52,
+      "quantity": 1,
+      "package_model_count": 50,
+      "envelope_count": 2,
+      "verification_path": "mechanics/grid-inverter/verification.json",
+      "artifacts": [
+        {
+          "path": "mechanics/grid-inverter/board-assembly.glb",
+          "board_id": "grid-inverter",
+          "bytes": 6154728,
+          "sha256": "27520b761a3ccab15217a6f424277a77690bc5f806744c31df7cea61dea02760",
+          "media_type": "model/gltf-binary",
+          "public": true,
+          "preview_kind": "assembly"
+        },
+        {
+          "path": "mechanics/grid-inverter/board.step",
+          "board_id": "grid-inverter",
+          "bytes": 443770,
+          "sha256": "350059904a62bdc46719b19d79d775707c4bb669a29d77c4881e287ca722bd22",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/grid-inverter/assembly.step",
+          "board_id": "grid-inverter",
+          "bytes": 8813771,
+          "sha256": "43e107aa5b5949109126802c8c671dbdc6031fa33f6e1cea1a70d69cdf4f812e",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/grid-inverter/board.stl",
+          "board_id": "grid-inverter",
+          "bytes": 1854684,
+          "sha256": "cb16b6df36a5a5feb6e1969a7f8e3fa549be067efdf4651b28c477d810a23c34",
+          "media_type": "model/stl",
+          "public": true,
+          "preview_kind": "stl"
+        },
+        {
+          "path": "mechanics/grid-inverter/native-board.step",
+          "board_id": "grid-inverter",
+          "bytes": 189673,
+          "sha256": "d84162ec43618367ae1413ecb89359bf885c79dec12e7011fb5f6dc4c8c7a070",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/grid-inverter/assembly.FCStd",
+          "board_id": "grid-inverter",
+          "bytes": 1188532,
+          "sha256": "3d99e685352f4d617e48b62ad3612cf8a47748c17cd8e642090d901ea7fdb537",
+          "media_type": "application/x-freecad",
+          "public": false,
+          "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+        },
+        {
+          "path": "mechanics/grid-inverter/assembly-contract.json",
+          "board_id": "grid-inverter",
+          "bytes": 97930,
+          "sha256": "e73bb9280366695f9006df414d4b93584c9d51962a7d706489b7875687200b88",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/grid-inverter/native-readback.json",
+          "board_id": "grid-inverter",
+          "bytes": 1852132,
+          "sha256": "6fc30f76fe3e1c392c959097c7269309d82a2209e68a90c160e161f2103fafdd",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/grid-inverter/native-render.json",
+          "board_id": "grid-inverter",
+          "bytes": 1215,
+          "sha256": "8c5685eb7d9264d9f559b18a2c5aff5260bbafe74900bcfdcf5eadde5c40d37e",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/grid-inverter/modeled-boq.csv",
+          "board_id": "grid-inverter",
+          "bytes": 20946,
+          "sha256": "71d5208a0d3ff60ce55c0347f4c1836a3f3037edf3c6f3a97ce7b9d3308ad6e1",
+          "media_type": "text/csv",
+          "public": true
+        },
+        {
+          "path": "mechanics/grid-inverter/README.md",
+          "board_id": "grid-inverter",
+          "bytes": 1832,
+          "sha256": "30a1197824e7b9735e33cc38592c2dd96a30469e9094a1edb8a57c68dde5d174",
+          "media_type": "text/markdown",
+          "public": true
+        },
+        {
+          "path": "mechanics/grid-inverter/verification.json",
+          "board_id": "grid-inverter",
+          "bytes": 19524,
+          "sha256": "db5f9ea6f346fa4cdfabe59652d4f863b5204f94a28a61303d5e90362fcf61f7",
+          "media_type": "application/json",
+          "public": true
+        }
+      ]
+    },
+    {
+      "id": "hv-control",
+      "board_id": "hv-control",
+      "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "source_pcb_path": "cad/hv-control/hv-control.kicad_pcb",
+      "source_pcb_sha256": "3f3a0386c6df8d306067c083721e30d4abd90edf70eefed63fd161a670c1689e",
+      "dimensions_mm": [
+        120.0,
+        85.0,
+        1.6
+      ],
+      "status": "geometry_checked",
+      "reference_count": 54,
+      "component_count": 50,
+      "quantity": 1,
+      "package_model_count": 50,
+      "envelope_count": 0,
+      "verification_path": "mechanics/hv-control/verification.json",
+      "artifacts": [
+        {
+          "path": "mechanics/hv-control/board-assembly.glb",
+          "board_id": "hv-control",
+          "bytes": 1942556,
+          "sha256": "55ca497668017aba01127291d6ca143415778980e36b5104c5f2a6478c1d9129",
+          "media_type": "model/gltf-binary",
+          "public": true,
+          "preview_kind": "assembly"
+        },
+        {
+          "path": "mechanics/hv-control/board.step",
+          "board_id": "hv-control",
+          "bytes": 184308,
+          "sha256": "26adcf77fcf8331e043b6ba8797574bda1ac52c119de7402020a934a15ce67ac",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/hv-control/assembly.step",
+          "board_id": "hv-control",
+          "bytes": 6286546,
+          "sha256": "3e416ad203a94ea575bd8b8b6a63689ff2be5c8272c9d32794bce00a125aee1f",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/hv-control/board.stl",
+          "board_id": "hv-control",
+          "bytes": 755684,
+          "sha256": "3685ff6a229f7f8f992612bf91fa4eaebfe9e932160d7115e4b2d4077acd6fd6",
+          "media_type": "model/stl",
+          "public": true,
+          "preview_kind": "stl"
+        },
+        {
+          "path": "mechanics/hv-control/native-board.step",
+          "board_id": "hv-control",
+          "bytes": 81375,
+          "sha256": "d7ff2cb0f80f814e692ff81e6080634199edb3478414938cc17613cc75446f23",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/hv-control/assembly.FCStd",
+          "board_id": "hv-control",
+          "bytes": 613542,
+          "sha256": "5db2db344bea3ad9b9239198291d3d9e99bd632da9fc0af1f0b3a1353fbe56bc",
+          "media_type": "application/x-freecad",
+          "public": false,
+          "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+        },
+        {
+          "path": "mechanics/hv-control/assembly-contract.json",
+          "board_id": "hv-control",
+          "bytes": 90497,
+          "sha256": "305a42892d7bf3434151c1f616fb49ecf9fa7064db9e65ff3f5bb91be1dc8562",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/hv-control/native-readback.json",
+          "board_id": "hv-control",
+          "bytes": 271447,
+          "sha256": "57be2246a8dc22622a1f211685b98856975aea184de7aa814ff65e6109db88f7",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/hv-control/native-render.json",
+          "board_id": "hv-control",
+          "bytes": 1211,
+          "sha256": "4011eaafe5b7e86154d34ade56256121db7b6797b6d4f1d58a0ce56e7d4f37fb",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/hv-control/modeled-boq.csv",
+          "board_id": "hv-control",
+          "bytes": 19498,
+          "sha256": "299c932ae0e4a9ff8cef33706949ae9ae558c270a00f5411195ea885326f0f7b",
+          "media_type": "text/csv",
+          "public": true
+        },
+        {
+          "path": "mechanics/hv-control/README.md",
+          "board_id": "hv-control",
+          "bytes": 1829,
+          "sha256": "8941368b686657f502e5ca90260affae6205a1a2605b94280487a8a892119b99",
+          "media_type": "text/markdown",
+          "public": true
+        },
+        {
+          "path": "mechanics/hv-control/verification.json",
+          "board_id": "hv-control",
+          "bytes": 23257,
+          "sha256": "e374e3e09fa3bb89399af53655a69fef3edcf0c5e826a52b4b10464bdc6f3630",
+          "media_type": "application/json",
+          "public": true
+        }
+      ]
+    },
+    {
+      "id": "isolated-psfb",
+      "board_id": "isolated-psfb",
+      "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "source_pcb_path": "cad/isolated-psfb/isolated-psfb.kicad_pcb",
+      "source_pcb_sha256": "7b1cf57c582fce0da923a6ce9c38c28c81e967dccede5aa7925e4d806b67a131",
+      "dimensions_mm": [
+        225.0,
+        150.0,
+        1.6
+      ],
+      "status": "requires_review",
+      "reference_count": 61,
+      "component_count": 57,
+      "quantity": 1,
+      "package_model_count": 57,
+      "envelope_count": 0,
+      "verification_path": "mechanics/isolated-psfb/verification.json",
+      "artifacts": [
+        {
+          "path": "mechanics/isolated-psfb/board-assembly.glb",
+          "board_id": "isolated-psfb",
+          "bytes": 6640232,
+          "sha256": "c914d66bab4e1181ecbc645a19058b736c40d2d4cf2ee0b1110e815864691e06",
+          "media_type": "model/gltf-binary",
+          "public": true,
+          "preview_kind": "assembly"
+        },
+        {
+          "path": "mechanics/isolated-psfb/board.step",
+          "board_id": "isolated-psfb",
+          "bytes": 591629,
+          "sha256": "4bbd7bedabb7e48842a8a3064dd4aba97145247ccd3ed517e90080f02696dcdb",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/isolated-psfb/assembly.step",
+          "board_id": "isolated-psfb",
+          "bytes": 9769432,
+          "sha256": "95239767ecb37a2c81f4219206d8ee4db01ad5b9aec6b01f1a4e03cd24285742",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/isolated-psfb/board.stl",
+          "board_id": "isolated-psfb",
+          "bytes": 2502284,
+          "sha256": "96b9c20a4bb01dcb2ea46d8980c268401c3552b2a4a014c8179117155f61d946",
+          "media_type": "model/stl",
+          "public": true,
+          "preview_kind": "stl"
+        },
+        {
+          "path": "mechanics/isolated-psfb/native-board.step",
+          "board_id": "isolated-psfb",
+          "bytes": 250187,
+          "sha256": "2a4fd1e8269719abf7f932f3ba456dc77d9e66ea42f53aa1987dd2cbd8ce3d99",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/isolated-psfb/assembly.FCStd",
+          "board_id": "isolated-psfb",
+          "bytes": 1404502,
+          "sha256": "c057df72008193880caef62ca163154624935541b8b754510b7c5c25b7051eaf",
+          "media_type": "application/x-freecad",
+          "public": false,
+          "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+        },
+        {
+          "path": "mechanics/isolated-psfb/assembly-contract.json",
+          "board_id": "isolated-psfb",
+          "bytes": 123631,
+          "sha256": "7babce9b1652b2d6824eb63b6def2b0c85cd76641d861715d33ebfe82483cf5c",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/isolated-psfb/native-readback.json",
+          "board_id": "isolated-psfb",
+          "bytes": 2060523,
+          "sha256": "1898b294329721d4af52f6d32eaa073cc50df7430e099b2fbc98e5d856fed3e1",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/isolated-psfb/native-render.json",
+          "board_id": "isolated-psfb",
+          "bytes": 1215,
+          "sha256": "eb108059ec43463785a97d5ecd8e7f366b5e77aa0a3bb621e211407ead420eb9",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/isolated-psfb/modeled-boq.csv",
+          "board_id": "isolated-psfb",
+          "bytes": 23564,
+          "sha256": "64e6a182e6efbb3d3582d6d95072a3e2f103c52a8a4e796b730ecf74d34b2d89",
+          "media_type": "text/csv",
+          "public": true
+        },
+        {
+          "path": "mechanics/isolated-psfb/README.md",
+          "board_id": "isolated-psfb",
+          "bytes": 1832,
+          "sha256": "dfb6b8a0a540cced5136cd6297eaf30e4477395b48b790b649feaf085e66c4ea",
+          "media_type": "text/markdown",
+          "public": true
+        },
+        {
+          "path": "mechanics/isolated-psfb/verification.json",
+          "board_id": "isolated-psfb",
+          "bytes": 21287,
+          "sha256": "a9b48c1ea38d9e7cafbe2d4b7b58f96246040a981bb74186a646f5fa587da251",
+          "media_type": "application/json",
+          "public": true
+        }
+      ]
+    },
+    {
+      "id": "lv-control",
+      "board_id": "lv-control",
+      "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "source_pcb_path": "cad/lv-control/lv-control.kicad_pcb",
+      "source_pcb_sha256": "52a472c60c1eb7a7e081ec5caf77f4603eeb55fe347a396121b016f60cceeb94",
+      "dimensions_mm": [
+        120.0,
+        85.0,
+        1.6
+      ],
+      "status": "geometry_checked",
+      "reference_count": 76,
+      "component_count": 72,
+      "quantity": 1,
+      "package_model_count": 72,
+      "envelope_count": 0,
+      "verification_path": "mechanics/lv-control/verification.json",
+      "artifacts": [
+        {
+          "path": "mechanics/lv-control/board-assembly.glb",
+          "board_id": "lv-control",
+          "bytes": 2203472,
+          "sha256": "e3f67aa02228688fd3cf98841c08b56dfc16459489c28f20b635e371164e85b8",
+          "media_type": "model/gltf-binary",
+          "public": true,
+          "preview_kind": "assembly"
+        },
+        {
+          "path": "mechanics/lv-control/board.step",
+          "board_id": "lv-control",
+          "bytes": 263763,
+          "sha256": "d368be4c16c10f0e90ea223cd662b8f2853de1159237168e4b372a74696afa52",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/lv-control/assembly.step",
+          "board_id": "lv-control",
+          "bytes": 8032343,
+          "sha256": "29f260937cfdf2b53f6ddf7afeba5c78642a7ea8c67a1e822c1b0df9382b86a7",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/lv-control/board.stl",
+          "board_id": "lv-control",
+          "bytes": 1095884,
+          "sha256": "dec24cbec9fe00fdfd71d2328ca0ef2f5381b21a4895c5dca9cd497ba88ea574",
+          "media_type": "model/stl",
+          "public": true,
+          "preview_kind": "stl"
+        },
+        {
+          "path": "mechanics/lv-control/native-board.step",
+          "board_id": "lv-control",
+          "bytes": 114502,
+          "sha256": "66e530b01a1a0d5df20b39681fbf3e4558f2e12dd5c8db2469527c943bd36d12",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/lv-control/assembly.FCStd",
+          "board_id": "lv-control",
+          "bytes": 778616,
+          "sha256": "8937e32d2aa7cc217572ae0dc83e0a932cc7856f82d6928b8c1b097406ea84e8",
+          "media_type": "application/x-freecad",
+          "public": false,
+          "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+        },
+        {
+          "path": "mechanics/lv-control/assembly-contract.json",
+          "board_id": "lv-control",
+          "bytes": 125015,
+          "sha256": "c477d10640e22ba009899a7fecd4e9b33ae2c658baf6313e86680e4f857443d4",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/lv-control/native-readback.json",
+          "board_id": "lv-control",
+          "bytes": 370851,
+          "sha256": "a52033a797fd3fb5b598d08fd88e7926c1aee431e343d61875a314fce74b1bac",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/lv-control/native-render.json",
+          "board_id": "lv-control",
+          "bytes": 1212,
+          "sha256": "67fd4539d9d21cd7dffec7a8ab221ed7b36284cec0ed33bb71c0a2e542525455",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/lv-control/modeled-boq.csv",
+          "board_id": "lv-control",
+          "bytes": 27754,
+          "sha256": "37de877fc14a87ac1e5fa1a8d0679172e2e1435eebbee31ff1e3880834384a38",
+          "media_type": "text/csv",
+          "public": true
+        },
+        {
+          "path": "mechanics/lv-control/README.md",
+          "board_id": "lv-control",
+          "bytes": 1829,
+          "sha256": "269e49ec9e9c7776d8e1033c3c9dd3641a16f12514aeea7197a42026fc9128ae",
+          "media_type": "text/markdown",
+          "public": true
+        },
+        {
+          "path": "mechanics/lv-control/verification.json",
+          "board_id": "lv-control",
+          "bytes": 20960,
+          "sha256": "c4bcb176497ea4c88bd6612e9c48085ebc6fa7de1f2b40b587cc410ef8f9da8a",
+          "media_type": "application/json",
+          "public": true
+        }
+      ]
+    },
+    {
+      "id": "mppt-boost",
+      "board_id": "mppt-boost",
+      "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+      "source_pcb_path": "cad/mppt-boost/mppt-boost.kicad_pcb",
+      "source_pcb_sha256": "1565ccada1c4836a66525de4085098ce7881f611a15276836f5b6f9116f7a4c1",
+      "dimensions_mm": [
+        120.0,
+        100.0,
+        1.6
+      ],
+      "status": "geometry_checked",
+      "reference_count": 29,
+      "component_count": 25,
+      "quantity": 4,
+      "package_model_count": 25,
+      "envelope_count": 0,
+      "verification_path": "mechanics/mppt-boost/verification.json",
+      "artifacts": [
+        {
+          "path": "mechanics/mppt-boost/board-assembly.glb",
+          "board_id": "mppt-boost",
+          "bytes": 4014284,
+          "sha256": "60e7ffc5ae92775381038039cb850df94ef671fccbbfbb1a10c2b5b969e2d92a",
+          "media_type": "model/gltf-binary",
+          "public": true,
+          "preview_kind": "assembly"
+        },
+        {
+          "path": "mechanics/mppt-boost/board.step",
+          "board_id": "mppt-boost",
+          "bytes": 259573,
+          "sha256": "e58c3a727f911802348db6a94c4491cedf9f0e0ebbae1592de009a873fbd6654",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/mppt-boost/assembly.step",
+          "board_id": "mppt-boost",
+          "bytes": 4216069,
+          "sha256": "ba13f5b71bb312cd9fb6cecfd059b01a21c8de214785dcbc2269035ce8664b52",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/mppt-boost/board.stl",
+          "board_id": "mppt-boost",
+          "bytes": 1085084,
+          "sha256": "98aa4c20653fe58919c56017fa3e9abbbaa724475743d0b11a4eb170ae995206",
+          "media_type": "model/stl",
+          "public": true,
+          "preview_kind": "stl"
+        },
+        {
+          "path": "mechanics/mppt-boost/native-board.step",
+          "board_id": "mppt-boost",
+          "bytes": 112574,
+          "sha256": "251b94d70e375dd6623ff8d8bdd2a8e57286b9652d6cd3db6026980ee215c9fb",
+          "media_type": "model/step",
+          "public": true,
+          "preview_kind": "step"
+        },
+        {
+          "path": "mechanics/mppt-boost/assembly.FCStd",
+          "board_id": "mppt-boost",
+          "bytes": 610989,
+          "sha256": "e89ae46b471950868251bcb29c6325d360318b5d0d3d975fba1b993af6c8cd13",
+          "media_type": "application/x-freecad",
+          "public": false,
+          "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+        },
+        {
+          "path": "mechanics/mppt-boost/assembly-contract.json",
+          "board_id": "mppt-boost",
+          "bytes": 56328,
+          "sha256": "df760d15be8aeecade47400fc8cd80ee8ca835eea156c97fef8f19eb445007b4",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/mppt-boost/native-readback.json",
+          "board_id": "mppt-boost",
+          "bytes": 920291,
+          "sha256": "9a8cd7fb18268cf55dab2d9d91d4d02b6b0e13fe7eab0957a4ac9acd889dc670",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/mppt-boost/native-render.json",
+          "board_id": "mppt-boost",
+          "bytes": 1214,
+          "sha256": "1de469b91ca5f808a6cf3b876c49faba6866bf6442d993b4df5bb0d2acb59724",
+          "media_type": "application/json",
+          "public": true
+        },
+        {
+          "path": "mechanics/mppt-boost/modeled-boq.csv",
+          "board_id": "mppt-boost",
+          "bytes": 10428,
+          "sha256": "00eef3ea4269bf3e85b1ef5ab23a8e1c38272814f7d1529170eac5560c8ff708",
+          "media_type": "text/csv",
+          "public": true
+        },
+        {
+          "path": "mechanics/mppt-boost/README.md",
+          "board_id": "mppt-boost",
+          "bytes": 1829,
+          "sha256": "c9c91d87f22bae6ddea4e9c8890230d75ad4b6ad1cf540ed37fff00093c35fb3",
+          "media_type": "text/markdown",
+          "public": true
+        },
+        {
+          "path": "mechanics/mppt-boost/verification.json",
+          "board_id": "mppt-boost",
+          "bytes": 18198,
+          "sha256": "359f319b37d60fa645b87bafdef5139bc54f4e87b882d1f47e076c6c2b0c3f85",
+          "media_type": "application/json",
+          "public": true
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "mechanics/grid-inverter/board-assembly.glb",
+      "board_id": "grid-inverter",
+      "bytes": 6154728,
+      "sha256": "27520b761a3ccab15217a6f424277a77690bc5f806744c31df7cea61dea02760",
+      "media_type": "model/gltf-binary",
+      "public": true,
+      "preview_kind": "assembly"
+    },
+    {
+      "path": "mechanics/grid-inverter/board.step",
+      "board_id": "grid-inverter",
+      "bytes": 443770,
+      "sha256": "350059904a62bdc46719b19d79d775707c4bb669a29d77c4881e287ca722bd22",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/grid-inverter/assembly.step",
+      "board_id": "grid-inverter",
+      "bytes": 8813771,
+      "sha256": "43e107aa5b5949109126802c8c671dbdc6031fa33f6e1cea1a70d69cdf4f812e",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/grid-inverter/board.stl",
+      "board_id": "grid-inverter",
+      "bytes": 1854684,
+      "sha256": "cb16b6df36a5a5feb6e1969a7f8e3fa549be067efdf4651b28c477d810a23c34",
+      "media_type": "model/stl",
+      "public": true,
+      "preview_kind": "stl"
+    },
+    {
+      "path": "mechanics/grid-inverter/native-board.step",
+      "board_id": "grid-inverter",
+      "bytes": 189673,
+      "sha256": "d84162ec43618367ae1413ecb89359bf885c79dec12e7011fb5f6dc4c8c7a070",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/grid-inverter/assembly.FCStd",
+      "board_id": "grid-inverter",
+      "bytes": 1188532,
+      "sha256": "3d99e685352f4d617e48b62ad3612cf8a47748c17cd8e642090d901ea7fdb537",
+      "media_type": "application/x-freecad",
+      "public": false,
+      "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+    },
+    {
+      "path": "mechanics/grid-inverter/assembly-contract.json",
+      "board_id": "grid-inverter",
+      "bytes": 97930,
+      "sha256": "e73bb9280366695f9006df414d4b93584c9d51962a7d706489b7875687200b88",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/grid-inverter/native-readback.json",
+      "board_id": "grid-inverter",
+      "bytes": 1852132,
+      "sha256": "6fc30f76fe3e1c392c959097c7269309d82a2209e68a90c160e161f2103fafdd",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/grid-inverter/native-render.json",
+      "board_id": "grid-inverter",
+      "bytes": 1215,
+      "sha256": "8c5685eb7d9264d9f559b18a2c5aff5260bbafe74900bcfdcf5eadde5c40d37e",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/grid-inverter/modeled-boq.csv",
+      "board_id": "grid-inverter",
+      "bytes": 20946,
+      "sha256": "71d5208a0d3ff60ce55c0347f4c1836a3f3037edf3c6f3a97ce7b9d3308ad6e1",
+      "media_type": "text/csv",
+      "public": true
+    },
+    {
+      "path": "mechanics/grid-inverter/README.md",
+      "board_id": "grid-inverter",
+      "bytes": 1832,
+      "sha256": "30a1197824e7b9735e33cc38592c2dd96a30469e9094a1edb8a57c68dde5d174",
+      "media_type": "text/markdown",
+      "public": true
+    },
+    {
+      "path": "mechanics/grid-inverter/verification.json",
+      "board_id": "grid-inverter",
+      "bytes": 19524,
+      "sha256": "db5f9ea6f346fa4cdfabe59652d4f863b5204f94a28a61303d5e90362fcf61f7",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/hv-control/board-assembly.glb",
+      "board_id": "hv-control",
+      "bytes": 1942556,
+      "sha256": "55ca497668017aba01127291d6ca143415778980e36b5104c5f2a6478c1d9129",
+      "media_type": "model/gltf-binary",
+      "public": true,
+      "preview_kind": "assembly"
+    },
+    {
+      "path": "mechanics/hv-control/board.step",
+      "board_id": "hv-control",
+      "bytes": 184308,
+      "sha256": "26adcf77fcf8331e043b6ba8797574bda1ac52c119de7402020a934a15ce67ac",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/hv-control/assembly.step",
+      "board_id": "hv-control",
+      "bytes": 6286546,
+      "sha256": "3e416ad203a94ea575bd8b8b6a63689ff2be5c8272c9d32794bce00a125aee1f",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/hv-control/board.stl",
+      "board_id": "hv-control",
+      "bytes": 755684,
+      "sha256": "3685ff6a229f7f8f992612bf91fa4eaebfe9e932160d7115e4b2d4077acd6fd6",
+      "media_type": "model/stl",
+      "public": true,
+      "preview_kind": "stl"
+    },
+    {
+      "path": "mechanics/hv-control/native-board.step",
+      "board_id": "hv-control",
+      "bytes": 81375,
+      "sha256": "d7ff2cb0f80f814e692ff81e6080634199edb3478414938cc17613cc75446f23",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/hv-control/assembly.FCStd",
+      "board_id": "hv-control",
+      "bytes": 613542,
+      "sha256": "5db2db344bea3ad9b9239198291d3d9e99bd632da9fc0af1f0b3a1353fbe56bc",
+      "media_type": "application/x-freecad",
+      "public": false,
+      "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+    },
+    {
+      "path": "mechanics/hv-control/assembly-contract.json",
+      "board_id": "hv-control",
+      "bytes": 90497,
+      "sha256": "305a42892d7bf3434151c1f616fb49ecf9fa7064db9e65ff3f5bb91be1dc8562",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/hv-control/native-readback.json",
+      "board_id": "hv-control",
+      "bytes": 271447,
+      "sha256": "57be2246a8dc22622a1f211685b98856975aea184de7aa814ff65e6109db88f7",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/hv-control/native-render.json",
+      "board_id": "hv-control",
+      "bytes": 1211,
+      "sha256": "4011eaafe5b7e86154d34ade56256121db7b6797b6d4f1d58a0ce56e7d4f37fb",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/hv-control/modeled-boq.csv",
+      "board_id": "hv-control",
+      "bytes": 19498,
+      "sha256": "299c932ae0e4a9ff8cef33706949ae9ae558c270a00f5411195ea885326f0f7b",
+      "media_type": "text/csv",
+      "public": true
+    },
+    {
+      "path": "mechanics/hv-control/README.md",
+      "board_id": "hv-control",
+      "bytes": 1829,
+      "sha256": "8941368b686657f502e5ca90260affae6205a1a2605b94280487a8a892119b99",
+      "media_type": "text/markdown",
+      "public": true
+    },
+    {
+      "path": "mechanics/hv-control/verification.json",
+      "board_id": "hv-control",
+      "bytes": 23257,
+      "sha256": "e374e3e09fa3bb89399af53655a69fef3edcf0c5e826a52b4b10464bdc6f3630",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/isolated-psfb/board-assembly.glb",
+      "board_id": "isolated-psfb",
+      "bytes": 6640232,
+      "sha256": "c914d66bab4e1181ecbc645a19058b736c40d2d4cf2ee0b1110e815864691e06",
+      "media_type": "model/gltf-binary",
+      "public": true,
+      "preview_kind": "assembly"
+    },
+    {
+      "path": "mechanics/isolated-psfb/board.step",
+      "board_id": "isolated-psfb",
+      "bytes": 591629,
+      "sha256": "4bbd7bedabb7e48842a8a3064dd4aba97145247ccd3ed517e90080f02696dcdb",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/isolated-psfb/assembly.step",
+      "board_id": "isolated-psfb",
+      "bytes": 9769432,
+      "sha256": "95239767ecb37a2c81f4219206d8ee4db01ad5b9aec6b01f1a4e03cd24285742",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/isolated-psfb/board.stl",
+      "board_id": "isolated-psfb",
+      "bytes": 2502284,
+      "sha256": "96b9c20a4bb01dcb2ea46d8980c268401c3552b2a4a014c8179117155f61d946",
+      "media_type": "model/stl",
+      "public": true,
+      "preview_kind": "stl"
+    },
+    {
+      "path": "mechanics/isolated-psfb/native-board.step",
+      "board_id": "isolated-psfb",
+      "bytes": 250187,
+      "sha256": "2a4fd1e8269719abf7f932f3ba456dc77d9e66ea42f53aa1987dd2cbd8ce3d99",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/isolated-psfb/assembly.FCStd",
+      "board_id": "isolated-psfb",
+      "bytes": 1404502,
+      "sha256": "c057df72008193880caef62ca163154624935541b8b754510b7c5c25b7051eaf",
+      "media_type": "application/x-freecad",
+      "public": false,
+      "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+    },
+    {
+      "path": "mechanics/isolated-psfb/assembly-contract.json",
+      "board_id": "isolated-psfb",
+      "bytes": 123631,
+      "sha256": "7babce9b1652b2d6824eb63b6def2b0c85cd76641d861715d33ebfe82483cf5c",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/isolated-psfb/native-readback.json",
+      "board_id": "isolated-psfb",
+      "bytes": 2060523,
+      "sha256": "1898b294329721d4af52f6d32eaa073cc50df7430e099b2fbc98e5d856fed3e1",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/isolated-psfb/native-render.json",
+      "board_id": "isolated-psfb",
+      "bytes": 1215,
+      "sha256": "eb108059ec43463785a97d5ecd8e7f366b5e77aa0a3bb621e211407ead420eb9",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/isolated-psfb/modeled-boq.csv",
+      "board_id": "isolated-psfb",
+      "bytes": 23564,
+      "sha256": "64e6a182e6efbb3d3582d6d95072a3e2f103c52a8a4e796b730ecf74d34b2d89",
+      "media_type": "text/csv",
+      "public": true
+    },
+    {
+      "path": "mechanics/isolated-psfb/README.md",
+      "board_id": "isolated-psfb",
+      "bytes": 1832,
+      "sha256": "dfb6b8a0a540cced5136cd6297eaf30e4477395b48b790b649feaf085e66c4ea",
+      "media_type": "text/markdown",
+      "public": true
+    },
+    {
+      "path": "mechanics/isolated-psfb/verification.json",
+      "board_id": "isolated-psfb",
+      "bytes": 21287,
+      "sha256": "a9b48c1ea38d9e7cafbe2d4b7b58f96246040a981bb74186a646f5fa587da251",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/lv-control/board-assembly.glb",
+      "board_id": "lv-control",
+      "bytes": 2203472,
+      "sha256": "e3f67aa02228688fd3cf98841c08b56dfc16459489c28f20b635e371164e85b8",
+      "media_type": "model/gltf-binary",
+      "public": true,
+      "preview_kind": "assembly"
+    },
+    {
+      "path": "mechanics/lv-control/board.step",
+      "board_id": "lv-control",
+      "bytes": 263763,
+      "sha256": "d368be4c16c10f0e90ea223cd662b8f2853de1159237168e4b372a74696afa52",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/lv-control/assembly.step",
+      "board_id": "lv-control",
+      "bytes": 8032343,
+      "sha256": "29f260937cfdf2b53f6ddf7afeba5c78642a7ea8c67a1e822c1b0df9382b86a7",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/lv-control/board.stl",
+      "board_id": "lv-control",
+      "bytes": 1095884,
+      "sha256": "dec24cbec9fe00fdfd71d2328ca0ef2f5381b21a4895c5dca9cd497ba88ea574",
+      "media_type": "model/stl",
+      "public": true,
+      "preview_kind": "stl"
+    },
+    {
+      "path": "mechanics/lv-control/native-board.step",
+      "board_id": "lv-control",
+      "bytes": 114502,
+      "sha256": "66e530b01a1a0d5df20b39681fbf3e4558f2e12dd5c8db2469527c943bd36d12",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/lv-control/assembly.FCStd",
+      "board_id": "lv-control",
+      "bytes": 778616,
+      "sha256": "8937e32d2aa7cc217572ae0dc83e0a932cc7856f82d6928b8c1b097406ea84e8",
+      "media_type": "application/x-freecad",
+      "public": false,
+      "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+    },
+    {
+      "path": "mechanics/lv-control/assembly-contract.json",
+      "board_id": "lv-control",
+      "bytes": 125015,
+      "sha256": "c477d10640e22ba009899a7fecd4e9b33ae2c658baf6313e86680e4f857443d4",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/lv-control/native-readback.json",
+      "board_id": "lv-control",
+      "bytes": 370851,
+      "sha256": "a52033a797fd3fb5b598d08fd88e7926c1aee431e343d61875a314fce74b1bac",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/lv-control/native-render.json",
+      "board_id": "lv-control",
+      "bytes": 1212,
+      "sha256": "67fd4539d9d21cd7dffec7a8ab221ed7b36284cec0ed33bb71c0a2e542525455",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/lv-control/modeled-boq.csv",
+      "board_id": "lv-control",
+      "bytes": 27754,
+      "sha256": "37de877fc14a87ac1e5fa1a8d0679172e2e1435eebbee31ff1e3880834384a38",
+      "media_type": "text/csv",
+      "public": true
+    },
+    {
+      "path": "mechanics/lv-control/README.md",
+      "board_id": "lv-control",
+      "bytes": 1829,
+      "sha256": "269e49ec9e9c7776d8e1033c3c9dd3641a16f12514aeea7197a42026fc9128ae",
+      "media_type": "text/markdown",
+      "public": true
+    },
+    {
+      "path": "mechanics/lv-control/verification.json",
+      "board_id": "lv-control",
+      "bytes": 20960,
+      "sha256": "c4bcb176497ea4c88bd6612e9c48085ebc6fa7de1f2b40b587cc410ef8f9da8a",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/mppt-boost/board-assembly.glb",
+      "board_id": "mppt-boost",
+      "bytes": 4014284,
+      "sha256": "60e7ffc5ae92775381038039cb850df94ef671fccbbfbb1a10c2b5b969e2d92a",
+      "media_type": "model/gltf-binary",
+      "public": true,
+      "preview_kind": "assembly"
+    },
+    {
+      "path": "mechanics/mppt-boost/board.step",
+      "board_id": "mppt-boost",
+      "bytes": 259573,
+      "sha256": "e58c3a727f911802348db6a94c4491cedf9f0e0ebbae1592de009a873fbd6654",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/mppt-boost/assembly.step",
+      "board_id": "mppt-boost",
+      "bytes": 4216069,
+      "sha256": "ba13f5b71bb312cd9fb6cecfd059b01a21c8de214785dcbc2269035ce8664b52",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/mppt-boost/board.stl",
+      "board_id": "mppt-boost",
+      "bytes": 1085084,
+      "sha256": "98aa4c20653fe58919c56017fa3e9abbbaa724475743d0b11a4eb170ae995206",
+      "media_type": "model/stl",
+      "public": true,
+      "preview_kind": "stl"
+    },
+    {
+      "path": "mechanics/mppt-boost/native-board.step",
+      "board_id": "mppt-boost",
+      "bytes": 112574,
+      "sha256": "251b94d70e375dd6623ff8d8bdd2a8e57286b9652d6cd3db6026980ee215c9fb",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/mppt-boost/assembly.FCStd",
+      "board_id": "mppt-boost",
+      "bytes": 610989,
+      "sha256": "e89ae46b471950868251bcb29c6325d360318b5d0d3d975fba1b993af6c8cd13",
+      "media_type": "application/x-freecad",
+      "public": false,
+      "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+    },
+    {
+      "path": "mechanics/mppt-boost/assembly-contract.json",
+      "board_id": "mppt-boost",
+      "bytes": 56328,
+      "sha256": "df760d15be8aeecade47400fc8cd80ee8ca835eea156c97fef8f19eb445007b4",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/mppt-boost/native-readback.json",
+      "board_id": "mppt-boost",
+      "bytes": 920291,
+      "sha256": "9a8cd7fb18268cf55dab2d9d91d4d02b6b0e13fe7eab0957a4ac9acd889dc670",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/mppt-boost/native-render.json",
+      "board_id": "mppt-boost",
+      "bytes": 1214,
+      "sha256": "1de469b91ca5f808a6cf3b876c49faba6866bf6442d993b4df5bb0d2acb59724",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/mppt-boost/modeled-boq.csv",
+      "board_id": "mppt-boost",
+      "bytes": 10428,
+      "sha256": "00eef3ea4269bf3e85b1ef5ab23a8e1c38272814f7d1529170eac5560c8ff708",
+      "media_type": "text/csv",
+      "public": true
+    },
+    {
+      "path": "mechanics/mppt-boost/README.md",
+      "board_id": "mppt-boost",
+      "bytes": 1829,
+      "sha256": "c9c91d87f22bae6ddea4e9c8890230d75ad4b6ad1cf540ed37fff00093c35fb3",
+      "media_type": "text/markdown",
+      "public": true
+    },
+    {
+      "path": "mechanics/mppt-boost/verification.json",
+      "board_id": "mppt-boost",
+      "bytes": 18198,
+      "sha256": "359f319b37d60fa645b87bafdef5139bc54f4e87b882d1f47e076c6c2b0c3f85",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/bench-layout.json",
+      "bytes": 20073,
+      "sha256": "3133d438914d5652bf569aa0751e06fc2b8f4337c667f803c8d0436ccf09d83d",
+      "media_type": "application/json",
+      "public": true,
+      "basis": "Actual native board assembly bounds, source PCB hashes, mounting bores and courtyard geometry; explicit independent module-instance placement proposal",
+      "scope": "New assumed larger bench candidate only; no source commercial internal layout, complete physical fit, thermal, IP67 or insulation qualification"
+    },
+    {
+      "path": "mechanics/bench-layout.svg",
+      "bytes": 59675,
+      "sha256": "e707a3e3459f65bed6bef91ceabbf56477c2d60046bdceb3cd0d74efad04dfad",
+      "media_type": "image/svg+xml",
+      "public": true,
+      "preview_kind": "layout",
+      "basis": "Actual native board assembly bounds, source PCB hashes, mounting bores and courtyard geometry; explicit independent module-instance placement proposal",
+      "scope": "New assumed larger bench candidate only; no source commercial internal layout, complete physical fit, thermal, IP67 or insulation qualification"
+    },
+    {
+      "path": "mechanics/bench-modules.csv",
+      "bytes": 2056,
+      "sha256": "a5258c7bbd2938315793eb0ec1b1b67fb122b96a86fe51849771754a19ed0a2d",
+      "media_type": "text/csv",
+      "public": true,
+      "basis": "Actual native board assembly bounds, source PCB hashes, mounting bores and courtyard geometry; explicit independent module-instance placement proposal",
+      "scope": "New assumed larger bench candidate only; no source commercial internal layout, complete physical fit, thermal, IP67 or insulation qualification"
+    },
+    {
+      "path": "mechanics/exterior-feasibility.json",
+      "bytes": 4491,
+      "sha256": "3c3832cd28f501fefd330269a99eb9a479d7a40c194f09dec7bf5c4cfe3b0f6a",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/README.md",
+      "bytes": 3430,
+      "sha256": "0330942c49cbc620a686a04516db9ea510aafd64ea9acacc5f706fe710349250",
+      "media_type": "text/markdown",
+      "public": true
+    }
+  ],
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "physical_testing": "pending"
+}

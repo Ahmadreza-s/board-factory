@@ -1,0 +1,134 @@
+{
+  "id": "mppt-30v",
+  "stage": "mppt",
+  "status": "passed",
+  "expected_outcome": "pass",
+  "parameters": {
+    "voltages": [
+      30
+    ],
+    "irradiance": [
+      1
+    ],
+    "enabled": true
+  },
+  "measurement": {
+    "start_s": 0.007,
+    "stop_s": 0.008,
+    "maximum_step_s": 2.5e-08,
+    "aliases": [
+      "pv1_v",
+      "pv1_a",
+      "l1_a",
+      "out1_a",
+      "gate1_lo",
+      "gate1_hi"
+    ],
+    "plot": [
+      "pv1_v",
+      "l1_a"
+    ],
+    "boundary": "Stiff ideal 80 V sink; PV1..4 voltage loops independent; MPP targets supplied, P&O firmware not modeled.",
+    "actual_samples": 47250,
+    "published_sampling": {
+      "method": "uniform-time linear interpolation between actual adaptive ngspice samples; not an averaged behavioral replacement",
+      "samples": 10000,
+      "published_vectors": [
+        "time",
+        "pv1_v",
+        "pv1_a",
+        "l1_a",
+        "out1_a",
+        "gate1_lo",
+        "gate1_hi"
+      ],
+      "step_s": 1e-07,
+      "value_significant_digits": 10,
+      "time_significant_digits": 17,
+      "edge_window_s": [
+        0.007897237225087492,
+        0.007913237225087492
+      ],
+      "edge_stress_window_s": null,
+      "edge_method": "actual adaptive points around largest observed converter current; all gate-overlap checks still use entire private adaptive trace",
+      "audit_limitations": "Fixed-time samples can alias narrow switching input-current pulses. Exact power/edge measurements use full adaptive trace; reproduce or inspect private original for strict audit."
+    }
+  },
+  "metrics": {
+    "channels": [
+      {
+        "channel": 1,
+        "target_vmp_v": 30,
+        "synthetic_peak_power_w": 540,
+        "pv_mean_v": 30.01446725611951,
+        "input_power_w": 539.9966396821944,
+        "output_power_w": 535.9703574978132,
+        "capture_fraction": 0.999993777189249,
+        "measured_stage_efficiency": 0.9925438754827237,
+        "inductor_peak_a": 18.78500406981892,
+        "gate_overlap": false,
+        "minimum_gate_deadtime_s": 1.4254186380194267e-07
+      }
+    ],
+    "input_power_w": 539.9966396821944,
+    "output_power_w": 535.9703574978132,
+    "conditional_ac_budget_w": 487.49904000000004
+  },
+  "checks": [
+    {
+      "id": "channel-1-no-overlap",
+      "actual": false,
+      "passed": true,
+      "criterion": "No simultaneous high/low gate commands in actual samples"
+    },
+    {
+      "id": "channel-1-deadtime",
+      "actual": 1.4254186380194267e-07,
+      "passed": true,
+      "criterion": "Actual gate threshold crossings preserve at least80% of specified deadtime; not physical driver timing"
+    },
+    {
+      "id": "channel-1-mpp-actuator",
+      "actual": 30.01446725611951,
+      "passed": true,
+      "criterion": "Known synthetic MPP reference tracked within3.5%; outerMPPT algorithm not simulated"
+    },
+    {
+      "id": "channel-1-capture",
+      "actual": 0.999993777189249,
+      "passed": true,
+      "criterion": "Measured PV power at least94% of exact synthetic curve maximum"
+    },
+    {
+      "id": "channel-1-power-transfer",
+      "actual": 535.9703574978132,
+      "passed": true,
+      "criterion": "Positive boost output power below source input (within1.5% numerical allowance)"
+    },
+    {
+      "id": "channel-1-current",
+      "actual": 18.78500406981892,
+      "passed": true,
+      "criterion": "Model inductor peak below declared25A target; not a hot saturation test"
+    }
+  ],
+  "private_adaptive_trace": {
+    "path": "dist/lab/neo-reference-raw/neo-switching-xd3w8fm6/mppt-30v/native.tsv.gz",
+    "bytes": 2073197,
+    "sha256": "9bcfb1dfb6f18de2ad51c25785dce2893eab8dc9c50f95500e5fd4b7c8c9665c",
+    "uncompressed_bytes": 8316176,
+    "uncompressed_sha256": "e3af7c5c277e0b042841338460bc3a7759ecc34752bda6797dabb565807e7478",
+    "published": false,
+    "reproduce_command": "python3 scripts/lab/neo-reference-simulate.py --case mppt-30v --output dist/lab/neo-reference-reproduce/mppt-30v"
+  },
+  "raw_trace_sha256": "e3af7c5c277e0b042841338460bc3a7759ecc34752bda6797dabb565807e7478",
+  "files": {
+    "deck": "cases/mppt-30v/circuit.cir",
+    "log": "cases/mppt-30v/ngspice.log",
+    "waveform": "cases/mppt-30v/waveform.csv",
+    "raw_waveform": "cases/mppt-30v/audit-waveform.tsv.gz",
+    "edge_waveform": "cases/mppt-30v/edge-waveform.tsv.gz",
+    "metrics": "cases/mppt-30v/metrics.json",
+    "plot": "cases/mppt-30v/waveform.svg"
+  }
+}

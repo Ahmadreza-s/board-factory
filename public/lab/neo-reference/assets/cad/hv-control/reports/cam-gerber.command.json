@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "pcb",
+    "export",
+    "gerbers",
+    "--no-protel-ext",
+    "--layers",
+    "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,F.Paste,B.Paste,Edge.Cuts",
+    "--output",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/cam",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pcb"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.37
+}

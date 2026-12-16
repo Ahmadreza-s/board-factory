@@ -1,0 +1,2360 @@
+{
+  "schema_version": 1,
+  "board_id": "mppt-boost",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "source_pcb_sha256": "1565ccada1c4836a66525de4085098ce7881f611a15276836f5b6f9116f7a4c1",
+  "source_board_step_sha256": "251b94d70e375dd6623ff8d8bdd2a8e57286b9652d6cd3db6026980ee215c9fb",
+  "board_dimensions_mm": [
+    120.0,
+    100.0,
+    1.6
+  ],
+  "components": [
+    {
+      "reference": "R308",
+      "kind": "package-model",
+      "origin_mm": [
+        27.0,
+        19.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          26.2,
+          18.6,
+          1.6
+        ],
+        [
+          27.8,
+          19.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546823
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546823
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546823,
+      "preview_mesh_bounds_mm": [
+        [
+          26.200000762939453,
+          18.600000381469727,
+          1.600000023841858
+        ],
+        [
+          27.799999237060547,
+          19.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R302",
+      "kind": "package-model",
+      "origin_mm": [
+        86.0,
+        47.5,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          85.2,
+          47.1,
+          1.6
+        ],
+        [
+          86.8,
+          47.9,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          85.19999694824219,
+          47.099998474121094,
+          1.600000023841858
+        ],
+        [
+          86.80000305175781,
+          47.900001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J304",
+      "kind": "package-model",
+      "origin_mm": [
+        10.0,
+        28.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          8.73,
+          8.95,
+          -1.400000000002443
+        ],
+        [
+          11.270000000000001,
+          29.27,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step",
+        "sha256": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+        "bytes": 286283,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          8.729999542236328,
+          8.949999809265137,
+          -1.399999976158142
+        ],
+        [
+          11.270000457763672,
+          29.270000457763672,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J3021",
+      "kind": "package-model",
+      "origin_mm": [
+        104.0,
+        85.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          98.99999999999999,
+          79.99999999999999,
+          -0.9000000000000006
+        ],
+        [
+          109.00000000000001,
+          90.00000000000001,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          99.0,
+          80.0,
+          -0.8999999761581421
+        ],
+        [
+          109.0,
+          90.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "Q302",
+      "kind": "package-model",
+      "origin_mm": [
+        84.0,
+        55.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          78.1125,
+          50.04999999999964,
+          1.6
+        ],
+        [
+          89.78750000000001,
+          59.95000000000019,
+          3.9200000000001287
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/0652e8cdd874-Infineon_PG-HSOF-8-1.step",
+        "sha256": "0652e8cdd874cda4aea35fe725bb43e669be09363cb60ad1e7000fe2e3e588d6",
+        "bytes": 114374,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1",
+      "mpn": "IPT034N15NM6",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.020000000000000018
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.020000000000000018
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.020000000000000018
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.020000000000000018
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.04250000000000398
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.24250000000000682
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.24250000000000682
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.04250000000000398
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.04250000000000398
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.24250000000000682
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.24250000000000682
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.04250000000000398
+        },
+        {
+          "pad": "1",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.24250000000000682,
+      "preview_mesh_bounds_mm": [
+        [
+          78.11250305175781,
+          50.04999923706055,
+          1.600000023841858
+        ],
+        [
+          89.7874984741211,
+          59.95000076293945,
+          3.9200000762939453
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C302",
+      "kind": "package-model",
+      "origin_mm": [
+        74.7,
+        45.7,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          73.9,
+          45.300000000000004,
+          1.6
+        ],
+        [
+          75.5,
+          46.1,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          73.9000015258789,
+          45.29999923706055,
+          1.600000023841858
+        ],
+        [
+          75.5,
+          46.099998474121094,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R305",
+      "kind": "package-model",
+      "origin_mm": [
+        21.0,
+        23.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          20.2,
+          22.6,
+          1.6
+        ],
+        [
+          21.8,
+          23.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546823
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546823
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546823,
+      "preview_mesh_bounds_mm": [
+        [
+          20.200000762939453,
+          22.600000381469727,
+          1.600000023841858
+        ],
+        [
+          21.799999237060547,
+          23.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R301",
+      "kind": "package-model",
+      "origin_mm": [
+        74.0,
+        47.5,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          73.2,
+          47.1,
+          1.6
+        ],
+        [
+          74.8,
+          47.9,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0382165848854717
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0382165848854717,
+      "preview_mesh_bounds_mm": [
+        [
+          73.19999694824219,
+          47.099998474121094,
+          1.600000023841858
+        ],
+        [
+          74.80000305175781,
+          47.900001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C304",
+      "kind": "package-model",
+      "origin_mm": [
+        17.0,
+        33.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          16.2,
+          32.6,
+          1.6
+        ],
+        [
+          17.8,
+          33.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          16.200000762939453,
+          32.599998474121094,
+          1.600000023841858
+        ],
+        [
+          17.799999237060547,
+          33.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R306",
+      "kind": "package-model",
+      "origin_mm": [
+        21.0,
+        19.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          20.2,
+          18.6,
+          1.6
+        ],
+        [
+          21.8,
+          19.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546823
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546823
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546823,
+      "preview_mesh_bounds_mm": [
+        [
+          20.200000762939453,
+          18.600000381469727,
+          1.600000023841858
+        ],
+        [
+          21.799999237060547,
+          19.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J3011",
+      "kind": "package-model",
+      "origin_mm": [
+        10.0,
+        85.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          5.0,
+          79.99999999999999,
+          -0.9000000000000006
+        ],
+        [
+          15.0,
+          90.00000000000001,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          5.0,
+          80.0,
+          -0.8999999761581421
+        ],
+        [
+          15.0,
+          90.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "Q301",
+      "kind": "package-model",
+      "origin_mm": [
+        66.0,
+        55.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          60.1125,
+          50.04999999999964,
+          1.6
+        ],
+        [
+          71.78750000000001,
+          59.95000000000019,
+          3.9200000000001287
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/0652e8cdd874-Infineon_PG-HSOF-8-1.step",
+        "sha256": "0652e8cdd874cda4aea35fe725bb43e669be09363cb60ad1e7000fe2e3e588d6",
+        "bytes": 114374,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1",
+      "mpn": "IPT034N15NM6",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.020000000000000018
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.020000000000000018
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.020000000000000018
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.020000000000000018
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.04250000000000398
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.24250000000000682
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.24250000000000682
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.04250000000000398
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.04250000000000398
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.24250000000000682
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.24250000000000682
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.04250000000000398
+        },
+        {
+          "pad": "1",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.24250000000000682,
+      "preview_mesh_bounds_mm": [
+        [
+          60.11249923706055,
+          50.04999923706055,
+          1.600000023841858
+        ],
+        [
+          71.7874984741211,
+          59.95000076293945,
+          3.9200000762939453
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R304",
+      "kind": "package-model",
+      "origin_mm": [
+        89.25,
+        47.5,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          88.85,
+          46.699999999999996,
+          1.6
+        ],
+        [
+          89.65,
+          48.300000000000004,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546476
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546476
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546476,
+      "preview_mesh_bounds_mm": [
+        [
+          88.8499984741211,
+          46.70000076293945,
+          1.600000023841858
+        ],
+        [
+          89.6500015258789,
+          48.29999923706055,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U301",
+      "kind": "package-model",
+      "origin_mm": [
+        79.0,
+        43.5,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          77.0,
+          41.51,
+          1.6
+        ],
+        [
+          81.0,
+          45.49,
+          2.42
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/5d00b3b9ec21-WSON-8_4x4mm_P0.8mm.step",
+        "sha256": "5d00b3b9ec212d15aae0b4defc46fef11777f05b27fa55a6aff06bfa447b2986",
+        "bytes": 99660,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package; Generic 4x4mm WSON8 external package only; no claim that this 3D model qualifies the selected exposed-pad land pattern.",
+      "footprint": "NeoReference:Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm",
+      "mpn": "UCC27211ADRMR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "9",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          77.0,
+          41.5099983215332,
+          1.600000023841858
+        ],
+        [
+          81.0,
+          45.4900016784668,
+          2.4200000762939453
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R309",
+      "kind": "package-model",
+      "origin_mm": [
+        33.0,
+        23.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          32.199999999999996,
+          22.6,
+          1.6
+        ],
+        [
+          33.800000000000004,
+          23.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546476
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546476
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546476,
+      "preview_mesh_bounds_mm": [
+        [
+          32.20000076293945,
+          22.600000381469727,
+          1.600000023841858
+        ],
+        [
+          33.79999923706055,
+          23.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J3022",
+      "kind": "package-model",
+      "origin_mm": [
+        104.0,
+        65.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          98.99999999999999,
+          60.0,
+          -0.9000000000000006
+        ],
+        [
+          109.00000000000001,
+          70.00000000000001,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          99.0,
+          60.0,
+          -0.8999999761581421
+        ],
+        [
+          109.0,
+          70.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C301",
+      "kind": "package-model",
+      "origin_mm": [
+        75.3,
+        43.099999999999994,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          74.89999999999999,
+          42.3,
+          1.6
+        ],
+        [
+          75.7,
+          43.89999999999999,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          74.9000015258789,
+          42.29999923706055,
+          1.600000023841858
+        ],
+        [
+          75.69999694824219,
+          43.900001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J3032",
+      "kind": "package-model",
+      "origin_mm": [
+        42.0,
+        68.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          37.0,
+          63.0,
+          -0.9000000000000006
+        ],
+        [
+          47.0,
+          73.00000000000001,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          37.0,
+          63.0,
+          -0.8999999761581421
+        ],
+        [
+          47.0,
+          73.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J3031",
+      "kind": "package-model",
+      "origin_mm": [
+        42.0,
+        88.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          37.0,
+          82.99999999999999,
+          -0.9000000000000006
+        ],
+        [
+          47.0,
+          93.00000000000001,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          37.0,
+          83.0,
+          -0.8999999761581421
+        ],
+        [
+          47.0,
+          93.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R3010",
+      "kind": "package-model",
+      "origin_mm": [
+        33.0,
+        19.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          32.199999999999996,
+          18.6,
+          1.6
+        ],
+        [
+          33.800000000000004,
+          19.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546476
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546476
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546476,
+      "preview_mesh_bounds_mm": [
+        [
+          32.20000076293945,
+          18.600000381469727,
+          1.600000023841858
+        ],
+        [
+          33.79999923706055,
+          19.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R303",
+      "kind": "package-model",
+      "origin_mm": [
+        71.25,
+        47.5,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          70.85,
+          46.699999999999996,
+          1.6
+        ],
+        [
+          71.65,
+          48.300000000000004,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546476
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546476
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546476,
+      "preview_mesh_bounds_mm": [
+        [
+          70.8499984741211,
+          46.70000076293945,
+          1.600000023841858
+        ],
+        [
+          71.6500015258789,
+          48.29999923706055,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J3012",
+      "kind": "package-model",
+      "origin_mm": [
+        10.0,
+        65.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          5.0,
+          60.0,
+          -0.9000000000000006
+        ],
+        [
+          15.0,
+          70.00000000000001,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          5.0,
+          60.0,
+          -0.8999999761581421
+        ],
+        [
+          15.0,
+          70.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C303",
+      "kind": "package-model",
+      "origin_mm": [
+        78.69999899999999,
+        46.8,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          77.899999,
+          46.4,
+          1.6
+        ],
+        [
+          79.49999899999999,
+          47.199999999999996,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          77.9000015258789,
+          46.400001525878906,
+          1.600000023841858
+        ],
+        [
+          79.5,
+          47.20000076293945,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U302",
+      "kind": "package-model",
+      "origin_mm": [
+        24.0,
+        33.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          20.8,
+          30.4999999,
+          1.6
+        ],
+        [
+          27.2,
+          35.5000001,
+          2.6000001
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+        "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+        "bytes": 198789,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+      "mpn": "SN74LVC08APWR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "9",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "10",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "11",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "12",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "13",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "14",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          20.799999237060547,
+          30.5,
+          1.600000023841858
+        ],
+        [
+          27.200000762939453,
+          35.5,
+          2.5999999046325684
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R307",
+      "kind": "package-model",
+      "origin_mm": [
+        27.0,
+        23.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          26.2,
+          22.6,
+          1.6
+        ],
+        [
+          27.8,
+          23.400000000000002,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546823
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546823
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546823,
+      "preview_mesh_bounds_mm": [
+        [
+          26.200000762939453,
+          22.600000381469727,
+          1.600000023841858
+        ],
+        [
+          27.799999237060547,
+          23.399999618530273,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    }
+  ],
+  "mounting_holes": [
+    {
+      "reference": "H4",
+      "x_mm": 4.0,
+      "y_mm": 4.0,
+      "diameter_mm": 3.2
+    },
+    {
+      "reference": "H2",
+      "x_mm": 116.0,
+      "y_mm": 96.0,
+      "diameter_mm": 3.2
+    },
+    {
+      "reference": "H1",
+      "x_mm": 4.0,
+      "y_mm": 96.0,
+      "diameter_mm": 3.2
+    },
+    {
+      "reference": "H3",
+      "x_mm": 116.0,
+      "y_mm": 4.0,
+      "diameter_mm": 3.2
+    }
+  ],
+  "preview_tessellation": {
+    "engine": "FreeCAD MeshPart.meshFromShape",
+    "linear_deflection_mm": 0.05,
+    "angular_deflection_rad": 0.5,
+    "relative": false,
+    "mesh_bounds_tolerance_mm": 0.052,
+    "encoding": "Lossless float32 position/flat-normal vertex indexing and exact buffer reuse; all nondegenerate native faces retained",
+    "maximum_glb_bytes": 12582912,
+    "maximum_decoded_vertices": 1000000
+  },
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design",
+  "contract_hash": "42abe4261e82ba762ccf5f9592bee6f962281c8f112e3bf98a847d75e0023309"
+}

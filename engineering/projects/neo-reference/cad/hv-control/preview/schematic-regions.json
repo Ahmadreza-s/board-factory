@@ -1,0 +1,772 @@
+{
+  "schema_version": 1,
+  "board_id": "hv-control",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "preview_sha256": "0b6ee1b54d24f6bc846c499641d352679f2aa24abf95a9c3ead0a2db2badb1be",
+  "schematic_sha256": "cad25637686387494b006d07aca1716ac90962afc4ee9b65f1d339df9c97c888",
+  "paper": "A2",
+  "view_box": [
+    0.0,
+    0.0,
+    594.0044,
+    419.989
+  ],
+  "default_region_id": "controller-bank-2",
+  "regions": [
+    {
+      "id": "controller-overview",
+      "title": "Controller / complete100-pin native symbol",
+      "bounds": [
+        25,
+        65,
+        145,
+        200
+      ],
+      "references": [
+        "U201"
+      ]
+    },
+    {
+      "id": "controller-bank-1",
+      "title": "Controller / pin bank 1",
+      "bounds": [
+        40,
+        74,
+        123,
+        55
+      ],
+      "references": [
+        "U201"
+      ]
+    },
+    {
+      "id": "controller-bank-2",
+      "title": "Controller / pin bank 2",
+      "bounds": [
+        40,
+        117,
+        123,
+        55
+      ],
+      "references": [
+        "U201"
+      ]
+    },
+    {
+      "id": "controller-bank-3",
+      "title": "Controller / pin bank 3",
+      "bounds": [
+        40,
+        160,
+        123,
+        55
+      ],
+      "references": [
+        "U201"
+      ]
+    },
+    {
+      "id": "controller-bank-4",
+      "title": "Controller / pin bank 4",
+      "bounds": [
+        40,
+        203,
+        123,
+        55
+      ],
+      "references": [
+        "U201"
+      ]
+    },
+    {
+      "id": "part-u202",
+      "title": "U202 / TLV75533PDBVR",
+      "bounds": [
+        155.33,
+        42.96,
+        44.22,
+        39.75
+      ],
+      "references": [
+        "U202"
+      ]
+    },
+    {
+      "id": "part-c201",
+      "title": "C201 / 1u/16V",
+      "bounds": [
+        222.6,
+        42.3,
+        36,
+        36.6
+      ],
+      "references": [
+        "C201"
+      ]
+    },
+    {
+      "id": "part-c202",
+      "title": "C202 / 1u/10V",
+      "bounds": [
+        273.4,
+        42.96,
+        36,
+        35.94
+      ],
+      "references": [
+        "C202"
+      ]
+    },
+    {
+      "id": "part-c203",
+      "title": "C203 / 100n/10V",
+      "bounds": [
+        324.2,
+        42.96,
+        36,
+        35.94
+      ],
+      "references": [
+        "C203"
+      ]
+    },
+    {
+      "id": "part-c204",
+      "title": "C204 / 100n/10V",
+      "bounds": [
+        375.0,
+        42.96,
+        36,
+        35.94
+      ],
+      "references": [
+        "C204"
+      ]
+    },
+    {
+      "id": "part-c205",
+      "title": "C205 / 100n/10V",
+      "bounds": [
+        425.8,
+        42.96,
+        36,
+        35.94
+      ],
+      "references": [
+        "C205"
+      ]
+    },
+    {
+      "id": "part-c206",
+      "title": "C206 / 100n/10V",
+      "bounds": [
+        476.6,
+        42.96,
+        36,
+        35.94
+      ],
+      "references": [
+        "C206"
+      ]
+    },
+    {
+      "id": "part-c207",
+      "title": "C207 / 100n/10V",
+      "bounds": [
+        527.4,
+        42.96,
+        36,
+        35.94
+      ],
+      "references": [
+        "C207"
+      ]
+    },
+    {
+      "id": "part-c208",
+      "title": "C208 / 4.7u/10V",
+      "bounds": [
+        171.8,
+        74.71,
+        36,
+        35.94
+      ],
+      "references": [
+        "C208"
+      ]
+    },
+    {
+      "id": "part-c209",
+      "title": "C209 / 1u/10V",
+      "bounds": [
+        222.6,
+        74.71,
+        36,
+        35.94
+      ],
+      "references": [
+        "C209"
+      ]
+    },
+    {
+      "id": "part-r201",
+      "title": "R201 / 10k",
+      "bounds": [
+        273.4,
+        73.33,
+        36,
+        37.32
+      ],
+      "references": [
+        "R201"
+      ]
+    },
+    {
+      "id": "part-r202",
+      "title": "R202 / 10k",
+      "bounds": [
+        324.2,
+        71.89,
+        36,
+        38.76
+      ],
+      "references": [
+        "R202"
+      ]
+    },
+    {
+      "id": "part-c210",
+      "title": "C210 / 100n/10V",
+      "bounds": [
+        375.0,
+        71.89,
+        36,
+        38.76
+      ],
+      "references": [
+        "C210"
+      ]
+    },
+    {
+      "id": "part-r203",
+      "title": "R203 / 10k",
+      "bounds": [
+        425.8,
+        69.01,
+        36,
+        41.64
+      ],
+      "references": [
+        "R203"
+      ]
+    },
+    {
+      "id": "part-r204",
+      "title": "R204 / 10k",
+      "bounds": [
+        476.6,
+        72.61,
+        36,
+        38.04
+      ],
+      "references": [
+        "R204"
+      ]
+    },
+    {
+      "id": "part-r205",
+      "title": "R205 / 10k",
+      "bounds": [
+        527.4,
+        70.45,
+        36,
+        40.2
+      ],
+      "references": [
+        "R205"
+      ]
+    },
+    {
+      "id": "part-r206",
+      "title": "R206 / 10k",
+      "bounds": [
+        171.8,
+        102.2,
+        36,
+        40.2
+      ],
+      "references": [
+        "R206"
+      ]
+    },
+    {
+      "id": "part-r207",
+      "title": "R207 / 10k",
+      "bounds": [
+        222.6,
+        103.64,
+        36,
+        38.76
+      ],
+      "references": [
+        "R207"
+      ]
+    },
+    {
+      "id": "part-r208",
+      "title": "R208 / 10k",
+      "bounds": [
+        273.4,
+        100.04,
+        36,
+        42.36
+      ],
+      "references": [
+        "R208"
+      ]
+    },
+    {
+      "id": "part-j201",
+      "title": "J201 / 5V AUXILIARY / HV",
+      "bounds": [
+        310.27,
+        106.46,
+        36,
+        27
+      ],
+      "references": [
+        "J201"
+      ]
+    },
+    {
+      "id": "part-j202",
+      "title": "J202 / SWD / HV DOMAIN",
+      "bounds": [
+        358.91,
+        106.46,
+        36,
+        31.62
+      ],
+      "references": [
+        "J202"
+      ]
+    },
+    {
+      "id": "part-j203",
+      "title": "J203 / DEBUG UART / HV",
+      "bounds": [
+        408.99,
+        106.46,
+        36,
+        29.08
+      ],
+      "references": [
+        "J203"
+      ]
+    },
+    {
+      "id": "part-j204",
+      "title": "J204 / ARM / FAULT / HV",
+      "bounds": [
+        457.63,
+        106.46,
+        36,
+        29.08
+      ],
+      "references": [
+        "J204"
+      ]
+    },
+    {
+      "id": "part-j205",
+      "title": "J205 / DRIVER LOGIC 1",
+      "bounds": [
+        501.23,
+        106.46,
+        38.17,
+        34.16
+      ],
+      "references": [
+        "J205"
+      ]
+    },
+    {
+      "id": "part-r209",
+      "title": "R209 / 1k",
+      "bounds": [
+        171.8,
+        131.79,
+        36,
+        46.68
+      ],
+      "references": [
+        "R209"
+      ]
+    },
+    {
+      "id": "part-c211",
+      "title": "C211 / 10n/10V",
+      "bounds": [
+        222.6,
+        133.95,
+        36,
+        40.2
+      ],
+      "references": [
+        "C211"
+      ]
+    },
+    {
+      "id": "part-r210",
+      "title": "R210 / 1k",
+      "bounds": [
+        273.4,
+        131.07,
+        36,
+        48.12
+      ],
+      "references": [
+        "R210"
+      ]
+    },
+    {
+      "id": "part-c212",
+      "title": "C212 / 10n/10V",
+      "bounds": [
+        324.2,
+        133.23,
+        36,
+        40.92
+      ],
+      "references": [
+        "C212"
+      ]
+    },
+    {
+      "id": "part-r211",
+      "title": "R211 / 1k",
+      "bounds": [
+        375.0,
+        129.63,
+        36,
+        51.0
+      ],
+      "references": [
+        "R211"
+      ]
+    },
+    {
+      "id": "part-c213",
+      "title": "C213 / 10n/10V",
+      "bounds": [
+        425.8,
+        131.79,
+        36,
+        42.36
+      ],
+      "references": [
+        "C213"
+      ]
+    },
+    {
+      "id": "part-r212",
+      "title": "R212 / 1k",
+      "bounds": [
+        476.6,
+        129.63,
+        36,
+        51.0
+      ],
+      "references": [
+        "R212"
+      ]
+    },
+    {
+      "id": "part-c214",
+      "title": "C214 / 10n/10V",
+      "bounds": [
+        527.4,
+        131.79,
+        36,
+        42.36
+      ],
+      "references": [
+        "C214"
+      ]
+    },
+    {
+      "id": "part-j206",
+      "title": "J206 / ANALOG 0..3.3V 1",
+      "bounds": [
+        149.95,
+        169.96,
+        36,
+        31.62
+      ],
+      "references": [
+        "J206"
+      ]
+    },
+    {
+      "id": "part-r213",
+      "title": "R213 / 1k",
+      "bounds": [
+        222.6,
+        162.82,
+        36,
+        48.12
+      ],
+      "references": [
+        "R213"
+      ]
+    },
+    {
+      "id": "part-c215",
+      "title": "C215 / 10n/10V",
+      "bounds": [
+        273.4,
+        164.98,
+        36,
+        40.92
+      ],
+      "references": [
+        "C215"
+      ]
+    },
+    {
+      "id": "part-j207",
+      "title": "J207 / ANALOG 0..3.3V 2",
+      "bounds": [
+        303.79,
+        169.96,
+        36,
+        27
+      ],
+      "references": [
+        "J207"
+      ]
+    },
+    {
+      "id": "part-u204",
+      "title": "U204 / SN74LVC08APWR",
+      "bounds": [
+        345.15,
+        169.96,
+        78.9,
+        31.62
+      ],
+      "references": [
+        "U204"
+      ]
+    },
+    {
+      "id": "part-c216",
+      "title": "C216 / 100n/10V",
+      "bounds": [
+        425.8,
+        169.96,
+        36,
+        35.94
+      ],
+      "references": [
+        "C216"
+      ]
+    },
+    {
+      "id": "part-r214",
+      "title": "R214 / 10k",
+      "bounds": [
+        476.6,
+        164.26,
+        36,
+        41.64
+      ],
+      "references": [
+        "R214"
+      ]
+    },
+    {
+      "id": "part-r215",
+      "title": "R215 / 10k",
+      "bounds": [
+        527.4,
+        164.26,
+        36,
+        41.64
+      ],
+      "references": [
+        "R215"
+      ]
+    },
+    {
+      "id": "part-r216",
+      "title": "R216 / 10k",
+      "bounds": [
+        171.8,
+        196.01,
+        36,
+        41.64
+      ],
+      "references": [
+        "R216"
+      ]
+    },
+    {
+      "id": "part-r217",
+      "title": "R217 / 10k",
+      "bounds": [
+        222.6,
+        196.01,
+        36,
+        41.64
+      ],
+      "references": [
+        "R217"
+      ]
+    },
+    {
+      "id": "part-u205",
+      "title": "U205 / SN74LVC08APWR",
+      "bounds": [
+        237.07,
+        201.71,
+        84.66,
+        31.62
+      ],
+      "references": [
+        "U205"
+      ]
+    },
+    {
+      "id": "part-c217",
+      "title": "C217 / 100n/10V",
+      "bounds": [
+        324.2,
+        201.71,
+        36,
+        35.94
+      ],
+      "references": [
+        "C217"
+      ]
+    },
+    {
+      "id": "part-u203",
+      "title": "U203 / ISO7742FDWR",
+      "bounds": [
+        347.31,
+        201.71,
+        67.38,
+        31.62
+      ],
+      "references": [
+        "U203"
+      ]
+    },
+    {
+      "id": "part-j208",
+      "title": "J208 / ISOLATED LV PEER",
+      "bounds": [
+        408.27,
+        201.71,
+        36,
+        31.62
+      ],
+      "references": [
+        "J208"
+      ]
+    },
+    {
+      "id": "part-c299",
+      "title": "C299 / 100n/10V",
+      "bounds": [
+        476.6,
+        198.17,
+        36,
+        43.08
+      ],
+      "references": [
+        "C299"
+      ]
+    },
+    {
+      "id": "part-c218",
+      "title": "C218 / 100n/10V",
+      "bounds": [
+        527.4,
+        201.71,
+        36,
+        35.94
+      ],
+      "references": [
+        "C218"
+      ]
+    },
+    {
+      "id": "part-j209",
+      "title": "J209 / GRID RELAY LOGIC",
+      "bounds": [
+        144.91,
+        233.46,
+        38.89,
+        27
+      ],
+      "references": [
+        "J209"
+      ]
+    },
+    {
+      "id": "part-h1",
+      "title": "H1 / Mounting hole 3.2mm",
+      "bounds": [
+        222.6,
+        233.46,
+        36,
+        27
+      ],
+      "references": [
+        "H1"
+      ]
+    },
+    {
+      "id": "part-h2",
+      "title": "H2 / Mounting hole 3.2mm",
+      "bounds": [
+        273.4,
+        233.46,
+        36,
+        27
+      ],
+      "references": [
+        "H2"
+      ]
+    },
+    {
+      "id": "part-h3",
+      "title": "H3 / Mounting hole 3.2mm",
+      "bounds": [
+        324.2,
+        233.46,
+        36,
+        27
+      ],
+      "references": [
+        "H3"
+      ]
+    },
+    {
+      "id": "part-h4",
+      "title": "H4 / Mounting hole 3.2mm",
+      "bounds": [
+        375.0,
+        233.46,
+        36,
+        27
+      ],
+      "references": [
+        "H4"
+      ]
+    }
+  ],
+  "basis": "Bounds derived from exact native symbol/pin/wire-label authoring coordinates, clipped to actual exported SVG viewBox; no browser inferred coordinates."
+}

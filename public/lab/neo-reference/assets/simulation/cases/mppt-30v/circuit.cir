@@ -1,0 +1,41 @@
+Independent reference synchronous boost; synthetic PV I/V curve, not a module model
+Vbus bus 0 80
+Vcarrier car 0 PULSE(0 1 0 1.98e-06 1.98e-06 2e-08 4e-06)
+Cbus bus 0 2200u ic=80
+* Channel 1: analytic synthetic knee Vmp=30V, Imp=18A, Voc=32.711V.
+Bpv1 0 src1 I=18.40909090909091*max(0,1-pow(max(v(pv1)/32.711033544305131,0),44))
+Vpv1 src1 pv1 0
+Cpv1 pv1 0 47u ic=30
+Rpv1 pv1 0 1meg
+L1 pv1 lx1 4.7e-05 ic=18
+Rl1 lx1 sw1 .006
+Sl1 sw1 0 gl1 0 SWLV
+Sh1 sw1 out1 gh1 0 SWLV
+Dl1 0 sw1 DLV
+Dh1 sw1 out1 DLV
+Vout1 out1 bus 0
+Berr1 0 integ1 I=20*(v(pv1)-30)
+Cint1 integ1 0 1 ic=0
+Rint1 integ1 0 1g
+Bcmd1 cmd1 0 V=min(.94,max(.04,1-30/80+0.0378788+.02*(v(pv1)-30)+v(integ1)))
+Bgl1 gl1 0 V=5*1*(v(car)<v(cmd1)-0.0378788)
+Bgh1 gh1 0 V=5*1*(v(car)>v(cmd1)+0.0378788)
+
+.model SWLV SW(Ron=.004 Roff=100meg Vt=2.5 Vh=.05)
+.model DLV D(Is=1n N=1 Rs=.004 Cjo=20p)
+.options reltol=.002 abstol=1n method=gear
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=17
+tran 2.5e-08 0.008 0.007 2.5e-08 uic
+let pv1_v = v(pv1)
+let pv1_a = i(Vpv1)
+let l1_a = i(L1)
+let out1_a = i(Vout1)
+let gate1_lo = v(gl1)
+let gate1_hi = v(gh1)
+wrdata native.tsv pv1_v pv1_a l1_a out1_a gate1_lo gate1_hi
+quit
+.endc
+.end

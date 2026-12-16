@@ -29,10 +29,14 @@ export type NativeSvgApi = {
   focusReference: (reference: string) => void;
   panBy: (offset: { x: number; y: number }) => void;
 };
+export type NativeSvgRegions = Pick<
+  SchematicRegionIndex,
+  'view_box' | 'regions' | 'default_region_id'
+>;
 type Props = {
   url: string;
   alt: string;
-  regions: SchematicRegionIndex | null;
+  regions: NativeSvgRegions | null;
   zoom: number;
   pan: { x: number; y: number };
   regionId: string | null | undefined;

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "pcb",
+    "export",
+    "svg",
+    "--mode-single",
+    "--page-size-mode",
+    "2",
+    "--exclude-drawing-sheet",
+    "--layers",
+    "B.Cu,B.Silkscreen,Edge.Cuts",
+    "--output",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/preview/pcb-bottom.svg",
+    "--mirror",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pcb"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.355
+}

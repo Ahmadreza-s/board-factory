@@ -1,0 +1,497 @@
+(pcb "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/mppt-boost/reports/signal-routing.dsn"
+  (parser
+    (string_quote ")
+    (space_in_quoted_tokens on)
+    (host_cad "KiCad's Pcbnew")
+    (host_version "10.0.8")
+  )
+  (resolution um 10)
+  (unit um)
+  (structure
+    (layer F.Cu
+      (type signal)
+      (property
+        (index 0)
+      )
+    )
+    (layer B.Cu
+      (type signal)
+      (property
+        (index 1)
+      )
+    )
+    (boundary
+      (path pcb 0  170000 -150000  50000 -150000  50000 -50000  170000 -50000
+            170000 -150000)
+    )
+    (plane PV_P (polygon F.Cu 0  85900 -55900  98100 -55900  98100 -68100  85900 -68100
+            85900 -55900))
+    (plane PV_P (polygon F.Cu 0  53500 -55500  98500 -55500  98500 -71500  53500 -71500
+            53500 -55500))
+    (plane LV80_P (polygon F.Cu 0  147900 -58900  160100 -58900  160100 -71100  147900 -71100
+            147900 -58900))
+    (plane BOOST_SW (polygon F.Cu 0  85900 -75900  98100 -75900  98100 -88100  85900 -88100
+            85900 -75900))
+    (plane LV_GND (polygon F.Cu 0  147900 -78900  160100 -78900  160100 -91100  147900 -91100
+            147900 -78900))
+    (plane BOOST_SW (polygon F.Cu 0  85500 -75500  98500 -75500  98500 -77000  125000 -77000
+            125000 -89800  135600 -89800  135600 -100200  123000 -100200
+            123000 -98400  119850 -98400  118000 -97500  118000 -87000  85500 -87000
+            85500 -75500))
+    (plane PV_P (polygon F.Cu 0  53900 -58900  66100 -58900  66100 -71100  53900 -71100
+            53900 -58900))
+    (plane LV80_P (polygon F.Cu 0  109500 -89800  115000 -89800  115000 -100200  109500 -100200
+            109500 -89800))
+    (plane LV_GND (polygon F.Cu 0  137850 -89800  145000 -89800  145000 -98400  137850 -98400
+            137850 -89800))
+    (plane LV_GND (polygon F.Cu 0  53900 -78900  66100 -78900  66100 -91100  53900 -91100
+            53900 -78900))
+    (plane LV_GND (polygon B.Cu 0  147900 -78900  160100 -78900  160100 -91100  147900 -91100
+            147900 -78900))
+    (plane LV_GND (polygon B.Cu 0  53900 -78900  66100 -78900  66100 -91100  53900 -91100
+            53900 -78900))
+    (plane BOOST_SW (polygon B.Cu 0  85900 -75900  98100 -75900  98100 -88100  85900 -88100
+            85900 -75900))
+    (plane PV_P (polygon B.Cu 0  53900 -58900  66100 -58900  66100 -71100  53900 -71100
+            53900 -58900))
+    (plane LV80_P (polygon B.Cu 0  147900 -58900  160100 -58900  160100 -71100  147900 -71100
+            147900 -58900))
+    (plane PV_P (polygon B.Cu 0  53500 -55500  98500 -55500  98500 -71500  53500 -71500
+            53500 -55500))
+    (plane PV_P (polygon B.Cu 0  85900 -55900  98100 -55900  98100 -68100  85900 -68100
+            85900 -55900))
+    (plane BOOST_SW (polygon B.Cu 0  85500 -75500  98500 -75500  98500 -77000  125000 -77000
+            125000 -89800  135600 -89800  135600 -100200  123000 -100200
+            123000 -98400  119850 -98400  118000 -97500  118000 -87000  85500 -87000
+            85500 -75500))
+    (via "Via[0-1]_600:300_um" "Via[0-1]_800:400_um")
+    (rule
+      (width 200)
+      (clearance 200)
+      (clearance 50 (type smd_smd))
+    )
+  )
+  (placement
+    (component NeoReference:Resistor_SMD__R_0603_1608Metric
+      (place R308 77000 -131000 front 0 (PN 10k))
+      (place R302 136000 -102500 front 0 (PN 4.7))
+      (place R305 71000 -127000 front 0 (PN 10k))
+      (place R306 71000 -131000 front 0 (PN 10k))
+      (place R309 83000 -127000 front 0 (PN 10k))
+      (place R3010 83000 -131000 front 0 (PN 10k))
+      (place R307 77000 -127000 front 0 (PN 10k))
+    )
+    (component NeoReference:MountingHole__MountingHole_3.2mm_M3
+      (place H4 54000 -146000 front 0 (PN "Mounting hole 3.2mm"))
+      (place H2 166000 -54000 front 0 (PN "Mounting hole 3.2mm"))
+      (place H1 54000 -54000 front 0 (PN "Mounting hole 3.2mm"))
+      (place H3 166000 -146000 front 0 (PN "Mounting hole 3.2mm"))
+    )
+    (component NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical
+      (place J304 60000 -122000 front 0 (PN "CONTROL / AUXILIARY"))
+    )
+    (component "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR"
+      (place J3021 154000 -65000 front 0 (PN "80V BUS / RATING UNSELECTED / pole 1"))
+      (place J3011 60000 -65000 front 0 (PN "PV INPUT / RATING UNSELECTED / pole 1"))
+      (place J3022 154000 -85000 front 0 (PN "80V BUS / RATING UNSELECTED / pole 2"))
+      (place J3032 92000 -82000 front 0 (PN "EXTERNAL 47uH WINDING INTERFACE / pole 2"))
+      (place J3031 92000 -62000 front 0 (PN "EXTERNAL 47uH WINDING INTERFACE / pole 1"))
+      (place J3012 60000 -85000 front 0 (PN "PV INPUT / RATING UNSELECTED / pole 2"))
+    )
+    (component "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1"
+      (place Q302 134000 -95000 front 180 (PN IPT034N15NM6))
+      (place Q301 116000 -95000 front 180 (PN IPT034N15NM6))
+    )
+    (component NeoReference:Capacitor_SMD__C_0603_1608Metric
+      (place C302 124700 -104300 front 180 (PN 1u/25V))
+    )
+    (component NeoReference:Resistor_SMD__R_0603_1608Metric::1
+      (place R301 124000 -102500 front 180 (PN 4.7))
+    )
+    (component NeoReference:Capacitor_SMD__C_0603_1608Metric::1
+      (place C304 67000 -117000 front 0 (PN 100n/10V))
+      (place C303 128699.999 -103200 front 0 (PN 100n/25V))
+    )
+    (component NeoReference:Resistor_SMD__R_0603_1608Metric::2
+      (place R304 139250 -102500 front -90 (PN 10k))
+      (place R303 121250 -102500 front -90 (PN 10k))
+    )
+    (component "NeoReference:Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm"
+      (place U301 129000 -106500 front 0 (PN UCC27211ADRMR))
+    )
+    (component NeoReference:Capacitor_SMD__C_0603_1608Metric::2
+      (place C301 125300 -106900 front -90 (PN "1u/25V effective>=0.7u"))
+    )
+    (component "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm"
+      (place U302 74000 -117000 front 0 (PN SN74LVC08APWR))
+    )
+  )
+  (library
+    (image NeoReference:Resistor_SMD__R_0603_1608Metric
+      (outline (polygon signal 0  1475 -725  -1475 -725  -1475 725  1475 725))
+      (outline (path signal 120  -237.258 522.5  237.258 522.5))
+      (outline (path signal 120  -237.258 -522.5  237.258 -522.5))
+      (outline (path signal 100  -800 412.5  800 412.5  800 -412.5  -800 -412.5  -800 412.5))
+      (pin RoundRect[T]Pad_800.000000x950.000000_200.761000_um_0.000000_0 1 -825 0)
+      (pin RoundRect[T]Pad_800.000000x950.000000_200.761000_um_0.000000_0 2 825 0)
+    )
+    (image NeoReference:MountingHole__MountingHole_3.2mm_M3
+      (outline (polygon signal 0  372.747 3427.32  741.112 3366.93  1100.8 3267.06  1447.58 3128.89
+            1777.39 2954.03  2086.35 2744.55  2370.86 2502.89  2627.57 2231.88
+            2853.48 1934.71  3045.93 1614.85  3202.67 1276.06  3321.86 922.312
+            3402.11 557.752  3442.47 186.613  3445 0  3442.47 -186.612  3402.11 -557.751
+            3321.86 -922.311  3202.67 -1276.06  3045.93 -1614.85  2853.48 -1934.71
+            2627.57 -2231.88  2370.86 -2502.89  2086.35 -2744.55  1777.39 -2954.03
+            1447.58 -3128.89  1100.8 -3267.06  741.112 -3366.93  372.747 -3427.32
+            0 -3447.53  -372.748 -3427.32  -741.113 -3366.93  -1100.8 -3267.06
+            -1447.58 -3128.89  -1777.39 -2954.03  -2086.35 -2744.55  -2370.86 -2502.89
+            -2627.57 -2231.88  -2853.48 -1934.71  -3045.93 -1614.85  -3202.67 -1276.06
+            -3321.86 -922.311  -3402.11 -557.751  -3442.47 -186.641  -3442.47 186.642
+            -3402.11 557.752  -3321.86 922.312  -3202.67 1276.06  -3045.93 1614.85
+            -2853.48 1934.71  -2627.57 2231.88  -2370.86 2502.89  -2086.35 2744.55
+            -1777.39 2954.03  -1447.58 3128.89  -1100.8 3267.06  -741.113 3366.93
+            -372.748 3427.32  0 3447.53))
+      (outline (path signal 150  3200 0  3180.58 -352.026  3122.55 -699.779  3026.61 -1039.04
+            2893.94 -1365.68  2726.14 -1675.75  2525.25 -1965.48  2293.7 -2231.35
+            2034.32 -2470.13  1750.23 -2678.93  1444.91 -2855.21  1122.04 -2996.84
+            785.554 -3102.08  439.531 -3169.67  88.174 -3198.78  -264.254 -3189.07
+            -613.474 -3140.64  -955.247 -3054.1  -1285.42 -2930.47  -1600 -2771.28
+            -1895.15 -2578.45  -2167.3 -2354.32  -2413.14 -2101.61  -2629.69 -1823.39
+            -2814.32 -1523.03  -2964.78 -1204.19  -3079.26 -870.731  -3156.36 -526.703
+            -3195.14 -176.281  -3195.14 176.281  -3156.36 526.703  -3079.26 870.731
+            -2964.78 1204.19  -2814.32 1523.03  -2629.69 1823.39  -2413.14 2101.61
+            -2167.3 2354.32  -1895.15 2578.45  -1600 2771.28  -1285.42 2930.47
+            -955.247 3054.1  -613.474 3140.64  -264.254 3189.07  88.174 3198.78
+            439.531 3169.67  785.554 3102.08  1122.04 2996.84  1444.91 2855.21
+            1750.23 2678.93  2034.32 2470.13  2293.7 2231.35  2525.25 1965.48
+            2726.14 1675.75  2893.94 1365.68  3026.61 1039.04  3122.55 699.779
+            3180.58 352.026  3200 0))
+      (keepout "" (circle F.Cu 3700))
+      (keepout "" (circle B.Cu 3700))
+    )
+    (image NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical
+      (outline (polygon signal 0  1765 -19545  -1765 -19545  -1765 1765  1765 1765))
+      (outline (path signal 120  -1380 1380  0 1380))
+      (outline (path signal 120  -1380 0  -1380 1380))
+      (outline (path signal 120  -1380 -1270  -1380 -19160))
+      (outline (path signal 120  -1380 -1270  1380 -1270))
+      (outline (path signal 120  -1380 -19160  1380 -19160))
+      (outline (path signal 120  1380 -1270  1380 -19160))
+      (outline (path signal 100  -1270 635  -635 1270))
+      (outline (path signal 100  -1270 -19050  -1270 635))
+      (outline (path signal 100  -635 1270  1270 1270))
+      (outline (path signal 100  1270 1270  1270 -19050))
+      (outline (path signal 100  1270 -19050  -1270 -19050))
+      (pin Rect[A]Pad_1700.000000x1700.000000_um 1 0 0)
+      (pin Round[A]Pad_1700.000000_um 2 0 -2540)
+      (pin Round[A]Pad_1700.000000_um 3 0 -5080)
+      (pin Round[A]Pad_1700.000000_um 4 0 -7620)
+      (pin Round[A]Pad_1700.000000_um 5 0 -10160)
+      (pin Round[A]Pad_1700.000000_um 6 0 -12700)
+      (pin Round[A]Pad_1700.000000_um 7 0 -15240)
+      (pin Round[A]Pad_1700.000000_um 8 0 -17780)
+    )
+    (image "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR"
+      (outline (polygon signal 0  6535 -6535  -6535 -6535  -6535 6535  6535 6535))
+      (outline (path signal 120  -5200 2700  -5200 1700))
+      (outline (path signal 120  -5200 -1700  -5200 -2700))
+      (outline (path signal 120  -2700 5200  -1700 5200))
+      (outline (path signal 120  -2700 -5200  -1700 -5200))
+      (outline (path signal 120  1700 5200  2700 5200))
+      (outline (path signal 120  1700 -5200  2700 -5200))
+      (outline (path signal 120  5200 1700  5200 2700))
+      (outline (path signal 120  5200 -2700  5200 -1700))
+      (outline (path signal 100  -5000 5000  5000 5000))
+      (outline (path signal 100  -5000 -5000  -5000 5000))
+      (outline (path signal 100  5000 5000  5000 -5000))
+      (outline (path signal 100  5000 -5000  -5000 -5000))
+      (pin Round[A]Pad_3200.000000_um 1 -4435 4435)
+      (pin Round[A]Pad_3200.000000_um 1@1 -4435 0)
+      (pin Round[A]Pad_3200.000000_um 1@2 -4435 -4435)
+      (pin Round[A]Pad_3200.000000_um 1@3 0 4435)
+      (pin Round[A]Pad_3200.000000_um 1@4 0 0)
+      (pin Round[A]Pad_3200.000000_um 1@5 0 -4435)
+      (pin Round[A]Pad_3200.000000_um 1@6 4435 4435)
+      (pin Round[A]Pad_3200.000000_um 1@7 4435 0)
+      (pin Round[A]Pad_3200.000000_um 1@8 4435 -4435)
+      (keepout "" (circle F.Cu 500 -4435 4435))
+      (keepout "" (circle B.Cu 500 -4435 4435))
+      (keepout "" (circle F.Cu 500 -4435 0))
+      (keepout "" (circle B.Cu 500 -4435 0))
+      (keepout "" (circle F.Cu 500 -4435 -4435))
+      (keepout "" (circle B.Cu 500 -4435 -4435))
+      (keepout "" (circle F.Cu 500 0 4435))
+      (keepout "" (circle B.Cu 500 0 4435))
+      (keepout "" (circle F.Cu 500))
+      (keepout "" (circle B.Cu 500))
+      (keepout "" (circle F.Cu 500 0 -4435))
+      (keepout "" (circle B.Cu 500 0 -4435))
+      (keepout "" (circle F.Cu 500 4435 4435))
+      (keepout "" (circle B.Cu 500 4435 4435))
+      (keepout "" (circle F.Cu 500 4435 0))
+      (keepout "" (circle B.Cu 500 4435 0))
+      (keepout "" (circle F.Cu 500 4435 -4435))
+      (keepout "" (circle B.Cu 500 4435 -4435))
+    )
+    (image "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1"
+      (outline (polygon signal 0  -6895 5295  6895 5295  6895 -5295  -6895 -5295))
+      (outline (path signal 120  -5200 -5060  5070 -5060))
+      (outline (path signal 120  -5200 5060  5070 5060))
+      (outline (path signal 100  5187.5 -4950  -5187.5 -4950))
+      (outline (path signal 100  5187.5 4950  5187.5 -4950))
+      (outline (path signal 100  -4187.5 4950  5187.5 4950))
+      (outline (path signal 100  -4187.5 4950  -5187.5 3950))
+      (outline (path signal 100  -5187.5 -4950  -5187.5 3950))
+      (pin Rect[T]Pad_2800.000000x800.000000_um 1 -5250 4200)
+      (pin Cust[T]Pad_800.000000x8000.000000_2800.000000x8000.000000_5_um_8B35A3E3F8373DFCED0C10D806CFE54C 2 -4250 -600)
+      (pin Cust[T]Pad_2900.000000x8700.000000_8000.000000x10100.000000_7_um_556B5F6C468E8DD456AC07D02257DED3 3 3800 0)
+      (keepout "" (circle F.Cu 500 -70 4200))
+      (keepout "" (circle B.Cu 500 -70 4200))
+      (keepout "" (circle F.Cu 500 -70 3000))
+      (keepout "" (circle B.Cu 500 -70 3000))
+      (keepout "" (circle F.Cu 500 -70 1800))
+      (keepout "" (circle B.Cu 500 -70 1800))
+      (keepout "" (circle F.Cu 500 -70 600))
+      (keepout "" (circle B.Cu 500 -70 600))
+      (keepout "" (circle F.Cu 500 -70 -600))
+      (keepout "" (circle B.Cu 500 -70 -600))
+      (keepout "" (circle F.Cu 500 -70 -1800))
+      (keepout "" (circle B.Cu 500 -70 -1800))
+      (keepout "" (circle F.Cu 500 -70 -3000))
+      (keepout "" (circle B.Cu 500 -70 -3000))
+      (keepout "" (circle F.Cu 500 -70 -4200))
+      (keepout "" (circle B.Cu 500 -70 -4200))
+      (keepout "" (circle F.Cu 500 1130 4200))
+      (keepout "" (circle B.Cu 500 1130 4200))
+      (keepout "" (circle F.Cu 500 1130 3000))
+      (keepout "" (circle B.Cu 500 1130 3000))
+      (keepout "" (circle F.Cu 500 1130 1800))
+      (keepout "" (circle B.Cu 500 1130 1800))
+      (keepout "" (circle F.Cu 500 1130 600))
+      (keepout "" (circle B.Cu 500 1130 600))
+      (keepout "" (circle F.Cu 500 1130 -600))
+      (keepout "" (circle B.Cu 500 1130 -600))
+      (keepout "" (circle F.Cu 500 1130 -1800))
+      (keepout "" (circle B.Cu 500 1130 -1800))
+      (keepout "" (circle F.Cu 500 1130 -3000))
+      (keepout "" (circle B.Cu 500 1130 -3000))
+      (keepout "" (circle F.Cu 500 1130 -4200))
+      (keepout "" (circle B.Cu 500 1130 -4200))
+      (keepout "" (circle F.Cu 500 2330 3000))
+      (keepout "" (circle B.Cu 500 2330 3000))
+      (keepout "" (circle F.Cu 500 2330 1800))
+      (keepout "" (circle B.Cu 500 2330 1800))
+      (keepout "" (circle F.Cu 500 2330 600))
+      (keepout "" (circle B.Cu 500 2330 600))
+      (keepout "" (circle F.Cu 500 2330 -600))
+      (keepout "" (circle B.Cu 500 2330 -600))
+      (keepout "" (circle F.Cu 500 2330 -1800))
+      (keepout "" (circle B.Cu 500 2330 -1800))
+      (keepout "" (circle F.Cu 500 2330 -3000))
+      (keepout "" (circle B.Cu 500 2330 -3000))
+      (keepout "" (circle F.Cu 500 3530 3000))
+      (keepout "" (circle B.Cu 500 3530 3000))
+      (keepout "" (circle F.Cu 500 3530 1800))
+      (keepout "" (circle B.Cu 500 3530 1800))
+      (keepout "" (circle F.Cu 500 3530 600))
+      (keepout "" (circle B.Cu 500 3530 600))
+      (keepout "" (circle F.Cu 500 3530 -600))
+      (keepout "" (circle B.Cu 500 3530 -600))
+      (keepout "" (circle F.Cu 500 3530 -1800))
+      (keepout "" (circle B.Cu 500 3530 -1800))
+      (keepout "" (circle F.Cu 500 3530 -3000))
+      (keepout "" (circle B.Cu 500 3530 -3000))
+      (keepout "" (circle F.Cu 500 4730 3000))
+      (keepout "" (circle B.Cu 500 4730 3000))
+      (keepout "" (circle F.Cu 500 4730 1800))
+      (keepout "" (circle B.Cu 500 4730 1800))
+      (keepout "" (circle F.Cu 500 4730 600))
+      (keepout "" (circle B.Cu 500 4730 600))
+      (keepout "" (circle F.Cu 500 4730 -600))
+      (keepout "" (circle B.Cu 500 4730 -600))
+      (keepout "" (circle F.Cu 500 4730 -1800))
+      (keepout "" (circle B.Cu 500 4730 -1800))
+      (keepout "" (circle F.Cu 500 4730 -3000))
+      (keepout "" (circle B.Cu 500 4730 -3000))
+      (keepout "" (circle F.Cu 500 5930 4200))
+      (keepout "" (circle B.Cu 500 5930 4200))
+      (keepout "" (circle F.Cu 500 5930 3000))
+      (keepout "" (circle B.Cu 500 5930 3000))
+      (keepout "" (circle F.Cu 500 5930 1800))
+      (keepout "" (circle B.Cu 500 5930 1800))
+      (keepout "" (circle F.Cu 500 5930 600))
+      (keepout "" (circle B.Cu 500 5930 600))
+      (keepout "" (circle F.Cu 500 5930 -600))
+      (keepout "" (circle B.Cu 500 5930 -600))
+      (keepout "" (circle F.Cu 500 5930 -1800))
+      (keepout "" (circle B.Cu 500 5930 -1800))
+      (keepout "" (circle F.Cu 500 5930 -3000))
+      (keepout "" (circle B.Cu 500 5930 -3000))
+      (keepout "" (circle F.Cu 500 5930 -4200))
+      (keepout "" (circle B.Cu 500 5930 -4200))
+    )
+    (image NeoReference:Capacitor_SMD__C_0603_1608Metric
+      (outline (polygon signal 0  -1475 725  1475 725  1475 -725  -1475 -725))
+      (outline (path signal 120  -140.58 -510  140.58 -510))
+      (outline (path signal 120  -140.58 510  140.58 510))
+      (outline (path signal 100  -800 400  800 400  800 -400  -800 -400  -800 400))
+      (pin RoundRect[T]Pad_900.000000x950.000000_225.856000_um_0.000000_0 1 -775 0)
+      (pin RoundRect[T]Pad_900.000000x950.000000_225.856000_um_0.000000_0 2 775 0)
+    )
+    (image NeoReference:Resistor_SMD__R_0603_1608Metric::1
+      (outline (polygon signal 0  -1475 725  1475 725  1475 -725  -1475 -725))
+      (outline (path signal 120  -237.258 -522.5  237.258 -522.5))
+      (outline (path signal 120  -237.258 522.5  237.258 522.5))
+      (outline (path signal 100  -800 412.5  800 412.5  800 -412.5  -800 -412.5  -800 412.5))
+      (pin RoundRect[T]Pad_800.000000x950.000000_200.761000_um_0.000000_0 1 -825 0)
+      (pin RoundRect[T]Pad_800.000000x950.000000_200.761000_um_0.000000_0 2 825 0)
+    )
+    (image NeoReference:Capacitor_SMD__C_0603_1608Metric::1
+      (outline (polygon signal 0  1475 -725  -1475 -725  -1475 725  1475 725))
+      (outline (path signal 120  -140.58 510  140.58 510))
+      (outline (path signal 120  -140.58 -510  140.58 -510))
+      (outline (path signal 100  -800 400  800 400  800 -400  -800 -400  -800 400))
+      (pin RoundRect[T]Pad_900.000000x950.000000_225.856000_um_0.000000_0 1 -775 0)
+      (pin RoundRect[T]Pad_900.000000x950.000000_225.856000_um_0.000000_0 2 775 0)
+    )
+    (image NeoReference:Resistor_SMD__R_0603_1608Metric::2
+      (outline (polygon signal 0  1475 725  1475 -725  -1475 -725  -1475 725))
+      (outline (path signal 120  -237.258 -522.5  237.258 -522.5))
+      (outline (path signal 120  -237.258 522.5  237.258 522.5))
+      (outline (path signal 100  -800 412.5  -800 -412.5  800 -412.5  800 412.5  -800 412.5))
+      (pin RoundRect[T]Pad_800.000000x950.000000_200.761000_um_0.000000_0 1 -825 0)
+      (pin RoundRect[T]Pad_800.000000x950.000000_200.761000_um_0.000000_0 2 825 0)
+    )
+    (image "NeoReference:Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm"
+      (outline (polygon signal 0  2245 -2245  -2245 -2245  -2245 2245  2245 2245))
+      (outline (path signal 120  -2110 2110  2110 2110))
+      (outline (path signal 120  -2110 1660  -2110 2110))
+      (outline (path signal 120  -2110 -2110  -2110 -1660))
+      (outline (path signal 120  2110 2110  2110 1660))
+      (outline (path signal 120  2110 -1660  2110 -2110))
+      (outline (path signal 120  2110 -2110  -2110 -2110))
+      (pin RoundRect[T]Pad_650.000000x400.000000_100.381000_um_0.000000_0 1 -1650 1200)
+      (pin RoundRect[T]Pad_650.000000x400.000000_100.381000_um_0.000000_0 2 -1650 400)
+      (pin RoundRect[T]Pad_650.000000x400.000000_100.381000_um_0.000000_0 3 -1650 -400)
+      (pin RoundRect[T]Pad_650.000000x400.000000_100.381000_um_0.000000_0 4 -1650 -1200)
+      (pin RoundRect[T]Pad_650.000000x400.000000_100.381000_um_0.000000_0 5 1650 -1200)
+      (pin RoundRect[T]Pad_650.000000x400.000000_100.381000_um_0.000000_0 6 1650 -400)
+      (pin RoundRect[T]Pad_650.000000x400.000000_100.381000_um_0.000000_0 7 1650 400)
+      (pin RoundRect[T]Pad_650.000000x400.000000_100.381000_um_0.000000_0 8 1650 1200)
+      (pin Rect[T]Pad_2200.000000x3000.000000_um 9 0 0)
+    )
+    (image NeoReference:Capacitor_SMD__C_0603_1608Metric::2
+      (outline (polygon signal 0  1475 725  1475 -725  -1475 -725  -1475 725))
+      (outline (path signal 120  -140.58 -510  140.58 -510))
+      (outline (path signal 120  -140.58 510  140.58 510))
+      (outline (path signal 100  -800 400  -800 -400  800 -400  800 400  -800 400))
+      (pin RoundRect[T]Pad_900.000000x950.000000_225.856000_um_0.000000_0 1 -775 0)
+      (pin RoundRect[T]Pad_900.000000x950.000000_225.856000_um_0.000000_0 2 775 0)
+    )
+    (image "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm"
+      (outline (polygon signal 0  2445 2395  3845 2395  3845 -2395  2445 -2395  2445 -2745
+            -2445 -2745  -2445 -2395  -3845 -2395  -3845 2395  -2445 2395
+            -2445 2745  2445 2745))
+      (outline (path signal 120  -2310 2610  2310 2610))
+      (outline (path signal 120  -2310 2410  -2310 2610))
+      (outline (path signal 120  -2310 -2610  -2310 -2410))
+      (outline (path signal 120  2310 2610  2310 2410))
+      (outline (path signal 120  2310 -2410  2310 -2610))
+      (outline (path signal 120  2310 -2610  -2310 -2610))
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 1 -2862.5 1950)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 2 -2862.5 1300)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 3 -2862.5 650)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 4 -2862.5 0)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 5 -2862.5 -650)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 6 -2862.5 -1300)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 7 -2862.5 -1950)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 8 2862.5 -1950)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 9 2862.5 -1300)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 10 2862.5 -650)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 11 2862.5 0)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 12 2862.5 650)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 13 2862.5 1300)
+      (pin RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0 14 2862.5 1950)
+    )
+    (padstack Round[A]Pad_1700.000000_um
+      (shape (circle F.Cu 1700))
+      (shape (circle B.Cu 1700))
+      (attach off)
+    )
+    (padstack Round[A]Pad_3200.000000_um
+      (shape (circle F.Cu 3200))
+      (shape (circle B.Cu 3200))
+      (attach off)
+    )
+    (padstack Cust[T]Pad_800.000000x8000.000000_2800.000000x8000.000000_5_um_8B35A3E3F8373DFCED0C10D806CFE54C
+      (shape (polygon F.Cu 0  -2400 4000  400 4000  400 -4000  -2400 -4000  -2400 4000))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_650.000000x400.000000_100.381000_um_0.000000_0
+      (shape (polygon F.Cu 0  -325.381 100  -317.74 138.414  -295.98 170.98  -263.414 192.74
+            -224.999 200.38  225 200.381  263.414 192.74  295.98 170.98
+            317.74 138.414  325.38 99.999  325.381 -100  317.74 -138.414
+            295.98 -170.98  263.414 -192.74  224.999 -200.38  -225 -200.381
+            -263.414 -192.74  -295.98 -170.98  -317.74 -138.414  -325.38 -99.999
+            -325.381 100))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_800.000000x950.000000_200.761000_um_0.000000_0
+      (shape (polygon F.Cu 0  -400.761 275  -385.479 351.828  -341.959 416.959  -276.828 460.479
+            -199.999 475.76  200 475.761  276.828 460.479  341.959 416.959
+            385.479 351.828  400.76 274.999  400.761 -275  385.479 -351.828
+            341.959 -416.959  276.828 -460.479  199.999 -475.76  -200 -475.761
+            -276.828 -460.479  -341.959 -416.959  -385.479 -351.828  -400.76 -274.999
+            -400.761 275))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_900.000000x950.000000_225.856000_um_0.000000_0
+      (shape (polygon F.Cu 0  -450.856 250  -433.664 336.431  -384.704 409.704  -311.431 458.664
+            -225 475.856  225 475.856  311.431 458.664  384.704 409.704
+            433.664 336.431  450.856 250  450.856 -250  433.664 -336.431
+            384.704 -409.704  311.431 -458.664  225 -475.856  -225 -475.856
+            -311.431 -458.664  -384.704 -409.704  -433.664 -336.431  -450.856 -250
+            -450.856 250))
+      (attach off)
+    )
+    (padstack Cust[T]Pad_2900.000000x8700.000000_8000.000000x10100.000000_7_um_556B5F6C468E8DD456AC07D02257DED3
+      (shape (polygon F.Cu 0  -5150 4850  1450 5050  2850 5050  2850 -5050  1450 -5050
+            -5150 -4850  -5150 4850))
+      (attach off)
+    )
+    (padstack RoundRect[T]Pad_1475.000000x400.000000_100.381000_um_0.000000_0
+      (shape (polygon F.Cu 0  -737.881 100  -730.24 138.414  -708.48 170.98  -675.914 192.74
+            -637.499 200.38  637.5 200.381  675.914 192.74  708.48 170.98
+            730.24 138.414  737.88 99.999  737.881 -100  730.24 -138.414
+            708.48 -170.98  675.914 -192.74  637.499 -200.38  -637.5 -200.381
+            -675.914 -192.74  -708.48 -170.98  -730.24 -138.414  -737.88 -99.999
+            -737.881 100))
+      (attach off)
+    )
+    (padstack Rect[T]Pad_2200.000000x3000.000000_um
+      (shape (rect F.Cu -1100 -1500 1100 1500))
+      (attach off)
+    )
+    (padstack Rect[T]Pad_2800.000000x800.000000_um
+      (shape (rect F.Cu -1400 -400 1400 400))
+      (attach off)
+    )
+    (padstack Rect[A]Pad_1700.000000x1700.000000_um
+      (shape (rect F.Cu -850 -850 850 850))
+      (shape (rect B.Cu -850 -850 850 850))
+      (attach off)
+    )
+    (padstack "Via[0-1]_600:300_um"
+      (shape (circle F.Cu 600))
+      (shape (circle B.Cu 600))
+      (attach off)
+    )
+    (padstack "Via[0-1]_800:400_um"
+      (shape (circle F.Cu 800))
+      (shape (circle B.Cu 800))
+      (attach off)
+    )
+  )
+  (network (net FAULT_N (pins R308-1 J304-6 U302-10)) (net LV_GND (pins R308-2 C302-2 R305-2 C304-2 R306-2 R304-2 U301-7 U301-9 R309-2 R3010-2 C303-2 U302-7 U302-12 U302-13 R307-2 Q302-2)) (net 30_LO (pins R302-1 U301-8)) (net 30_GL (pins R302-2 Q302-1 R304-1)) (net 3V3_LV (pins J304-1 C304-1 U302-14)) (net PWM_H_PERMITTED (pins J304-3 R305-1 U302-1)) (net PWM_L_PERMITTED (pins J304-4 R306-1 U302-4)) (net GATE_ENABLE (pins J304-5 U302-9 R307-1)) (net BIAS12_LV (pins J304-7 C302-1 U301-1 C303-1)) (net LV80_P (pins)) (net BOOST_SW (pins U301-4 C301-2 R303-2 Q301-2)) (net 30_HO (pins R301-1 U301-3)) (net 30_GH (pins R301-2 Q301-1 R303-1)) (net PV_P (pins)) (net 30_HB (pins U301-2 C301-1)) (net 30_PERMITTED_H (pins U301-5 R309-1 U302-3)) (net 30_PERMITTED_L (pins U301-6 R3010-1 U302-6)) (net 30_VALID (pins U302-2 U302-5 U302-8)) (net "unconnected-(U302-4Y-Pad11)" (pins)) (class signal_logic FAULT_N PWM_H_PERMITTED PWM_L_PERMITTED GATE_ENABLE 30_PERMITTED_H 30_PERMITTED_L 30_VALID (circuit (use_via "Via[0-1]_600:300_um")) (rule (width 250) (clearance 200))) (class signal_gate 30_LO 30_GL 30_HO 30_GH (circuit (use_via "Via[0-1]_600:300_um")) (rule (width 400) (clearance 200))) (class signal_aux LV_GND 3V3_LV BIAS12_LV BOOST_SW 30_HB (circuit (use_via "Via[0-1]_600:300_um")) (rule (width 500) (clearance 200))))
+  (wiring (wire (path F.Cu 500 129475 -103200 129000 -106500) (net LV_GND) (type protect)) (wire (path F.Cu 400 130650 -105300 135175 -102500) (net 30_LO) (type protect)) (wire (path F.Cu 400 136825 -102500 139250 -99200) (net 30_GL) (type protect)) (wire (path F.Cu 400 127925 -103200 127350 -105300) (net BIAS12_LV) (type protect)) (wire (path F.Cu 400 127350 -107700 125300 -107675) (net BOOST_SW) (type protect)) (wire (path F.Cu 400 127350 -106900 126400 -106900) (net 30_HO) (type protect)) (wire (path F.Cu 400 126400 -102500 124825 -102500) (net 30_HO) (type protect)) (wire (path F.Cu 400 126400 -106900 126400 -102500) (net 30_HO) (type protect)) (wire (path F.Cu 400 123175 -102500 121250 -99200) (net 30_GH) (type protect)) (wire (path B.Cu 400 127350 -106100 125300 -106125) (net 30_HB) (type protect)) (via "Via[0-1]_800:400_um" 123925 -104300 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 141500 -91000 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 141500 -97000 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 143900 -93400 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 143900 -91000 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 141500 -94600 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 142700 -92200 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 142700 -91000 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 141500 -95800 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 142700 -94600 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 143900 -94600 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 143900 -97000 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 141500 -93400 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 142700 -95800 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 143900 -95800 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 142700 -93400 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 143900 -92200 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 142700 -97000 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 141500 -92200 (net LV_GND) (type protect)) (via "Via[0-1]_800:400_um" 113000 -95200 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 110600 -92800 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 113000 -91600 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 111800 -92800 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 110600 -95200 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 111800 -91600 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 113000 -98800 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 111800 -95200 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 110600 -91600 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 113000 -92800 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 110600 -97600 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 113000 -96400 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 111800 -94000 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 110600 -98800 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 111800 -98800 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 111800 -96400 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 113000 -94000 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 111800 -97600 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 110600 -96400 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 113000 -97600 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 110600 -94000 (net LV80_P) (type protect)) (via "Via[0-1]_800:400_um" 122500 -92700 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 124900 -91500 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 122500 -96300 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 122500 -95100 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 122500 -91500 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 123700 -96300 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 126100 -92700 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 123700 -92700 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 123700 -93900 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 124900 -97500 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 122500 -93900 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 124900 -95100 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 123700 -91500 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 122500 -97500 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 123700 -97500 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 124900 -93900 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 126100 -91500 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 124900 -96300 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 126100 -97500 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 126100 -93900 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 126100 -95100 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 126100 -96300 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 123700 -95100 (net BOOST_SW) (type protect)) (via "Via[0-1]_800:400_um" 124900 -92700 (net BOOST_SW) (type protect)) (via "Via[0-1]_600:300_um" 125300 -106125 (net 30_HB) (type protect)) (via "Via[0-1]_600:300_um" 127350 -106100 (net 30_HB) (type protect)))
+)

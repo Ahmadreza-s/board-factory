@@ -1,0 +1,84 @@
+2026-12-16 13:36:14.156 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-16 13:36:14.157 INFO   Hardware: 12 CPU cores, 29491 MB RAM
+2026-12-16 13:36:14.157 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2026-12-16 13:36:14.157 WARN   The '-mt' command-line flag is deprecated and will be removed in a future release; use '--router.max_threads=<n>' instead.
+2026-12-16 13:36:14.419 INFO   [F761B5\9A1005] Loading board file 'signal-routing.dsn'...
+2026-12-16 13:36:14.443 INFO   The board's own vias decide: router.autorouter.via_in_pad = true.
+2026-12-16 13:36:14.445 INFO   [F761B5\9A1005] Job 'F761B5\9A1005' started at 2026-12-16T10:06:14.445271Z.
+2026-12-16 13:36:14.488 WARN   Design Warning: Board has 190 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 190 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 190 fixed trace/via clearance violations (first 5 shown):
+          - FixedVia#1484 [net LV80_P] <-> ObstacleArea#816
+          - FixedVia#1484 [net LV80_P] <-> ObstacleArea#804
+          - FixedVia#1484 [net LV80_P] <-> Q401.3
+          - FixedVia#1484 [net LV80_P] <-> ObstacleArea#817
+          - FixedVia#1484 [net LV80_P] <-> ObstacleArea#805
+          ... and 185 more
+  - 0 potentially fixable violations
+Notice: Freerouting does not modify component placement, board outlines, or fixed items.
+Resolving these 190 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2026-12-16 13:36:14.490 INFO   [F761B5\9A1005] Exit stubs: 6 fine-pitch pins whose way out meets the clearances exactly get 6 stubs (0 inward to a pad of their net, 2 bent in a fan; U402 3, U412 3), router.autorouter.exit_stubs=true.
+2026-12-16 13:36:14.496 INFO   [F761B5\9A1005] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.
+2026-12-16 13:36:14.529 INFO   [F761B5\9A1005] Fanout stage started on board 'e3fad3a1d16bb1967a7f1ce17fb87f38' with 96 of 114 SMD pins needing fanout (12 already connected, 6 netless, 0 ignored).
+2026-12-16 13:36:14.529 INFO   BGA detector: evaluated 36 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-16 13:36:14.529 INFO   [F761B5\9A1005] BGA detector: evaluated 36 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-16 13:36:14.706 INFO   [F761B5\9A1005] Fanout pass #1 on board '787e622b601939a57092a5e120f79607' completed in 0.16 seconds with 78 SMD pins fanouted, 0 not routed, 0 insert errors, +64 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-16 13:36:14.749 INFO   [F761B5\9A1005] Fanout pass #2 on board '18fe4e919d7e10a1c2e47f440e6fe7a5' completed in 0.03 seconds with 2 SMD pins fanouted, 0 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-16 13:36:14.767 INFO   [F761B5\9A1005] Fanout pass #3 on board '18fe4e919d7e10a1c2e47f440e6fe7a5' completed in 0.01 seconds with 0 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-16 13:36:14.769 INFO   [F761B5\9A1005] Fanout stage completed: started with 108 total SMD pins, completed in 0.24 seconds, escaped pins: 71/108 (65.7%), using 0.23 total CPU seconds, 0.31 GB total allocated, and 95.2 MB peak heap usage.
+2026-12-16 13:36:14.816 INFO   [F761B5\9A1005] Auto-routing stage started on board '18fe4e919d7e10a1c2e47f440e6fe7a5' with baseline score 349.08 for 62 unrouted items.
+2026-12-16 13:36:15.659 INFO   [F761B5\9A1005] Auto-routing pass #1 on board '18fe4e919d7e10a1c2e47f440e6fe7a5' was completed in 0.82 seconds with score 958.01 (4 unrouted and 190 violations).
+2026-12-16 13:36:15.876 INFO   [F761B5\9A1005] Auto-routing pass #2 on board 'dde7eb886ded38d5033cb1402786b737' was completed in 0.20 seconds with score 979.00 (2 unrouted and 190 violations).
+2026-12-16 13:36:16.055 INFO   [F761B5\9A1005] Auto-routing pass #3 on board '5f401aaaad8218d8e3103c383cce0a9d' was completed in 0.16 seconds with score 989.50 (1 unrouted and 190 violations).
+2026-12-16 13:36:16.094 INFO   [F761B5\9A1005] Auto-routing pass #4 on board '9d74d9eed61e7b51b156fc71da7442cc' was completed in 0.02 seconds with score 989.50 (1 unrouted and 190 violations).
+2026-12-16 13:36:16.166 INFO   [F761B5\9A1005] Routing fallback: the default configuration stopped at completed with 1 unrouted, 0 new violations (190 total), score 989.50; trying 6 alternative strategies, then continuing the best board.
+2026-12-16 13:36:16.189 INFO   [F761B5\9A1005] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.
+2026-12-16 13:36:16.222 INFO   [F761B5\9A1005] Auto-routing stage started on board '4f3cfe999362988a9cd4322a638963e1' with baseline score 989.50 for 1 unrouted item.
+2026-12-16 13:36:16.260 INFO   [F761B5\9A1005] Auto-routing pass #1 [continue] on board '4f3cfe999362988a9cd4322a638963e1' was completed in 0.02 seconds with score 989.50 (1 unrouted and 190 violations).
+2026-12-16 13:36:16.334 INFO   [F761B5\9A1005] Routing fallback continuation 'continue': 1 unrouted, 0 new violations (190 total), score 989.50 after completed.
+2026-12-16 13:36:16.354 INFO   [F761B5\9A1005] Routing fallback: stopping residual continuations after 'continue' did not improve the incumbent.
+2026-12-16 13:36:16.364 INFO   [F761B5\9A1005] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.
+2026-12-16 13:36:16.399 INFO   [F761B5\9A1005] Fanout stage started on board 'e3fad3a1d16bb1967a7f1ce17fb87f38' with 96 of 114 SMD pins needing fanout (12 already connected, 6 netless, 0 ignored).
+2026-12-16 13:36:16.826 INFO   Direct pin routing: 52 complete surface connections, 27 deferred.
+2026-12-16 13:36:16.826 INFO   [F761B5\9A1005] Fanout stage completed: started with 108 total SMD pins, completed in 0.43 seconds, escaped pins: 94/108 (87.0%), using 0.43 total CPU seconds, 0.66 GB total allocated, and 148.3 MB peak heap usage.
+2026-12-16 13:36:16.866 INFO   [F761B5\9A1005] Auto-routing stage started on board 'f48a43ad10a5cde2637ad312f1e0ce5b' with baseline score 737.53 for 25 unrouted items.
+2026-12-16 13:36:17.522 INFO   [F761B5\9A1005] Auto-routing pass #1 [direct-first] on board 'f48a43ad10a5cde2637ad312f1e0ce5b' was completed in 0.64 seconds with score 947.51 (5 unrouted and 190 violations).
+2026-12-16 13:36:17.655 INFO   [F761B5\9A1005] Auto-routing pass #2 [direct-first] on board '3acad69bd9fb85d27064127a246bf6cd' was completed in 0.11 seconds with score 989.50 (1 unrouted and 190 violations).
+2026-12-16 13:36:17.703 INFO   [F761B5\9A1005] Auto-routing pass #3 [direct-first] on board '24f564e10880d54af2e64141eee6a988' was completed in 0.02 seconds with score 989.50 (1 unrouted and 190 violations).
+2026-12-16 13:36:17.783 INFO   [F761B5\9A1005] Auto-routing pass #4 [direct-first] on board '39f3ae91e27cd64ef9e01d51499c962c' was completed in 0.06 seconds with score 1000.00 (0 unrouted and 190 violations).
+2026-12-16 13:36:17.834 INFO   [F761B5\9A1005] Auto-routing pass #5 [direct-first] on board 'ed45d5aee58968effc7d77cce47a6efa' was completed in 0.03 seconds with score 1000.00 (0 unrouted and 190 violations).
+2026-12-16 13:36:17.867 INFO   [F761B5\9A1005] Auto-routing pass #6 [direct-first] on board 'ed45d5aee58968effc7d77cce47a6efa' was completed in 0.03 seconds with score 1000.00 (0 unrouted and 190 violations).
+2026-12-16 13:36:17.898 INFO   [F761B5\9A1005] Auto-routing pass #7 [direct-first] on board 'ed45d5aee58968effc7d77cce47a6efa' was completed in 0.03 seconds with score 1000.00 (0 unrouted and 190 violations).
+2026-12-16 13:36:17.931 INFO   [F761B5\9A1005] Auto-routing pass #8 [direct-first] on board 'ed45d5aee58968effc7d77cce47a6efa' was completed in 0.03 seconds with score 1000.00 (0 unrouted and 190 violations).
+2026-12-16 13:36:17.966 INFO   [F761B5\9A1005] Auto-routing pass #9 [direct-first] on board 'ed45d5aee58968effc7d77cce47a6efa' was completed in 0.03 seconds with score 1000.00 (0 unrouted and 190 violations).
+2026-12-16 13:36:17.998 INFO   [F761B5\9A1005] Auto-routing pass #10 [direct-first] on board 'ed45d5aee58968effc7d77cce47a6efa' was completed in 0.03 seconds with score 1000.00 (0 unrouted and 190 violations).
+2026-12-16 13:36:18.030 INFO   [F761B5\9A1005] Auto-routing pass #11 [direct-first] on board 'ed45d5aee58968effc7d77cce47a6efa' was completed in 0.03 seconds with score 1000.00 (0 unrouted and 190 violations).
+2026-12-16 13:36:18.062 INFO   [F761B5\9A1005] Auto-routing pass #12 [direct-first] on board 'ed45d5aee58968effc7d77cce47a6efa' was completed in 0.03 seconds with score 1000.00 (0 unrouted and 190 violations).
+2026-12-16 13:36:18.134 INFO   [F761B5\9A1005] Routing fallback 'direct-first': 0 unrouted, 0 new violations (190 total), score 1000.00 after pass limit.
+2026-12-16 13:36:18.146 INFO   [F761B5\9A1005] Routing fallback chose 'direct-first': 0 unrouted, 0 new violations (190 total), score 1000.00.
+2026-12-16 13:36:18.163 INFO   [F761B5\9A1005] Auto-routing stage completed: started with 75 unrouted nets, completed in 1.78 seconds, final score: 1000.00 (0 unrouted and 190 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 150.0 MB peak heap usage.
+2026-12-16 13:36:18.189 INFO   [F761B5\9A1005] Optimization stage started on board 'ed45d5aee58968effc7d77cce47a6efa'. Baseline router score: 1000.00, optimizer score: -51.24, incomplete connections: 0, clearance violations: 190.
+2026-12-16 13:36:26.190 INFO   [F761B5\9A1005] Optimizer pass #1 on board 'e5e0e39c5b5768f9d777e0e4090a2be7' was completed in 7.95 seconds with the score of -21.87 (0 unrouted and 190 violations).
+2026-12-16 13:36:26.215 INFO   [F761B5\9A1005] Optimizer pass #1: optimizer score -51.24 -> -21.87 (IMPROVED, 2.7942% of the excess), router score: 1000.00, incomplete connections: 0, clearance violations: 190.
+2026-12-16 13:36:33.580 INFO   [F761B5\9A1005] Optimizer pass #2 on board '974faf71acc4d44e2e91cfaeac9f1579' was completed in 7.32 seconds with the score of -37.44 (0 unrouted and 190 violations).
+2026-12-16 13:36:33.593 INFO   [F761B5\9A1005] Optimizer pass #2 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score -21.87, incomplete connections: 0, clearance violations: 190).
+2026-12-16 13:36:33.621 INFO   [F761B5\9A1005] Optimizer pass #2: optimizer score -21.87 -> -37.44 (REGRESSED, -1.5242% of the excess), router score: 1000.00, incomplete connections: 0, clearance violations: 190.
+2026-12-16 13:36:41.645 INFO   [F761B5\9A1005] Optimizer pass #3 on board 'b321738a2fc50987b551f33a2880686e' was completed in 7.97 seconds with the score of 9.51 (0 unrouted and 190 violations).
+2026-12-16 13:36:41.669 INFO   [F761B5\9A1005] Optimizer pass #3: optimizer score -21.87 -> 9.51 (IMPROVED, 3.0702% of the excess), router score: 1000.00, incomplete connections: 0, clearance violations: 190.
+2026-12-16 13:36:49.412 INFO   [F761B5\9A1005] Optimizer pass #4 on board '5a9545ae609d16049bfa07436c9244e1' was completed in 7.69 seconds with the score of 60.10 (0 unrouted and 190 violations).
+2026-12-16 13:36:49.441 INFO   [F761B5\9A1005] Optimizer pass #4: optimizer score 9.51 -> 60.10 (IMPROVED, 532.2020%), router score: 1000.00, incomplete connections: 0, clearance violations: 190.
+2026-12-16 13:36:57.890 INFO   [F761B5\9A1005] Optimizer pass #5 on board 'e483671522255e312da3a7b2f5db9501' was completed in 8.40 seconds with the score of 62.90 (0 unrouted and 190 violations).
+2026-12-16 13:36:57.914 INFO   [F761B5\9A1005] Optimizer pass #5: optimizer score 60.10 -> 62.90 (IMPROVED, 4.6704%), router score: 1000.00, incomplete connections: 0, clearance violations: 190.
+2026-12-16 13:37:05.368 INFO   [F761B5\9A1005] Optimizer pass #6 on board '74213244e79de87d93c9ee553ef566fc' was completed in 7.40 seconds with the score of 66.72 (0 unrouted and 190 violations).
+2026-12-16 13:37:05.393 INFO   [F761B5\9A1005] Optimizer pass #6: optimizer score 62.90 -> 66.72 (IMPROVED, 6.0677%), router score: 1000.00, incomplete connections: 0, clearance violations: 190.
+2026-12-16 13:37:08.584 INFO   [F761B5\9A1005] Stopping optimization pass #7 early after 50 consecutive items could not be improved.
+2026-12-16 13:37:08.602 INFO   [F761B5\9A1005] Optimizer pass #7 on board '74213244e79de87d93c9ee553ef566fc' was completed in 3.15 seconds with the score of 66.72 (0 unrouted and 190 violations).
+2026-12-16 13:37:08.627 INFO   [F761B5\9A1005] Optimizer pass #7 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 66.72, incomplete connections: 0, clearance violations: 190).
+2026-12-16 13:37:08.687 INFO   [F761B5\9A1005] Optimizer pass #7: optimizer score 66.72 -> 66.72 (UNCHANGED, 0.0000%), router score: 1000.00, incomplete connections: 0, clearance violations: 190.
+2026-12-16 13:37:08.687 INFO   [F761B5\9A1005] Stopping optimizer because the improvement in this pass (0.0000%) is below the threshold (2.50%).
+2026-12-16 13:37:08.734 INFO   [F761B5\9A1005] Step slide: 0 of 0 tried moves kept in 0 passes, trace length 1521.41 -> 1521.41 mm, bends 196 -> 196, vias 163 -> 163, incomplete connections 0 -> 0, clearance violations 190 -> 190, in 0.03 seconds using 0.03 CPU seconds.
+2026-12-16 13:37:08.749 INFO   [F761B5\9A1005] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: -51.24, final router score: 1000.00, final optimizer score: 66.72, completed in 50.55 seconds, using 89.39 total CPU seconds, 122.12 GB total allocated, and 180.0 MB peak heap usage.
+2026-12-16 13:37:08.752 INFO   [F761B5\9A1005] Exit stubs: 6 released as ordinary copper, 3 split where routes join them, 6 unused pieces removed; 0 connection(s) of their nets open.
+2026-12-16 13:37:08.757 INFO   [F761B5\9A1005] Job 'F761B5\9A1005' finished with state: COMPLETED (elapsed: 54.31 seconds, finished at UTC: 2026-12-16T10:07:08.757855Z).
+2026-12-16 13:37:08.811 INFO   Saving output file '/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/isolated-psfb/reports/signal-routing.ses' (SES)...
+2026-12-16 13:37:08.812 INFO   Successfully saved output file '/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/isolated-psfb/reports/signal-routing.ses' (42815 bytes).

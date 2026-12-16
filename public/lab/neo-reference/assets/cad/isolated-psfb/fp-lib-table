@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "NeoReference") (type "KiCad") (uri "${KIPRJMOD}/lib/NeoReference.pretty") (options "") (descr "Independent reference controlled native library")))

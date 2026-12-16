@@ -1,0 +1,18 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: independent isolated psfb; coupled linear windings and explicit assumed leakage
+
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  9.80000e-02
+ Reference value :  9.85562e-02
+ Reference value :  9.91190e-02
+ Reference value :  9.96449e-02
+No. of Data Rows : 32299
+ngspice-47 done
+

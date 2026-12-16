@@ -1,0 +1,261 @@
+{
+  "id": "bridge-230v-50hz",
+  "stage": "bridge",
+  "status": "passed",
+  "expected_outcome": "pass",
+  "parameters": {
+    "grid": 230,
+    "hz": 50,
+    "power": 2500,
+    "load_step": false,
+    "inhibit": false
+  },
+  "measurement": {
+    "start_s": 0.04,
+    "stop_s": 0.08,
+    "maximum_step_s": 2.5e-07,
+    "aliases": [
+      "grid_v",
+      "grid_a",
+      "reference_a",
+      "filter_v",
+      "cap_v",
+      "control_integral_v",
+      "carrier_v",
+      "leg_a_v",
+      "leg_b_v",
+      "delay_gah_v",
+      "delay_gal_v",
+      "delay_gbh_v",
+      "delay_gbl_v",
+      "bridge_v",
+      "converter_a",
+      "input_a",
+      "modulation",
+      "gate_a_hi",
+      "gate_a_lo",
+      "gate_b_hi",
+      "gate_b_lo"
+    ],
+    "plot": [
+      "grid_v",
+      "grid_a"
+    ],
+    "boundary": "Ideal stiff420V link and ideal sinusoidal voltage-grid source; continuous PI/feedforward current loop, exact phase reference, no PLL, digitaldelay, impedance sweep or anti-islanding validation.",
+    "actual_samples": 296338,
+    "published_sampling": {
+      "method": "uniform-time linear interpolation between actual adaptive ngspice samples; not an averaged behavioral replacement",
+      "samples": 40000,
+      "published_vectors": [
+        "time",
+        "grid_v",
+        "grid_a",
+        "reference_a",
+        "filter_v",
+        "bridge_v",
+        "converter_a",
+        "input_a",
+        "modulation"
+      ],
+      "step_s": 1e-06,
+      "value_significant_digits": 10,
+      "time_significant_digits": 17,
+      "edge_window_s": [
+        2.5000000000000005e-13,
+        0.0001
+      ],
+      "edge_stress_window_s": null,
+      "edge_method": "Fresh25ns ngspice replay from exact actual coarse L/C/controller/delay state and absolute stimulus phase; actual fine points, not interpolated coarse gaps.",
+      "audit_limitations": "Fixed-time samples can alias narrow switching input-current pulses. Exact power/edge measurements use full adaptive trace; reproduce or inspect private original for strict audit.",
+      "coarse_candidate_edge_window_s": [
+        0.07497383455499407,
+        0.07507368757660332
+      ],
+      "edge_absolute_window_s": [
+        0.07497383455524406,
+        0.07507383455499407
+      ]
+    },
+    "metric_resolution": {
+      "rms_power_phase": "Full native grid cycles with 2.5e-07s maximum solverstep",
+      "deadtime_nonoverlap": "Fresh25ns worst-current four-carrier-period native replay plus all coarse sampled overlap checks",
+      "converter_peak": "Maximum observed across coarse and fine native traces"
+    }
+  },
+  "edge_replay": {
+    "checkpoint": {
+      "source_trace_sha256": "ffae088231baeafb0666d957816ee967dfb758a586508123dac42a0fc5698617",
+      "source_sample_index": 259022,
+      "absolute_start_s": 0.07497383455499407,
+      "absolute_end_s": 0.07507383455499407,
+      "state": {
+        "leg_a_v": 422.5650870021043,
+        "leg_b_v": 419.0226121579186,
+        "converter_a": -15.514070904204871,
+        "grid_a": -15.135197789562232,
+        "cap_v": -322.868673715042,
+        "control_integral_v": -5.553826591440256,
+        "delay_gah_v": 1.215627965227962,
+        "delay_gal_v": 0.2809792644491962,
+        "delay_gbh_v": 4.99995024814049,
+        "delay_gbl_v": -4.975185951049411e-05
+      },
+      "node_guesses": {
+        "bus": 420.0,
+        "a": 422.5650870021043,
+        "b": 419.0226121579186,
+        "c": 94.37323480405729,
+        "cf": 96.15393844287661,
+        "grd": 93.764482019985
+      }
+    },
+    "measurement": {
+      "start_s": 0,
+      "stop_s": 0.0001,
+      "maximum_step_s": 2.5e-08,
+      "aliases": [
+        "grid_v",
+        "grid_a",
+        "reference_a",
+        "filter_v",
+        "cap_v",
+        "control_integral_v",
+        "carrier_v",
+        "leg_a_v",
+        "leg_b_v",
+        "delay_gah_v",
+        "delay_gal_v",
+        "delay_gbh_v",
+        "delay_gbl_v",
+        "bridge_v",
+        "converter_a",
+        "input_a",
+        "modulation",
+        "gate_a_hi",
+        "gate_a_lo",
+        "gate_b_hi",
+        "gate_b_lo"
+      ],
+      "plot": [
+        "grid_v",
+        "grid_a"
+      ],
+      "boundary": "Ideal stiff420V link and ideal sinusoidal voltage-grid source; continuous PI/feedforward current loop, exact phase reference, no PLL, digitaldelay, impedance sweep or anti-islanding validation."
+    },
+    "private_adaptive_trace": {
+      "path": "dist/lab/neo-reference-raw/neo-switching-xd3w8fm6/bridge-230v-50hz/fine-native.tsv.gz",
+      "bytes": 642872,
+      "sha256": "841a8460a23ad1453c2fa689076e378e05297a3fcd6c795f359bd7b374b1b9a6",
+      "uncompressed_bytes": 2377565,
+      "uncompressed_sha256": "2817ac8bf7944e35118753bc7a52d9ed702397f12e6780dab8aba251841f7d07",
+      "published": false
+    },
+    "initial_state_absolute_errors": {
+      "leg_a_v": 0.0012608449630420182,
+      "leg_b_v": 5.966683147562435e-09,
+      "converter_a": 8.224220238162161e-08,
+      "grid_a": 5.250697654446412e-10,
+      "cap_v": 4.30537738793646e-08,
+      "control_integral_v": 4.723386126670448e-10,
+      "delay_gah_v": 3.1583896880071904e-06,
+      "delay_gal_v": 1.241523734124561e-05,
+      "delay_gbh_v": 0.0,
+      "delay_gbl_v": 0.0
+    },
+    "phase_equivalence": "Grid/controller time is local+absolute_start_s; carrierPWL is the identical original triangle with20ns top/bottom holds. Every conservedL/C/Coss/control/delay state comes from one exact coarse native sample.",
+    "metric_scope": "Fresh25ns four-carrier-period worst-current inspection; not a full-cycle timing or physical driver qualification."
+  },
+  "metrics": {
+    "grid_rms_v": 230.00000402605872,
+    "grid_rms_a": 10.71116827475954,
+    "output_power_w": 2463.099792390962,
+    "input_power_w": 2502.2216617026784,
+    "target_power_w": 2500,
+    "power_factor": 0.9998096444727895,
+    "fundamental_rms_a": 10.710318143926669,
+    "residual_distortion_ratio": 0.012599848225455143,
+    "current_phase_degrees": -0.8536119341731105,
+    "current_tracking_error_rms_a": 0.26346578456125985,
+    "converter_peak_a": 15.793120437423685,
+    "modulation_peak": 0.8118914792013969,
+    "gate_overlap": false,
+    "minimum_gate_deadtime_s": 1.941038426911244e-07
+  },
+  "checks": [
+    {
+      "id": "grid-source",
+      "actual": 230.00000402605872,
+      "passed": true,
+      "criterion": "Actual ideal grid-source waveform matches caseVrms"
+    },
+    {
+      "id": "no-gate-overlap",
+      "actual": false,
+      "passed": true,
+      "criterion": "No simultaneous gate commands on either Hbridge leg"
+    },
+    {
+      "id": "gate-deadtime",
+      "actual": 1.941038426911244e-07,
+      "passed": true,
+      "criterion": "Actual threshold crossings preserve at least80% of specified200ns command deadtime"
+    },
+    {
+      "id": "power-tracking",
+      "actual": 2463.099792390962,
+      "passed": true,
+      "criterion": "Measured active injection within5% of requested model command"
+    },
+    {
+      "id": "current-tracking",
+      "actual": 0.26346578456125985,
+      "passed": true,
+      "criterion": "Actual LCL grid-current RMS tracking error below0.6A"
+    },
+    {
+      "id": "phase-power-factor",
+      "actual": 0.9998096444727895,
+      "passed": true,
+      "criterion": "Ideal known-phase model PF>0.995, not PLL/grid-code evidence"
+    },
+    {
+      "id": "residual-distortion",
+      "actual": 0.012599848225455143,
+      "passed": true,
+      "criterion": "Wideband residual-to-fundamental RMS<6%; not a standardizedTHD measurement"
+    },
+    {
+      "id": "current-target",
+      "actual": 15.793120437423685,
+      "passed": true,
+      "criterion": "Measured converter-side peak below25A model magnetic target"
+    },
+    {
+      "id": "dc-power-direction",
+      "actual": 2502.2216617026784,
+      "passed": true,
+      "criterion": "Actual DC input supplies AC injection; no efficiency qualification"
+    }
+  ],
+  "private_adaptive_trace": {
+    "path": "dist/lab/neo-reference-raw/neo-switching-xd3w8fm6/bridge-230v-50hz/native.tsv.gz",
+    "bytes": 50502010,
+    "sha256": "ce917df545710112aaefb0b930b55d2f517ba6de09a9a66628c3e536dc2f144a",
+    "uncompressed_bytes": 163282789,
+    "uncompressed_sha256": "ffae088231baeafb0666d957816ee967dfb758a586508123dac42a0fc5698617",
+    "published": false,
+    "reproduce_command": "python3 scripts/lab/neo-reference-simulate.py --case bridge-230v-50hz --output dist/lab/neo-reference-reproduce/bridge-230v-50hz"
+  },
+  "raw_trace_sha256": "ffae088231baeafb0666d957816ee967dfb758a586508123dac42a0fc5698617",
+  "files": {
+    "deck": "cases/bridge-230v-50hz/circuit.cir",
+    "log": "cases/bridge-230v-50hz/ngspice.log",
+    "waveform": "cases/bridge-230v-50hz/waveform.csv",
+    "raw_waveform": "cases/bridge-230v-50hz/audit-waveform.tsv.gz",
+    "edge_waveform": "cases/bridge-230v-50hz/edge-waveform.tsv.gz",
+    "fine_deck": "cases/bridge-230v-50hz/fine-edge/circuit.cir",
+    "fine_log": "cases/bridge-230v-50hz/fine-edge/ngspice.log",
+    "metrics": "cases/bridge-230v-50hz/metrics.json",
+    "plot": "cases/bridge-230v-50hz/waveform.svg"
+  }
+}

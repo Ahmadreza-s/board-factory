@@ -50,6 +50,7 @@ import { deliverableRoleLabels } from './deliverable-roles';
 import { PreviewDeliverables } from './PreviewDeliverables';
 import { ComponentInventory } from './ComponentInventory';
 import { ReferenceProject } from './ReferenceProject';
+import { NeoReferenceProject } from './NeoReferenceProject';
 import { isReferenceProject } from './reference-project';
 import { samePromptRequest } from './prompt-state';
 import { LibraryCandidates, ReviewedSkill } from './LibraryCandidates';
@@ -125,15 +126,17 @@ const message = (reason: unknown) =>
   reason instanceof Error ? reason.message : 'The request could not be completed.';
 const human = (value: string) => value.replaceAll('_', ' ').replace(/^\w/, (c) => c.toUpperCase());
 const projectStateLabel = (value: string, kind?: ProjectSummary['kind']) =>
-  kind === 'source_study'
-    ? 'Source study'
-    : ({
-        ready: 'Brief ready',
-        draft: 'Draft brief',
-        succeeded: 'Native checks passed',
-        needs_clarification: 'Needs answers',
-        unsupported: 'Unsupported brief',
-      }[value] ?? human(value));
+  kind === 'reference_design'
+    ? 'Independent reference'
+    : kind === 'source_study'
+      ? 'Source study'
+      : ({
+          ready: 'Brief ready',
+          draft: 'Draft brief',
+          succeeded: 'Native checks passed',
+          needs_clarification: 'Needs answers',
+          unsupported: 'Unsupported brief',
+        }[value] ?? human(value));
 const date = (value: string) =>
   new Intl.DateTimeFormat('en', {
     month: 'short',
@@ -500,9 +503,10 @@ function Dashboard({
         (filter === 'active' && ['queued', 'running', 'cancelling'].includes(project.state)) ||
         (filter === 'ready' && ['ready', 'succeeded'].includes(project.state)) ||
         (filter === 'attention' &&
-          project.kind !== 'source_study' &&
+          (project.kind ?? 'board') === 'board' &&
           ['needs_clarification', 'unsupported', 'failed'].includes(project.state)) ||
         (filter === 'studies' && project.kind === 'source_study') ||
+        (filter === 'references' && project.kind === 'reference_design') ||
         (filter === 'draft' && project.state === 'draft');
       return matchesSearch && matchesState;
     })
@@ -594,6 +598,7 @@ function Dashboard({
                   { value: 'ready', label: 'Ready for review' },
                   { value: 'attention', label: 'Needs attention' },
                   { value: 'studies', label: 'Source studies' },
+                  { value: 'references', label: 'Independent designs' },
                   { value: 'draft', label: 'Draft briefs' },
                 ]}
                 size="sm"
@@ -631,7 +636,7 @@ function Dashboard({
                     </span>
                     <Badge
                       tone={
-                        project.kind === 'source_study'
+                        project.kind === 'source_study' || project.kind === 'reference_design'
                           ? 'blue'
                           : ['running', 'queued'].includes(project.state)
                             ? 'blue'
@@ -647,9 +652,11 @@ function Dashboard({
                   </div>
                   <h3 dir="auto">{project.title}</h3>
                   <p>
-                    {project.kind === 'source_study'
-                      ? 'Source-backed analysis & deliverables'
-                      : 'Technical brief & engineering evidence'}
+                    {project.kind === 'reference_design'
+                      ? 'Independent CAD, simulation & verification evidence'
+                      : project.kind === 'source_study'
+                        ? 'Source-backed analysis & deliverables'
+                        : 'Technical brief & engineering evidence'}
                   </p>
                   <div className="project-card-meta">
                     <span>Brief v{project.version}</span>
@@ -657,11 +664,13 @@ function Dashboard({
                   </div>
                   <div className="project-card-bottom">
                     <span>
-                      {project.kind === 'source_study'
-                        ? 'Open analysis and deliverables'
-                        : project.latest_run_id
-                          ? 'Open design and run evidence'
-                          : 'Continue the technical brief'}
+                      {project.kind === 'reference_design'
+                        ? 'Open design, tests and deliverables'
+                        : project.kind === 'source_study'
+                          ? 'Open analysis and deliverables'
+                          : project.latest_run_id
+                            ? 'Open design and run evidence'
+                            : 'Continue the technical brief'}
                     </span>
                     <ArrowRight size={16} />
                   </div>
@@ -1516,6 +1525,8 @@ function ProjectWorkspace({
         </button>
       </div>
     );
+  if (project.request.documents?.some((document) => document.id === 'neo-reference-design-basis'))
+    return <NeoReferenceProject project={project} onBack={() => navigate()} />;
   if (isReferenceProject(project.request.documents))
     return <ReferenceProject project={project} onBack={() => navigate()} />;
   const currentPlan =

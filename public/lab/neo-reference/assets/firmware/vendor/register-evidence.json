@@ -1,0 +1,34 @@
+{
+  "reference_manual": "https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+  "device_datasheet": "https://www.st.com/resource/en/datasheet/stm32g474ve.pdf",
+  "hal_repository_revision": "a6001282dfacfff57e9710250f15e4333b578865",
+  "official_definition_evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/STMicroelectronics/stm32g4xx-hal-driver/a6001282dfacfff57e9710250f15e4333b578865/Inc/stm32g4xx_ll_adc.h",
+      "sha256": "c76242a6b0786d4f4f9f8c1b534350702cbf98b154f654d4b53d0684e92493a9",
+      "definitions": {
+        "LL_ADC_REG_TRIG_EXT_HRTIM_TRG1": "(ADC_CFGR_EXTSEL_4 | ADC_CFGR_EXTSEL_2 |  ADC_CFGR_EXTSEL_0 | ADC_REG_TRIG_EXT_EDGE_DEFAULT)    /*!< ADC group regular"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/STMicroelectronics/stm32g4xx-hal-driver/a6001282dfacfff57e9710250f15e4333b578865/Inc/stm32g4xx_ll_dmamux.h",
+      "sha256": "ae7fa0016736254d0bef8527893ac93bbe5ff6a740aae7438431ac65dc6a0d0c",
+      "definitions": {
+        "LL_DMAMUX_REQ_ADC1": "0x00000005U  /*!< DMAMUX ADC1 request        */"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/STMicroelectronics/stm32g4xx-hal-driver/a6001282dfacfff57e9710250f15e4333b578865/Inc/stm32g4xx_ll_hrtim.h",
+      "sha256": "5541a3205f0f7d2bae1a10ed24a2a951da8bb091ff0a9945306e3aa5056d33f2",
+      "definitions": {
+        "LL_HRTIM_PRESCALERRATIO_MUL32": "0x00000000U              /*!< fHRCK: fHRTIM x 32 = 4.608 GHz - Resolution: 217 ps - Min PWM frequency: 70.3 kHz (fHRTIM=144MHz)      */",
+        "LL_HRTIM_PRESCALERRATIO_MUL16": "((uint32_t)0x00000001U)  /*!< fHRCK: fHRTIM x 16 = 2.304 GHz - Resolution: 434 ps - Min PWM frequency: 35.1 KHz (fHRTIM=144MHz)      */"
+      }
+    }
+  ],
+  "notes": [
+    "Numeric ADC1 regular trigger selector21=HRTIM_TRG1 and DMAMUX ADC1 request5 checked against official ST LL headers.",
+    "No ST HAL implementation is linked. Register definitions use the pinned Apache-2.0 ST device header.",
+    "RM0440 deadtime formula:tDTG=2^DTPRSC*tHRTIM/8. At128MHz,DTPRSC0,154ticks>=150ns,205ticks>=200ns."
+  ]
+}

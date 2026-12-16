@@ -1,0 +1,1676 @@
+{
+  "schema_version": 1,
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "boards": [
+    {
+      "id": "mppt-boost",
+      "quantity": 4,
+      "components": [
+        {
+          "reference": "J3011",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "PV_P"
+          }
+        },
+        {
+          "reference": "J3012",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "LV_GND"
+          }
+        },
+        {
+          "reference": "J3021",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "LV80_P"
+          }
+        },
+        {
+          "reference": "J3022",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "LV_GND"
+          }
+        },
+        {
+          "reference": "J3031",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "PV_P"
+          }
+        },
+        {
+          "reference": "J3032",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "BOOST_SW"
+          }
+        },
+        {
+          "reference": "L301",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "PV_P",
+            "2": "BOOST_SW"
+          }
+        },
+        {
+          "reference": "Q301",
+          "mpn": "IPT034N15NM6",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1",
+          "pins": {
+            "1": "30_GH",
+            "2": "BOOST_SW",
+            "3": "LV80_P"
+          }
+        },
+        {
+          "reference": "Q302",
+          "mpn": "IPT034N15NM6",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1",
+          "pins": {
+            "1": "30_GL",
+            "2": "LV_GND",
+            "3": "BOOST_SW"
+          }
+        },
+        {
+          "reference": "U301",
+          "mpn": "UCC27211ADRMR",
+          "on_board": true,
+          "footprint": "NeoReference:Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm",
+          "pins": {
+            "1": "BIAS12_LV",
+            "2": "30_HB",
+            "3": "30_HO",
+            "4": "BOOST_SW",
+            "5": "30_PERMITTED_H",
+            "6": "30_PERMITTED_L",
+            "7": "LV_GND",
+            "8": "30_LO",
+            "9": "LV_GND"
+          }
+        },
+        {
+          "reference": "U302",
+          "mpn": "SN74LVC08APWR",
+          "on_board": true,
+          "footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+          "pins": {
+            "1": "PWM_H_PERMITTED",
+            "2": "30_VALID",
+            "3": "30_PERMITTED_H",
+            "4": "PWM_L_PERMITTED",
+            "5": "30_VALID",
+            "6": "30_PERMITTED_L",
+            "7": "LV_GND",
+            "8": "30_VALID",
+            "9": "GATE_ENABLE",
+            "10": "FAULT_N",
+            "12": "LV_GND",
+            "13": "LV_GND",
+            "14": "3V3_LV"
+          }
+        },
+        {
+          "reference": "R301",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "30_HO",
+            "2": "30_GH"
+          }
+        },
+        {
+          "reference": "R302",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "30_LO",
+            "2": "30_GL"
+          }
+        },
+        {
+          "reference": "R303",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "30_GH",
+            "2": "BOOST_SW"
+          }
+        },
+        {
+          "reference": "R304",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "30_GL",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R305",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "PWM_H_PERMITTED",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R306",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "PWM_L_PERMITTED",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R307",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GATE_ENABLE",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R308",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "FAULT_N",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R309",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "30_PERMITTED_H",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R3010",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "30_PERMITTED_L",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "C301",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "30_HB",
+            "2": "BOOST_SW"
+          }
+        },
+        {
+          "reference": "C302",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "BIAS12_LV",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "C303",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "BIAS12_LV",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "C304",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "3V3_LV",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "J304",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical",
+          "pins": {
+            "1": "3V3_LV",
+            "2": "LV_GND",
+            "3": "PWM_H_PERMITTED",
+            "4": "PWM_L_PERMITTED",
+            "5": "GATE_ENABLE",
+            "6": "FAULT_N",
+            "7": "BIAS12_LV",
+            "8": "LV_GND"
+          }
+        },
+        {
+          "reference": "C305",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "LV80_P",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "C306",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "PV_P",
+            "2": "LV_GND"
+          }
+        }
+      ],
+      "package_intrinsic_source_connections": []
+    },
+    {
+      "id": "isolated-psfb",
+      "quantity": 1,
+      "components": [
+        {
+          "reference": "J4011",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "LV80_P"
+          }
+        },
+        {
+          "reference": "J4012",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "LV_GND"
+          }
+        },
+        {
+          "reference": "Q401",
+          "mpn": "IPT034N15NM6",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1",
+          "pins": {
+            "1": "40_GH",
+            "2": "PSFB_A",
+            "3": "LV80_P"
+          }
+        },
+        {
+          "reference": "Q402",
+          "mpn": "IPT034N15NM6",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1",
+          "pins": {
+            "1": "40_GL",
+            "2": "LV_GND",
+            "3": "PSFB_A"
+          }
+        },
+        {
+          "reference": "U401",
+          "mpn": "UCC27211ADRMR",
+          "on_board": true,
+          "footprint": "NeoReference:Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm",
+          "pins": {
+            "1": "BIAS12_LV",
+            "2": "40_HB",
+            "3": "40_HO",
+            "4": "PSFB_A",
+            "5": "40_PERMITTED_H",
+            "6": "40_PERMITTED_L",
+            "7": "LV_GND",
+            "8": "40_LO",
+            "9": "LV_GND"
+          }
+        },
+        {
+          "reference": "U402",
+          "mpn": "SN74LVC08APWR",
+          "on_board": true,
+          "footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+          "pins": {
+            "1": "PSFB_AH_PERMITTED",
+            "2": "40_VALID",
+            "3": "40_PERMITTED_H",
+            "4": "PSFB_AL_PERMITTED",
+            "5": "40_VALID",
+            "6": "40_PERMITTED_L",
+            "7": "LV_GND",
+            "8": "40_VALID",
+            "9": "GATE_ENABLE",
+            "10": "FAULT_N",
+            "12": "LV_GND",
+            "13": "LV_GND",
+            "14": "3V3_LV"
+          }
+        },
+        {
+          "reference": "R401",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "40_HO",
+            "2": "40_GH"
+          }
+        },
+        {
+          "reference": "R402",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "40_LO",
+            "2": "40_GL"
+          }
+        },
+        {
+          "reference": "R403",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "40_GH",
+            "2": "PSFB_A"
+          }
+        },
+        {
+          "reference": "R404",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "40_GL",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R405",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "PSFB_AH_PERMITTED",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R406",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "PSFB_AL_PERMITTED",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R407",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GATE_ENABLE",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R408",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "FAULT_N",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R409",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "40_PERMITTED_H",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R4010",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "40_PERMITTED_L",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "C401",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "40_HB",
+            "2": "PSFB_A"
+          }
+        },
+        {
+          "reference": "C402",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "BIAS12_LV",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "C403",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "BIAS12_LV",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "C404",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "3V3_LV",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "Q411",
+          "mpn": "IPT034N15NM6",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1",
+          "pins": {
+            "1": "41_GH",
+            "2": "PSFB_B",
+            "3": "LV80_P"
+          }
+        },
+        {
+          "reference": "Q412",
+          "mpn": "IPT034N15NM6",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1",
+          "pins": {
+            "1": "41_GL",
+            "2": "LV_GND",
+            "3": "PSFB_B"
+          }
+        },
+        {
+          "reference": "U411",
+          "mpn": "UCC27211ADRMR",
+          "on_board": true,
+          "footprint": "NeoReference:Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm",
+          "pins": {
+            "1": "BIAS12_LV",
+            "2": "41_HB",
+            "3": "41_HO",
+            "4": "PSFB_B",
+            "5": "41_PERMITTED_H",
+            "6": "41_PERMITTED_L",
+            "7": "LV_GND",
+            "8": "41_LO",
+            "9": "LV_GND"
+          }
+        },
+        {
+          "reference": "U412",
+          "mpn": "SN74LVC08APWR",
+          "on_board": true,
+          "footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+          "pins": {
+            "1": "PSFB_BH_PERMITTED",
+            "2": "41_VALID",
+            "3": "41_PERMITTED_H",
+            "4": "PSFB_BL_PERMITTED",
+            "5": "41_VALID",
+            "6": "41_PERMITTED_L",
+            "7": "LV_GND",
+            "8": "41_VALID",
+            "9": "GATE_ENABLE",
+            "10": "FAULT_N",
+            "12": "LV_GND",
+            "13": "LV_GND",
+            "14": "3V3_LV"
+          }
+        },
+        {
+          "reference": "R411",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "41_HO",
+            "2": "41_GH"
+          }
+        },
+        {
+          "reference": "R412",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "41_LO",
+            "2": "41_GL"
+          }
+        },
+        {
+          "reference": "R413",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "41_GH",
+            "2": "PSFB_B"
+          }
+        },
+        {
+          "reference": "R414",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "41_GL",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R415",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "PSFB_BH_PERMITTED",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R416",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "PSFB_BL_PERMITTED",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R417",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GATE_ENABLE",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R418",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "FAULT_N",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R419",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "41_PERMITTED_H",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "R4110",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "41_PERMITTED_L",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "C411",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "41_HB",
+            "2": "PSFB_B"
+          }
+        },
+        {
+          "reference": "C412",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "BIAS12_LV",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "C413",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "BIAS12_LV",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "C414",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "3V3_LV",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "J402",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x10_P2.54mm_Vertical",
+          "pins": {
+            "1": "3V3_LV",
+            "2": "LV_GND",
+            "3": "PSFB_AH_PERMITTED",
+            "4": "PSFB_AL_PERMITTED",
+            "5": "PSFB_BH_PERMITTED",
+            "6": "PSFB_BL_PERMITTED",
+            "7": "GATE_ENABLE",
+            "8": "FAULT_N",
+            "9": "BIAS12_LV",
+            "10": "LV_GND"
+          }
+        },
+        {
+          "reference": "C420",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "PSFB_A",
+            "2": "PRI_A"
+          }
+        },
+        {
+          "reference": "J4031",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "PSFB_A"
+          }
+        },
+        {
+          "reference": "J4032",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "PRI_A"
+          }
+        },
+        {
+          "reference": "T401",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "PRI_A",
+            "2": "PSFB_B",
+            "3": "SEC_A",
+            "4": "SEC_B"
+          }
+        },
+        {
+          "reference": "J4041",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "PRI_A"
+          }
+        },
+        {
+          "reference": "J4042",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "PSFB_B"
+          }
+        },
+        {
+          "reference": "J4051",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "SEC_A"
+          }
+        },
+        {
+          "reference": "J4052",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "SEC_B"
+          }
+        },
+        {
+          "reference": "D401",
+          "mpn": "C6D10170H",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_THT__TO-247-2_Vertical",
+          "pins": {
+            "1": "RECT_P",
+            "2": "SEC_A"
+          }
+        },
+        {
+          "reference": "D402",
+          "mpn": "C6D10170H",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_THT__TO-247-2_Vertical",
+          "pins": {
+            "1": "RECT_P",
+            "2": "SEC_B"
+          }
+        },
+        {
+          "reference": "D403",
+          "mpn": "C6D10170H",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_THT__TO-247-2_Vertical",
+          "pins": {
+            "1": "SEC_A",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "D404",
+          "mpn": "C6D10170H",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_THT__TO-247-2_Vertical",
+          "pins": {
+            "1": "SEC_B",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "L401",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "RECT_P",
+            "2": "HV420_P"
+          }
+        },
+        {
+          "reference": "J4061",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "RECT_P"
+          }
+        },
+        {
+          "reference": "J4062",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "HV420_P"
+          }
+        },
+        {
+          "reference": "C430",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "HV420_P",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "R430",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_THT__R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal",
+          "pins": {
+            "1": "HV420_P",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "C431",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "HV420_P",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "R431",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_THT__R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal",
+          "pins": {
+            "1": "HV420_P",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "J4071",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "HV420_P"
+          }
+        },
+        {
+          "reference": "J4072",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "C440",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "LV80_P",
+            "2": "LV_GND"
+          }
+        },
+        {
+          "reference": "J4081",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "LV80_P"
+          }
+        },
+        {
+          "reference": "J4082",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "LV_GND"
+          }
+        },
+        {
+          "reference": "R450",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "SEC_A",
+            "2": "SNUBBER_MID"
+          }
+        },
+        {
+          "reference": "C450",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "SNUBBER_MID",
+            "2": "SEC_B"
+          }
+        }
+      ],
+      "package_intrinsic_source_connections": []
+    },
+    {
+      "id": "grid-inverter",
+      "quantity": 1,
+      "components": [
+        {
+          "reference": "J5011",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "HV420_P"
+          }
+        },
+        {
+          "reference": "J5012",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "Q501",
+          "mpn": "SCT040H65G3-7",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8",
+          "pins": {
+            "1": "GAH",
+            "2": "K_A",
+            "3": "H_A",
+            "4": "H_A",
+            "5": "H_A",
+            "6": "H_A",
+            "7": "H_A",
+            "8": "HV420_P"
+          }
+        },
+        {
+          "reference": "Q502",
+          "mpn": "SCT040H65G3-7",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8",
+          "pins": {
+            "1": "GAL",
+            "2": "K_NA",
+            "3": "HV_DC_N",
+            "4": "HV_DC_N",
+            "5": "HV_DC_N",
+            "6": "HV_DC_N",
+            "7": "HV_DC_N",
+            "8": "H_A"
+          }
+        },
+        {
+          "reference": "U501",
+          "mpn": "UCC21520DWR",
+          "on_board": true,
+          "footprint": "NeoReference:Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm",
+          "pins": {
+            "1": "GRID_PWM_AH_PERMITTED",
+            "2": "GRID_PWM_AL_PERMITTED",
+            "3": "3V3_HV",
+            "4": "HV_DC_N",
+            "5": "GRID_DISABLE",
+            "6": "DT_A",
+            "8": "3V3_HV",
+            "9": "K_NA",
+            "10": "OUT_AL",
+            "11": "BIAS18_LOW",
+            "14": "K_A",
+            "15": "OUT_AH",
+            "16": "BIAS18_A"
+          }
+        },
+        {
+          "reference": "R501",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "OUT_AH",
+            "2": "GAH"
+          }
+        },
+        {
+          "reference": "R502",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "OUT_AL",
+            "2": "GAL"
+          }
+        },
+        {
+          "reference": "R503",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GAH",
+            "2": "K_A"
+          }
+        },
+        {
+          "reference": "R504",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GAL",
+            "2": "K_NA"
+          }
+        },
+        {
+          "reference": "R505",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GRID_DISABLE",
+            "2": "3V3_HV"
+          }
+        },
+        {
+          "reference": "R506",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "DT_A",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "R507",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GRID_PWM_AH_PERMITTED",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "R508",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GRID_PWM_AL_PERMITTED",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "C501",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "BIAS18_A",
+            "2": "K_A"
+          }
+        },
+        {
+          "reference": "C502",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "BIAS18_LOW",
+            "2": "K_NA"
+          }
+        },
+        {
+          "reference": "C503",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "3V3_HV",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "J509",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+          "pins": {
+            "1": "BIAS18_A",
+            "2": "K_A"
+          }
+        },
+        {
+          "reference": "Q511",
+          "mpn": "SCT040H65G3-7",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8",
+          "pins": {
+            "1": "GBH",
+            "2": "K_B",
+            "3": "H_B",
+            "4": "H_B",
+            "5": "H_B",
+            "6": "H_B",
+            "7": "H_B",
+            "8": "HV420_P"
+          }
+        },
+        {
+          "reference": "Q512",
+          "mpn": "SCT040H65G3-7",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8",
+          "pins": {
+            "1": "GBL",
+            "2": "K_NB",
+            "3": "HV_DC_N",
+            "4": "HV_DC_N",
+            "5": "HV_DC_N",
+            "6": "HV_DC_N",
+            "7": "HV_DC_N",
+            "8": "H_B"
+          }
+        },
+        {
+          "reference": "U511",
+          "mpn": "UCC21520DWR",
+          "on_board": true,
+          "footprint": "NeoReference:Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm",
+          "pins": {
+            "1": "GRID_PWM_BH_PERMITTED",
+            "2": "GRID_PWM_BL_PERMITTED",
+            "3": "3V3_HV",
+            "4": "HV_DC_N",
+            "5": "GRID_DISABLE",
+            "6": "DT_B",
+            "8": "3V3_HV",
+            "9": "K_NB",
+            "10": "OUT_BL",
+            "11": "BIAS18_LOW",
+            "14": "K_B",
+            "15": "OUT_BH",
+            "16": "BIAS18_B"
+          }
+        },
+        {
+          "reference": "R511",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "OUT_BH",
+            "2": "GBH"
+          }
+        },
+        {
+          "reference": "R512",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "OUT_BL",
+            "2": "GBL"
+          }
+        },
+        {
+          "reference": "R513",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GBH",
+            "2": "K_B"
+          }
+        },
+        {
+          "reference": "R514",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GBL",
+            "2": "K_NB"
+          }
+        },
+        {
+          "reference": "R515",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GRID_DISABLE",
+            "2": "3V3_HV"
+          }
+        },
+        {
+          "reference": "R516",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "DT_B",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "R517",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GRID_PWM_BH_PERMITTED",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "R518",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GRID_PWM_BL_PERMITTED",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "C511",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "BIAS18_B",
+            "2": "K_B"
+          }
+        },
+        {
+          "reference": "C512",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "BIAS18_LOW",
+            "2": "K_NB"
+          }
+        },
+        {
+          "reference": "C513",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "3V3_HV",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "J510",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+          "pins": {
+            "1": "BIAS18_B",
+            "2": "K_B"
+          }
+        },
+        {
+          "reference": "J502",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical",
+          "pins": {
+            "1": "3V3_HV",
+            "2": "HV_DC_N",
+            "3": "GRID_PWM_AH_PERMITTED",
+            "4": "GRID_PWM_AL_PERMITTED",
+            "5": "GRID_PWM_BH_PERMITTED",
+            "6": "GRID_PWM_BL_PERMITTED",
+            "7": "GATE_ENABLE",
+            "8": "FAULT_N"
+          }
+        },
+        {
+          "reference": "J503",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+          "pins": {
+            "1": "BIAS18_LOW",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "L501",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "H_A",
+            "2": "LCL_MID"
+          }
+        },
+        {
+          "reference": "R520",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "LCL_MID",
+            "2": "CF_HIGH"
+          }
+        },
+        {
+          "reference": "C520",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "CF_HIGH",
+            "2": "H_B"
+          }
+        },
+        {
+          "reference": "L502",
+          "mpn": null,
+          "on_board": false,
+          "footprint": "",
+          "pins": {
+            "1": "LCL_MID",
+            "2": "GRID_L_DRAFT"
+          }
+        },
+        {
+          "reference": "J5041",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "H_A"
+          }
+        },
+        {
+          "reference": "J5042",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "LCL_MID"
+          }
+        },
+        {
+          "reference": "J5051",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "LCL_MID"
+          }
+        },
+        {
+          "reference": "J5052",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "H_B"
+          }
+        },
+        {
+          "reference": "J5061",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "LCL_MID"
+          }
+        },
+        {
+          "reference": "J5062",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "GRID_L_DRAFT"
+          }
+        },
+        {
+          "reference": "J5071",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "GRID_L_DRAFT"
+          }
+        },
+        {
+          "reference": "J5072",
+          "mpn": "74650194",
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+          "pins": {
+            "1": "H_B"
+          }
+        },
+        {
+          "reference": "J508",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+          "pins": {
+            "1": "PE",
+            "2": "CHASSIS"
+          }
+        },
+        {
+          "reference": "C530",
+          "mpn": "MKP4O141006J00KSSD",
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_THT__C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4",
+          "pins": {
+            "1": "HV420_P",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "C531",
+          "mpn": "MKP4O141006J00KSSD",
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_THT__C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4",
+          "pins": {
+            "1": "HV420_P",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "U520",
+          "mpn": "SN74LVC08APWR",
+          "on_board": true,
+          "footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+          "pins": {
+            "1": "GATE_ENABLE",
+            "2": "FAULT_N",
+            "3": "GRID_VALID",
+            "4": "HV_DC_N",
+            "5": "HV_DC_N",
+            "7": "HV_DC_N",
+            "9": "HV_DC_N",
+            "10": "HV_DC_N",
+            "12": "HV_DC_N",
+            "13": "HV_DC_N",
+            "14": "3V3_HV"
+          }
+        },
+        {
+          "reference": "U521",
+          "mpn": "SN74LVC1G04DBVR",
+          "on_board": true,
+          "footprint": "NeoReference:Package_TO_SOT_SMD__SOT-23-5",
+          "pins": {
+            "2": "GRID_VALID",
+            "3": "HV_DC_N",
+            "4": "GRID_DISABLE",
+            "5": "3V3_HV"
+          }
+        },
+        {
+          "reference": "R540",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GATE_ENABLE",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "R541",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "FAULT_N",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "R542",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+          "pins": {
+            "1": "GRID_VALID",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "C540",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "3V3_HV",
+            "2": "HV_DC_N"
+          }
+        },
+        {
+          "reference": "C541",
+          "mpn": null,
+          "on_board": true,
+          "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+          "pins": {
+            "1": "3V3_HV",
+            "2": "HV_DC_N"
+          }
+        }
+      ],
+      "package_intrinsic_source_connections": [
+        {
+          "reference": "Q501",
+          "kelvin_pin": "2",
+          "power_source_pins": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "scope": "Internal die/source connection only; deliberately no external PCB net tie."
+        },
+        {
+          "reference": "Q502",
+          "kelvin_pin": "2",
+          "power_source_pins": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "scope": "Internal die/source connection only; deliberately no external PCB net tie."
+        },
+        {
+          "reference": "Q511",
+          "kelvin_pin": "2",
+          "power_source_pins": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "scope": "Internal die/source connection only; deliberately no external PCB net tie."
+        },
+        {
+          "reference": "Q512",
+          "kelvin_pin": "2",
+          "power_source_pins": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "scope": "Internal die/source connection only; deliberately no external PCB net tie."
+        }
+      ]
+    }
+  ],
+  "scope": "Independent native circuit contract for actual XML/pad review; external custom assemblies have empty footprints and no approved physical pin map."
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "sch",
+    "export",
+    "netlist",
+    "--format",
+    "kicadxml",
+    "--output",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/isolated-psfb/reports/netlist.xml",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_sch"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.328
+}

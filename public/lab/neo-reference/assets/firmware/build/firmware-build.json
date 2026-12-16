@@ -1,0 +1,351 @@
+{
+  "artifacts": [
+    {
+      "bytes": 33536,
+      "path": "grid-host.dylib",
+      "sha256": "d7df1697dd0dd42a370ba007856772b7454a571838208acefb6b3c916fdb96aa"
+    },
+    {
+      "bytes": 382,
+      "path": "grid-tests.json",
+      "sha256": "d8b3515a79a2032a8f0525f2d063ddce1fd8d1fb20db61b18b48372b9a4ae0fb"
+    },
+    {
+      "bytes": 52576,
+      "path": "host-control",
+      "sha256": "ba2413ac491de2736d3e33a6c94d6534764da31e5ba02516352fff46e626f12b"
+    },
+    {
+      "bytes": 34440,
+      "path": "host-grid",
+      "sha256": "5a07661019429ecd72fac7d8962a7e8f1630f07964eb2a8a839f402f09a635d4"
+    },
+    {
+      "bytes": 291,
+      "path": "host-tests.json",
+      "sha256": "40c1cadc5e37b6f5ca4693d7107e911fb3702bdda64e2db983a1a412dd9b80a5"
+    },
+    {
+      "bytes": 560,
+      "path": "hv/board-contract.h",
+      "sha256": "615eff054882429878d4a9ba77802666c04289b20d2aa25f8b0b793528d50c9b"
+    },
+    {
+      "bytes": 14758,
+      "path": "hv-elf.txt",
+      "sha256": "2e947f191945740d21a4da38754eb54a2c3e5cfc3d39d08715729d0e320d94a4"
+    },
+    {
+      "bytes": 35728,
+      "path": "hv-register-tests",
+      "sha256": "3140b1e12b875e60738a0c998b9ab8fcdd15b76abb98196f31d26749ecb28828"
+    },
+    {
+      "bytes": 54448,
+      "path": "hv-runtime-tests",
+      "sha256": "108a6c6a6f1e8054157b3e7b2f8e31294c6fcc2c24d8b7c9d47f8578aaa4cc08"
+    },
+    {
+      "bytes": 186,
+      "path": "hv-size.txt",
+      "sha256": "c6813fd92d09852fcb8d0b4e70edf20da881253c28d4ba3c1ae7400c8e2ff1ad"
+    },
+    {
+      "bytes": 15184,
+      "path": "hv.bin",
+      "sha256": "f8376e8d82db5c9f2300890a48f86247abfd1135955e68ed9957239582993028"
+    },
+    {
+      "bytes": 131056,
+      "path": "hv.elf",
+      "sha256": "e1c3cdcf2cc7c573ade5059059c3dcf7fa7ac37966c2ca8f051f1cf6f6793394"
+    },
+    {
+      "bytes": 35354,
+      "path": "hv.map",
+      "sha256": "0ab8b986468ce8697636dd83dabec4b33e518755d704e19c2b3cf0a0b18a9f6e"
+    },
+    {
+      "bytes": 908,
+      "path": "lv/board-contract.h",
+      "sha256": "ce33c7cdbc2fd7ff084779e6dfc937bef88e787a3c9e196d2267c4438555ce11"
+    },
+    {
+      "bytes": 14704,
+      "path": "lv-elf.txt",
+      "sha256": "679ffb800fa1f5394968a932313ec2dec73aebe0f82dc53d89351add3e4b91fc"
+    },
+    {
+      "bytes": 35888,
+      "path": "lv-register-tests",
+      "sha256": "bddd29980ba6b4e7fd52487ac3e036c9f2b4b396b4f6d7b0e29d893ae10a0633"
+    },
+    {
+      "bytes": 54304,
+      "path": "lv-runtime-tests",
+      "sha256": "b8708e6b2ae664ec9460526ee183ced2b2e8a1249ec91407b3f67c2f33dea044"
+    },
+    {
+      "bytes": 186,
+      "path": "lv-size.txt",
+      "sha256": "acb25a55c835469baaa16345ed6b3a59369689afb840c1b9cfad5b91be34c6c8"
+    },
+    {
+      "bytes": 15136,
+      "path": "lv.bin",
+      "sha256": "a8da92660eb6079da3fda618227fe12ac4a26f9e66b13647f52e62cba64cfcea"
+    },
+    {
+      "bytes": 130592,
+      "path": "lv.elf",
+      "sha256": "7cf010ed9461309877dd141be7f59d047a56726c69410544b3a004d4307097fc"
+    },
+    {
+      "bytes": 35354,
+      "path": "lv.map",
+      "sha256": "4ad6e039b55f1414d641fb0e6aa3b39f2d570bc7349c581debfda7b137672099"
+    }
+  ],
+  "build_options": {
+    "common": [
+      "-std=c11",
+      "-Os",
+      "-g",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-ffp-contract=off",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "physical_arming": 0,
+    "system_clock_hz": 128000000,
+    "target": [
+      "cortex-m4",
+      "thumb",
+      "fpv4-sp-d16",
+      "hard-float"
+    ]
+  },
+  "domains": {
+    "hv": {
+      "interrupt_vectors": {
+        "DMA1_Channel1_IRQHandler": {
+          "address": "0x8003019",
+          "irq": 11
+        },
+        "USART2_IRQHandler": {
+          "address": "0x8003071",
+          "irq": 38
+        },
+        "USART3_IRQHandler": {
+          "address": "0x800307d",
+          "irq": 39
+        }
+      },
+      "register_tests": {
+        "async_fault_unblanked": true,
+        "clock_failure_off": true,
+        "clock_gpio_hrtim_adc_dma_uart_register_configuration": true,
+        "default_off_under_run_request": true,
+        "hardware_peripheral_emulation": false,
+        "pc8_pc9_af3": true,
+        "status": "passed"
+      },
+      "runtime_tests": {
+        "adc_rails_and_dc_negative": true,
+        "arm_execution_time_measured": false,
+        "calibration_crc": true,
+        "deadline_and_progress_latch": true,
+        "dma_overrun_transfer_error_adc_overrun": true,
+        "duty_polarity_and_psfb_phase_transport": true,
+        "factory_invalid_keeps_off": true,
+        "fatal_runtime_clear_requires_reset": true,
+        "hardware_adc_or_pwm_emulated": false,
+        "live_zero_adc_voc_probe_and_dark_timeout": true,
+        "model_requires_explicit_host_flag": true,
+        "peer_crc_replay_and_permit_loss": true,
+        "permission_and_measurements_distinct": true,
+        "physical_outputs_always_disabled": true,
+        "ping_pong_dma_to_control_and_compare": true,
+        "status": "passed",
+        "systick_wrap_and_epoch_snapshot": true,
+        "uart_irq_mailbox": true
+      },
+      "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  15048\t    136\t   2136\t  17320\t   43a8\t/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/firmware/build/hv.elf\n",
+      "status": "compiled_default_off",
+      "vector_reset": "0x80031f5",
+      "vector_stack": "0x20010000"
+    },
+    "lv": {
+      "interrupt_vectors": {
+        "DMA1_Channel1_IRQHandler": {
+          "address": "0x8002fbd",
+          "irq": 11
+        },
+        "USART2_IRQHandler": {
+          "address": "0x8003015",
+          "irq": 38
+        },
+        "USART3_IRQHandler": {
+          "address": "0x8003021",
+          "irq": 39
+        }
+      },
+      "register_tests": {
+        "async_fault_unblanked": true,
+        "clock_failure_off": true,
+        "clock_gpio_hrtim_adc_dma_uart_register_configuration": true,
+        "default_off_under_run_request": true,
+        "hardware_peripheral_emulation": false,
+        "pc8_pc9_af3": true,
+        "status": "passed"
+      },
+      "runtime_tests": {
+        "adc_rails_and_dc_negative": true,
+        "arm_execution_time_measured": false,
+        "calibration_crc": true,
+        "deadline_and_progress_latch": true,
+        "dma_overrun_transfer_error_adc_overrun": true,
+        "duty_polarity_and_psfb_phase_transport": true,
+        "factory_invalid_keeps_off": true,
+        "fatal_runtime_clear_requires_reset": true,
+        "hardware_adc_or_pwm_emulated": false,
+        "live_zero_adc_voc_probe_and_dark_timeout": true,
+        "model_requires_explicit_host_flag": true,
+        "peer_crc_replay_and_permit_loss": true,
+        "permission_and_measurements_distinct": true,
+        "physical_outputs_always_disabled": true,
+        "ping_pong_dma_to_control_and_compare": true,
+        "status": "passed",
+        "systick_wrap_and_epoch_snapshot": true,
+        "uart_irq_mailbox": true
+      },
+      "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  15000\t    136\t   2136\t  17272\t   4378\t/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/firmware/build/lv.elf\n",
+      "status": "compiled_default_off",
+      "vector_reset": "0x8003199",
+      "vector_stack": "0x20010000"
+    }
+  },
+  "grid_tests": {
+    "apparent_power_and_invalid_q_limit": true,
+    "bounded_modulation": true,
+    "closed_loop_lcl_test": "separate_root_grid_sil",
+    "measured_delivery_ramp": true,
+    "physical_hil": false,
+    "pll_50_60hz_180_230_260v_cases": 6,
+    "reactive_50_60_leading_lagging_cases": 4,
+    "stale_trip_nan_latch": true,
+    "status": "passed",
+    "zero_delivery_does_not_dispatch_permission": true
+  },
+  "host_tests": {
+    "coupled_ready_handshake": true,
+    "fault_injections": 17,
+    "grid_power_derating": true,
+    "mppt_direction_reversal": true,
+    "physical_hil": false,
+    "protocol_crc_replay": true,
+    "pwm_deadtime_contract": true,
+    "status": "passed",
+    "unloaded_pv_negative_probe_and_timeout": true
+  },
+  "inputs_sha256": {
+    "engineering/projects/neo-reference/cad/mcu-pin-map.json": "fef109636724b516c5ab4091bd5e6a26de6f05107e064da5250c34722d7b06dc",
+    "engineering/projects/neo-reference/firmware/README.md": "c8e0929bb4aacd87dda1d343306ffe4ca02ac229fdcc39925357ef91e505a93d",
+    "engineering/projects/neo-reference/firmware/capabilities.json": "9b87a5e7182b3dd86e75c315a8109068147a1a952435f73275f75ccdf9d199e3",
+    "engineering/projects/neo-reference/firmware/include/adapters/core_cm4.h": "8ab6e76c49627bd033ec1efad335be426545be0bffd2dd23f95077f4db4f4b11",
+    "engineering/projects/neo-reference/firmware/include/adapters/system_stm32g4xx.h": "12ad64b397240dfe9eafe4178116fcc2d9365ee3f9c333adb293109c6b6c6f9f",
+    "engineering/projects/neo-reference/firmware/include/neo_control.h": "69b07c41e2dd2a6f780f99c336a0759022aad7e21b0c5a561fc7eb79124552dd",
+    "engineering/projects/neo-reference/firmware/include/neo_grid.h": "380a8cf4f584f926aa04231d77ca42c2ea956e18640c32bee025e26358db668c",
+    "engineering/projects/neo-reference/firmware/include/neo_hw.h": "c6a29e88d1e3869b83611542a9da3342914476df4bfe1e712eb576e36ba967df",
+    "engineering/projects/neo-reference/firmware/include/neo_lv.h": "5fc63b66d0e5c3f8c64012790d77494085d0875a53cdb4f20d1cc22d809695c1",
+    "engineering/projects/neo-reference/firmware/include/neo_memory.h": "4f835e287b1efbf18f31de70e28abee5963dac028d75850a759a5a377ab0e480",
+    "engineering/projects/neo-reference/firmware/include/neo_runtime.h": "51a7cc1ff287b806497b083606367a74949e356d3893e55cf1e6221fc52ff01d",
+    "engineering/projects/neo-reference/firmware/ld/stm32g474ve.ld": "70daf31dd7fe49f259bca17140a7486c2c40dd8cf43511379ad48acb623ae7c7",
+    "engineering/projects/neo-reference/firmware/src/calibration.c": "62b707c614e12087f8a806198e9bc3dd867f7835eda2a4d26bdfbc1fcc680415",
+    "engineering/projects/neo-reference/firmware/src/control.c": "096523268bca4c6efaa5c0f6e4938561d65e5873f6463a787d2663ee28d48ada",
+    "engineering/projects/neo-reference/firmware/src/grid.c": "5115746c885337e0a7bb0d8dd593a55144ede121c7d7de9184aaa8f94c6c51f5",
+    "engineering/projects/neo-reference/firmware/src/hardware.c": "d0ca5cfdfc1c7b33e8dcd9597bd6060321076f45bcd8c7c740909d27d6ba33ab",
+    "engineering/projects/neo-reference/firmware/src/lv.c": "f21b980e95006a3eebd085f7bbbf67d4c5c0ce6897e2ce9fa919aa8815a5d780",
+    "engineering/projects/neo-reference/firmware/src/main.c": "7c6709c63d9dd218815711c42ea5469fd539ff2b857b575536b6f2741d2b2bf1",
+    "engineering/projects/neo-reference/firmware/src/protocol.c": "edfada946aa7e7409c601b752a4f3ef17d37f9cc80492715128748c103921fb9",
+    "engineering/projects/neo-reference/firmware/src/runtime.c": "5aa44db253c9cabb0cbd3fac6bc964db19f8218efa35b446e69ffc349b212812",
+    "engineering/projects/neo-reference/firmware/src/sine-table.inc": "05501ea2ffe0fcc33219e18b087afc73ff37c874f44b911ceb644509fb21a446",
+    "engineering/projects/neo-reference/firmware/src/startup.S": "93a75da306e7bb3314bdbd2751d2405d94fad1316bbd351d68433fa3a7e9ec7d",
+    "engineering/projects/neo-reference/firmware/src/target_runtime.c": "40795045685b4df9d201649e334aa9fcd0df43ccea3401761c8b26ecfdaf883a",
+    "engineering/projects/neo-reference/firmware/vendor/LICENSE.md": "44fd163ed2e04fe99f519f1093c2c39b21d9cc9371071de902ff0c2c8c3c57dc",
+    "engineering/projects/neo-reference/firmware/vendor/register-evidence.json": "cbcf75ac8051c04cba385a7b6d069f1d9a1be4a1ed2d2620a03419dbc55a1ed2",
+    "engineering/projects/neo-reference/firmware/vendor/sources.json": "55bd190352c420dd6bd36edf116c9118cc16ce126f90648d6cbb3668cf7bc483",
+    "engineering/projects/neo-reference/firmware/vendor/stm32g474xx.h": "e7e5851721452c415c627e233d0a617b72ba891718a4f12a495b20dee25d82b0",
+    "engineering/projects/neo-reference/specification.json": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836",
+    "scripts/lab/neo-reference-firmware.py": "00fb7a213502a2cee6b8f4047cf80af3f7ebac904de9502682330bc836ace689",
+    "tests/neo-reference-firmware-grid.c": "08019cdfe6dedc63ec23051c85573b07d5dd89e182fc60c2a9901deeaf5f5207",
+    "tests/neo-reference-firmware-host.c": "d04224264c7b72bcdda46d840929bead0933c27f7c6708d62d73792b0fdee6c4",
+    "tests/neo-reference-firmware-registers.c": "67befefde440fa1f334af5002ab157b154aedf5dbacdfc9e8688e1ead235ec87",
+    "tests/neo-reference-firmware-runtime.c": "5276cabb89a3032a48f33ee02a8160032a2787ed31d0a5d3284533097487675f"
+  },
+  "part": "STM32G474VET6",
+  "qualification": {
+    "adc_physical_calibration": false,
+    "apparent_power_limit_va": 2500,
+    "board_flashed": false,
+    "current_regulator_closed_loop": false,
+    "engineering_approved": false,
+    "factory_calibration_valid": false,
+    "grid_control_api_version": 3,
+    "grid_pll_closed_loop": false,
+    "hardware_hil": false,
+    "host_pll_cases_passed": true,
+    "independent_lcl_plant_evidence_required": true,
+    "legacy_closed_loop_flags_scope": "Physical qualification; independent averaged-model results are recorded separately.",
+    "max_requested_abs_reactive_var": 1500,
+    "peer_measurement_protocol": true,
+    "physical_outputs_enabled": false,
+    "physical_reactive_power_qualified": false,
+    "portable_grid_algorithms_implemented": true,
+    "portable_lv_algorithms_implemented": true,
+    "reactive_power_command": true,
+    "release_eligible_pin_map": true,
+    "target_adc_dma_control_path_bound": true,
+    "target_isr_execution_time_measured": false
+  },
+  "schema_version": 1,
+  "source_bindings": {
+    "pin_map": {
+      "canonical": true,
+      "path": "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/mcu-pin-map.json",
+      "sha256": "fef109636724b516c5ab4091bd5e6a26de6f05107e064da5250c34722d7b06dc"
+    }
+  },
+  "status": "passed",
+  "tools": {
+    "arm-none-eabi-gcc": {
+      "path": "/opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/bin/arm-none-eabi-gcc",
+      "sha256": "41b601fd92cbb3c71c1d319b6da27deff244c19e94a4bf852a575d30f9ef0ba2",
+      "version": "arm-none-eabi-gcc (GCC) 16.2.0"
+    },
+    "arm-none-eabi-objcopy": {
+      "path": "/opt/homebrew/Cellar/arm-none-eabi-binutils/2.47/bin/arm-none-eabi-objcopy",
+      "sha256": "308eb2a4c108e01cdcd23716032d119c1d7319462c1c30794517e967a32bdf49",
+      "version": "GNU objcopy (GNU Binutils) 2.47.20260726"
+    },
+    "arm-none-eabi-readelf": {
+      "path": "/opt/homebrew/Cellar/arm-none-eabi-binutils/2.47/bin/arm-none-eabi-readelf",
+      "sha256": "a76a3ca50d720a1da3fdea4b4a0b33794f431716068da4ad3e2ce0ff644dd4ae",
+      "version": "GNU readelf (GNU Binutils) 2.47.20260726"
+    },
+    "arm-none-eabi-size": {
+      "path": "/opt/homebrew/Cellar/arm-none-eabi-binutils/2.47/bin/arm-none-eabi-size",
+      "sha256": "bbc28d378f4a64c13a25c7e3618319cc190bde34eddb55328a2683d926fd5489",
+      "version": "GNU size (GNU Binutils) 2.47.20260726"
+    },
+    "clang": {
+      "path": "/usr/bin/clang",
+      "sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+    }
+  }
+}

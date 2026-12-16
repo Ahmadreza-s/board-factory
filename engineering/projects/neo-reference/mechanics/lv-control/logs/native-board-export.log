@@ -1,0 +1,4 @@
+STEP file '/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/mechanics/lv-control/native-board.step' created.
+
+Export time 0.108 s
+2026-12-16 13:39:59.026 kicad-cli[29285:5740645] Error retrieving source file attributes: Error Domain=NSCocoaErrorDomain Code=260 "The file “native-board.step” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/mechanics/lv-control/native-board.step, NSURL=file:///Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/mechanics/lv-control/native-board.step, NSUnderlyingError=0x75d500c390 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}

@@ -33,5 +33,6 @@ export default defineConfig([
     'next-env.d.ts',
     '.tools/**',
     '.venv-engineering/**',
+    'public/lab/neo-reference/**',
   ]),
 ]);

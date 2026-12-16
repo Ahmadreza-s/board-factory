@@ -1,0 +1,268 @@
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x80031f5
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          130296 (bytes into file)
+  Flags:                             0x5000400, Version5 EABI, hard-float ABI
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         3
+  Size of section headers:           40 (bytes)
+  Number of section headers:         19
+  Section header string table index: 18
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  ARM_EXIDX      0x004ac0 0x08003ac0 0x08003ac0 0x00008 0x00008 R   0x4
+  LOAD           0x001000 0x08000000 0x08000000 0x03ac8 0x03ac8 R E 0x1000
+  LOAD           0x005000 0x20000000 0x08003ac8 0x00088 0x008e0 RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .ARM.exidx 
+   01     .isr_vector .text .ARM.exidx 
+   02     .data .bss 
+
+Symbol table '.symtab' contains 216 entries:
+   Num:    Value  Size Type    Bind   Vis      Ndx Name
+     0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 08000000     0 SECTION LOCAL  DEFAULT    1 .isr_vector
+     2: 08000200     0 SECTION LOCAL  DEFAULT    2 .text
+     3: 08003ac0     0 SECTION LOCAL  DEFAULT    3 .ARM.exidx
+     4: 20000000     0 SECTION LOCAL  DEFAULT    4 .data
+     5: 20000088     0 SECTION LOCAL  DEFAULT    5 .bss
+     6: 00000000     0 SECTION LOCAL  DEFAULT    6 .ARM.attributes
+     7: 00000000     0 SECTION LOCAL  DEFAULT    7 .debug_info
+     8: 00000000     0 SECTION LOCAL  DEFAULT    8 .debug_abbrev
+     9: 00000000     0 SECTION LOCAL  DEFAULT    9 .debug_loclists
+    10: 00000000     0 SECTION LOCAL  DEFAULT   10 .debug_aranges
+    11: 00000000     0 SECTION LOCAL  DEFAULT   11 .debug_rnglists
+    12: 00000000     0 SECTION LOCAL  DEFAULT   12 .debug_line
+    13: 00000000     0 SECTION LOCAL  DEFAULT   13 .debug_str
+    14: 00000000     0 SECTION LOCAL  DEFAULT   14 .debug_frame
+    15: 00000000     0 SECTION LOCAL  DEFAULT   15 .debug_line_str
+    16: 00000000     0 FILE    LOCAL  DEFAULT  ABS ccqyFYeP.o
+    17: 08000000     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    18: 00000000     0 FILE    LOCAL  DEFAULT  ABS control.c
+    19: 08000200     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    20: 08000201    16 FUNC    LOCAL  DEFAULT    2 off
+    21: 08000210     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    22: 08000211    72 FUNC    LOCAL  DEFAULT    2 grid_ok.isra.0
+    23: 08000254     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    24: 08000258     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    25: 08000259   272 FUNC    LOCAL  DEFAULT    2 protections
+    26: 08000350     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    27: 08000368     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    28: 08000386     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    29: 080003b0     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    30: 08000424     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    31: 08000430     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    32: 080004ec     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    33: 080004f0     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    34: 08000548     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    35: 0800054c     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    36: 0800077c     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    37: 00000000     0 FILE    LOCAL  DEFAULT  ABS protocol.c
+    38: 08000784     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    39: 080007c0     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    40: 080035cc    32 OBJECT  LOCAL  DEFAULT    2 nibble.0
+    41: 080007c4     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    42: 08000826     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    43: 080008ac     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    44: 080035cc     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    45: 0800082d     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    46: 0800082e     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    47: 00000000     0 FILE    LOCAL  DEFAULT  ABS grid.c
+    48: 080008b8     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    49: 080008b9    68 FUNC    LOCAL  DEFAULT    2 root
+    50: 080008f8     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    51: 080008fc     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    52: 080008fd   108 FUNC    LOCAL  DEFAULT    2 sin_phase
+    53: 0800095c     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    54: 080035ec  1028 OBJECT  LOCAL  DEFAULT    2 sine
+    55: 08000968     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    56: 08000be0     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    57: 08000c68     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    58: 08001274     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    59: 080012b0     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    60: 080012e8     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    61: 08003ab8     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    62: 080035ec     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    63: 00000000     0 FILE    LOCAL  DEFAULT  ABS lv.c
+    64: 080012f0     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    65: 080012f1    86 FUNC    LOCAL  DEFAULT    2 integrate
+    66: 08001346     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    67: 08001354     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    68: 0800150c     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    69: 08001588     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    70: 080019d0     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    71: 08003abc     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    72: 00000000     0 FILE    LOCAL  DEFAULT  ABS calibration.c
+    73: 080019e4     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    74: 08001a10     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    75: 08001a14     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    76: 08001a9c     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    77: 08001aa8     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    78: 08001b58     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    79: 080039f0     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    80: 00000000     0 FILE    LOCAL  DEFAULT  ABS target_runtime.c
+    81: 08001b60     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    82: 08001b61     4 FUNC    LOCAL  DEFAULT    2 get32
+    83: 08001b64     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    84: 08001b65    16 FUNC    LOCAL  DEFAULT    2 put32
+    85: 08001b74     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    86: 08001b75    44 FUNC    LOCAL  DEFAULT    2 receive_byte
+    87: 08001ba0     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    88: 08001ba1   252 FUNC    LOCAL  DEFAULT    2 pack_peer
+    89: 08001c9c     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    90: 08001c9d    38 FUNC    LOCAL  DEFAULT    2 queue_init
+    91: 08001cc2     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    92: 08001cc3    42 FUNC    LOCAL  DEFAULT    2 fault
+    93: 08001cec     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    94: 08001ced    86 FUNC    LOCAL  DEFAULT    2 send_frame.isra.0
+    95: 08001d42     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    96: 08001df0     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    97: 08001fbc     0 NOTYPE  LOCAL  DEFAULT    2 $t
+    98: 0800206c     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    99: 08002070     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   100: 08002530     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   101: 08002548     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   102: 080028fc     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   103: 08002934     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   104: 08002998     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   105: 0800299c     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   106: 080029bc     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   107: 080029e2     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   108: 00000000     0 FILE    LOCAL  DEFAULT  ABS hardware.c
+   109: 08002a1e     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   110: 08002a1f    70 FUNC    LOCAL  DEFAULT    2 gpio_mode
+   111: 08002a64     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   112: 08002a80     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   113: 08002a81    64 FUNC    LOCAL  DEFAULT    2 wait_bits
+   114: 08002abc     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   115: 08002ac0     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   116: 08002eb0     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   117: 08003aab    12 OBJECT  LOCAL  DEFAULT    2 neo_pwm_bindings
+   118: 08003a9c    15 OBJECT  LOCAL  DEFAULT    2 neo_adc_bindings
+   119: 08002ee4     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   120: 08002f78     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   121: 08002fa8     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   122: 08002ff2     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   123: 00000000     0 FILE    LOCAL  DEFAULT  ABS main.c
+   124: 08002ff8     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   125: 08003004     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   126: 200008dc     4 OBJECT  LOCAL  DEFAULT    5 milliseconds
+   127: 08003008     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   128: 08003014     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   129: 20000000   132 OBJECT  LOCAL  DEFAULT    4 board
+   130: 08003018     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   131: 08003064     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   132: 200000f0  2028 OBJECT  LOCAL  DEFAULT    5 runtime
+   133: 08003070     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   134: 08003078     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   135: 0800307c     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   136: 08003084     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   137: 08003088     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   138: 08003194     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   139: 20000088     0 NOTYPE  LOCAL  DEFAULT    5 $d
+   140: 2000008c     0 NOTYPE  LOCAL  DEFAULT    5 $d
+   141: 20000090     0 NOTYPE  LOCAL  DEFAULT    5 $d
+   142: 20000094     0 NOTYPE  LOCAL  DEFAULT    5 $d
+   143: 200000f0     0 NOTYPE  LOCAL  DEFAULT    5 $d
+   144: 20000000     0 NOTYPE  LOCAL  DEFAULT    4 $d
+   145: 200008dc     0 NOTYPE  LOCAL  DEFAULT    5 $d
+   146: 20000084     0 NOTYPE  LOCAL  DEFAULT    4 $d
+   147: 00000000     0 FILE    LOCAL  DEFAULT  ABS runtime.c
+   148: 080031d0     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   149: 080031e0     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   150: 080031f4     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   151: 08003244     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   152: 00000000     0 FILE    LOCAL  DEFAULT  ABS _aeabi_uldivmod.o
+   153: 08003258     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   154: 00000000     0 FILE    LOCAL  DEFAULT  ABS libgcc2.c
+   155: 08003288     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   156: 08003ac0     0 NOTYPE  LOCAL  DEFAULT    3 $d
+   157: 00000000     0 FILE    LOCAL  DEFAULT  ABS _dvmd_tls.o
+   158: 080035c8     0 NOTYPE  LOCAL  DEFAULT    2 $t
+   159: 08003a9c     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   160: 08003aab     0 NOTYPE  LOCAL  DEFAULT    2 $d
+   161: 08003abc     4 OBJECT  GLOBAL DEFAULT    2 neo_lv_entry
+   162: 08000000   512 NOTYPE  GLOBAL DEFAULT    1 neo_vectors
+   163: 0800054d   568 FUNC    GLOBAL DEFAULT    2 neo_step
+   164: 08000969  2376 FUNC    GLOBAL DEFAULT    2 neo_grid_sample
+   165: 08001a15   148 FUNC    GLOBAL DEFAULT    2 neo_calibration_valid
+   166: 08003009    16 FUNC    GLOBAL DEFAULT    2 Fatal_Handler
+   167: 08002ff9    16 FUNC    GLOBAL DEFAULT    2 SysTick_Handler
+   168: 080012b1    64 FUNC    GLOBAL DEFAULT    2 neo_grid_init
+   169: 08003ac8     0 NOTYPE  GLOBAL DEFAULT  ABS _sidata
+   170: 08002ff3     4 FUNC    GLOBAL DEFAULT    2 neo_hw_apply
+   171: 20000090     4 OBJECT  GLOBAL DEFAULT    5 neo_debug_isr_cycles
+   172: 080039f0   172 OBJECT  GLOBAL DEFAULT    2 neo_factory_calibration
+   173: 20000088     0 NOTYPE  GLOBAL DEFAULT    5 _sbss
+   174: 08002a65    26 FUNC    GLOBAL DEFAULT    2 neo_hw_force_off
+   175: 080031e1    18 FUNC    GLOBAL DEFAULT    2 memcpy
+   176: 08002f79    48 FUNC    GLOBAL DEFAULT    2 neo_hw_start_acquisition
+   177: 08000431   192 FUNC    GLOBAL DEFAULT    2 neo_arm
+   178: 08003259     0 FUNC    GLOBAL HIDDEN     2 __aeabi_uldivmod
+   179: 20000084     4 OBJECT  GLOBAL DEFAULT    4 SystemCoreClock
+   180: 08001355  1680 FUNC    GLOBAL DEFAULT    2 neo_lv_sample
+   181: 20000000     0 NOTYPE  GLOBAL DEFAULT    4 _sdata
+   182: 08003289   830 FUNC    GLOBAL HIDDEN     2 __udivmoddi4
+   183: 08001d43   174 FUNC    GLOBAL DEFAULT    2 neo_runtime_uart_irq
+   184: 0800307d    12 FUNC    GLOBAL DEFAULT    2 USART3_IRQHandler
+   185: 080019e5    48 FUNC    GLOBAL DEFAULT    2 neo_calibration_crc
+   186: 200008e0     0 NOTYPE  GLOBAL DEFAULT    5 _ebss
+   187: 080031f5   100 FUNC    GLOBAL DEFAULT    2 Reset_Handler
+   188: 080007c5   244 FUNC    GLOBAL DEFAULT    2 neo_command
+   189: 08003ab8     4 OBJECT  GLOBAL DEFAULT    2 neo_grid_entry
+   190: 080004f1    92 FUNC    GLOBAL DEFAULT    2 neo_clear
+   191: 080029bd    38 FUNC    GLOBAL DEFAULT    2 neo_runtime_check_progress
+   192: 08003019    88 FUNC    GLOBAL DEFAULT    2 DMA1_Channel1_IRQHandler
+   193: 08001aa9   184 FUNC    GLOBAL DEFAULT    2 neo_calibration_convert
+   194: 080003b1   128 FUNC    GLOBAL DEFAULT    2 neo_local_ready
+   195: 2000008c     4 OBJECT  GLOBAL DEFAULT    5 neo_debug_runtime_errors
+   196: 080035c9     2 FUNC    WEAK   HIDDEN     2 __aeabi_ldiv0
+   197: 080031d1    16 FUNC    GLOBAL DEFAULT    2 memset
+   198: 08003089   328 FUNC    GLOBAL DEFAULT    2 main
+   199: 08002fa9    74 FUNC    GLOBAL DEFAULT    2 neo_hw_watchdog_start
+   200: 08000369    30 FUNC    GLOBAL DEFAULT    2 neo_init
+   201: 08002ac1  1208 FUNC    GLOBAL DEFAULT    2 neo_hw_init
+   202: 20000088     4 OBJECT  GLOBAL DEFAULT    5 neo_debug_adc_frames
+   203: 08001df1   460 FUNC    GLOBAL DEFAULT    2 neo_runtime_service
+   204: 20000094    92 OBJECT  GLOBAL DEFAULT    5 neo_debug_control
+   205: 080029e3    60 FUNC    GLOBAL DEFAULT    2 neo_runtime_time_snapshot
+   206: 20010000     0 NOTYPE  GLOBAL DEFAULT    1 _estack
+   207: 08000785    64 FUNC    GLOBAL DEFAULT    2 neo_crc16
+   208: 20000088     0 NOTYPE  GLOBAL DEFAULT    4 _edata
+   209: 08003071    12 FUNC    GLOBAL DEFAULT    2 USART2_IRQHandler
+   210: 080035c9     2 FUNC    WEAK   HIDDEN     2 __aeabi_idiv0
+   211: 08001347    12 FUNC    GLOBAL DEFAULT    2 neo_lv_init
+   212: 0800299d    32 FUNC    GLOBAL DEFAULT    2 neo_runtime_finish_isr
+   213: 08002071  2348 FUNC    GLOBAL DEFAULT    2 neo_runtime_dma_irq
+   214: 08001fbd   180 FUNC    GLOBAL DEFAULT    2 neo_runtime_init
+   215: 08000387    40 FUNC    GLOBAL DEFAULT    2 neo_disarm
+Attribute Section: aeabi
+File Attributes
+  Tag_CPU_name: "7E-M"
+  Tag_CPU_arch: v7E-M
+  Tag_CPU_arch_profile: Microcontroller
+  Tag_THUMB_ISA_use: Thumb-2
+  Tag_FP_arch: VFPv4-D16
+  Tag_ABI_PCS_wchar_t: 4
+  Tag_ABI_FP_denormal: Needed
+  Tag_ABI_FP_exceptions: Needed
+  Tag_ABI_FP_number_model: IEEE 754
+  Tag_ABI_align_needed: 8-byte
+  Tag_ABI_enum_size: small
+  Tag_ABI_HardFP_use: SP only
+  Tag_ABI_VFP_args: VFP registers
+  Tag_ABI_optimization_goals: Aggressive Size
+  Tag_CPU_unaligned_access: v6

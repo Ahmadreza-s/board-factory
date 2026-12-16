@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "kind": "actual_c_lv_multistage_software_in_loop",
+  "status": "partial",
+  "inputs": [
+    {
+      "path": "scripts/lab/neo-reference-lv-sil.py",
+      "bytes": 15689,
+      "sha256": "e2e91544b62a56986a3db6531c64beb6ba26810f1936174d0112bff5def08e5f"
+    },
+    {
+      "path": "engineering/projects/neo-reference/firmware/src/lv.c",
+      "bytes": 4281,
+      "sha256": "7a70a2b84b88a4e46692db79fc07d09c4ddc4035a6f417816823080bb5e46ced"
+    },
+    {
+      "path": "engineering/projects/neo-reference/firmware/include/neo_lv.h",
+      "bytes": 1227,
+      "sha256": "5fc63b66d0e5c3f8c64012790d77494085d0875a53cdb4f20d1cc22d809695c1"
+    },
+    {
+      "path": "engineering/projects/neo-reference/specification.json",
+      "bytes": 31207,
+      "sha256": "183bfe8018c2a593aa7a90c8dcb40e83f5b0fbbde0ede6e5bae9abfd34e17e6e"
+    }
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "python_version": "3.12.16",
+  "sample_rate_hz": 50000,
+  "cases": [
+    {
+      "id": "steady",
+      "status": "passed",
+      "checks": [
+        {
+          "id": "no_unexpected_trip",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_regulation",
+          "passed": true
+        },
+        {
+          "id": "lv_bus_transient_bounds",
+          "passed": true
+        },
+        {
+          "id": "bounded_input_current",
+          "passed": true
+        },
+        {
+          "id": "pv_voltage_tracking",
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "lv_bus_mean_v": 79.99999930443033,
+        "lv_bus_min_v": 79.56004798890142,
+        "lv_bus_max_v": 81.04635043317599,
+        "psfb_input_peak_a": 25.341231131355073,
+        "pv_inductor_peak_a": 14.575560292653574,
+        "mean_output_power_w": 1902.0559115573064,
+        "mean_pv_voltage_errors_v": [
+          9.221227207669358e-05,
+          9.949225008012519e-05,
+          0.00010246633973166297,
+          0.00010091197992201018
+        ],
+        "ever_tripped": false
+      },
+      "trace_rows": 6000,
+      "lv_capacitance_f": 0.0022,
+      "artifacts": [
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/diagnostic-steady/steady.csv.gz",
+          "bytes": 639120,
+          "sha256": "0d139f374296cd9cf44ea0dbf10c0b9d6fbee79fdb917c9875f3a69ceef1c01b"
+        },
+        {
+          "path": "engineering/projects/neo-reference/lv-sil/diagnostic-steady/steady.svg",
+          "bytes": 17282,
+          "sha256": "c19f23794b9c763b930628c91ffdde0bd8a7ed210538d3493ba6ad0417615756"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/diagnostic-steady/steady.csv.gz",
+      "bytes": 639120,
+      "sha256": "0d139f374296cd9cf44ea0dbf10c0b9d6fbee79fdb917c9875f3a69ceef1c01b"
+    },
+    {
+      "path": "engineering/projects/neo-reference/lv-sil/diagnostic-steady/steady.svg",
+      "bytes": 17282,
+      "sha256": "c19f23794b9c763b930628c91ffdde0bd8a7ed210538d3493ba6ad0417615756"
+    }
+  ],
+  "plant": {
+    "boost_inductance_h": 4.7e-05,
+    "input_capacitance_f": 0.00047,
+    "psfb_output_inductance_h": 0.001,
+    "primary_referred_leakage_h": 8e-07,
+    "magnetizing_inductance_h": 0.0001264,
+    "turns_ratio": 10,
+    "analog_filter_tau_s": 1e-05,
+    "coherent_frame_delay_s": 2e-05,
+    "psfb_snubber_loss_assumption_w": 35
+  },
+  "assumptions": [
+    "ActualC cascaded PV-voltage/inductor-current and LVbus/PSFB-input-current loops are compiled directly.",
+    "Independent RK4 averaged boost/isolated-power dynamics; unilateral idealdiodes and fixed1.5Vprimary/5.6Vrectifier/.25ohmsecondarydrops are assumptions.",
+    "Nonlinear synthetic PV sources;MPP references supplied from analytic curve, separate from actualC P&O integration test.",
+    "PVinput470uF each;LVbus2200uFminimum or4080uFnominal;HV420V idealstiff/precharged. Cold0Vstartup is not qualified.",
+    "10usanalogfilter+one20usADCframe latency modeled; ADC/AFEcalibration/actualISRtiming remainphysicalgates.",
+    "Disabledboostgatepair means BOTH gates inhibited; not an always-on synchronous rectifier.",
+    "Fault cases prove actualCrequest inhibition/latching; relay opening and semiconductor switching are not modeled."
+  ],
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "physical_validation": "not_performed"
+}

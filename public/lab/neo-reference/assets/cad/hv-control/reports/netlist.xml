@@ -1,0 +1,2427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_sch</source>
+    <date>2026-12-16T13:36:05</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Independent NEO reference / HV domain STM32G474 controller</title>
+        <company/>
+        <rev>neo-cad-cf623d7be160dc2bf4b3</rev>
+        <date/>
+        <source>hv-control.kicad_sch</source>
+        <comment number="1" value="ENGINEERING DRAFT / NOT GRID OR MANUFACTURING APPROVED"/>
+        <comment number="2" value="Native pin connectivity; unresolved gates recorded in verification.json"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C201">
+      <value>1u/16V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>74d963c3-fe2c-586c-a3a0-de56abf5c821</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C202">
+      <value>1u/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0e10a4b0-1b24-530b-88c3-84a9f031530e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C203">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>076d7cbd-f9e3-5396-bf12-8cb11e7db381</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C204">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8b2f605b-0877-5d04-908e-a7fa228e5192</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C205">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>11026dcd-e3aa-59d5-9667-3771cca06230</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C206">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>186f4cce-f77c-56c4-a04d-1ea786eb5de1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C207">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69c5e102-209a-5a31-8622-ae8f27fa9329</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C208">
+      <value>4.7u/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>816363b8-ead0-5d9d-96ae-6dedbaa101ef</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C209">
+      <value>1u/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>df57df4f-1d55-54a6-8f13-be88719f8c5f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C210">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>837a9c34-07a7-5150-a08f-4fd97c4520de</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C211">
+      <value>10n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e6ed71bd-5a6b-5473-94e8-6cb411023663</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C212">
+      <value>10n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>273330f2-e99f-5776-a97e-2cd6558f0c3f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C213">
+      <value>10n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c3d48d99-3d82-5779-aafb-64fa0645bd98</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C214">
+      <value>10n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>feb50ba9-ea4c-5195-b8c5-5918dbd70e41</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C215">
+      <value>10n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>68b57593-64b5-550b-8536-22b016e95b1f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C216">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>30795a2e-8631-5c7e-b1ae-8a8e82210294</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C217">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>68e2244a-1902-599b-8fba-566c18efb843</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C218">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>599adbd8-a3a3-505b-a468-6209f457cf2f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C299">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12322bcd-87ac-502d-b8a6-4ec9fce86592</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2977a2b-876c-5fb7-8533-fa117b78054b</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc01d89f-eefa-5218-969b-e9a42eb8f77d</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cfb37ca6-c8e1-5813-a160-ff295e17df92</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>63dcc509-5780-526d-a771-a7669bdc83ef</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J201">
+      <value>5V AUXILIARY / HV</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9cd2282d-ef4b-5ff3-8b28-04edce0f9706</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J202">
+      <value>SWD / HV DOMAIN</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x06" description="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1948d9f-5306-5b0b-ad92-d0f749143ea7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J203">
+      <value>DEBUG UART / HV</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>93e7ee98-e695-5ca4-8643-be78f3d9ae5c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J204">
+      <value>ARM / FAULT / HV</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x05_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x05_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x05" description="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cd52fee3-0ec6-58aa-aa10-e79e9b599ed4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J205">
+      <value>DRIVER LOGIC 1</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x08" description="Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b89bd7fb-167e-5da2-b92c-befd72645f03</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J206">
+      <value>ANALOG 0..3.3V 1</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x06" description="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4af1dbac-582b-5208-af20-aeaabd13e8bb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J207">
+      <value>ANALOG 0..3.3V 2</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6cfc1db8-b0c9-5420-8e83-0a2e5cd38970</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J208">
+      <value>ISOLATED LV PEER</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x06" description="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76a59f19-23ca-5d3c-a0d8-8a19ce3fd9b6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J209">
+      <value>GRID RELAY LOGIC</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>51e05ac0-98ad-511b-8147-ab3c9e0725bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R201">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ede7790f-d01a-5732-bce4-ec269a1cc1ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R202">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c6bc726c-a779-5a92-9a8b-0ab208d5814d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R203">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7bca76fb-9647-5a4f-b0c9-8ad71ce2c479</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R204">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>14cb406e-5fd4-5ea0-ba34-62769ea099fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R205">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed944c7e-069e-5e51-bb1a-6d1c81aa1eb4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R206">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4b50bb46-f5f3-5f85-bbf9-0e03ba3f0cba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R207">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3499c362-8af3-52f0-915b-e264f1c9d6be</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R208">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c86d7e5-5530-5079-9dcf-ddad47c8cdb4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R209">
+      <value>1k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>30393edd-410b-583f-bc67-e33b17f664ff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R210">
+      <value>1k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6dd6bc32-7d22-5a65-8a83-b7fce6d28a75</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R211">
+      <value>1k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b23c7454-9a19-55eb-88c9-e0b62a475a97</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R212">
+      <value>1k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0492d7df-53e9-5d4a-8cfe-7eb9b9c52b13</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R213">
+      <value>1k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8517c402-1b18-5072-ac4a-bcdf47b0a9a1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R214">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>56c30089-6451-5e96-b718-2199772ebc52</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R215">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>17fed4cc-d6a2-524f-ace5-655a685ddba0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R216">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a6eceb0-935b-5ba0-9aa8-b1a37fc2e8b6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R217">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b3f24665-2278-5f4f-a854-0f4d45474c88</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U201">
+      <value>STM32G474VET6</value>
+      <footprint>NeoReference:Package_QFP__LQFP-100_14x14mm_P0.5mm</footprint>
+      <fields>
+        <field name="MPN">STM32G474VET6</field>
+        <field name="Footprint">NeoReference:Package_QFP__LQFP-100_14x14mm_P0.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="MCU_ST_STM32G4__STM32G474VETx" description="STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 86 GPIO, LQFP100"/>
+      <property name="MPN" value="STM32G474VET6"/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="Arm Cortex-M4 STM32G4 STM32G4x4"/>
+      <property name="ki_fp_filters" value="LQFP*14x14mm*P0.5mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>21e6dd60-94c3-5abc-aafb-0968f5966379</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="36"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="19"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="97"/>
+            <pin num="98"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="42"/>
+            <pin num="43"/>
+            <pin num="44"/>
+            <pin num="45"/>
+            <pin num="46"/>
+            <pin num="82"/>
+            <pin num="83"/>
+            <pin num="84"/>
+            <pin num="85"/>
+            <pin num="86"/>
+            <pin num="87"/>
+            <pin num="88"/>
+            <pin num="89"/>
+            <pin num="55"/>
+            <pin num="56"/>
+            <pin num="57"/>
+            <pin num="58"/>
+            <pin num="59"/>
+            <pin num="60"/>
+            <pin num="61"/>
+            <pin num="62"/>
+            <pin num="6"/>
+            <pin num="24"/>
+            <pin num="49"/>
+            <pin num="64"/>
+            <pin num="63"/>
+            <pin num="74"/>
+            <pin num="23"/>
+            <pin num="99"/>
+            <pin num="48"/>
+            <pin num="75"/>
+            <pin num="35"/>
+            <pin num="100"/>
+            <pin num="37"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="69"/>
+            <pin num="70"/>
+            <pin num="71"/>
+            <pin num="72"/>
+            <pin num="73"/>
+            <pin num="76"/>
+            <pin num="77"/>
+            <pin num="78"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="90"/>
+            <pin num="91"/>
+            <pin num="92"/>
+            <pin num="93"/>
+            <pin num="94"/>
+            <pin num="95"/>
+            <pin num="96"/>
+            <pin num="47"/>
+            <pin num="50"/>
+            <pin num="51"/>
+            <pin num="52"/>
+            <pin num="53"/>
+            <pin num="54"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="65"/>
+            <pin num="66"/>
+            <pin num="67"/>
+            <pin num="68"/>
+            <pin num="79"/>
+            <pin num="80"/>
+            <pin num="81"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U202">
+      <value>TLV75533PDBVR</value>
+      <footprint>NeoReference:Package_TO_SOT_SMD__SOT-23-5</footprint>
+      <fields>
+        <field name="MPN">TLV75533PDBVR</field>
+        <field name="Footprint">NeoReference:Package_TO_SOT_SMD__SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Regulator_Linear__TLV75533PDBV" description="500mA Low Dropout Voltage Regulator, Fixed Output 3.3V, SOT-23-5"/>
+      <property name="MPN" value="TLV75533PDBVR"/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <property name="ki_keywords" value="LDO Regulator Fixed Positive"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8751b12b-a981-5c2b-aa68-c22124d879c1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U203">
+      <value>ISO7742FDWR</value>
+      <footprint>NeoReference:Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm</footprint>
+      <fields>
+        <field name="MPN">ISO7742FDWR</field>
+        <field name="Footprint">NeoReference:Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__ISO7742FDW" description=""/>
+      <property name="MPN" value="ISO7742FDWR"/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f7b021ee-017f-55b4-b6a2-618f4c015e47</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="16"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U204">
+      <value>SN74LVC08APWR</value>
+      <footprint>NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <fields>
+        <field name="MPN">SN74LVC08APWR</field>
+        <field name="Footprint">NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__SN74LVC08APW" description=""/>
+      <property name="MPN" value="SN74LVC08APWR"/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31fc03c3-2cb6-5c33-8715-bff1ac43d84e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U205">
+      <value>SN74LVC08APWR</value>
+      <footprint>NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <fields>
+        <field name="MPN">SN74LVC08APWR</field>
+        <field name="Footprint">NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__SN74LVC08APW" description=""/>
+      <property name="MPN" value="SN74LVC08APWR"/>
+      <property name="Sheetname" value="hv-control"/>
+      <property name="Sheetfile" value="hv-control.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>159e7d4c-4ee5-53f3-9dde-ce77eb381647</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x03">
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x03</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x04">
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x05">
+      <description>Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x05</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x06">
+      <description>Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x06</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x08">
+      <description>Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x08</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Device__C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Device__R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="MCU_ST_STM32G4__STM32G474VETx">
+      <description>STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 86 GPIO, LQFP100</description>
+      <docs>https://www.st.com/resource/en/datasheet/stm32g474ve.pdf</docs>
+      <footprints>
+        <fp>LQFP*14x14mm*P0.5mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">STM32G474VETx</field>
+        <field name="Footprint">Package_QFP:LQFP-100_14x14mm_P0.5mm</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/stm32g474ve.pdf</field>
+        <field name="Description">STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 86 GPIO, LQFP100</field>
+      </fields>
+      <pins>
+        <pin num="1" name="PE2" type="bidirectional"/>
+        <pin num="2" name="PE3" type="bidirectional"/>
+        <pin num="3" name="PE4" type="bidirectional"/>
+        <pin num="4" name="PE5" type="bidirectional"/>
+        <pin num="5" name="PE6" type="bidirectional"/>
+        <pin num="6" name="VBAT" type="power_in"/>
+        <pin num="7" name="PC13" type="bidirectional"/>
+        <pin num="8" name="PC14" type="bidirectional"/>
+        <pin num="9" name="PC15" type="bidirectional"/>
+        <pin num="10" name="PF9" type="bidirectional"/>
+        <pin num="11" name="PF10" type="bidirectional"/>
+        <pin num="12" name="PF0" type="bidirectional"/>
+        <pin num="13" name="PF1" type="bidirectional"/>
+        <pin num="14" name="PG10" type="bidirectional"/>
+        <pin num="15" name="PC0" type="bidirectional"/>
+        <pin num="16" name="PC1" type="bidirectional"/>
+        <pin num="17" name="PC2" type="bidirectional"/>
+        <pin num="18" name="PC3" type="bidirectional"/>
+        <pin num="19" name="PF2" type="bidirectional"/>
+        <pin num="20" name="PA0" type="bidirectional"/>
+        <pin num="21" name="PA1" type="bidirectional"/>
+        <pin num="22" name="PA2" type="bidirectional"/>
+        <pin num="23" name="VSS" type="power_in"/>
+        <pin num="24" name="VDD" type="power_in"/>
+        <pin num="25" name="PA3" type="bidirectional"/>
+        <pin num="26" name="PA4" type="bidirectional"/>
+        <pin num="27" name="PA5" type="bidirectional"/>
+        <pin num="28" name="PA6" type="bidirectional"/>
+        <pin num="29" name="PA7" type="bidirectional"/>
+        <pin num="30" name="PC4" type="bidirectional"/>
+        <pin num="31" name="PC5" type="bidirectional"/>
+        <pin num="32" name="PB0" type="bidirectional"/>
+        <pin num="33" name="PB1" type="bidirectional"/>
+        <pin num="34" name="PB2" type="bidirectional"/>
+        <pin num="35" name="VSSA" type="power_in"/>
+        <pin num="36" name="VREF+" type="input"/>
+        <pin num="37" name="VDDA" type="power_in"/>
+        <pin num="38" name="PE7" type="bidirectional"/>
+        <pin num="39" name="PE8" type="bidirectional"/>
+        <pin num="40" name="PE9" type="bidirectional"/>
+        <pin num="41" name="PE10" type="bidirectional"/>
+        <pin num="42" name="PE11" type="bidirectional"/>
+        <pin num="43" name="PE12" type="bidirectional"/>
+        <pin num="44" name="PE13" type="bidirectional"/>
+        <pin num="45" name="PE14" type="bidirectional"/>
+        <pin num="46" name="PE15" type="bidirectional"/>
+        <pin num="47" name="PB10" type="bidirectional"/>
+        <pin num="48" name="VSS" type="passive"/>
+        <pin num="49" name="VDD" type="power_in"/>
+        <pin num="50" name="PB11" type="bidirectional"/>
+        <pin num="51" name="PB12" type="bidirectional"/>
+        <pin num="52" name="PB13" type="bidirectional"/>
+        <pin num="53" name="PB14" type="bidirectional"/>
+        <pin num="54" name="PB15" type="bidirectional"/>
+        <pin num="55" name="PD8" type="bidirectional"/>
+        <pin num="56" name="PD9" type="bidirectional"/>
+        <pin num="57" name="PD10" type="bidirectional"/>
+        <pin num="58" name="PD11" type="bidirectional"/>
+        <pin num="59" name="PD12" type="bidirectional"/>
+        <pin num="60" name="PD13" type="bidirectional"/>
+        <pin num="61" name="PD14" type="bidirectional"/>
+        <pin num="62" name="PD15" type="bidirectional"/>
+        <pin num="63" name="VSS" type="passive"/>
+        <pin num="64" name="VDD" type="power_in"/>
+        <pin num="65" name="PC6" type="bidirectional"/>
+        <pin num="66" name="PC7" type="bidirectional"/>
+        <pin num="67" name="PC8" type="bidirectional"/>
+        <pin num="68" name="PC9" type="bidirectional"/>
+        <pin num="69" name="PA8" type="bidirectional"/>
+        <pin num="70" name="PA9" type="bidirectional"/>
+        <pin num="71" name="PA10" type="bidirectional"/>
+        <pin num="72" name="PA11" type="bidirectional"/>
+        <pin num="73" name="PA12" type="bidirectional"/>
+        <pin num="74" name="VSS" type="passive"/>
+        <pin num="75" name="VDD" type="power_in"/>
+        <pin num="76" name="PA13" type="bidirectional"/>
+        <pin num="77" name="PA14" type="bidirectional"/>
+        <pin num="78" name="PA15" type="bidirectional"/>
+        <pin num="79" name="PC10" type="bidirectional"/>
+        <pin num="80" name="PC11" type="bidirectional"/>
+        <pin num="81" name="PC12" type="bidirectional"/>
+        <pin num="82" name="PD0" type="bidirectional"/>
+        <pin num="83" name="PD1" type="bidirectional"/>
+        <pin num="84" name="PD2" type="bidirectional"/>
+        <pin num="85" name="PD3" type="bidirectional"/>
+        <pin num="86" name="PD4" type="bidirectional"/>
+        <pin num="87" name="PD5" type="bidirectional"/>
+        <pin num="88" name="PD6" type="bidirectional"/>
+        <pin num="89" name="PD7" type="bidirectional"/>
+        <pin num="90" name="PB3" type="bidirectional"/>
+        <pin num="91" name="PB4" type="bidirectional"/>
+        <pin num="92" name="PB5" type="bidirectional"/>
+        <pin num="93" name="PB6" type="bidirectional"/>
+        <pin num="94" name="PB7" type="bidirectional"/>
+        <pin num="95" name="PB8" type="bidirectional"/>
+        <pin num="96" name="PB9" type="bidirectional"/>
+        <pin num="97" name="PE0" type="bidirectional"/>
+        <pin num="98" name="PE1" type="bidirectional"/>
+        <pin num="99" name="VSS" type="passive"/>
+        <pin num="100" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Mechanical__MountingHole">
+      <description>Mounting Hole without connection</description>
+      <footprints>
+        <fp>MountingHole*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole without connection</field>
+      </fields>
+    </libpart>
+    <libpart lib="NeoReference" part="NeoReference__ISO7742FDW">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ISO7742FDW</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC1" type="power_in"/>
+        <pin num="2" name="GND1" type="power_in"/>
+        <pin num="3" name="INA" type="input"/>
+        <pin num="4" name="INB" type="input"/>
+        <pin num="5" name="OUTC" type="output"/>
+        <pin num="6" name="OUTD" type="output"/>
+        <pin num="7" name="EN1" type="input"/>
+        <pin num="8" name="GND1" type="passive"/>
+        <pin num="9" name="GND2" type="passive"/>
+        <pin num="10" name="EN2" type="input"/>
+        <pin num="11" name="IND" type="input"/>
+        <pin num="12" name="INC" type="input"/>
+        <pin num="13" name="OUTB" type="output"/>
+        <pin num="14" name="OUTA" type="output"/>
+        <pin num="15" name="GND2" type="power_in"/>
+        <pin num="16" name="VCC2" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="NeoReference__SN74LVC08APW">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC08APW</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1A" type="input"/>
+        <pin num="2" name="1B" type="input"/>
+        <pin num="3" name="1Y" type="output"/>
+        <pin num="4" name="2A" type="input"/>
+        <pin num="5" name="2B" type="input"/>
+        <pin num="6" name="2Y" type="output"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="3Y" type="output"/>
+        <pin num="9" name="3A" type="input"/>
+        <pin num="10" name="3B" type="input"/>
+        <pin num="11" name="4Y" type="output"/>
+        <pin num="12" name="4A" type="input"/>
+        <pin num="13" name="4B" type="input"/>
+        <pin num="14" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Regulator_Linear__TLV75533PDBV">
+      <description>500mA Low Dropout Voltage Regulator, Fixed Output 3.3V, SOT-23-5</description>
+      <docs>http://www.ti.com/lit/ds/symlink/tlv755p.pdf</docs>
+      <footprints>
+        <fp>SOT?23*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLV75533PDBV</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet">http://www.ti.com/lit/ds/symlink/tlv755p.pdf</field>
+        <field name="Description">500mA Low Dropout Voltage Regulator, Fixed Output 3.3V, SOT-23-5</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="OUT" type="power_out"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="NeoReference">
+      <uri>${KIPRJMOD}/lib/NeoReference.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="3V3_HV" class="Default">
+      <node ref="C202" pin="1" pintype="passive"/>
+      <node ref="C203" pin="1" pintype="passive"/>
+      <node ref="C204" pin="1" pintype="passive"/>
+      <node ref="C205" pin="1" pintype="passive"/>
+      <node ref="C206" pin="1" pintype="passive"/>
+      <node ref="C207" pin="1" pintype="passive"/>
+      <node ref="C208" pin="1" pintype="passive"/>
+      <node ref="C209" pin="1" pintype="passive"/>
+      <node ref="C216" pin="1" pintype="passive"/>
+      <node ref="C217" pin="1" pintype="passive"/>
+      <node ref="C218" pin="1" pintype="passive"/>
+      <node ref="J202" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J203" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J204" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J205" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J206" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J207" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J209" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="R202" pin="2" pintype="passive"/>
+      <node ref="U201" pin="100" pinfunction="VDD_100" pintype="power_in"/>
+      <node ref="U201" pin="24" pinfunction="VDD_24" pintype="power_in"/>
+      <node ref="U201" pin="36" pinfunction="VREF+_36" pintype="input"/>
+      <node ref="U201" pin="37" pinfunction="VDDA_37" pintype="power_in"/>
+      <node ref="U201" pin="49" pinfunction="VDD_49" pintype="power_in"/>
+      <node ref="U201" pin="6" pinfunction="VBAT_6" pintype="power_in"/>
+      <node ref="U201" pin="64" pinfunction="VDD_64" pintype="power_in"/>
+      <node ref="U201" pin="75" pinfunction="VDD_75" pintype="power_in"/>
+      <node ref="U202" pin="5" pinfunction="OUT_5" pintype="power_out"/>
+      <node ref="U203" pin="10" pinfunction="EN2_10" pintype="input"/>
+      <node ref="U203" pin="16" pinfunction="VCC2_16" pintype="power_in"/>
+      <node ref="U204" pin="14" pinfunction="VCC_14" pintype="power_in"/>
+      <node ref="U205" pin="14" pinfunction="VCC_14" pintype="power_in"/>
+    </net>
+    <net code="2" name="3V3_LV_LINK" class="Default">
+      <node ref="C299" pin="1" pintype="passive"/>
+      <node ref="J208" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U203" pin="1" pinfunction="VCC1_1" pintype="power_in"/>
+      <node ref="U203" pin="7" pinfunction="EN1_7" pintype="input"/>
+    </net>
+    <net code="3" name="AUX5_HV" class="Default">
+      <node ref="C201" pin="1" pintype="passive"/>
+      <node ref="J201" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U202" pin="1" pinfunction="IN_1" pintype="power_in"/>
+      <node ref="U202" pin="3" pinfunction="EN_3" pintype="input"/>
+    </net>
+    <net code="4" name="HV_ARMED_LOCAL" class="Default">
+      <node ref="U204" pin="3" pinfunction="1Y_3" pintype="output"/>
+      <node ref="U204" pin="9" pinfunction="3A_9" pintype="input"/>
+    </net>
+    <net code="5" name="HV_BOOT0" class="Default">
+      <node ref="R201" pin="1" pintype="passive"/>
+      <node ref="U201" pin="95" pinfunction="PB8_95" pintype="bidirectional"/>
+    </net>
+    <net code="6" name="HV_BUS_SENSE" class="Default">
+      <node ref="C211" pin="1" pintype="passive"/>
+      <node ref="R209" pin="2" pintype="passive"/>
+      <node ref="U201" pin="32" pinfunction="PB0_32" pintype="bidirectional"/>
+    </net>
+    <net code="7" name="HV_BUS_SENSE_IN" class="Default">
+      <node ref="J206" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R209" pin="1" pintype="passive"/>
+    </net>
+    <net code="8" name="HV_DC_I_SENSE" class="Default">
+      <node ref="C215" pin="1" pintype="passive"/>
+      <node ref="R213" pin="2" pintype="passive"/>
+      <node ref="U201" pin="16" pinfunction="PC1_16" pintype="bidirectional"/>
+    </net>
+    <net code="9" name="HV_DC_I_SENSE_IN" class="Default">
+      <node ref="J207" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R213" pin="1" pintype="passive"/>
+    </net>
+    <net code="10" name="HV_DEBUG_RX" class="Default">
+      <node ref="J203" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="U201" pin="56" pinfunction="PD9_56" pintype="bidirectional"/>
+    </net>
+    <net code="11" name="HV_DEBUG_TX" class="Default">
+      <node ref="J203" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="U201" pin="55" pinfunction="PD8_55" pintype="bidirectional"/>
+    </net>
+    <net code="12" name="HV_FAULT_N" class="Default">
+      <node ref="J204" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J205" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
+      <node ref="R207" pin="1" pintype="passive"/>
+      <node ref="U201" pin="73" pinfunction="PA12_73" pintype="bidirectional"/>
+      <node ref="U204" pin="4" pinfunction="2A_4" pintype="input"/>
+    </net>
+    <net code="13" name="HV_GATE_ENABLE" class="Default">
+      <node ref="J204" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="J205" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
+      <node ref="R203" pin="1" pintype="passive"/>
+      <node ref="U201" pin="84" pinfunction="PD2_84" pintype="bidirectional"/>
+      <node ref="U204" pin="1" pinfunction="1A_1" pintype="input"/>
+    </net>
+    <net code="14" name="HV_GND" class="Default">
+      <node ref="C201" pin="2" pintype="passive"/>
+      <node ref="C202" pin="2" pintype="passive"/>
+      <node ref="C203" pin="2" pintype="passive"/>
+      <node ref="C204" pin="2" pintype="passive"/>
+      <node ref="C205" pin="2" pintype="passive"/>
+      <node ref="C206" pin="2" pintype="passive"/>
+      <node ref="C207" pin="2" pintype="passive"/>
+      <node ref="C208" pin="2" pintype="passive"/>
+      <node ref="C209" pin="2" pintype="passive"/>
+      <node ref="C210" pin="2" pintype="passive"/>
+      <node ref="C211" pin="2" pintype="passive"/>
+      <node ref="C212" pin="2" pintype="passive"/>
+      <node ref="C213" pin="2" pintype="passive"/>
+      <node ref="C214" pin="2" pintype="passive"/>
+      <node ref="C215" pin="2" pintype="passive"/>
+      <node ref="C216" pin="2" pintype="passive"/>
+      <node ref="C217" pin="2" pintype="passive"/>
+      <node ref="C218" pin="2" pintype="passive"/>
+      <node ref="J201" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J202" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="J202" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="J203" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="J204" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="J205" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J206" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J207" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J209" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R201" pin="2" pintype="passive"/>
+      <node ref="R203" pin="2" pintype="passive"/>
+      <node ref="R204" pin="2" pintype="passive"/>
+      <node ref="R205" pin="2" pintype="passive"/>
+      <node ref="R206" pin="2" pintype="passive"/>
+      <node ref="R207" pin="2" pintype="passive"/>
+      <node ref="R208" pin="2" pintype="passive"/>
+      <node ref="R214" pin="2" pintype="passive"/>
+      <node ref="R215" pin="2" pintype="passive"/>
+      <node ref="R216" pin="2" pintype="passive"/>
+      <node ref="R217" pin="2" pintype="passive"/>
+      <node ref="U201" pin="23" pinfunction="VSS_23" pintype="power_in"/>
+      <node ref="U201" pin="35" pinfunction="VSSA_35" pintype="power_in"/>
+      <node ref="U201" pin="48" pinfunction="VSS_48" pintype="passive"/>
+      <node ref="U201" pin="63" pinfunction="VSS_63" pintype="passive"/>
+      <node ref="U201" pin="74" pinfunction="VSS_74" pintype="passive"/>
+      <node ref="U201" pin="99" pinfunction="VSS_99" pintype="passive"/>
+      <node ref="U202" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U203" pin="15" pinfunction="GND2_15" pintype="power_in"/>
+      <node ref="U203" pin="9" pinfunction="GND2_9" pintype="passive"/>
+      <node ref="U204" pin="7" pinfunction="GND_7" pintype="power_in"/>
+      <node ref="U205" pin="7" pinfunction="GND_7" pintype="power_in"/>
+    </net>
+    <net code="15" name="HV_GRID_I_SENSE" class="Default">
+      <node ref="C214" pin="1" pintype="passive"/>
+      <node ref="R212" pin="2" pintype="passive"/>
+      <node ref="U201" pin="20" pinfunction="PA0_20" pintype="bidirectional"/>
+    </net>
+    <net code="16" name="HV_GRID_I_SENSE_IN" class="Default">
+      <node ref="J206" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="R212" pin="1" pintype="passive"/>
+    </net>
+    <net code="17" name="HV_GRID_PWM_AH" class="Default">
+      <node ref="R214" pin="1" pintype="passive"/>
+      <node ref="U201" pin="69" pinfunction="PA8_69" pintype="bidirectional"/>
+      <node ref="U205" pin="1" pinfunction="1A_1" pintype="input"/>
+    </net>
+    <net code="18" name="HV_GRID_PWM_AH_PERMITTED" class="Default">
+      <node ref="J205" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="U205" pin="3" pinfunction="1Y_3" pintype="output"/>
+    </net>
+    <net code="19" name="HV_GRID_PWM_AL" class="Default">
+      <node ref="R215" pin="1" pintype="passive"/>
+      <node ref="U201" pin="70" pinfunction="PA9_70" pintype="bidirectional"/>
+      <node ref="U205" pin="4" pinfunction="2A_4" pintype="input"/>
+    </net>
+    <net code="20" name="HV_GRID_PWM_AL_PERMITTED" class="Default">
+      <node ref="J205" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="U205" pin="6" pinfunction="2Y_6" pintype="output"/>
+    </net>
+    <net code="21" name="HV_GRID_PWM_BH" class="Default">
+      <node ref="R216" pin="1" pintype="passive"/>
+      <node ref="U201" pin="71" pinfunction="PA10_71" pintype="bidirectional"/>
+      <node ref="U205" pin="9" pinfunction="3A_9" pintype="input"/>
+    </net>
+    <net code="22" name="HV_GRID_PWM_BH_PERMITTED" class="Default">
+      <node ref="J205" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="U205" pin="8" pinfunction="3Y_8" pintype="output"/>
+    </net>
+    <net code="23" name="HV_GRID_PWM_BL" class="Default">
+      <node ref="R217" pin="1" pintype="passive"/>
+      <node ref="U201" pin="72" pinfunction="PA11_72" pintype="bidirectional"/>
+      <node ref="U205" pin="12" pinfunction="4A_12" pintype="input"/>
+    </net>
+    <net code="24" name="HV_GRID_PWM_BL_PERMITTED" class="Default">
+      <node ref="J205" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="U205" pin="11" pinfunction="4Y_11" pintype="output"/>
+    </net>
+    <net code="25" name="HV_GRID_V_SENSE" class="Default">
+      <node ref="C213" pin="1" pintype="passive"/>
+      <node ref="R211" pin="2" pintype="passive"/>
+      <node ref="U201" pin="15" pinfunction="PC0_15" pintype="bidirectional"/>
+    </net>
+    <net code="26" name="HV_GRID_V_SENSE_IN" class="Default">
+      <node ref="J206" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="R211" pin="1" pintype="passive"/>
+    </net>
+    <net code="27" name="HV_HW_ARM" class="Default">
+      <node ref="J204" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R204" pin="1" pintype="passive"/>
+      <node ref="U201" pin="85" pinfunction="PD3_85" pintype="bidirectional"/>
+      <node ref="U204" pin="2" pinfunction="1B_2" pintype="input"/>
+    </net>
+    <net code="28" name="HV_PEER_HEALTHY" class="Default">
+      <node ref="U204" pin="10" pinfunction="3B_10" pintype="input"/>
+      <node ref="U204" pin="6" pinfunction="2Y_6" pintype="output"/>
+    </net>
+    <net code="29" name="HV_PERMIT_RX" class="Default">
+      <node ref="R206" pin="1" pintype="passive"/>
+      <node ref="U201" pin="97" pinfunction="PE0_97" pintype="bidirectional"/>
+      <node ref="U203" pin="13" pinfunction="OUTB_13" pintype="output"/>
+      <node ref="U204" pin="5" pinfunction="2B_5" pintype="input"/>
+    </net>
+    <net code="30" name="HV_PERMIT_TX" class="Default">
+      <node ref="R205" pin="1" pintype="passive"/>
+      <node ref="U201" pin="89" pinfunction="PD7_89" pintype="bidirectional"/>
+      <node ref="U203" pin="11" pinfunction="IND_11" pintype="input"/>
+    </net>
+    <net code="31" name="HV_RELAY_ENABLE" class="Default">
+      <node ref="R208" pin="1" pintype="passive"/>
+      <node ref="U201" pin="86" pinfunction="PD4_86" pintype="bidirectional"/>
+      <node ref="U204" pin="12" pinfunction="4A_12" pintype="input"/>
+    </net>
+    <net code="32" name="HV_RELAY_ENABLE_PERMITTED" class="Default">
+      <node ref="J209" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="U204" pin="11" pinfunction="4Y_11" pintype="output"/>
+    </net>
+    <net code="33" name="HV_RESET_N" class="Default">
+      <node ref="C210" pin="1" pintype="passive"/>
+      <node ref="J202" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="R202" pin="1" pintype="passive"/>
+      <node ref="U201" pin="14" pinfunction="PG10_14" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="HV_SWCLK" class="Default">
+      <node ref="J202" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="U201" pin="77" pinfunction="PA14_77" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="HV_SWDIO" class="Default">
+      <node ref="J202" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="U201" pin="76" pinfunction="PA13_76" pintype="bidirectional"/>
+    </net>
+    <net code="36" name="HV_TEMP_SENSE" class="Default">
+      <node ref="C212" pin="1" pintype="passive"/>
+      <node ref="R210" pin="2" pintype="passive"/>
+      <node ref="U201" pin="33" pinfunction="PB1_33" pintype="bidirectional"/>
+    </net>
+    <net code="37" name="HV_TEMP_SENSE_IN" class="Default">
+      <node ref="J206" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="R210" pin="1" pintype="passive"/>
+    </net>
+    <net code="38" name="HV_UART_RX" class="Default">
+      <node ref="U201" pin="88" pinfunction="PD6_88" pintype="bidirectional"/>
+      <node ref="U203" pin="14" pinfunction="OUTA_14" pintype="output"/>
+    </net>
+    <net code="39" name="HV_UART_TX" class="Default">
+      <node ref="U201" pin="87" pinfunction="PD5_87" pintype="bidirectional"/>
+      <node ref="U203" pin="12" pinfunction="INC_12" pintype="input"/>
+    </net>
+    <net code="40" name="HV_VALID_PERMIT" class="Default">
+      <node ref="U204" pin="13" pinfunction="4B_13" pintype="input"/>
+      <node ref="U204" pin="8" pinfunction="3Y_8" pintype="output"/>
+      <node ref="U205" pin="10" pinfunction="3B_10" pintype="input"/>
+      <node ref="U205" pin="13" pinfunction="4B_13" pintype="input"/>
+      <node ref="U205" pin="2" pinfunction="1B_2" pintype="input"/>
+      <node ref="U205" pin="5" pinfunction="2B_5" pintype="input"/>
+    </net>
+    <net code="41" name="LV_GND_LINK" class="Default">
+      <node ref="C299" pin="2" pintype="passive"/>
+      <node ref="J208" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="U203" pin="2" pinfunction="GND1_2" pintype="power_in"/>
+      <node ref="U203" pin="8" pinfunction="GND1_8" pintype="passive"/>
+    </net>
+    <net code="42" name="LV_PERMIT_RX" class="Default">
+      <node ref="J208" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="U203" pin="6" pinfunction="OUTD_6" pintype="output"/>
+    </net>
+    <net code="43" name="LV_PERMIT_TX" class="Default">
+      <node ref="J208" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="U203" pin="4" pinfunction="INB_4" pintype="input"/>
+    </net>
+    <net code="44" name="LV_UART_RX" class="Default">
+      <node ref="J208" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="U203" pin="5" pinfunction="OUTC_5" pintype="output"/>
+    </net>
+    <net code="45" name="LV_UART_TX" class="Default">
+      <node ref="J208" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="U203" pin="3" pinfunction="INA_3" pintype="input"/>
+    </net>
+    <net code="46" name="unconnected-(U201-PA1-Pad21)" class="Default">
+      <node ref="U201" pin="21" pinfunction="PA1_21" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(U201-PA2-Pad22)" class="Default">
+      <node ref="U201" pin="22" pinfunction="PA2_22" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(U201-PA3-Pad25)" class="Default">
+      <node ref="U201" pin="25" pinfunction="PA3_25" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(U201-PA4-Pad26)" class="Default">
+      <node ref="U201" pin="26" pinfunction="PA4_26" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="50" name="unconnected-(U201-PA5-Pad27)" class="Default">
+      <node ref="U201" pin="27" pinfunction="PA5_27" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="51" name="unconnected-(U201-PA6-Pad28)" class="Default">
+      <node ref="U201" pin="28" pinfunction="PA6_28" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="52" name="unconnected-(U201-PA7-Pad29)" class="Default">
+      <node ref="U201" pin="29" pinfunction="PA7_29" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="53" name="unconnected-(U201-PA15-Pad78)" class="Default">
+      <node ref="U201" pin="78" pinfunction="PA15_78" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(U201-PB2-Pad34)" class="Default">
+      <node ref="U201" pin="34" pinfunction="PB2_34" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(U201-PB3-Pad90)" class="Default">
+      <node ref="U201" pin="90" pinfunction="PB3_90" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(U201-PB4-Pad91)" class="Default">
+      <node ref="U201" pin="91" pinfunction="PB4_91" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(U201-PB5-Pad92)" class="Default">
+      <node ref="U201" pin="92" pinfunction="PB5_92" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U201-PB6-Pad93)" class="Default">
+      <node ref="U201" pin="93" pinfunction="PB6_93" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U201-PB7-Pad94)" class="Default">
+      <node ref="U201" pin="94" pinfunction="PB7_94" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U201-PB9-Pad96)" class="Default">
+      <node ref="U201" pin="96" pinfunction="PB9_96" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U201-PB10-Pad47)" class="Default">
+      <node ref="U201" pin="47" pinfunction="PB10_47" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U201-PB11-Pad50)" class="Default">
+      <node ref="U201" pin="50" pinfunction="PB11_50" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U201-PB12-Pad51)" class="Default">
+      <node ref="U201" pin="51" pinfunction="PB12_51" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U201-PB13-Pad52)" class="Default">
+      <node ref="U201" pin="52" pinfunction="PB13_52" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U201-PB14-Pad53)" class="Default">
+      <node ref="U201" pin="53" pinfunction="PB14_53" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U201-PB15-Pad54)" class="Default">
+      <node ref="U201" pin="54" pinfunction="PB15_54" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U201-PC2-Pad17)" class="Default">
+      <node ref="U201" pin="17" pinfunction="PC2_17" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U201-PC3-Pad18)" class="Default">
+      <node ref="U201" pin="18" pinfunction="PC3_18" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U201-PC4-Pad30)" class="Default">
+      <node ref="U201" pin="30" pinfunction="PC4_30" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U201-PC5-Pad31)" class="Default">
+      <node ref="U201" pin="31" pinfunction="PC5_31" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U201-PC6-Pad65)" class="Default">
+      <node ref="U201" pin="65" pinfunction="PC6_65" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U201-PC7-Pad66)" class="Default">
+      <node ref="U201" pin="66" pinfunction="PC7_66" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U201-PC8-Pad67)" class="Default">
+      <node ref="U201" pin="67" pinfunction="PC8_67" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U201-PC9-Pad68)" class="Default">
+      <node ref="U201" pin="68" pinfunction="PC9_68" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U201-PC10-Pad79)" class="Default">
+      <node ref="U201" pin="79" pinfunction="PC10_79" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U201-PC11-Pad80)" class="Default">
+      <node ref="U201" pin="80" pinfunction="PC11_80" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(U201-PC12-Pad81)" class="Default">
+      <node ref="U201" pin="81" pinfunction="PC12_81" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(U201-PC13-Pad7)" class="Default">
+      <node ref="U201" pin="7" pinfunction="PC13_7" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(U201-PC14-Pad8)" class="Default">
+      <node ref="U201" pin="8" pinfunction="PC14_8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(U201-PC15-Pad9)" class="Default">
+      <node ref="U201" pin="9" pinfunction="PC15_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(U201-PD0-Pad82)" class="Default">
+      <node ref="U201" pin="82" pinfunction="PD0_82" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U201-PD1-Pad83)" class="Default">
+      <node ref="U201" pin="83" pinfunction="PD1_83" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U201-PD10-Pad57)" class="Default">
+      <node ref="U201" pin="57" pinfunction="PD10_57" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(U201-PD11-Pad58)" class="Default">
+      <node ref="U201" pin="58" pinfunction="PD11_58" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(U201-PD12-Pad59)" class="Default">
+      <node ref="U201" pin="59" pinfunction="PD12_59" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U201-PD13-Pad60)" class="Default">
+      <node ref="U201" pin="60" pinfunction="PD13_60" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U201-PD14-Pad61)" class="Default">
+      <node ref="U201" pin="61" pinfunction="PD14_61" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(U201-PD15-Pad62)" class="Default">
+      <node ref="U201" pin="62" pinfunction="PD15_62" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(U201-PE1-Pad98)" class="Default">
+      <node ref="U201" pin="98" pinfunction="PE1_98" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(U201-PE2-Pad1)" class="Default">
+      <node ref="U201" pin="1" pinfunction="PE2_1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(U201-PE3-Pad2)" class="Default">
+      <node ref="U201" pin="2" pinfunction="PE3_2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(U201-PE4-Pad3)" class="Default">
+      <node ref="U201" pin="3" pinfunction="PE4_3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(U201-PE5-Pad4)" class="Default">
+      <node ref="U201" pin="4" pinfunction="PE5_4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(U201-PE6-Pad5)" class="Default">
+      <node ref="U201" pin="5" pinfunction="PE6_5" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(U201-PE7-Pad38)" class="Default">
+      <node ref="U201" pin="38" pinfunction="PE7_38" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(U201-PE8-Pad39)" class="Default">
+      <node ref="U201" pin="39" pinfunction="PE8_39" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(U201-PE9-Pad40)" class="Default">
+      <node ref="U201" pin="40" pinfunction="PE9_40" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(U201-PE10-Pad41)" class="Default">
+      <node ref="U201" pin="41" pinfunction="PE10_41" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(U201-PE11-Pad42)" class="Default">
+      <node ref="U201" pin="42" pinfunction="PE11_42" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(U201-PE12-Pad43)" class="Default">
+      <node ref="U201" pin="43" pinfunction="PE12_43" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="101" name="unconnected-(U201-PE13-Pad44)" class="Default">
+      <node ref="U201" pin="44" pinfunction="PE13_44" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="102" name="unconnected-(U201-PE14-Pad45)" class="Default">
+      <node ref="U201" pin="45" pinfunction="PE14_45" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="103" name="unconnected-(U201-PE15-Pad46)" class="Default">
+      <node ref="U201" pin="46" pinfunction="PE15_46" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="104" name="unconnected-(U201-PF0-Pad12)" class="Default">
+      <node ref="U201" pin="12" pinfunction="PF0_12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="105" name="unconnected-(U201-PF1-Pad13)" class="Default">
+      <node ref="U201" pin="13" pinfunction="PF1_13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="106" name="unconnected-(U201-PF2-Pad19)" class="Default">
+      <node ref="U201" pin="19" pinfunction="PF2_19" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="107" name="unconnected-(U201-PF9-Pad10)" class="Default">
+      <node ref="U201" pin="10" pinfunction="PF9_10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="108" name="unconnected-(U201-PF10-Pad11)" class="Default">
+      <node ref="U201" pin="11" pinfunction="PF10_11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="109" name="unconnected-(U202-NC-Pad4)" class="Default">
+      <node ref="U202" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+  </nets>
+</export>

@@ -1,0 +1,3328 @@
+{
+  "board_id": "mppt-boost",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "part_metadata": {
+    "C301": {
+      "reference": "C301",
+      "value": "1u/25V effective>=0.7u",
+      "manufacturer_part_number": null,
+      "symbol": "Device:C",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "30_HB"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "BOOST_SW"
+        }
+      ],
+      "position_mm": [
+        75.3,
+        56.9
+      ],
+      "rotation_deg": 270,
+      "schematic_group": "power",
+      "category": "capacitors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__C",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/4857b3dc7176-C_0603_1608Metric.step",
+          "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 125.3,
+        "y_mm": 106.9,
+        "rotation_deg": -90.0
+      },
+      "board_placement": {
+        "x_mm": 75.3,
+        "y_mm": 43.099999999999994,
+        "rotation_deg": 90.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "30_HB",
+          "x_mm": 125.3,
+          "y_mm": 106.125
+        },
+        {
+          "number": "2",
+          "net": "BOOST_SW",
+          "x_mm": 125.3,
+          "y_mm": 107.675
+        }
+      ]
+    },
+    "C302": {
+      "reference": "C302",
+      "value": "1u/25V",
+      "manufacturer_part_number": null,
+      "symbol": "Device:C",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "BIAS12_LV"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        74.7,
+        54.3
+      ],
+      "rotation_deg": 180,
+      "schematic_group": "power",
+      "category": "capacitors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__C",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/4857b3dc7176-C_0603_1608Metric.step",
+          "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 124.7,
+        "y_mm": 104.3,
+        "rotation_deg": 180.0
+      },
+      "board_placement": {
+        "x_mm": 74.7,
+        "y_mm": 45.7,
+        "rotation_deg": -180.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "BIAS12_LV",
+          "x_mm": 125.475,
+          "y_mm": 104.3
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 123.925,
+          "y_mm": 104.3
+        }
+      ]
+    },
+    "C303": {
+      "reference": "C303",
+      "value": "100n/25V",
+      "manufacturer_part_number": null,
+      "symbol": "Device:C",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "BIAS12_LV"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        78.7,
+        53.2
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "capacitors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__C",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/4857b3dc7176-C_0603_1608Metric.step",
+          "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 128.699999,
+        "y_mm": 103.2,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 78.69999899999999,
+        "y_mm": 46.8,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "BIAS12_LV",
+          "x_mm": 127.924999,
+          "y_mm": 103.2
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 129.474999,
+          "y_mm": 103.2
+        }
+      ]
+    },
+    "C304": {
+      "reference": "C304",
+      "value": "100n/10V",
+      "manufacturer_part_number": null,
+      "symbol": "Device:C",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "3V3_LV"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        17,
+        67
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "capacitors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__C",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/4857b3dc7176-C_0603_1608Metric.step",
+          "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 67.0,
+        "y_mm": 117.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 17.0,
+        "y_mm": 33.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "3V3_LV",
+          "x_mm": 66.225,
+          "y_mm": 117.0
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 67.775,
+          "y_mm": 117.0
+        }
+      ]
+    },
+    "J3011": {
+      "reference": "J3011",
+      "value": "PV INPUT / RATING UNSELECTED / pole 1",
+      "manufacturer_part_number": "74650194",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "pins": [
+        {
+          "number": "1",
+          "name": "Pin_1",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "PV_P"
+        }
+      ],
+      "position_mm": [
+        10,
+        15
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power-interfaces",
+      "category": "connectors",
+      "selection_status": "selected-datasheet",
+      "basis": "Wuerth74650194 datasheet: M4 blind thread, nine THR contacts, 85A maximum at20C dependent on PCB/lug/cable, torque1.2Nm. Candidate only; hot-current, voltage/isolation, solder and busbar qualification remain blocked.",
+      "on_board": true,
+      "single_node_terminal": true,
+      "cached_symbol": "NeoReference:Connector_Generic__Conn_01x01",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/TerminalBlock_Wuerth.3dshapes/Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "native_placement": {
+        "x_mm": 60.0,
+        "y_mm": 65.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 10.0,
+        "y_mm": 85.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 55.565,
+          "y_mm": 60.565
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 55.565,
+          "y_mm": 65.0
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 55.565,
+          "y_mm": 69.435
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 60.0,
+          "y_mm": 60.565
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 60.0,
+          "y_mm": 65.0
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 60.0,
+          "y_mm": 69.435
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 64.435,
+          "y_mm": 60.565
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 64.435,
+          "y_mm": 65.0
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 64.435,
+          "y_mm": 69.435
+        }
+      ]
+    },
+    "J3012": {
+      "reference": "J3012",
+      "value": "PV INPUT / RATING UNSELECTED / pole 2",
+      "manufacturer_part_number": "74650194",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "pins": [
+        {
+          "number": "1",
+          "name": "Pin_1",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        10,
+        35
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power-interfaces",
+      "category": "connectors",
+      "selection_status": "selected-datasheet",
+      "basis": "Wuerth74650194 datasheet: M4 blind thread, nine THR contacts, 85A maximum at20C dependent on PCB/lug/cable, torque1.2Nm. Candidate only; hot-current, voltage/isolation, solder and busbar qualification remain blocked.",
+      "on_board": true,
+      "single_node_terminal": true,
+      "cached_symbol": "NeoReference:Connector_Generic__Conn_01x01",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/TerminalBlock_Wuerth.3dshapes/Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "native_placement": {
+        "x_mm": 60.0,
+        "y_mm": 85.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 10.0,
+        "y_mm": 65.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 55.565,
+          "y_mm": 80.565
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 55.565,
+          "y_mm": 85.0
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 55.565,
+          "y_mm": 89.435
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 60.0,
+          "y_mm": 80.565
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 60.0,
+          "y_mm": 85.0
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 60.0,
+          "y_mm": 89.435
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 64.435,
+          "y_mm": 80.565
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 64.435,
+          "y_mm": 85.0
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 64.435,
+          "y_mm": 89.435
+        }
+      ]
+    },
+    "J3021": {
+      "reference": "J3021",
+      "value": "80V BUS / RATING UNSELECTED / pole 1",
+      "manufacturer_part_number": "74650194",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "pins": [
+        {
+          "number": "1",
+          "name": "Pin_1",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "LV80_P"
+        }
+      ],
+      "position_mm": [
+        104,
+        15
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power-interfaces",
+      "category": "connectors",
+      "selection_status": "selected-datasheet",
+      "basis": "Wuerth74650194 datasheet: M4 blind thread, nine THR contacts, 85A maximum at20C dependent on PCB/lug/cable, torque1.2Nm. Candidate only; hot-current, voltage/isolation, solder and busbar qualification remain blocked.",
+      "on_board": true,
+      "single_node_terminal": true,
+      "cached_symbol": "NeoReference:Connector_Generic__Conn_01x01",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/TerminalBlock_Wuerth.3dshapes/Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "native_placement": {
+        "x_mm": 154.0,
+        "y_mm": 65.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 104.0,
+        "y_mm": 85.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "LV80_P",
+          "x_mm": 149.565,
+          "y_mm": 60.565
+        },
+        {
+          "number": "1",
+          "net": "LV80_P",
+          "x_mm": 149.565,
+          "y_mm": 65.0
+        },
+        {
+          "number": "1",
+          "net": "LV80_P",
+          "x_mm": 149.565,
+          "y_mm": 69.435
+        },
+        {
+          "number": "1",
+          "net": "LV80_P",
+          "x_mm": 154.0,
+          "y_mm": 60.565
+        },
+        {
+          "number": "1",
+          "net": "LV80_P",
+          "x_mm": 154.0,
+          "y_mm": 65.0
+        },
+        {
+          "number": "1",
+          "net": "LV80_P",
+          "x_mm": 154.0,
+          "y_mm": 69.435
+        },
+        {
+          "number": "1",
+          "net": "LV80_P",
+          "x_mm": 158.435,
+          "y_mm": 60.565
+        },
+        {
+          "number": "1",
+          "net": "LV80_P",
+          "x_mm": 158.435,
+          "y_mm": 65.0
+        },
+        {
+          "number": "1",
+          "net": "LV80_P",
+          "x_mm": 158.435,
+          "y_mm": 69.435
+        }
+      ]
+    },
+    "J3022": {
+      "reference": "J3022",
+      "value": "80V BUS / RATING UNSELECTED / pole 2",
+      "manufacturer_part_number": "74650194",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "pins": [
+        {
+          "number": "1",
+          "name": "Pin_1",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        104,
+        35
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power-interfaces",
+      "category": "connectors",
+      "selection_status": "selected-datasheet",
+      "basis": "Wuerth74650194 datasheet: M4 blind thread, nine THR contacts, 85A maximum at20C dependent on PCB/lug/cable, torque1.2Nm. Candidate only; hot-current, voltage/isolation, solder and busbar qualification remain blocked.",
+      "on_board": true,
+      "single_node_terminal": true,
+      "cached_symbol": "NeoReference:Connector_Generic__Conn_01x01",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/TerminalBlock_Wuerth.3dshapes/Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "native_placement": {
+        "x_mm": 154.0,
+        "y_mm": 85.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 104.0,
+        "y_mm": 65.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 149.565,
+          "y_mm": 80.565
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 149.565,
+          "y_mm": 85.0
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 149.565,
+          "y_mm": 89.435
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 154.0,
+          "y_mm": 80.565
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 154.0,
+          "y_mm": 85.0
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 154.0,
+          "y_mm": 89.435
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 158.435,
+          "y_mm": 80.565
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 158.435,
+          "y_mm": 85.0
+        },
+        {
+          "number": "1",
+          "net": "LV_GND",
+          "x_mm": 158.435,
+          "y_mm": 89.435
+        }
+      ]
+    },
+    "J3031": {
+      "reference": "J3031",
+      "value": "EXTERNAL 47uH WINDING INTERFACE / pole 1",
+      "manufacturer_part_number": "74650194",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "pins": [
+        {
+          "number": "1",
+          "name": "Pin_1",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "PV_P"
+        }
+      ],
+      "position_mm": [
+        42,
+        12
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power-interfaces",
+      "category": "connectors",
+      "selection_status": "selected-datasheet",
+      "basis": "Wuerth74650194 datasheet: M4 blind thread, nine THR contacts, 85A maximum at20C dependent on PCB/lug/cable, torque1.2Nm. Candidate only; hot-current, voltage/isolation, solder and busbar qualification remain blocked.",
+      "on_board": true,
+      "single_node_terminal": true,
+      "cached_symbol": "NeoReference:Connector_Generic__Conn_01x01",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/TerminalBlock_Wuerth.3dshapes/Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "native_placement": {
+        "x_mm": 92.0,
+        "y_mm": 62.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 42.0,
+        "y_mm": 88.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 87.565,
+          "y_mm": 57.565
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 87.565,
+          "y_mm": 62.0
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 87.565,
+          "y_mm": 66.435
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 92.0,
+          "y_mm": 57.565
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 92.0,
+          "y_mm": 62.0
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 92.0,
+          "y_mm": 66.435
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 96.435,
+          "y_mm": 57.565
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 96.435,
+          "y_mm": 62.0
+        },
+        {
+          "number": "1",
+          "net": "PV_P",
+          "x_mm": 96.435,
+          "y_mm": 66.435
+        }
+      ]
+    },
+    "J3032": {
+      "reference": "J3032",
+      "value": "EXTERNAL 47uH WINDING INTERFACE / pole 2",
+      "manufacturer_part_number": "74650194",
+      "symbol": "Connector_Generic:Conn_01x01",
+      "footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "pins": [
+        {
+          "number": "1",
+          "name": "Pin_1",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "BOOST_SW"
+        }
+      ],
+      "position_mm": [
+        42,
+        32
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power-interfaces",
+      "category": "connectors",
+      "selection_status": "selected-datasheet",
+      "basis": "Wuerth74650194 datasheet: M4 blind thread, nine THR contacts, 85A maximum at20C dependent on PCB/lug/cable, torque1.2Nm. Candidate only; hot-current, voltage/isolation, solder and busbar qualification remain blocked.",
+      "on_board": true,
+      "single_node_terminal": true,
+      "cached_symbol": "NeoReference:Connector_Generic__Conn_01x01",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/TerminalBlock_Wuerth.3dshapes/Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+          "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "native_placement": {
+        "x_mm": 92.0,
+        "y_mm": 82.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 42.0,
+        "y_mm": 68.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "BOOST_SW",
+          "x_mm": 87.565,
+          "y_mm": 77.565
+        },
+        {
+          "number": "1",
+          "net": "BOOST_SW",
+          "x_mm": 87.565,
+          "y_mm": 82.0
+        },
+        {
+          "number": "1",
+          "net": "BOOST_SW",
+          "x_mm": 87.565,
+          "y_mm": 86.435
+        },
+        {
+          "number": "1",
+          "net": "BOOST_SW",
+          "x_mm": 92.0,
+          "y_mm": 77.565
+        },
+        {
+          "number": "1",
+          "net": "BOOST_SW",
+          "x_mm": 92.0,
+          "y_mm": 82.0
+        },
+        {
+          "number": "1",
+          "net": "BOOST_SW",
+          "x_mm": 92.0,
+          "y_mm": 86.435
+        },
+        {
+          "number": "1",
+          "net": "BOOST_SW",
+          "x_mm": 96.435,
+          "y_mm": 77.565
+        },
+        {
+          "number": "1",
+          "net": "BOOST_SW",
+          "x_mm": 96.435,
+          "y_mm": 82.0
+        },
+        {
+          "number": "1",
+          "net": "BOOST_SW",
+          "x_mm": 96.435,
+          "y_mm": 86.435
+        }
+      ]
+    },
+    "J304": {
+      "reference": "J304",
+      "value": "CONTROL / AUXILIARY",
+      "manufacturer_part_number": null,
+      "symbol": "Connector_Generic:Conn_01x08",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+      "pins": [
+        {
+          "number": "1",
+          "name": "Pin_1",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            7.62,
+            0.0
+          ],
+          "unit": 1,
+          "net": "3V3_LV"
+        },
+        {
+          "number": "2",
+          "name": "Pin_2",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            5.08,
+            0.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        },
+        {
+          "number": "3",
+          "name": "Pin_3",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            2.54,
+            0.0
+          ],
+          "unit": 1,
+          "net": "PWM_H_PERMITTED"
+        },
+        {
+          "number": "4",
+          "name": "Pin_4",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "PWM_L_PERMITTED"
+        },
+        {
+          "number": "5",
+          "name": "Pin_5",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            -2.54,
+            0.0
+          ],
+          "unit": 1,
+          "net": "GATE_ENABLE"
+        },
+        {
+          "number": "6",
+          "name": "Pin_6",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            -5.08,
+            0.0
+          ],
+          "unit": 1,
+          "net": "FAULT_N"
+        },
+        {
+          "number": "7",
+          "name": "Pin_7",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            -7.62,
+            0.0
+          ],
+          "unit": 1,
+          "net": "BIAS12_LV"
+        },
+        {
+          "number": "8",
+          "name": "Pin_8",
+          "electrical_type": "passive",
+          "at": [
+            -5.08,
+            -10.16,
+            0.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        10,
+        72
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "interfaces",
+      "category": "connectors",
+      "selection_status": "value-footprint-only",
+      "basis": "Domain-referenced auxiliary/signal header; not a high-current power connector.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Connector_Generic__Conn_01x08",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x08_P2.54mm_Vertical.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step",
+          "sha256": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical",
+      "native_placement": {
+        "x_mm": 60.0,
+        "y_mm": 122.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 10.0,
+        "y_mm": 28.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "3V3_LV",
+          "x_mm": 60.0,
+          "y_mm": 122.0
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 60.0,
+          "y_mm": 124.54
+        },
+        {
+          "number": "3",
+          "net": "PWM_H_PERMITTED",
+          "x_mm": 60.0,
+          "y_mm": 127.08
+        },
+        {
+          "number": "4",
+          "net": "PWM_L_PERMITTED",
+          "x_mm": 60.0,
+          "y_mm": 129.62
+        },
+        {
+          "number": "5",
+          "net": "GATE_ENABLE",
+          "x_mm": 60.0,
+          "y_mm": 132.16
+        },
+        {
+          "number": "6",
+          "net": "FAULT_N",
+          "x_mm": 60.0,
+          "y_mm": 134.7
+        },
+        {
+          "number": "7",
+          "net": "BIAS12_LV",
+          "x_mm": 60.0,
+          "y_mm": 137.24
+        },
+        {
+          "number": "8",
+          "net": "LV_GND",
+          "x_mm": 60.0,
+          "y_mm": 139.78
+        }
+      ]
+    },
+    "Q301": {
+      "reference": "Q301",
+      "value": "IPT034N15NM6",
+      "manufacturer_part_number": "IPT034N15NM6",
+      "symbol": "NeoReference:IPT034N15NM6",
+      "footprint": "Package_TO_SOT_SMD:Infineon_PG-HSOF-8-1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "G",
+          "electrical_type": "input",
+          "at": [
+            -5.08,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "30_GH"
+        },
+        {
+          "number": "2",
+          "name": "S",
+          "electrical_type": "passive",
+          "at": [
+            2.54,
+            -5.08,
+            90.0
+          ],
+          "unit": 1,
+          "net": "BOOST_SW"
+        },
+        {
+          "number": "3",
+          "name": "D",
+          "electrical_type": "passive",
+          "at": [
+            2.54,
+            5.08,
+            270.0
+          ],
+          "unit": 1,
+          "net": "LV80_P"
+        }
+      ],
+      "position_mm": [
+        66,
+        45.0
+      ],
+      "rotation_deg": 180,
+      "schematic_group": "power",
+      "category": "transistors",
+      "selection_status": "selected-datasheet",
+      "basis": "Infineon physical G1,S2..8,drain tab mapped explicitly to stock merged CAD pads1G/2S/3D; final land-pattern/thermal qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:NeoReference__IPT034N15NM6",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/Infineon_PG-HSOF-8-1.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/0652e8cdd874-Infineon_PG-HSOF-8-1.step",
+          "sha256": "0652e8cdd874cda4aea35fe725bb43e669be09363cb60ad1e7000fe2e3e588d6",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1",
+      "native_placement": {
+        "x_mm": 116.0,
+        "y_mm": 95.0,
+        "rotation_deg": 180.0
+      },
+      "board_placement": {
+        "x_mm": 66.0,
+        "y_mm": 55.0,
+        "rotation_deg": -180.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "30_GH",
+          "x_mm": 121.25,
+          "y_mm": 99.2
+        },
+        {
+          "number": "2",
+          "net": "BOOST_SW",
+          "x_mm": 120.25,
+          "y_mm": 94.4
+        },
+        {
+          "number": "3",
+          "net": "LV80_P",
+          "x_mm": 112.2,
+          "y_mm": 95.0
+        }
+      ]
+    },
+    "Q302": {
+      "reference": "Q302",
+      "value": "IPT034N15NM6",
+      "manufacturer_part_number": "IPT034N15NM6",
+      "symbol": "NeoReference:IPT034N15NM6",
+      "footprint": "Package_TO_SOT_SMD:Infineon_PG-HSOF-8-1",
+      "pins": [
+        {
+          "number": "1",
+          "name": "G",
+          "electrical_type": "input",
+          "at": [
+            -5.08,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "30_GL"
+        },
+        {
+          "number": "2",
+          "name": "S",
+          "electrical_type": "passive",
+          "at": [
+            2.54,
+            -5.08,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        },
+        {
+          "number": "3",
+          "name": "D",
+          "electrical_type": "passive",
+          "at": [
+            2.54,
+            5.08,
+            270.0
+          ],
+          "unit": 1,
+          "net": "BOOST_SW"
+        }
+      ],
+      "position_mm": [
+        84,
+        45.0
+      ],
+      "rotation_deg": 180,
+      "schematic_group": "power",
+      "category": "transistors",
+      "selection_status": "selected-datasheet",
+      "basis": "Explicit HSOF merged-source/drain-tab mapping; commutation/thermal layout remains draft.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:NeoReference__IPT034N15NM6",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/Infineon_PG-HSOF-8-1.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/0652e8cdd874-Infineon_PG-HSOF-8-1.step",
+          "sha256": "0652e8cdd874cda4aea35fe725bb43e669be09363cb60ad1e7000fe2e3e588d6",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1",
+      "native_placement": {
+        "x_mm": 134.0,
+        "y_mm": 95.0,
+        "rotation_deg": 180.0
+      },
+      "board_placement": {
+        "x_mm": 84.0,
+        "y_mm": 55.0,
+        "rotation_deg": -180.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "30_GL",
+          "x_mm": 139.25,
+          "y_mm": 99.2
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 138.25,
+          "y_mm": 94.4
+        },
+        {
+          "number": "3",
+          "net": "BOOST_SW",
+          "x_mm": 130.2,
+          "y_mm": 95.0
+        }
+      ]
+    },
+    "R301": {
+      "reference": "R301",
+      "value": "4.7",
+      "manufacturer_part_number": null,
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "30_HO"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "30_GH"
+        }
+      ],
+      "position_mm": [
+        74,
+        52.5
+      ],
+      "rotation_deg": 180,
+      "schematic_group": "power",
+      "category": "resistors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__R",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/1875571c326d-R_0603_1608Metric.step",
+          "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 124.0,
+        "y_mm": 102.5,
+        "rotation_deg": 180.0
+      },
+      "board_placement": {
+        "x_mm": 74.0,
+        "y_mm": 47.5,
+        "rotation_deg": -180.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "30_HO",
+          "x_mm": 124.825,
+          "y_mm": 102.5
+        },
+        {
+          "number": "2",
+          "net": "30_GH",
+          "x_mm": 123.175,
+          "y_mm": 102.5
+        }
+      ]
+    },
+    "R3010": {
+      "reference": "R3010",
+      "value": "10k",
+      "manufacturer_part_number": null,
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "30_PERMITTED_L"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        33,
+        81
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "resistors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__R",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/1875571c326d-R_0603_1608Metric.step",
+          "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 83.0,
+        "y_mm": 131.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 33.0,
+        "y_mm": 19.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "30_PERMITTED_L",
+          "x_mm": 82.175,
+          "y_mm": 131.0
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 83.825,
+          "y_mm": 131.0
+        }
+      ]
+    },
+    "R302": {
+      "reference": "R302",
+      "value": "4.7",
+      "manufacturer_part_number": null,
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "30_LO"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "30_GL"
+        }
+      ],
+      "position_mm": [
+        86,
+        52.5
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "resistors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__R",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/1875571c326d-R_0603_1608Metric.step",
+          "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 136.0,
+        "y_mm": 102.5,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 86.0,
+        "y_mm": 47.5,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "30_LO",
+          "x_mm": 135.175,
+          "y_mm": 102.5
+        },
+        {
+          "number": "2",
+          "net": "30_GL",
+          "x_mm": 136.825,
+          "y_mm": 102.5
+        }
+      ]
+    },
+    "R303": {
+      "reference": "R303",
+      "value": "10k",
+      "manufacturer_part_number": null,
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "30_GH"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "BOOST_SW"
+        }
+      ],
+      "position_mm": [
+        71.25,
+        52.5
+      ],
+      "rotation_deg": 270,
+      "schematic_group": "power",
+      "category": "resistors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__R",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/1875571c326d-R_0603_1608Metric.step",
+          "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 121.25,
+        "y_mm": 102.5,
+        "rotation_deg": -90.0
+      },
+      "board_placement": {
+        "x_mm": 71.25,
+        "y_mm": 47.5,
+        "rotation_deg": 90.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "30_GH",
+          "x_mm": 121.25,
+          "y_mm": 101.675
+        },
+        {
+          "number": "2",
+          "net": "BOOST_SW",
+          "x_mm": 121.25,
+          "y_mm": 103.325
+        }
+      ]
+    },
+    "R304": {
+      "reference": "R304",
+      "value": "10k",
+      "manufacturer_part_number": null,
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "30_GL"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        89.25,
+        52.5
+      ],
+      "rotation_deg": 270,
+      "schematic_group": "power",
+      "category": "resistors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__R",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/1875571c326d-R_0603_1608Metric.step",
+          "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 139.25,
+        "y_mm": 102.5,
+        "rotation_deg": -90.0
+      },
+      "board_placement": {
+        "x_mm": 89.25,
+        "y_mm": 47.5,
+        "rotation_deg": 90.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "30_GL",
+          "x_mm": 139.25,
+          "y_mm": 101.675
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 139.25,
+          "y_mm": 103.325
+        }
+      ]
+    },
+    "R305": {
+      "reference": "R305",
+      "value": "10k",
+      "manufacturer_part_number": null,
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "PWM_H_PERMITTED"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        21,
+        77
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "resistors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__R",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/1875571c326d-R_0603_1608Metric.step",
+          "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 71.0,
+        "y_mm": 127.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 21.0,
+        "y_mm": 23.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "PWM_H_PERMITTED",
+          "x_mm": 70.175,
+          "y_mm": 127.0
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 71.825,
+          "y_mm": 127.0
+        }
+      ]
+    },
+    "R306": {
+      "reference": "R306",
+      "value": "10k",
+      "manufacturer_part_number": null,
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "PWM_L_PERMITTED"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        21,
+        81
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "resistors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__R",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/1875571c326d-R_0603_1608Metric.step",
+          "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 71.0,
+        "y_mm": 131.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 21.0,
+        "y_mm": 19.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "PWM_L_PERMITTED",
+          "x_mm": 70.175,
+          "y_mm": 131.0
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 71.825,
+          "y_mm": 131.0
+        }
+      ]
+    },
+    "R307": {
+      "reference": "R307",
+      "value": "10k",
+      "manufacturer_part_number": null,
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "GATE_ENABLE"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        27,
+        77
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "resistors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__R",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/1875571c326d-R_0603_1608Metric.step",
+          "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 77.0,
+        "y_mm": 127.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 27.0,
+        "y_mm": 23.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "GATE_ENABLE",
+          "x_mm": 76.175,
+          "y_mm": 127.0
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 77.825,
+          "y_mm": 127.0
+        }
+      ]
+    },
+    "R308": {
+      "reference": "R308",
+      "value": "10k",
+      "manufacturer_part_number": null,
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "FAULT_N"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        27,
+        81
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "resistors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__R",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/1875571c326d-R_0603_1608Metric.step",
+          "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 77.0,
+        "y_mm": 131.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 27.0,
+        "y_mm": 19.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "FAULT_N",
+          "x_mm": 76.175,
+          "y_mm": 131.0
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 77.825,
+          "y_mm": 131.0
+        }
+      ]
+    },
+    "R309": {
+      "reference": "R309",
+      "value": "10k",
+      "manufacturer_part_number": null,
+      "symbol": "Device:R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": [
+        {
+          "number": "1",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            3.81,
+            270.0
+          ],
+          "unit": 1,
+          "net": "30_PERMITTED_H"
+        },
+        {
+          "number": "2",
+          "name": "",
+          "electrical_type": "passive",
+          "at": [
+            0.0,
+            -3.81,
+            90.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        33,
+        77
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "resistors",
+      "selection_status": "value-footprint-only",
+      "basis": "Value/package choice; procurement and tolerance qualification pending.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:Device__R",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/1875571c326d-R_0603_1608Metric.step",
+          "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "native_placement": {
+        "x_mm": 83.0,
+        "y_mm": 127.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 33.0,
+        "y_mm": 23.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "30_PERMITTED_H",
+          "x_mm": 82.175,
+          "y_mm": 127.0
+        },
+        {
+          "number": "2",
+          "net": "LV_GND",
+          "x_mm": 83.825,
+          "y_mm": 127.0
+        }
+      ]
+    },
+    "U301": {
+      "reference": "U301",
+      "value": "UCC27211ADRMR",
+      "manufacturer_part_number": "UCC27211ADRMR",
+      "symbol": "NeoReference:UCC27211ADRM",
+      "footprint": "Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm",
+      "pins": [
+        {
+          "number": "1",
+          "name": "VDD",
+          "electrical_type": "power_in",
+          "at": [
+            -15.24,
+            7.62,
+            0.0
+          ],
+          "unit": 1,
+          "net": "BIAS12_LV"
+        },
+        {
+          "number": "2",
+          "name": "HB",
+          "electrical_type": "power_in",
+          "at": [
+            -15.24,
+            5.08,
+            0.0
+          ],
+          "unit": 1,
+          "net": "30_HB"
+        },
+        {
+          "number": "3",
+          "name": "HO",
+          "electrical_type": "output",
+          "at": [
+            -15.24,
+            2.54,
+            0.0
+          ],
+          "unit": 1,
+          "net": "30_HO"
+        },
+        {
+          "number": "4",
+          "name": "HS",
+          "electrical_type": "passive",
+          "at": [
+            -15.24,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "BOOST_SW"
+        },
+        {
+          "number": "5",
+          "name": "HI",
+          "electrical_type": "input",
+          "at": [
+            -15.24,
+            -2.54,
+            0.0
+          ],
+          "unit": 1,
+          "net": "30_PERMITTED_H"
+        },
+        {
+          "number": "6",
+          "name": "LI",
+          "electrical_type": "input",
+          "at": [
+            15.24,
+            7.62,
+            180.0
+          ],
+          "unit": 1,
+          "net": "30_PERMITTED_L"
+        },
+        {
+          "number": "7",
+          "name": "VSS",
+          "electrical_type": "power_in",
+          "at": [
+            15.24,
+            5.08,
+            180.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        },
+        {
+          "number": "8",
+          "name": "LO",
+          "electrical_type": "output",
+          "at": [
+            15.24,
+            2.54,
+            180.0
+          ],
+          "unit": 1,
+          "net": "30_LO"
+        },
+        {
+          "number": "9",
+          "name": "EP_VSS",
+          "electrical_type": "passive",
+          "at": [
+            15.24,
+            0.0,
+            180.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        }
+      ],
+      "position_mm": [
+        79,
+        56.5
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "ics",
+      "selection_status": "selected-datasheet",
+      "basis": "TI source-verified DRM8+EP pinout; physical EP represented as native pad9. Bootstrap1uF25V is a target; hot effectivecap/current gate remains open.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:NeoReference__UCC27211ADRM",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": "Generic 4x4mm WSON8 external package only; no claim that this 3D model qualifies the selected exposed-pad land pattern.",
+          "path": "lib/models/5d00b3b9ec21-WSON-8_4x4mm_P0.8mm.step",
+          "sha256": "5d00b3b9ec212d15aae0b4defc46fef11777f05b27fa55a6aff06bfa447b2986",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm",
+      "native_placement": {
+        "x_mm": 129.0,
+        "y_mm": 106.5,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 79.0,
+        "y_mm": 43.5,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "BIAS12_LV",
+          "x_mm": 127.35,
+          "y_mm": 105.3
+        },
+        {
+          "number": "2",
+          "net": "30_HB",
+          "x_mm": 127.35,
+          "y_mm": 106.1
+        },
+        {
+          "number": "3",
+          "net": "30_HO",
+          "x_mm": 127.35,
+          "y_mm": 106.9
+        },
+        {
+          "number": "4",
+          "net": "BOOST_SW",
+          "x_mm": 127.35,
+          "y_mm": 107.7
+        },
+        {
+          "number": "5",
+          "net": "30_PERMITTED_H",
+          "x_mm": 130.65,
+          "y_mm": 107.7
+        },
+        {
+          "number": "6",
+          "net": "30_PERMITTED_L",
+          "x_mm": 130.65,
+          "y_mm": 106.9
+        },
+        {
+          "number": "7",
+          "net": "LV_GND",
+          "x_mm": 130.65,
+          "y_mm": 106.1
+        },
+        {
+          "number": "8",
+          "net": "30_LO",
+          "x_mm": 130.65,
+          "y_mm": 105.3
+        },
+        {
+          "number": "9",
+          "net": "LV_GND",
+          "x_mm": 129.0,
+          "y_mm": 106.5
+        }
+      ]
+    },
+    "U302": {
+      "reference": "U302",
+      "value": "SN74LVC08APWR",
+      "manufacturer_part_number": "SN74LVC08APWR",
+      "symbol": "NeoReference:SN74LVC08APW",
+      "footprint": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+      "pins": [
+        {
+          "number": "1",
+          "name": "1A",
+          "electrical_type": "input",
+          "at": [
+            -15.24,
+            7.62,
+            0.0
+          ],
+          "unit": 1,
+          "net": "PWM_H_PERMITTED"
+        },
+        {
+          "number": "2",
+          "name": "1B",
+          "electrical_type": "input",
+          "at": [
+            -15.24,
+            5.08,
+            0.0
+          ],
+          "unit": 1,
+          "net": "30_VALID"
+        },
+        {
+          "number": "3",
+          "name": "1Y",
+          "electrical_type": "output",
+          "at": [
+            -15.24,
+            2.54,
+            0.0
+          ],
+          "unit": 1,
+          "net": "30_PERMITTED_H"
+        },
+        {
+          "number": "4",
+          "name": "2A",
+          "electrical_type": "input",
+          "at": [
+            -15.24,
+            0.0,
+            0.0
+          ],
+          "unit": 1,
+          "net": "PWM_L_PERMITTED"
+        },
+        {
+          "number": "5",
+          "name": "2B",
+          "electrical_type": "input",
+          "at": [
+            -15.24,
+            -2.54,
+            0.0
+          ],
+          "unit": 1,
+          "net": "30_VALID"
+        },
+        {
+          "number": "6",
+          "name": "2Y",
+          "electrical_type": "output",
+          "at": [
+            -15.24,
+            -5.079999999999999,
+            0.0
+          ],
+          "unit": 1,
+          "net": "30_PERMITTED_L"
+        },
+        {
+          "number": "7",
+          "name": "GND",
+          "electrical_type": "power_in",
+          "at": [
+            -15.24,
+            -7.62,
+            0.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        },
+        {
+          "number": "8",
+          "name": "3Y",
+          "electrical_type": "output",
+          "at": [
+            15.24,
+            -7.62,
+            180.0
+          ],
+          "unit": 1,
+          "net": "30_VALID"
+        },
+        {
+          "number": "9",
+          "name": "3A",
+          "electrical_type": "input",
+          "at": [
+            15.24,
+            -5.079999999999999,
+            180.0
+          ],
+          "unit": 1,
+          "net": "GATE_ENABLE"
+        },
+        {
+          "number": "10",
+          "name": "3B",
+          "electrical_type": "input",
+          "at": [
+            15.24,
+            -2.54,
+            180.0
+          ],
+          "unit": 1,
+          "net": "FAULT_N"
+        },
+        {
+          "number": "11",
+          "name": "4Y",
+          "electrical_type": "output",
+          "at": [
+            15.24,
+            0.0,
+            180.0
+          ],
+          "unit": 1,
+          "net": null
+        },
+        {
+          "number": "12",
+          "name": "4A",
+          "electrical_type": "input",
+          "at": [
+            15.24,
+            2.54,
+            180.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        },
+        {
+          "number": "13",
+          "name": "4B",
+          "electrical_type": "input",
+          "at": [
+            15.24,
+            5.08,
+            180.0
+          ],
+          "unit": 1,
+          "net": "LV_GND"
+        },
+        {
+          "number": "14",
+          "name": "VCC",
+          "electrical_type": "power_in",
+          "at": [
+            15.24,
+            7.62,
+            180.0
+          ],
+          "unit": 1,
+          "net": "3V3_LV"
+        }
+      ],
+      "position_mm": [
+        24,
+        67
+      ],
+      "rotation_deg": 0,
+      "schematic_group": "power",
+      "category": "ics",
+      "selection_status": "selected-datasheet",
+      "basis": "Independent combinational mask: valid=gate_enable AND fault_n; both already controller-permitted PWMs also AND valid. Input and permit pulldowns make disconnected controls fail low.",
+      "on_board": true,
+      "cached_symbol": "NeoReference:NeoReference__SN74LVC08APW",
+      "package_models": [
+        {
+          "original_path": "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-14_4.4x5mm_P0.65mm.step",
+          "available": true,
+          "native_transform": {
+            "offset": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "scale": [
+              [
+                "xyz",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "rotate": [
+              [
+                "xyz",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "model_substitution_scope": null,
+          "path": "lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+          "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+          "scope": "generic-kicad-package"
+        }
+      ],
+      "cached_footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+      "native_placement": {
+        "x_mm": 74.0,
+        "y_mm": 117.0,
+        "rotation_deg": 0.0
+      },
+      "board_placement": {
+        "x_mm": 24.0,
+        "y_mm": 33.0,
+        "rotation_deg": -0.0,
+        "side": "top"
+      },
+      "pads": [
+        {
+          "number": "1",
+          "net": "PWM_H_PERMITTED",
+          "x_mm": 71.1375,
+          "y_mm": 115.05
+        },
+        {
+          "number": "2",
+          "net": "30_VALID",
+          "x_mm": 71.1375,
+          "y_mm": 115.7
+        },
+        {
+          "number": "3",
+          "net": "30_PERMITTED_H",
+          "x_mm": 71.1375,
+          "y_mm": 116.35
+        },
+        {
+          "number": "4",
+          "net": "PWM_L_PERMITTED",
+          "x_mm": 71.1375,
+          "y_mm": 117.0
+        },
+        {
+          "number": "5",
+          "net": "30_VALID",
+          "x_mm": 71.1375,
+          "y_mm": 117.65
+        },
+        {
+          "number": "6",
+          "net": "30_PERMITTED_L",
+          "x_mm": 71.1375,
+          "y_mm": 118.3
+        },
+        {
+          "number": "7",
+          "net": "LV_GND",
+          "x_mm": 71.1375,
+          "y_mm": 118.95
+        },
+        {
+          "number": "8",
+          "net": "30_VALID",
+          "x_mm": 76.8625,
+          "y_mm": 118.95
+        },
+        {
+          "number": "9",
+          "net": "GATE_ENABLE",
+          "x_mm": 76.8625,
+          "y_mm": 118.3
+        },
+        {
+          "number": "10",
+          "net": "FAULT_N",
+          "x_mm": 76.8625,
+          "y_mm": 117.65
+        },
+        {
+          "number": "11",
+          "net": "unconnected-(U302-4Y-Pad11)",
+          "x_mm": 76.8625,
+          "y_mm": 117.0
+        },
+        {
+          "number": "12",
+          "net": "LV_GND",
+          "x_mm": 76.8625,
+          "y_mm": 116.35
+        },
+        {
+          "number": "13",
+          "net": "LV_GND",
+          "x_mm": 76.8625,
+          "y_mm": 115.7
+        },
+        {
+          "number": "14",
+          "net": "3V3_LV",
+          "x_mm": 76.8625,
+          "y_mm": 115.05
+        }
+      ]
+    }
+  }
+}

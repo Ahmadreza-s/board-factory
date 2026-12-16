@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "family_id": "neo-independent-2500",
+  "design_revision": "neo-independent-v1",
+  "status": "source_verified_candidate_parts_and_independent_circuit_connections",
+  "source_policy": "Primary datasheet facts withpagecitations; no TIreference CAD orthird-party circuits copied. Ratingsunderstatedconditions; no assembled product qualification.",
+  "parts": [
+    {
+      "id": "controller",
+      "mpn": "STM32G474VET6",
+      "manufacturer": "STMicroelectronics",
+      "role": "Two independently controlled converter domains",
+      "package": "LQFP100",
+      "source": {
+        "id": "g474",
+        "url": "https://www.st.com/resource/en/datasheet/stm32g474ve.pdf",
+        "document": "DS12288 Rev6",
+        "pages": [1, 36, 52, 73, 74, 75, 76],
+        "download_sha256": "b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add",
+        "review_status": "primary_document_values_and_pin_functions_reviewed",
+        "download_note": null
+      },
+      "selected_count": 2,
+      "parameters": {
+        "supply_min_v": 1.71,
+        "supply_max_v": 3.6,
+        "hrtim_outputs": 12,
+        "cpu_max_hz": 170000000
+      },
+      "pin_map_path": "engineering/projects/neo-reference/cad/mcu-pin-map.json",
+      "pin_map_status": "CAD owner cross-checked official pinout/alternatefunctions with installednativeKiCad100pads",
+      "qualification": "Peripheral capability is not proof of complete real-time converter firmware."
+    },
+    {
+      "id": "lv-mosfet",
+      "mpn": "IPT034N15NM6",
+      "manufacturer": "Infineon",
+      "role": "Eight MPPT switches plus four PSFB primary switches",
+      "package": "PG-HSOF-8 / TOLL",
+      "selected_count": 12,
+      "source": {
+        "id": "ipt034",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt034n15nm6-datasheet-en.pdf",
+        "document": "Revision1.0 2024-12-09",
+        "pages": [1, 4, 5, 10, 11],
+        "download_sha256": null,
+        "review_status": "primary_web_document_rating_pin_and_charge_tables_reviewed_local_download_empty",
+        "download_note": "Primary web document reviewed; local binary retrieval unavailable. No empty-file digest is used as source identity."
+      },
+      "parameters": {
+        "vds_max_v": 150,
+        "rds_on_max_ohm_at_datasheet_test": 0.0034,
+        "continuous_current_a_at_tc25": 194,
+        "gate_charge_typ_c_at_10v": 6.9e-8,
+        "gate_charge_max_c_at_10v": 8.6e-8,
+        "output_charge_typ_c": 2.05e-7,
+        "gate_charge_test_conditions": "VDS75V,ID42A,VGS0→10V; charge values definedbydesign ratherthanproductiontest",
+        "gate_bias_candidate_v": 12
+      },
+      "physical_pins": {
+        "1": "G",
+        "2..8": "S",
+        "TAB": "D"
+      },
+      "cad_pin_representation": {
+        "symbol_candidate": "Transistor_FET:IPT012N08N5 with value/MPN replaced by selectedpart and explicitremap",
+        "footprint_candidate": "Package_TO_SOT_SMD:Infineon_PG-HSOF-8-1",
+        "pins": {
+          "1": "G",
+          "2": "S (mergedphysicalpins2..8)",
+          "3": "D (tab)"
+        },
+        "status": "logical mapping explicit; manufacturing land-pattern equivalence requires package drawing check"
+      },
+      "design_limits": {
+        "lv_switch_transient_target_max_v": 105,
+        "voltage_rating_headroom_v": 45,
+        "bootstrap_charge_budget_c": 1e-7,
+        "bootstrap_budget_basis": "Analyst allowance at12V, not the datasheet69/86nC test at10V"
+      },
+      "qualification": "Cold device ratings do not establish PCB current, SOA, transient avalanche or thermal operation."
+    },
+    {
+      "id": "lv-driver",
+      "mpn": "UCC27211ADRMR",
+      "manufacturer": "Texas Instruments",
+      "role": "Four boost half-bridges and two PSFB half-bridges",
+      "package": "DRM8 VSON4x4 withthermalpad",
+      "selected_count": 6,
+      "source": {
+        "id": "ucc27211",
+        "url": "https://www.ti.com/lit/ds/symlink/ucc27211a.pdf",
+        "document": "SLUSBL4D RevD",
+        "pages": [1, 3, 4, 5, 12],
+        "download_sha256": "ab109580a777149569a481650e81aa530e5d8b369c266dd73c082df45095eb0a",
+        "review_status": "primary_document_values_and_pin_functions_reviewed",
+        "download_note": null
+      },
+      "parameters": {
+        "bootstrap_hb_absolute_max_v": 120,
+        "vdd_operating_min_v": 8,
+        "vdd_operating_max_v": 17,
+        "gate_bias_candidate_v": 12
+      },
+      "physical_pins": {
+        "1": "VDD",
+        "2": "HB",
+        "3": "HO",
+        "4": "HS",
+        "5": "HI",
+        "6": "LI",
+        "7": "VSS",
+        "8": "LO",
+        "EP": "VSS substrate"
+      },
+      "connections": {
+        "VDD": "12V relativelocalLV_GND,1uF+100nFdecoupling",
+        "HB": "1uF25Vbootstrap toHS; internalbootstrapdiode",
+        "HO": "4.7ohm tohighgate",
+        "HS": "switch-node/highFETsource",
+        "HI": "permittedPWM_H;10kpulldown",
+        "LI": "permittedPWM_L;10kpulldown",
+        "VSS": "LV_GND",
+        "LO": "4.7ohm tolowgate"
+      },
+      "qualification": "No built-in PWM interlock/default-disable pin. External hardware permit gating and faultdeadtime validation are mandatory."
+    },
+    {
+      "id": "hv-mosfet",
+      "mpn": "SCT040H65G3-7",
+      "manufacturer": "STMicroelectronics",
+      "role": "Four grid-inverter switches",
+      "package": "H2PAK7",
+      "selected_count": 4,
+      "source": {
+        "id": "sct040",
+        "url": "https://www.st.com/resource/en/datasheet/sct040h65g3-7.pdf",
+        "document": "DS14383 Rev2",
+        "pages": [1, 2, 3, 8, 9],
+        "download_sha256": "0f38626754ef54c712fc3ad84c4f3a0cc7dd8dfe83562b328cd95d6b05459770",
+        "review_status": "primary_document_values_and_pin_functions_reviewed",
+        "download_note": null
+      },
+      "parameters": {
+        "vds_max_v": 650,
+        "continuous_current_a_package_limited": 30,
+        "rds_on_typ_ohm_at_vgs18_id20": 0.04,
+        "rds_on_max_ohm_at_vgs18_id20": 0.063,
+        "vgs_recommended_range_v": [-5, 18],
+        "gate_bias_candidate_v": 18
+      },
+      "physical_pins": {
+        "1": "G",
+        "2": "Kelvin driver source",
+        "3..7": "power source",
+        "TAB": "D"
+      },
+      "cad_pin_representation": {
+        "footprint_candidate": "Package_TO_SOT_SMD:TO-263-7_TabPin8",
+        "pins": {
+          "1": "G",
+          "2": "driverS",
+          "3..7": "powerS",
+          "8": "Dtab"
+        },
+        "status": "Explicit tab/power/Kelvin mapping. Driver return/pulldown/local-bypass paths use pin2 separately from power-source copper; intrinsic package connection is not an external PCB net-tie.",
+        "driver_return_nets": {
+          "Q501_pin2": "K_A",
+          "Q502_pin2": "K_NA",
+          "Q511_pin2": "K_B",
+          "Q512_pin2": "K_NB"
+        }
+      },
+      "design_limits": {
+        "hv_switch_transient_target_max_v": 550,
+        "rating_headroom_v": 100,
+        "linear_switch_model_cold_max_ohm": 0.063,
+        "linear_switch_model_hot_stress_ohm": 0.1,
+        "hot_stress_basis": "Analyst sensitivity assumption, not a guaranteed hot RDS(on)."
+      },
+      "qualification": "Datasheet switch energies require actual gate/stress conditions;40kHz loss and heatsinking remain unverified.",
+      "intrinsic_package_connections": [
+        {
+          "physical_pins": ["2", "3", "4", "5", "6", "7"],
+          "connection": "Same source inside the MOSFET package; distinct driver/power leads and current paths.",
+          "external_pcb_net_equality_required": false,
+          "qualification": "The lumped switch model omits Kelvin/package parasitic inductance. Actual separate return routing and switching measurements remain required."
+        }
+      ]
+    },
+    {
+      "id": "hv-driver",
+      "mpn": "UCC21520DWR",
+      "manufacturer": "Texas Instruments",
+      "role": "Two gridbridge halfbridge drivers",
+      "package": "DW16 SOICwide",
+      "selected_count": 2,
+      "source": {
+        "id": "ucc21520",
+        "url": "https://www.ti.com/lit/ds/symlink/ucc21520.pdf",
+        "document": "SLUSCJ9F RevF",
+        "pages": [1, 4, 5, 6, 24],
+        "download_sha256": "9fa909613e47da0f18592efd501b78b7eff435c289bcf2db1e84e7e3190085c3",
+        "review_status": "primary_document_values_and_pin_functions_reviewed",
+        "download_note": null
+      },
+      "parameters": {
+        "vcci_min_v": 3,
+        "vcci_max_v": 18,
+        "vdd_max_v": 25,
+        "selected_vcci_v": 3.3,
+        "selected_output_bias_v": 18
+      },
+      "physical_pins": {
+        "1": "INA",
+        "2": "INB",
+        "3": "VCCI",
+        "4": "GND",
+        "5": "DISABLE",
+        "6": "DT",
+        "7": "NC",
+        "8": "VCCI",
+        "9": "VSSB",
+        "10": "OUTB",
+        "11": "VDDB",
+        "12": "NC",
+        "13": "NC",
+        "14": "VSSA",
+        "15": "OUTA",
+        "16": "VDDA"
+      },
+      "connections": {
+        "3,8": "3V3_HV",
+        "4": "HV_DC_N",
+        "5": "10k pullup to3V3_HV; onlyvalidhardwarepermit assertsLOW",
+        "6": "20kohm toGND,200ns nominal per10ns/kohm equation; verifytolerance",
+        "16,14": "18V isolatedbias referencedtohighFETKelvin source",
+        "11,9": "18V bias referencedtolowFETKelvin source",
+        "15,10": "4.7ohm seriesgate,10kGS pulldown"
+      },
+      "qualification": "Component isolation ratings do not qualify entire board or product. External output-bias supplies are not designed/verified by this selection."
+    },
+    {
+      "id": "secondary-rectifier",
+      "mpn": "C6D10170H",
+      "manufacturer": "Wolfspeed",
+      "role": "Four-diode full-wave isolated secondary rectifier",
+      "package": "TO-247-2",
+      "selected_count": 4,
+      "source": {
+        "id": "c6d10170h",
+        "url": "https://assets.wolfspeed.com/uploads/2024/02/Wolfspeed_C6D10170H_data_sheet.pdf",
+        "document": "C6D10170H Rev1 August2024",
+        "pages": [1, 2, 5],
+        "download_sha256": "93a8bb9fa7fbd01df6114c44adc0f49728ad986a26f71fa8a08b1db4002e40f5",
+        "review_status": "Primary PDF downloaded; rating/electrical tables read and package/pin drawing visually inspected.",
+        "ordering_source_url": "https://www.wolfspeed.com/products/power/sic-schottky-diodes/1700v-silicon-carbide-schottky-diodes/c6d10170h/",
+        "ordering_status_observed": "Active manufacturer status; no inventory or procurement guarantee."
+      },
+      "parameters": {
+        "reverse_rating_v": 1700,
+        "continuous_forward_current_a_at_tc160": 10,
+        "vf_typ_v_at_10a_25c": 1.45,
+        "vf_max_v_at_10a_25c": 1.7,
+        "vf_typ_v_at_10a_175c": 2.0,
+        "vf_max_v_at_10a_175c": 2.8,
+        "capacitance_typ_f_at_0v_25c_1mhz": 1.227e-9,
+        "capacitance_typ_f_at_800v_25c_1mhz": 5.3e-11,
+        "capacitance_typ_f_at_1700v_25c_1mhz": 5.2e-11,
+        "total_capacitive_charge_c_at_1700v": 1.26e-7,
+        "junction_to_case_max_k_per_w": 0.73,
+        "lead_pitch_mm": 10.88,
+        "body_max_dimensions_mm": [16.13, 21.1, 5.21]
+      },
+      "physical_pins": {
+        "1": "K",
+        "2": "A",
+        "3_CASE": "K"
+      },
+      "cad_pin_representation": {
+        "symbol_candidate": "Device:D_Schottky",
+        "footprint_candidate": "Package_TO_SOT_THT:TO-247-2_Vertical",
+        "pins": {
+          "1": "K",
+          "2": "A"
+        },
+        "case_note": "Metal package case3 is cathode; mounting/heatsink insulation is not supplied by the two-lead PCB footprint.",
+        "landpattern_status": "Installed footprint lead pitch and drill/courtyard must be checked against the authoritative10.88mm package drawing."
+      },
+      "design_limits": {
+        "secondary_transient_target_max_v": 1400,
+        "rating_headroom_v": 300,
+        "simulated_forward_drop_assumption_v": 1.45,
+        "hot_drop_corner_budget_v": 2.8,
+        "high_bias_capacitance_model_f": 5.3e-11,
+        "snubber_clamp_status": "All-corner native model and actual parasitic/pulse/thermal verification pending."
+      },
+      "qualification": "Replaces an actually overstressed1200V candidate. Metal cathode cases lie on different switching nets; a shared bare heatsink would short them. Rated thermal/insulating interfaces, hot-current, transient/snubber and assembled-product qualification remain required.",
+      "assembly_case_nets": {
+        "D401": "RECT_P",
+        "D402": "RECT_P",
+        "D403": "SEC_A",
+        "D404": "SEC_B"
+      }
+    },
+    {
+      "id": "isolated-link",
+      "mpn": "ISO7742FDWR",
+      "manufacturer": "Texas Instruments",
+      "role": "Twoforward/tworeverse UARTandactiveHIGHpeerpermit links",
+      "package": "DW16 SOICwide",
+      "selected_count": 1,
+      "source": {
+        "id": "iso7742",
+        "url": "https://www.ti.com/lit/ds/symlink/iso7742.pdf",
+        "document": "SLLSEP4K RevK",
+        "pages": [1, 2, 5, 15, 28],
+        "download_sha256": "448909d82a73369bea594f25070d4cf14bce97ec241633b25aa3a02559506c54",
+        "review_status": "primary_document_values_and_pin_functions_reviewed",
+        "download_note": null
+      },
+      "parameters": {
+        "supply_min_v": 2.25,
+        "supply_max_v": 5.5,
+        "selected_supply_v": 3.3,
+        "default_output": "LOW for Fsuffix"
+      },
+      "physical_pins": {
+        "1": "VCC1",
+        "2": "GND1",
+        "3": "INA",
+        "4": "INB",
+        "5": "OUTC",
+        "6": "OUTD",
+        "7": "EN1",
+        "8": "GND1",
+        "9": "GND2",
+        "10": "EN2",
+        "11": "IND",
+        "12": "INC",
+        "13": "OUTB",
+        "14": "OUTA",
+        "15": "GND2",
+        "16": "VCC2"
+      },
+      "connections": {
+        "1,7": "3V3_LV_LINK",
+        "2,8": "LV_GND_LINK",
+        "3": "LV_UART_TX",
+        "4": "LV_PERMIT_TX",
+        "5": "LV_UART_RX",
+        "6": "LV_PERMIT_RX",
+        "16,10": "3V3_HV",
+        "15,9": "HV_DC_N",
+        "14": "HV_UART_RX",
+        "13": "HV_PERMIT_RX",
+        "12": "HV_UART_TX",
+        "11": "HV_PERMIT_TX"
+      },
+      "qualification": "Bothgrounds/rails mustremain separate;10kpermitpulldowns andheartbeat timeout required. No approvalfor boardclearance/cable/systeminsulation is inferred."
+    },
+    {
+      "id": "controller-regulator",
+      "mpn": "TLV75533PDBVR",
+      "manufacturer": "Texas Instruments",
+      "role": "One 3V3controller rail per 5 V powered board",
+      "package": "DBV SOT235",
+      "selected_count": 2,
+      "source": {
+        "id": "tlv755",
+        "url": "https://www.ti.com/lit/ds/symlink/tlv755p.pdf",
+        "document": "SBVS320D RevD",
+        "pages": [1, 3, 5, 6],
+        "download_sha256": "45404def9a9117803716726ee36e84a4d53d93bc1e430b5c26859c97bc323438",
+        "review_status": "primary_document_values_and_pin_functions_reviewed",
+        "download_note": null
+      },
+      "parameters": {
+        "vin_min_v": 1.45,
+        "vin_max_v": 5.5,
+        "vout_v": 3.3,
+        "rated_output_current_a": 0.5,
+        "selected_input_v": 5,
+        "controller_rail_load_budget_a": 0.25
+      },
+      "physical_pins": {
+        "1": "IN",
+        "2": "GND",
+        "3": "EN",
+        "4": "NC",
+        "5": "OUT"
+      },
+      "connections": {
+        "1,3": "AUX5_domain",
+        "2": "domainGND",
+        "4": null,
+        "5": "3V3_domain",
+        "bypass": "Atleast1uF ceramicIN/OUT;10uFboardbulk pluslocalMCUbypass"
+      },
+      "qualification": "Input 5Vmustalreadybeisolated/regulated.0.425W at.25A requireslayoutthermalcheck;device.5Aratingisnotboardthermalapproval."
+    },
+    {
+      "id": "permit-logic",
+      "mpn": "SN74LVC08APWR",
+      "manufacturer": "Texas Instruments",
+      "role": "Combinational hardwareANDgating ofPWM andvalidARM/FAULT/peerpermits",
+      "package": "PW14 TSSOP",
+      "selected_count": null,
+      "source": {
+        "id": "sn74lvc08",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74lvc08a.pdf",
+        "document": "SCAS283W RevW",
+        "pages": [1, 3, 4],
+        "download_sha256": "7febe021eed027bf85a6d40341dc755903f59e3c6e8428f7603c308d91fd718e",
+        "review_status": "primary_document_values_and_pin_functions_reviewed",
+        "download_note": null
+      },
+      "parameters": {
+        "supply_min_v": 1.65,
+        "supply_max_v": 3.6,
+        "selected_supply_v": 3.3
+      },
+      "physical_pins": {
+        "1": "1A",
+        "2": "1B",
+        "3": "1Y",
+        "4": "2A",
+        "5": "2B",
+        "6": "2Y",
+        "7": "GND",
+        "8": "3Y",
+        "9": "3A",
+        "10": "3B",
+        "11": "4Y",
+        "12": "4A",
+        "13": "4B",
+        "14": "VCC"
+      },
+      "qualification": "Exactgate count/nets belong to actualCAD. Pulse inputs andgateenable requirepulldowns;hardwaretripcannotdependonlyonfirmwareISR."
+    },
+    {
+      "id": "transformer-core",
+      "mpn": "B66387G0000X187",
+      "manufacturer": "TDK",
+      "role": "CandidateE65/32/27 N87 ungappedcoreonly; finishedtransformernotselected",
+      "package": "E65/32/27",
+      "selected_count": null,
+      "source": {
+        "id": "e65",
+        "url": "https://www.tdk-electronics.tdk.com/inf/80/db/fer/e_65_32_27.pdf",
+        "document": "E65/32/27 B66387/B66388 October2024",
+        "pages": [2, 4, 5],
+        "download_sha256": null,
+        "review_status": "primary_web_document_geometry_table_reviewed_local_download_403",
+        "download_note": "Primary web document reviewed; local binary retrieval unavailable. No empty-file digest is used as source identity."
+      },
+      "parameters": {
+        "effective_area_mm2": 535,
+        "minimum_area_mm2": 529,
+        "effective_volume_mm3": 78650,
+        "al_nominal_nh": 7900,
+        "al_tolerance_fraction": [-0.2, 0.3],
+        "coil_former_candidate": "B66388B1000T001",
+        "coil_former_window_mm2": 426
+      },
+      "physical_pins": {},
+      "qualification": "Core and coil-former geometry are sourced. Candidate 4:40 winding construction, leakage, insulation, losses and hot-current qualification remain pending."
+    },
+    {
+      "id": "grid-disable-inverter",
+      "mpn": "SN74LVC1G04DBVR",
+      "manufacturer": "Texas Instruments",
+      "role": "Invert the hardware-valid AND signal to default-HIGH disable for both grid gate drivers.",
+      "package": "DBV SOT-23-5",
+      "selected_count": 1,
+      "source": {
+        "id": "sn74lvc1g04",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf",
+        "document": "SCES214AF October2025",
+        "pages": [1, 3, 5, 10, 15],
+        "download_sha256": "0b191e6446a4f9f6ccf64643836b2c9eb4846920ce3b08ea4b8dedc758bfb0b0",
+        "review_status": "Primary PDF downloaded; DBV package/pin drawing visually inspected, operating conditions, truth table and exact orderable part reviewed."
+      },
+      "parameters": {
+        "supply_min_v": 1.65,
+        "supply_max_v": 5.5,
+        "selected_supply_v": 3.3,
+        "logic": "Y=NOT(A)",
+        "partial_power_down_feature": "Ioff supported; not a whole-assembly startup qualification."
+      },
+      "physical_pins": {
+        "1": "NC",
+        "2": "A",
+        "3": "GND",
+        "4": "Y",
+        "5": "VCC"
+      },
+      "cad_pin_representation": {
+        "footprint_candidate": "Package_TO_SOT_SMD:SOT-23-5",
+        "pins": {
+          "1": null,
+          "2": "HARDWARE_VALID",
+          "3": "HV_DC_N",
+          "4": "DISABLE_A_AND_B",
+          "5": "3V3_HV"
+        }
+      },
+      "connections": {
+        "A": "AND(GATE_ENABLE,FAULT_N); valid and source input pulldowns.",
+        "Y": "Both UCC21520 DIS inputs; each driver retains its10k pullup.",
+        "power": "3V3_HV with local100nF bypass to HV_DC_N."
+      },
+      "qualification": "Logic/default-state connectivity is explicit. Actual startup, power sequencing, propagation and independent fault shutdown timing require validation."
+    }
+  ],
+  "reference_circuits": [
+    {
+      "id": "boost-channel",
+      "count": 4,
+      "connections": [
+        {
+          "component": "LBOOST",
+          "a": "PV_P",
+          "b": "BOOST_SW",
+          "value": "47uH custom25Asaturation target"
+        },
+        {
+          "component": "QH",
+          "D": "LV80_P",
+          "S": "BOOST_SW",
+          "G": "BOOST_GH"
+        },
+        {
+          "component": "QL",
+          "D": "BOOST_SW",
+          "S": "LV_GND",
+          "G": "BOOST_GL"
+        },
+        {
+          "component": "DRIVER",
+          "HI": "PERMITTED_PWM_H",
+          "LI": "PERMITTED_PWM_L",
+          "HS": "BOOST_SW",
+          "HO": "RgateH→BOOST_GH",
+          "LO": "RgateL→BOOST_GL"
+        }
+      ]
+    },
+    {
+      "id": "psfb",
+      "connections": [
+        {
+          "component": "QAH",
+          "D": "LV80_P",
+          "S": "PSFB_A",
+          "G": "GAH"
+        },
+        {
+          "component": "QAL",
+          "D": "PSFB_A",
+          "S": "LV_GND",
+          "G": "GAL"
+        },
+        {
+          "component": "QBH",
+          "D": "LV80_P",
+          "S": "PSFB_B",
+          "G": "GBH"
+        },
+        {
+          "component": "QBL",
+          "D": "PSFB_B",
+          "S": "LV_GND",
+          "G": "GBL"
+        },
+        {
+          "component": "CDC_BLOCK",
+          "a": "PSFB_A",
+          "b": "PRI_A",
+          "value": "100uF160V60Arms target; bank MPN pending"
+        },
+        {
+          "component": "T1",
+          "primary": ["PRI_A", "PSFB_B"],
+          "secondary": ["SEC_A", "SEC_B"],
+          "ratio_secondary_to_primary": 10,
+          "physical_bobbin_pin_map": null
+        },
+        {
+          "component": "D1",
+          "A": "SEC_A",
+          "K": "RECT_P"
+        },
+        {
+          "component": "D2",
+          "A": "SEC_B",
+          "K": "RECT_P"
+        },
+        {
+          "component": "D3",
+          "A": "HV_DC_N",
+          "K": "SEC_A"
+        },
+        {
+          "component": "D4",
+          "A": "HV_DC_N",
+          "K": "SEC_B"
+        },
+        {
+          "component": "LDC",
+          "a": "RECT_P",
+          "b": "HV420_P",
+          "value": "1mH custom magnetic target,10Arms/15A saturation; construction pending"
+        },
+        {
+          "component": "CHV",
+          "a": "HV420_P",
+          "b": "HV_DC_N",
+          "value": "940uF500V banktarget"
+        },
+        {
+          "component": "RSNUB",
+          "a": "SEC_A",
+          "b": "SNUB_MID",
+          "value": "330ohm pulse/thermal-rated assembly target; MPN pending"
+        },
+        {
+          "component": "CSNUB",
+          "a": "SNUB_MID",
+          "b": "SEC_B",
+          "value": "330pF >=2000V pulse-capacitor target; MPN pending"
+        }
+      ]
+    },
+    {
+      "id": "grid-bridge",
+      "connections": [
+        {
+          "component": "QAH",
+          "D": "HV420_P",
+          "S": "H_A",
+          "G": "GAH",
+          "KS": "K_A"
+        },
+        {
+          "component": "QAL",
+          "D": "H_A",
+          "S": "HV_DC_N",
+          "G": "GAL",
+          "KS": "K_NA"
+        },
+        {
+          "component": "QBH",
+          "D": "HV420_P",
+          "S": "H_B",
+          "G": "GBH",
+          "KS": "K_B"
+        },
+        {
+          "component": "QBL",
+          "D": "H_B",
+          "S": "HV_DC_N",
+          "G": "GBL",
+          "KS": "K_NB"
+        },
+        {
+          "component": "L1",
+          "a": "H_A",
+          "b": "LCL_MID",
+          "value": "1mH differentialpath target"
+        },
+        {
+          "component": "RD",
+          "a": "LCL_MID",
+          "b": "CF_HIGH",
+          "value": "4.7ohm damping target"
+        },
+        {
+          "component": "CF",
+          "a": "CF_HIGH",
+          "b": "H_B",
+          "value": "2.2uF305VACminimum film target"
+        },
+        {
+          "component": "L2",
+          "a": "LCL_MID",
+          "b": "GRID_L_DRAFT",
+          "value": "470uH differentialpath target"
+        },
+        {
+          "component": "NEUTRAL_DRAFT",
+          "a": "H_B",
+          "b": "GRID_N_DRAFT",
+          "qualification": "Connector isNOTqualifiedgridconnection; bothline/neutral disconnection,precharge,EMIfilterandPEprotection designarepending"
+        }
+      ]
+    }
+  ],
+  "unselected_power_components": [
+    "Boost/output/LCL magnetics",
+    "FinishedPSFBtransformerandbobbin",
+    "DC-block/high-ripplecapacitorbanks",
+    "Thermalinterface/heatsink",
+    "Auxiliaryisolatedsupplies",
+    "Actualconditionedcurrents/voltages/temperaturefrontends",
+    "Gridrelay/precharge/fuses/MOV/RCD/insulationmonitoring/EMI components",
+    "Powerconnectorsandcables",
+    "Snubbers/clampsbasedonrealparasitics"
+  ],
+  "all_magnetics_and_qualification_gates_explicit": true,
+  "design_limits_note": "Final PSFB uses a4:40 ratio,0.8uH primary-referred leakage screening corner and sourced1700V rectifiers. The1400V transient target requires fresh all-corner native and physical verification. Command and effective duty remain separate.",
+  "superseded_candidates": [
+    {
+      "mpn": "IDH10G120C5XKSA1",
+      "reason": "Actual per-diode reverse stress exceeded1200V in ratio10 switching characterization; preserved in specification design_iteration_history and simulation evidence.",
+      "source_url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-idh10g120c5-datasheet-en.pdf"
+    }
+  ]
+}

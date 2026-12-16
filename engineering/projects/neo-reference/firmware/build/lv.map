@@ -1,0 +1,517 @@
+Archive member included to satisfy reference by file (symbol)
+
+/opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+                              /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o (__aeabi_uldivmod)
+/opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+                              /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o) (__udivmoddi4)
+/opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+                              /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o) (__aeabi_ldiv0)
+
+Merging object attributes
+
+
+Discarded input sections
+
+ .text          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .data          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .bss           0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .text.neo_pwm_plan
+                0x00000000       0x5c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .comment       0x00000000       0x13 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .text          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .data          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .bss           0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .comment       0x00000000       0x13 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .text          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .data          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .bss           0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .text.neo_grid_sizeof
+                0x00000000        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .comment       0x00000000       0x13 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .text          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .data          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .bss           0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .text.neo_lv_sizeof
+                0x00000000        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .comment       0x00000000       0x13 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .text          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .data          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .bss           0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .comment       0x00000000       0x13 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .text          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .data          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .bss           0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .text.neo_runtime_peer_encode
+                0x00000000       0x1c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .comment       0x00000000       0x13 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .text          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .data          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .bss           0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .comment       0x00000000       0x13 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .text          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .data          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .bss           0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .comment       0x00000000       0x13 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .text          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .data          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .bss           0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .comment       0x00000000       0x13 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .text          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccDfBRby.o
+ .data          0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccDfBRby.o
+ .bss           0x00000000        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccDfBRby.o
+ .data          0x00000000        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .bss           0x00000000        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .data          0x00000000        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .bss           0x00000000        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.extab     0x00000000        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .comment       0x00000000       0x13 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .data          0x00000000        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+ .bss           0x00000000        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00080000         xr
+RAM              0x20000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+LOAD /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+LOAD /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+LOAD /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+LOAD /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+LOAD /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+LOAD /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+LOAD /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+LOAD /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+LOAD /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccDfBRby.o
+LOAD /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a
+                0x20010000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x08000000      0x200
+ *(.isr_vector)
+ .isr_vector    0x08000000      0x200 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccDfBRby.o
+                0x08000000                neo_vectors
+
+.text           0x08000200     0x3890
+ *(.text*)
+ .text.off      0x08000200       0x10 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .text.grid_ok.isra.0
+                0x08000210       0x48 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .text.protections
+                0x08000258      0x110 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .text.neo_init
+                0x08000368       0x1e /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+                0x08000368                neo_init
+ .text.neo_disarm
+                0x08000386       0x28 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+                0x08000386                neo_disarm
+ *fill*         0x080003ae        0x2 
+ .text.neo_local_ready
+                0x080003b0       0x80 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+                0x080003b0                neo_local_ready
+ .text.neo_arm  0x08000430       0xc0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+                0x08000430                neo_arm
+ .text.neo_clear
+                0x080004f0       0x5c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+                0x080004f0                neo_clear
+ .text.neo_step
+                0x0800054c      0x238 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+                0x0800054c                neo_step
+ .text.neo_crc16
+                0x08000784       0x40 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+                0x08000784                neo_crc16
+ .text.neo_command
+                0x080007c4       0xf4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+                0x080007c4                neo_command
+ .text.root     0x080008b8       0x44 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .text.sin_phase
+                0x080008fc       0x6c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .text.neo_grid_sample
+                0x08000968      0x948 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+                0x08000968                neo_grid_sample
+ .text.neo_grid_init
+                0x080012b0       0x40 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+                0x080012b0                neo_grid_init
+ .text.integrate
+                0x080012f0       0x56 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .text.neo_lv_init
+                0x08001346        0xc /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+                0x08001346                neo_lv_init
+ *fill*         0x08001352        0x2 
+ .text.neo_lv_sample
+                0x08001354      0x690 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+                0x08001354                neo_lv_sample
+ .text.neo_calibration_crc
+                0x080019e4       0x30 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+                0x080019e4                neo_calibration_crc
+ .text.neo_calibration_valid
+                0x08001a14       0x94 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+                0x08001a14                neo_calibration_valid
+ .text.neo_calibration_convert
+                0x08001aa8       0xb8 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+                0x08001aa8                neo_calibration_convert
+ .text.get32    0x08001b60        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .text.put32    0x08001b64       0x10 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .text.receive_byte
+                0x08001b74       0x2c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .text.pack_peer
+                0x08001ba0       0xfc /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .text.queue_init
+                0x08001c9c       0x26 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .text.fault    0x08001cc2       0x2a /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .text.send_frame.isra.0
+                0x08001cec       0x56 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .text.neo_runtime_uart_irq
+                0x08001d42       0xae /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+                0x08001d42                neo_runtime_uart_irq
+ .text.neo_runtime_service
+                0x08001df0      0x1cc /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+                0x08001df0                neo_runtime_service
+ .text.neo_runtime_init
+                0x08001fbc       0xb4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+                0x08001fbc                neo_runtime_init
+ .text.neo_runtime_dma_irq
+                0x08002070      0x8a4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+                0x08002070                neo_runtime_dma_irq
+ .text.neo_runtime_finish_isr
+                0x08002914       0x20 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+                0x08002914                neo_runtime_finish_isr
+ .text.neo_runtime_check_progress
+                0x08002934       0x26 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+                0x08002934                neo_runtime_check_progress
+ .text.neo_runtime_time_snapshot
+                0x0800295a       0x3c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+                0x0800295a                neo_runtime_time_snapshot
+ .text.gpio_mode
+                0x08002996       0x46 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .text.neo_hw_force_off
+                0x080029dc       0x1a /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+                0x080029dc                neo_hw_force_off
+ *fill*         0x080029f6        0x2 
+ .text.wait_bits
+                0x080029f8       0x40 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .text.neo_hw_init
+                0x08002a38      0x4e4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+                0x08002a38                neo_hw_init
+ .text.neo_hw_start_acquisition
+                0x08002f1c       0x30 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+                0x08002f1c                neo_hw_start_acquisition
+ .text.neo_hw_watchdog_start
+                0x08002f4c       0x4a /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+                0x08002f4c                neo_hw_watchdog_start
+ .text.neo_hw_apply
+                0x08002f96        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+                0x08002f96                neo_hw_apply
+ *fill*         0x08002f9a        0x2 
+ .text.SysTick_Handler
+                0x08002f9c       0x10 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x08002f9c                SysTick_Handler
+ .text.Fatal_Handler
+                0x08002fac       0x10 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x08002fac                Fatal_Handler
+ .text.DMA1_Channel1_IRQHandler
+                0x08002fbc       0x58 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x08002fbc                DMA1_Channel1_IRQHandler
+ .text.USART2_IRQHandler
+                0x08003014        0xc /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x08003014                USART2_IRQHandler
+ .text.USART3_IRQHandler
+                0x08003020        0xc /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x08003020                USART3_IRQHandler
+ .text.startup.main
+                0x0800302c      0x148 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x0800302c                main
+ .text.memset   0x08003174       0x10 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+                0x08003174                memset
+ .text.memcpy   0x08003184       0x12 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+                0x08003184                memcpy
+ *fill*         0x08003196        0x2 
+ .text.Reset_Handler
+                0x08003198       0x64 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+                0x08003198                Reset_Handler
+ .text          0x080031fc       0x30 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+                0x080031fc                __aeabi_uldivmod
+ .text          0x0800322c      0x340 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+                0x0800322c                __udivmoddi4
+ .text          0x0800356c        0x4 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+                0x0800356c                __aeabi_ldiv0
+                0x0800356c                __aeabi_idiv0
+ *(.rodata*)
+ .rodata.nibble.0
+                0x08003570       0x20 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .rodata.sine   0x08003590      0x404 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .rodata.neo_factory_calibration
+                0x08003994       0xac /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+                0x08003994                neo_factory_calibration
+ .rodata.neo_adc_bindings
+                0x08003a40       0x21 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .rodata.neo_pwm_bindings
+                0x08003a61       0x24 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ *(.neo_exports)
+ *fill*         0x08003a85        0x3 
+ .neo_exports   0x08003a88        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+                0x08003a88                neo_grid_entry
+ .neo_exports   0x08003a8c        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+                0x08003a8c                neo_lv_entry
+                0x08003a90                        . = ALIGN (0x4)
+
+.glue_7         0x08003a90        0x0
+ .glue_7        0x08003a90        0x0 linker stubs
+
+.glue_7t        0x08003a90        0x0
+ .glue_7t       0x08003a90        0x0 linker stubs
+
+.vfp11_veneer   0x08003a90        0x0
+ .vfp11_veneer  0x08003a90        0x0 linker stubs
+
+.v4_bx          0x08003a90        0x0
+ .v4_bx         0x08003a90        0x0 linker stubs
+
+.iplt           0x08003a90        0x0
+ .iplt          0x08003a90        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+
+.ARM.exidx      0x08003a90        0x8
+ *(.ARM.exidx*)
+ .ARM.exidx     0x08003a90        0x8 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+                0x08003a98                        _sidata = LOADADDR (.data)
+
+.rel.dyn        0x08003a98        0x0
+ .rel.iplt      0x08003a98        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+
+.data           0x20000000       0x88 load address 0x08003a98
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+ .data.board    0x20000000       0x84 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .data.SystemCoreClock
+                0x20000084        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x20000084                SystemCoreClock
+                0x20000088                        . = ALIGN (0x4)
+                0x20000088                        _edata = .
+
+.igot.plt       0x20000088        0x0 load address 0x08003b20
+ .igot.plt      0x20000088        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+
+.bss            0x20000088      0x858 load address 0x08003b20
+                0x20000088                        . = ALIGN (0x4)
+                0x20000088                        _sbss = .
+ *(.bss*)
+ .bss.neo_debug_adc_frames
+                0x20000088        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x20000088                neo_debug_adc_frames
+ .bss.neo_debug_runtime_errors
+                0x2000008c        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x2000008c                neo_debug_runtime_errors
+ .bss.neo_debug_isr_cycles
+                0x20000090        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x20000090                neo_debug_isr_cycles
+ .bss.neo_debug_control
+                0x20000094       0x5c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                0x20000094                neo_debug_control
+ .bss.runtime   0x200000f0      0x7ec /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .bss.milliseconds
+                0x200008dc        0x4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ *(COMMON)
+                0x200008e0                        . = ALIGN (0x4)
+                0x200008e0                        _ebss = .
+
+/DISCARD/
+ *(.comment*)
+ *(.note*)
+                0x00000001                        ASSERT (((_ebss + 0x1000) <= _estack), Insufficient RAM stack margin)
+OUTPUT(/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/firmware/build/lv.elf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x00000000       0x32
+ .ARM.attributes
+                0x00000000       0x34 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .ARM.attributes
+                0x00000034       0x34 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .ARM.attributes
+                0x00000068       0x34 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .ARM.attributes
+                0x0000009c       0x34 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .ARM.attributes
+                0x000000d0       0x34 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .ARM.attributes
+                0x00000104       0x34 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .ARM.attributes
+                0x00000138       0x34 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .ARM.attributes
+                0x0000016c       0x34 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .ARM.attributes
+                0x000001a0       0x34 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .ARM.attributes
+                0x000001d4       0x25 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccDfBRby.o
+ .ARM.attributes
+                0x000001f9       0x22 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .ARM.attributes
+                0x0000021b       0x34 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.attributes
+                0x0000024f       0x22 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+
+.debug_info     0x00000000     0xab64
+ .debug_info    0x00000000      0xaf2 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .debug_info    0x00000af2      0x5cf /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .debug_info    0x000010c1      0xb72 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .debug_info    0x00001c33      0x94d /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .debug_info    0x00002580      0x352 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .debug_info    0x000028d2     0x3ba1 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .debug_info    0x00006473     0x1b31 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .debug_info    0x00007fa4     0x223a /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .debug_info    0x0000a1de      0x238 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .debug_info    0x0000a416       0x24 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_info    0x0000a43a      0x6ee /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_info    0x0000ab28       0x3c /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+
+.debug_abbrev   0x00000000     0x1ab9
+ .debug_abbrev  0x00000000      0x2c5 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .debug_abbrev  0x000002c5      0x1f6 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .debug_abbrev  0x000004bb      0x26f /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .debug_abbrev  0x0000072a      0x282 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .debug_abbrev  0x000009ac      0x182 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .debug_abbrev  0x00000b2e      0x5e5 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .debug_abbrev  0x00001113      0x347 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .debug_abbrev  0x0000145a      0x37a /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .debug_abbrev  0x000017d4      0x13b /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .debug_abbrev  0x0000190f       0x14 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_abbrev  0x00001923      0x170 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_abbrev  0x00001a93       0x26 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+
+.debug_loclists
+                0x00000000     0x4553
+ .debug_loclists
+                0x00000000      0x7b6 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .debug_loclists
+                0x000007b6      0x1cd /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .debug_loclists
+                0x00000983      0xa85 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .debug_loclists
+                0x00001408      0xb7c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .debug_loclists
+                0x00001f84      0x218 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .debug_loclists
+                0x0000219c     0x1284 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .debug_loclists
+                0x00003420      0x51c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .debug_loclists
+                0x0000393c      0x10c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .debug_loclists
+                0x00003a48       0xd2 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .debug_loclists
+                0x00003b1a      0xa39 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+
+.debug_aranges  0x00000000      0x2f0
+ .debug_aranges
+                0x00000000       0x68 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .debug_aranges
+                0x00000068       0x28 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .debug_aranges
+                0x00000090       0x40 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .debug_aranges
+                0x000000d0       0x38 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .debug_aranges
+                0x00000108       0x30 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .debug_aranges
+                0x00000138       0x90 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .debug_aranges
+                0x000001c8       0x50 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .debug_aranges
+                0x00000218       0x48 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .debug_aranges
+                0x00000260       0x30 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .debug_aranges
+                0x00000290       0x20 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_aranges
+                0x000002b0       0x20 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_aranges
+                0x000002d0       0x20 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+
+.debug_rnglists
+                0x00000000      0x76a
+ .debug_rnglists
+                0x00000000       0xd1 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .debug_rnglists
+                0x000000d1       0x44 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .debug_rnglists
+                0x00000115      0x11f /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .debug_rnglists
+                0x00000234      0x118 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .debug_rnglists
+                0x0000034c       0x68 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .debug_rnglists
+                0x000003b4      0x1ab /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .debug_rnglists
+                0x0000055f       0xd2 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .debug_rnglists
+                0x00000631       0x56 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .debug_rnglists
+                0x00000687       0x55 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .debug_rnglists
+                0x000006dc       0x8e /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+
+.debug_line     0x00000000     0x5295
+ .debug_line    0x00000000      0xab9 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .debug_line    0x00000ab9      0x32b /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .debug_line    0x00000de4      0xb90 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .debug_line    0x00001974      0x7a0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .debug_line    0x00002114      0x375 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .debug_line    0x00002489     0x153f /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .debug_line    0x000039c8      0xb10 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .debug_line    0x000044d8      0x519 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .debug_line    0x000049f1      0x202 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .debug_line    0x00004bf3       0x4e /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_line    0x00004c41      0x60a /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_line    0x0000524b       0x4a /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+
+.debug_str      0x00000000     0x2725
+ .debug_str     0x00000000     0x2725 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+                                0x5bb (size before relaxing)
+ .debug_str     0x00002725        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+                                0x487 (size before relaxing)
+ .debug_str     0x00002725        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+                                0x43c (size before relaxing)
+ .debug_str     0x00002725        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+                                0x3c5 (size before relaxing)
+ .debug_str     0x00002725        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+                                0x30d (size before relaxing)
+ .debug_str     0x00002725        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+                               0x13f5 (size before relaxing)
+ .debug_str     0x00002725        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+                                0xaad (size before relaxing)
+ .debug_str     0x00002725        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+                               0x17c0 (size before relaxing)
+ .debug_str     0x00002725        0x0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+                                0x250 (size before relaxing)
+ .debug_str     0x00002725        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+                                 0xb8 (size before relaxing)
+ .debug_str     0x00002725        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+                                0x672 (size before relaxing)
+ .debug_str     0x00002725        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+                                 0xd8 (size before relaxing)
+
+.debug_frame    0x00000000      0x740
+ .debug_frame   0x00000000      0x150 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccBAkagc.o
+ .debug_frame   0x00000150       0x48 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccItVaPX.o
+ .debug_frame   0x00000198       0x94 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccfjfp0U.o
+ .debug_frame   0x0000022c       0xa0 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccG5oFF2.o
+ .debug_frame   0x000002cc       0x70 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cc5HUaqE.o
+ .debug_frame   0x0000033c      0x1cc /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccmIYRSV.o
+ .debug_frame   0x00000508       0xd4 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccq3BJUp.o
+ .debug_frame   0x000005dc       0x9c /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//cco9c0Bk.o
+ .debug_frame   0x00000678       0x50 /var/folders/c7/j01p294961l4f0vfyz8mx0rr0000gn/T//ccIZvmx8.o
+ .debug_frame   0x000006c8       0x2c /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x000006f4       0x4c /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+
+.debug_line_str
+                0x00000000       0xb8
+ .debug_line_str
+                0x00000000       0xb8 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+                                 0xac (size before relaxing)
+ .debug_line_str
+                0x000000b8        0x0 /opt/homebrew/Cellar/arm-none-eabi-gcc/16.2.0/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+                                 0xb0 (size before relaxing)

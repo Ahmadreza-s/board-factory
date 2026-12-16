@@ -106,8 +106,57 @@ def test_kind_defaults_preserve_old_contracts_and_clients_cannot_set_profile(cli
         definition = schema["$defs"][name]
         assert "kind" not in definition["required"]
         assert definition["properties"]["kind"]["default"] == "board"
-        assert definition["properties"]["kind"]["enum"] == ["board", "source_study"]
+        assert definition["properties"]["kind"]["enum"] == [
+            "board",
+            "source_study",
+            "reference_design",
+        ]
     assert (
         client.post("/projects", json={**body, "kind": "source_study"}).status_code
         == 422
     )
+
+
+def test_independent_design_has_separate_identity_without_invented_run(client):
+    body = source_brief()
+    body["request"]["documents"].append(
+        {
+            "id": "neo-reference-design-basis",
+            "title": "Independent design basis",
+            "text": "Independent reference; source datasheet supplies targets only.",
+        }
+    )
+    project = create(client, body)
+    assert project["kind"] == "reference_design"
+    assert project["assessment"] is None and project["runs"] == []
+    assert project["state"] == "draft" and project["latest_run_id"] is None
+    assert client.get("/projects").json()[0]["kind"] == "reference_design"
+    body["request"]["documents"] = body["request"]["documents"][:1]
+    changed = client.patch(
+        f"/projects/{project['id']}", json={"version": 1, **body}
+    ).json()
+    assert changed["kind"] == "source_study" and changed["version"] == 2
+    assert changed["runs"] == []
+    prior = client.get(f"/projects/{project['id']}/revisions").json()[1]
+    assert prior["request"] == project["request"]
+
+
+@pytest.mark.parametrize(
+    "document_id", ["neo-reference-design-basis-copy", "NEO-REFERENCE-DESIGN-BASIS"]
+)
+def test_independent_title_or_nearby_document_id_does_not_bind_design(
+    client, document_id
+):
+    project = create(
+        client,
+        {
+            "title": "Independent reference inverter",
+            "request": {
+                "prompt": EXAMPLE_PROMPT,
+                "documents": [
+                    {"id": document_id, "title": "Design basis", "text": "Draft"}
+                ],
+            },
+        },
+    )
+    assert project["kind"] == "board" and project["runs"] == []

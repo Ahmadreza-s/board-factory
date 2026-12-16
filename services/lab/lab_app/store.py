@@ -250,7 +250,12 @@ class LabStore:
                     )
                 },
                 "kind": (
-                    "source_study"
+                    "reference_design"
+                    if any(
+                        document.get("id") == "neo-reference-design-basis"
+                        for document in value["request"].get("documents", [])
+                    )
+                    else "source_study"
                     if any(
                         document.get("id") == "neo-x2-wifi-source"
                         for document in value["request"].get("documents", [])

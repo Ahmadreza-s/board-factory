@@ -1891,7 +1891,7 @@
         "kind": {
           "default": "board",
           "description": "Project profile derived from source documents, independent of native assessment and run status.",
-          "enum": ["board", "source_study"],
+          "enum": ["board", "source_study", "reference_design"],
           "title": "ProjectKind",
           "type": "string"
         },
@@ -2056,7 +2056,7 @@
         "kind": {
           "default": "board",
           "description": "Project profile derived from source documents, independent of native assessment and run status.",
-          "enum": ["board", "source_study"],
+          "enum": ["board", "source_study", "reference_design"],
           "title": "ProjectKind",
           "type": "string"
         },

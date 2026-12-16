@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "board_id": "hv-control",
+  "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "source_pcb_sha256": "3f3a0386c6df8d306067c083721e30d4abd90edf70eefed63fd161a670c1689e",
+  "recorded_at": "2026-12-16T10:09:44.633577+00:00",
+  "status": "geometry_checked",
+  "native_geometry_passed": true,
+  "native_readback": {
+    "kicad_version": "10.0.8",
+    "native_reference_count": 54,
+    "board_dimensions_mm": [
+      120.0,
+      85.0,
+      1.6
+    ]
+  },
+  "preview": {
+    "status": "passed",
+    "source_pcb_sha256": "3f3a0386c6df8d306067c083721e30d4abd90edf70eefed63fd161a670c1689e",
+    "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+    "mesh_nodes": 51,
+    "component_count": 50,
+    "package_model_count": 50,
+    "envelope_count": 0,
+    "vertices": 78532,
+    "triangles": 40978,
+    "mounting_holes_open": 4,
+    "self_contained": true,
+    "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design"
+  },
+  "placement": {
+    "status": "geometry_checked",
+    "method": "Conservative native courtyard AABBs, exact native anchors/mount bores and declared rule-area copper geometry; not assembly qualification",
+    "outside_board_courtyards": [],
+    "courtyard_aabb_overlaps": [],
+    "minimum_courtyard_aabb_gap_mm": 0.04000000000000625,
+    "mounting_clearances": [
+      {
+        "reference": "H3",
+        "x_mm": 116.0,
+        "y_mm": 4.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J209",
+        "courtyard_from_bore_edge_mm": 10.972008590515678,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H4",
+        "x_mm": 4.0,
+        "y_mm": 4.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "U203",
+        "courtyard_from_bore_edge_mm": 30.337515557726153,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H1",
+        "x_mm": 4.0,
+        "y_mm": 81.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J208",
+        "courtyard_from_bore_edge_mm": 22.732402265292258,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H2",
+        "x_mm": 116.0,
+        "y_mm": 81.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J205",
+        "courtyard_from_bore_edge_mm": 2.3250222929303273,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      }
+    ],
+    "isolation": {
+      "id": "iso-link-barrier",
+      "status": "declared_geometry_checked",
+      "source_basis": "Explicit independent CAD design.json isolation policy; only its declared package may bridge. This is not a certified minimum clearance/creepage.",
+      "strip_bounds_mm": [
+        22.5,
+        0,
+        29.5,
+        85
+      ],
+      "declared_width_mm": 7.0,
+      "native_matching_rule_areas": 1,
+      "all_copper_layers_covered": true,
+      "native_rules_forbid_tracks_vias_pads_pours": true,
+      "track_intrusions": [],
+      "pad_intrusions": [],
+      "via_intrusions": [],
+      "filled_copper_in_strip_mm2": 0,
+      "package_bridges": [
+        "U203"
+      ],
+      "unexpected_package_bridges": [],
+      "safety_qualified": false,
+      "physical_insulation_testing": "pending"
+    },
+    "declared_rule_area_checks": [
+      {
+        "id": "iso-link-barrier",
+        "status": "declared_geometry_checked",
+        "source_basis": "Explicit independent CAD design.json isolation policy; only its declared package may bridge. This is not a certified minimum clearance/creepage.",
+        "strip_bounds_mm": [
+          22.5,
+          0,
+          29.5,
+          85
+        ],
+        "declared_width_mm": 7.0,
+        "native_matching_rule_areas": 1,
+        "all_copper_layers_covered": true,
+        "native_rules_forbid_tracks_vias_pads_pours": true,
+        "track_intrusions": [],
+        "pad_intrusions": [],
+        "via_intrusions": [],
+        "filled_copper_in_strip_mm2": 0,
+        "package_bridges": [
+          "U203"
+        ],
+        "unexpected_package_bridges": [],
+        "safety_qualified": false,
+        "physical_insulation_testing": "pending"
+      }
+    ],
+    "board_dimensions_mm": [
+      120.0,
+      85.0,
+      1.6
+    ],
+    "source_package_xy_outside_native_courtyard": []
+  },
+  "assembly_bounds_mm": [
+    [
+      0,
+      0,
+      -1.400000000002443
+    ],
+    [
+      120.0,
+      85.0,
+      10.140000000002443
+    ]
+  ],
+  "assembly_dimensions_mm": [
+    120.0,
+    85.0,
+    11.540000000004886
+  ],
+  "exterior_only_screen": {
+    "source_exterior_dimensions_mm": [
+      396.0,
+      270.0,
+      45.0
+    ],
+    "axis_aligned_bounding_box_within_source_exterior": true,
+    "interior_dimensions_mm": null,
+    "interior_fit_verified": false,
+    "scope": "Necessary bounding arithmetic only; exterior is not usable interior and no full-power arrangement is qualified"
+  },
+  "maximum_package_height_mm": 8.540000000002443,
+  "package_frame_checked_count": 50,
+  "maximum_native_pad_frame_distance_mm": 0.03821658488546476,
+  "native_pad_frame_distance_screen_limit_mm": 1.0,
+  "source_fingerprints": {
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Cu.gbr": "e603f8bff1b6700504779e755b2a1ecac5c998bae40b62126144b98fbe34de6c",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Mask.gbr": "91b01a6119569efa8fc93ac9b69ecddccc58d3ff9040b7ea940c7626cc6a409a",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Paste.gbr": "1007825140dc9cb18419137efccf7f1e325bbf9d7de15f97e95e4b2164b8580f",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-B_Silkscreen.gbr": "6a8899af57eba5811efb8863c7d7c8a741fe86af6595e26c9a4b5cdc3869c09e",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-Edge_Cuts.gbr": "84c844bb4e9639d9c80f1307b4c7d9cf6670916711d8cc370536d1639e1ffe9c",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Cu.gbr": "c4cd0f1d506f4d1e8d9659cc4266efd8c5de6e37473a5ce0a9472a4403230ff9",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Mask.gbr": "c59c513b128d9ff783e101484b6e28044121931a9bfa2af2adcd17435e374666",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Paste.gbr": "5b1c946a19ecf8c5389ca9e86b7032cc09a747dcbb05583e06ae4da19cc77d62",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-F_Silkscreen.gbr": "006815dc4f61702ac201bd6a03b16b5af095a06e695f4ced2fe48348022dd79f",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-In1_Cu.gbr": "ea881fc74fee1cc8b2b929e15b132a0ed1bae1d2a8d42c7b2ebffb41abb57e7b",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-In2_Cu.gbr": "0fa674891081bce7406240f71cb00b525740ee488fc01f6d9b711bdf785b2324",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-NPTH.drl": "426a2385d0cf12bebeb48fbe0b8c49e7677f9ac780dc0657fcffea83b8b4ac30",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-PTH.drl": "506c61f2bca2fdd04deb557ff89370c3ac57f25b663edff2d603240f328d8fd8",
+    "engineering/projects/neo-reference/cad/hv-control/cam/hv-control-job.gbrjob": "ac52da13ed43b2ea947266dee9ca33a23157b8f37fa69e88613b4b249f9effac",
+    "engineering/projects/neo-reference/cad/hv-control/cam/inspection-proof.json": "3d93f7b2b49b228d5f4218f473d7cee9a54abc89422862d0d1466ed9b7fe6f96",
+    "engineering/projects/neo-reference/cad/hv-control/design.json": "ccf1106458358595acde3e90ca886a996840d6b9ab30c000f6bf665d0870c18b",
+    "engineering/projects/neo-reference/cad/hv-control/fp-lib-table": "358d43bb3085d4e731ba71f9f2dbb28d4b39ab1e1aacc5ccf85e680f96381745",
+    "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pcb": "3f3a0386c6df8d306067c083721e30d4abd90edf70eefed63fd161a670c1689e",
+    "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_prl": "62888652507cc952037dc424f3f28937be79c3de53a427dcb106f8817304199d",
+    "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pro": "a19b548ac8d2eb61078c75a928c6c37f2badd17f68cd75b5f7a6a8dfd3494025",
+    "engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_sch": "cad25637686387494b006d07aca1716ac90962afc4ee9b65f1d339df9c97c888",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.kicad_sym": "2e6f63d63d11b6f999f4bda9ddce32baf182c1da97c35b2d9c89f0db3797671c",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Capacitor_SMD__C_0603_1608Metric.kicad_mod": "0aca0a212eca3023888b6afbe66cc257e2929733e10e8bc459be5159f30072cb",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x02_P2.54mm_Vertical.kicad_mod": "f3c98380fbf17befe4c2b5fb79877dbc7b4c426d2b6e25f0cc6cf87fd657efcd",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x03_P2.54mm_Vertical.kicad_mod": "d349e9baeb143f3e006436835bf673564e8014db9fb71ea29b3a3cbc62bf04b4",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x04_P2.54mm_Vertical.kicad_mod": "45f0027f2197ec20331d8257bf21d515d435eb54bd845db4b97e4ddc9abe2526",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x05_P2.54mm_Vertical.kicad_mod": "3bc37dea9fbe822e552b9233ccc5e354282d0f364c2d2e7700464287ced439dc",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical.kicad_mod": "01c292cbfbc7f2202f1e72e7d92bcfb2eeba43f95a282366b87f24f3c9a223c5",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical.kicad_mod": "c7813974ed560fe5d1a6ab1ebe092c0f062e15439c8369102516d9645882f882",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/MountingHole__MountingHole_3.2mm_M3.kicad_mod": "fbfbf1fd838faea96bb513a93da7b670a169ca545d9ce9acef7cfb126b0b1565",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Package_QFP__LQFP-100_14x14mm_P0.5mm.kicad_mod": "09e9bd0aee6a8804c44f75a19e0ab582ac75f64e049d78af7baab613ec390dd6",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm.kicad_mod": "2e5eaa99575451f5370c14e856b69c22cea43f60cf9ff0ace7a3654f567d1cb2",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Package_SO__TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": "eb1798e27c940abc1ea6193243d697491fe66cc8b4a74b61bc3bcf062df6f4fd",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Package_TO_SOT_SMD__SOT-23-5.kicad_mod": "4ab4357c8c2faa51d682baddc47bf68de6e6d9d4e1ddff14247532f6819ce7b0",
+    "engineering/projects/neo-reference/cad/hv-control/lib/NeoReference.pretty/Resistor_SMD__R_0603_1608Metric.kicad_mod": "9a577efa624abe7b960e4cc5f9ee32c42d7069ef90d0ed30115095e4fa4abd21",
+    "engineering/projects/neo-reference/cad/hv-control/lib/licenses/CC-BY-SA-4.0.txt": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+    "engineering/projects/neo-reference/cad/hv-control/lib/licenses/KiCad-LIBRARY-LICENSE.md": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/159663ceb2b4-SOIC-16W_7.5x10.3mm_P1.27mm.step": "159663ceb2b4996b1b89d3111e4a355fc27de3e24d3570f50e5ed9086e0d73af",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/1875571c326d-R_0603_1608Metric.step": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/4857b3dc7176-C_0603_1608Metric.step": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/51720097260f-LQFP-100_14x14mm_P0.5mm.step": "51720097260ffba41c3062f85f67623721102fa535901c47cb555a1f444feeb3",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/720a6eab0024-SOT-23-5.step": "720a6eab0024069bbee68e7cb4c3ff1149468a34611225cdc852662c5d0ec2b7",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/a74079b8d06b-PinHeader_1x04_P2.54mm_Vertical.step": "a74079b8d06bda78847623b39ee1855ffd1d9a8c1e896b349e4f1dc2056d44d9",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/b91b4ac5acf1-PinHeader_1x03_P2.54mm_Vertical.step": "b91b4ac5acf1a0d28a676703db972d17b8f11ef26a85b58d60786a69246b921b",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/d6113af109a1-PinHeader_1x06_P2.54mm_Vertical.step": "d6113af109a14a67c50dcefd1cfc7b43b59b59afa85d808b2319e2452da91318",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/ea4d0799007e-PinHeader_1x02_P2.54mm_Vertical.step": "ea4d0799007ebdd3945072bf255d673d2fe87eb05fda85fd8d7993ad9397da41",
+    "engineering/projects/neo-reference/cad/hv-control/lib/models/f03b716e453f-PinHeader_1x05_P2.54mm_Vertical.step": "f03b716e453f6d4f2a111a227c671d96f92708e72a5a663cd4889296d021f4c3",
+    "engineering/projects/neo-reference/cad/hv-control/lib/provenance.json": "6365585d9241e032c390a8bf0c92e1a539040b95ed3b5d4412319b06f2fb4df2",
+    "engineering/projects/neo-reference/cad/hv-control/parts.json": "ce77d66fbbe40ae7fc4ab9a886bf0cf079d3f4a9f8d682348450bcf27509db51",
+    "engineering/projects/neo-reference/cad/hv-control/preview/pcb-bottom.svg": "b3d954621384072d5ceedcc6e38eb5b1ae56ab5bb940ed757a8bbdc21be56cc8",
+    "engineering/projects/neo-reference/cad/hv-control/preview/pcb-top.svg": "18337f3cf8c5a83cb1f81dc6f2cbdf57ee7613000cdf29bcfa0d3fd80a58ad91",
+    "engineering/projects/neo-reference/cad/hv-control/preview/schematic-regions.json": "a90f18cbd6aed90c9190f1bf701a573b4c2cbcfa078d4d1bd5b3ab91c6ad78fc",
+    "engineering/projects/neo-reference/cad/hv-control/preview/schematic.svg": "0b6ee1b54d24f6bc846c499641d352679f2aa24abf95a9c3ead0a2db2badb1be",
+    "engineering/projects/neo-reference/cad/hv-control/reports/cam-drill.command.json": "a3812928ea70240a4e61063eada14097bb6c3ce2d8a1be53139596f56f50d90a",
+    "engineering/projects/neo-reference/cad/hv-control/reports/cam-drill.log": "dbbd771b0218c0addf17c2b05c723f63b107bf9a037640d9334c0d8cea0520e3",
+    "engineering/projects/neo-reference/cad/hv-control/reports/cam-gerber.command.json": "c81c3ca56915b67029444c30ce990ad1285bf10008c9435f0efe5c730825621d",
+    "engineering/projects/neo-reference/cad/hv-control/reports/cam-gerber.log": "dfdcd22351cad928ed7cf745e54edca2e388a757fba7c39ba3a4cf790334c0ed",
+    "engineering/projects/neo-reference/cad/hv-control/reports/connectivity.json": "560efcec40c2f5df92ffe0bda60bc282dc4276f1a0ef5b8bbd46be4949e74326",
+    "engineering/projects/neo-reference/cad/hv-control/reports/drc.command.json": "c8263bf085718800ff97827c8d74192b4b12e9e8021da0b86c6d858aa4c2b910",
+    "engineering/projects/neo-reference/cad/hv-control/reports/drc.json": "b32a85fc800c916a91b0aedaf8dea1abd06eb334e3e7c0b0fd977ed05711e22a",
+    "engineering/projects/neo-reference/cad/hv-control/reports/drc.log": "03854e9162988a3ea10c12f1414a28dd288ce8939d826d334ed4ebcdf6f9ed7f",
+    "engineering/projects/neo-reference/cad/hv-control/reports/erc.command.json": "ea4823a626fc17bb989196616a1af33033a592ad1e2a297c8e8ffa8ba373590d",
+    "engineering/projects/neo-reference/cad/hv-control/reports/erc.json": "95535b63e1045ab8bd17064e96ed84ba1e573ccfd35b33c4a96d1f17a110f4bf",
+    "engineering/projects/neo-reference/cad/hv-control/reports/erc.log": "6185f077fb6ad3d9a7bccdcdfca3b9b5bd9272c951fad01eec35689eb4e6d8d5",
+    "engineering/projects/neo-reference/cad/hv-control/reports/netlist.command.json": "db6771b6e85130ed92b4ec39a4d96c6c059853518f9c918a636ad0c59a945bdd",
+    "engineering/projects/neo-reference/cad/hv-control/reports/netlist.log": "ab0c2a8aec9bf3f0b80c9efdeff9eee52c377a6d3a4b37632e89621ce1015cec",
+    "engineering/projects/neo-reference/cad/hv-control/reports/netlist.xml": "0af0d8ee89b5f29debcc3fbd473349d3f2094a03db8ac2aba7bc026f6659cfb5",
+    "engineering/projects/neo-reference/cad/hv-control/reports/pcb-readback.json": "ccf1106458358595acde3e90ca886a996840d6b9ab30c000f6bf665d0870c18b",
+    "engineering/projects/neo-reference/cad/hv-control/reports/preview-bottom.command.json": "1facf17ddb09427fa384ce18c43b2a1b86c1426157bf4624c7e3f79838cc87d2",
+    "engineering/projects/neo-reference/cad/hv-control/reports/preview-bottom.log": "623b2a4d6bc2ec6f6b9795b826931d193c100f2952d5a2075ff00029cb88539e",
+    "engineering/projects/neo-reference/cad/hv-control/reports/preview-schematic.command.json": "f5a55c5399dad73d7054fa2efc2e593905d3eb765c762db8636cb6dc7ceb751b",
+    "engineering/projects/neo-reference/cad/hv-control/reports/preview-schematic.log": "d94bc666125b82e4d257163567275a96faea225e8721c9966d7b3222931b61b2",
+    "engineering/projects/neo-reference/cad/hv-control/reports/preview-top.command.json": "cd7c1b30d25949c04d573de76b224bee487b1b524b139e0df0fdb093d76ec739",
+    "engineering/projects/neo-reference/cad/hv-control/reports/preview-top.log": "1a6d3d8916dbafd706b2ce94f0d8fc91b2fd497c3c9aee5bbdb4eff2e605e92f",
+    "engineering/projects/neo-reference/cad/hv-control/reports/routing-status.json": "eddd674c5a7e0ce9c08de4cc4855a146ec1da5cd5612dd6777543b0d3016595d",
+    "engineering/projects/neo-reference/cad/hv-control/reports/routing.command.json": "59158168199951c6602f7deef8434fc11b66271cbc3fd2067a181af0c825d256",
+    "engineering/projects/neo-reference/cad/hv-control/reports/routing.dsn": "e2a96efe0888ec7ddf2e914e3966afdeed2423bc2b3f07140c62dae62453e695",
+    "engineering/projects/neo-reference/cad/hv-control/reports/routing.log": "24e266bff6f7f6dcbaac4a14313e8589980312c8e9423bc928e3c78b4e747120",
+    "engineering/projects/neo-reference/cad/hv-control/reports/routing.ses": "573dbd4d1e41d77c6f311c7071aba9ffa94acc9f2bd9f44f995a28d05528c2fa",
+    "engineering/projects/neo-reference/cad/hv-control/schematic-positions.json": "a30f7a80948b690693c4b894472c8c3f6abdd5a6b4ca54f4e7b002adc0f2661d",
+    "engineering/projects/neo-reference/cad/hv-control/sym-lib-table": "9ddcc657a7c06d15bf0bd8b43a5f2ce2dbc36c84cc6ead597fcf4039fcfc137d",
+    "engineering/projects/neo-reference/cad/hv-control/verification.json": "a6fd414e3dbde06021605efca67015daa4429d00fc4c64c85acf7d600607545b",
+    "engineering/projects/neo-reference/specification.json": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836",
+    "scripts/engineering/assembly_preview.py": "40330c29de9dce7dce68660b0b79d2308a48944af46d714cb909b9c3b95f6a02",
+    "scripts/engineering/common.py": "1e442c09d5b6773ae8ba251d1e43c08e9b408f48a5eeb59743cb8c26d4d5c924",
+    "scripts/engineering/pilot_sexpr.py": "63c7fd10591a5f666f0774d2a9e6b7b065a50ee5b8124f31d4ccbc04bb9fa6d9",
+    "scripts/lab/neo-reference-mechanics.py": "fc58cbddcca834ab4ecb81d8a2b1d18f9f406ab3d219a8849ba380628f4b2638"
+  },
+  "artifacts": [
+    {
+      "path": "mechanics/hv-control/board-assembly.glb",
+      "board_id": "hv-control",
+      "bytes": 1942556,
+      "sha256": "55ca497668017aba01127291d6ca143415778980e36b5104c5f2a6478c1d9129",
+      "media_type": "model/gltf-binary",
+      "public": true,
+      "preview_kind": "assembly"
+    },
+    {
+      "path": "mechanics/hv-control/board.step",
+      "board_id": "hv-control",
+      "bytes": 184308,
+      "sha256": "26adcf77fcf8331e043b6ba8797574bda1ac52c119de7402020a934a15ce67ac",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/hv-control/assembly.step",
+      "board_id": "hv-control",
+      "bytes": 6286546,
+      "sha256": "3e416ad203a94ea575bd8b8b6a63689ff2be5c8272c9d32794bce00a125aee1f",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/hv-control/board.stl",
+      "board_id": "hv-control",
+      "bytes": 755684,
+      "sha256": "3685ff6a229f7f8f992612bf91fa4eaebfe9e932160d7115e4b2d4077acd6fd6",
+      "media_type": "model/stl",
+      "public": true,
+      "preview_kind": "stl"
+    },
+    {
+      "path": "mechanics/hv-control/native-board.step",
+      "board_id": "hv-control",
+      "bytes": 81375,
+      "sha256": "d7ff2cb0f80f814e692ff81e6080634199edb3478414938cc17613cc75446f23",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/hv-control/assembly.FCStd",
+      "board_id": "hv-control",
+      "bytes": 613542,
+      "sha256": "5db2db344bea3ad9b9239198291d3d9e99bd632da9fc0af1f0b3a1353fbe56bc",
+      "media_type": "application/x-freecad",
+      "public": false,
+      "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+    },
+    {
+      "path": "mechanics/hv-control/assembly-contract.json",
+      "board_id": "hv-control",
+      "bytes": 90497,
+      "sha256": "305a42892d7bf3434151c1f616fb49ecf9fa7064db9e65ff3f5bb91be1dc8562",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/hv-control/native-readback.json",
+      "board_id": "hv-control",
+      "bytes": 271447,
+      "sha256": "57be2246a8dc22622a1f211685b98856975aea184de7aa814ff65e6109db88f7",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/hv-control/native-render.json",
+      "board_id": "hv-control",
+      "bytes": 1211,
+      "sha256": "4011eaafe5b7e86154d34ade56256121db7b6797b6d4f1d58a0ce56e7d4f37fb",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/hv-control/modeled-boq.csv",
+      "board_id": "hv-control",
+      "bytes": 19498,
+      "sha256": "299c932ae0e4a9ff8cef33706949ae9ae558c270a00f5411195ea885326f0f7b",
+      "media_type": "text/csv",
+      "public": true
+    },
+    {
+      "path": "mechanics/hv-control/README.md",
+      "board_id": "hv-control",
+      "bytes": 1829,
+      "sha256": "8941368b686657f502e5ca90260affae6205a1a2605b94280487a8a892119b99",
+      "media_type": "text/markdown",
+      "public": true
+    }
+  ],
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design",
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "grid_approved": false,
+  "thermal_qualified": false,
+  "insulation_qualified": false,
+  "ip67_qualified": false,
+  "physical_testing": "pending"
+}

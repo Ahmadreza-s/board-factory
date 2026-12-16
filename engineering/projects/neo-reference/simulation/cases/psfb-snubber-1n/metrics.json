@@ -1,0 +1,183 @@
+{
+  "id": "psfb-snubber-1n",
+  "stage": "psfb",
+  "status": "passed",
+  "expected_outcome": "characterize",
+  "parameters": {
+    "lv": 77.4,
+    "leakage_h": 8e-07,
+    "on_resistance_ohm": 0.0034,
+    "load_step": false,
+    "duration_s": 0.1,
+    "snubber_r_ohm": 220,
+    "snubber_c_f": 1e-09,
+    "legacy_rectifier_model": true
+  },
+  "measurement": {
+    "start_s": 0.098,
+    "stop_s": 0.1,
+    "maximum_step_s": 1e-07,
+    "aliases": [
+      "hv_v",
+      "dc_a",
+      "input_a",
+      "primary_v",
+      "secondary_v",
+      "duty",
+      "primary_a",
+      "secondary_a",
+      "block_v",
+      "snubber_r_v",
+      "diode1_reverse_v",
+      "diode2_reverse_v",
+      "diode3_reverse_v",
+      "diode4_reverse_v",
+      "gate_a_hi",
+      "gate_a_lo",
+      "gate_b_hi",
+      "gate_b_lo"
+    ],
+    "plot": [
+      "hv_v",
+      "dc_a"
+    ],
+    "boundary": "Ideal precharged 420 V capacitor and stiff LV source; linear ideal-ratio transformer with assumed leakage, analog behavioral damping/PI, no core saturation or ZVS qualification.",
+    "actual_samples": 29296,
+    "published_sampling": {
+      "method": "uniform-time linear interpolation between actual adaptive ngspice samples; not an averaged behavioral replacement",
+      "samples": 20000,
+      "published_vectors": [
+        "time",
+        "hv_v",
+        "dc_a",
+        "input_a",
+        "primary_a",
+        "secondary_a",
+        "secondary_v",
+        "snubber_r_v",
+        "block_v",
+        "duty"
+      ],
+      "step_s": 1e-07,
+      "value_significant_digits": 10,
+      "time_significant_digits": 17,
+      "edge_window_s": [
+        0.09992135989776589,
+        0.09996125788456471
+      ],
+      "edge_stress_window_s": [
+        0.09875664367955178,
+        0.09879657550994198
+      ],
+      "edge_method": "actual adaptive points around largest observed converter current; all gate-overlap checks still use entire private adaptive trace",
+      "audit_limitations": "Fixed-time samples can alias narrow switching input-current pulses. Exact power/edge measurements use full adaptive trace; reproduce or inspect private original for strict audit."
+    }
+  },
+  "metrics": {
+    "hv_mean_v": 419.3938433042321,
+    "hv_ripple_pp_v": 0.031468220095405286,
+    "output_power_w": 2492.7890571827966,
+    "input_power_w": 2661.4351361350887,
+    "measured_stage_efficiency": 0.9366334062917654,
+    "output_to_input_power_ratio": 0.9366334062917654,
+    "hv_capacitor_energy_rate_w": 5.934048405261755,
+    "duty_mean": 0.7457593148350965,
+    "primary_rms_a": 53.67006479353932,
+    "primary_peak_a": 71.47956589937606,
+    "secondary_peak_v": 1027.6047229983424,
+    "dc_block_mean_v": 0.008341761799535418,
+    "gate_overlap": false,
+    "minimum_gate_deadtime_s": 1.917530379619281e-07,
+    "rectifier_reverse_peak_v": {
+      "D1": 1026.9627414644074,
+      "D2": 1026.2602424599122,
+      "D3": 1026.2602424599236,
+      "D4": 1026.962741449503
+    },
+    "snubber": {
+      "networks": 1,
+      "resistance_ohm": 220,
+      "capacitance_f": 1e-09,
+      "average_resistor_power_w": 92.5873762008412,
+      "peak_resistor_power_w": 610.9460611995765,
+      "maximum_energy_per_polarity_reversal_j": 0.00046966833491258797,
+      "energy_per_primary_period_j": 0.000925873762008412,
+      "physical_resistor_or_capacitor_qualified": false,
+      "average_power_window_s": [
+        0.09800001413742843,
+        0.1
+      ],
+      "peak_and_pulse_window_s": [
+        0.09800001413742843,
+        0.1
+      ]
+    },
+    "accounted_storage_power_w": 6.1346430195345185,
+    "storage_accounting": "HVcapacitor/outputinductor/ideal-coupled magnetic+leakage/DCblock/snubber/fixedrectifiercapacitors. Generic body-junction charge and virtual controller power are excluded; not physical efficiency.",
+    "storage_corrected_model_power_ratio": 0.9387973465323025,
+    "model_loss_after_accounted_storage_w": 162.5114359327576,
+    "steady_storage_below_one_percent": true,
+    "rectifier_model_rating_v": 1200,
+    "rectifier_model_design_target_v": 1000,
+    "rectifier_design_target_met": false,
+    "rectifier_absolute_model_limit_exceeded": false
+  },
+  "checks": [
+    {
+      "id": "hv-regulation",
+      "actual": 419.3938433042321,
+      "passed": true,
+      "criterion": "Measured420V\u00b15V stage output under explicit model assumptions"
+    },
+    {
+      "id": "ripple",
+      "actual": 0.031468220095405286,
+      "passed": true,
+      "criterion": "Last2ms output ripple below5Vpp in the stage-isolated model"
+    },
+    {
+      "id": "power-transfer",
+      "actual": 2492.7890571827966,
+      "passed": true,
+      "criterion": "Actual isolated stage transfers nominal-load power; efficiency budget is NOT a qualification criterion"
+    },
+    {
+      "id": "no-gate-overlap",
+      "actual": false,
+      "passed": true,
+      "criterion": "Neither primary bridge leg has simultaneous gate commands"
+    },
+    {
+      "id": "gate-deadtime",
+      "actual": 1.917530379619281e-07,
+      "passed": true,
+      "criterion": "Actual threshold crossings preserve at least80% of specified200ns command deadtime"
+    },
+    {
+      "id": "phase-command-bound",
+      "actual": 0.7525402640815345,
+      "passed": true,
+      "criterion": "Phase command constrained to specification command maximum; actual effective commutated duty is lower"
+    }
+  ],
+  "private_adaptive_trace": {
+    "path": "dist/lab/neo-reference-raw/neo-switching-xd3w8fm6/psfb-snubber-1n/native.tsv.gz",
+    "bytes": 4826803,
+    "sha256": "cd3f773e395f7fc6776546b05de46f885d47e3e0925462b48aa9f9d7a163e72c",
+    "uncompressed_bytes": 13945372,
+    "uncompressed_sha256": "e3dc3bb8cb728f43cf9664edad143e575f1696391ee338c85f869f916a1c20eb",
+    "published": false,
+    "reproduce_command": "python3 scripts/lab/neo-reference-simulate.py --case psfb-snubber-1n --output dist/lab/neo-reference-reproduce/psfb-snubber-1n"
+  },
+  "raw_trace_sha256": "e3dc3bb8cb728f43cf9664edad143e575f1696391ee338c85f869f916a1c20eb",
+  "files": {
+    "deck": "cases/psfb-snubber-1n/circuit.cir",
+    "log": "cases/psfb-snubber-1n/ngspice.log",
+    "waveform": "cases/psfb-snubber-1n/waveform.csv",
+    "raw_waveform": "cases/psfb-snubber-1n/audit-waveform.tsv.gz",
+    "edge_waveform": "cases/psfb-snubber-1n/edge-waveform.tsv.gz",
+    "edge_stress": "cases/psfb-snubber-1n/edge-stress.tsv.gz",
+    "metrics": "cases/psfb-snubber-1n/metrics.json",
+    "plot": "cases/psfb-snubber-1n/waveform.svg"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "lcl-passive-ac",
+  "stage": "lcl_ac",
+  "status": "passed",
+  "expected_outcome": "pass",
+  "parameters": {},
+  "measurement": {
+    "start_s": 10,
+    "stop_s": 1000000.0,
+    "maximum_step_s": null,
+    "aliases": [
+      "current_real",
+      "current_imag"
+    ],
+    "plot": [
+      "current_real",
+      "current_imag"
+    ],
+    "boundary": "Passive LCL current-transfer response into low ideal-grid resistance; not closed-loop digital or arbitrary-grid stability qualification.",
+    "actual_samples": 801,
+    "published_sampling": {
+      "method": "all native frequency points; values serialized to10 significant digits",
+      "samples": 801,
+      "step_s": null,
+      "edge_window_s": null
+    }
+  },
+  "metrics": {
+    "undamped_analytical_resonance_hz": 6000.929569236042,
+    "damped_local_peak_hz": 5543.065366083641,
+    "damped_local_peak_gain_a_per_v": 0.053221893960365814,
+    "switching_to_1khz_attenuation_db": -56.0715010911637,
+    "current_transfer_phase_at_40khz_degrees": 162.32696642899606
+  },
+  "checks": [
+    {
+      "id": "resonance-region",
+      "actual": 5543.065366083641,
+      "passed": true,
+      "criterion": "Native damped filter local resonance lies near analyticalLCL pole, not closedloop stability"
+    },
+    {
+      "id": "switching-attenuation",
+      "actual": -56.0715010911637,
+      "passed": true,
+      "criterion": "Native passive current-transfer attenuation40kHz versus1kHz exceeds35dB"
+    }
+  ],
+  "private_adaptive_trace": {
+    "path": "dist/lab/neo-reference-raw/neo-switching-xd3w8fm6/lcl-passive-ac/native.tsv.gz",
+    "bytes": 24013,
+    "sha256": "2671b57d732c32afe35e48c431438fa576c1abcea30ce97b3e2451e4f708d158",
+    "uncompressed_bytes": 60952,
+    "uncompressed_sha256": "e0445ad73b8ef52ffd47cf7af8ba844c892745b1312f641036a17207a640bb53",
+    "published": false,
+    "reproduce_command": "python3 scripts/lab/neo-reference-simulate.py --case lcl-passive-ac --output dist/lab/neo-reference-reproduce/lcl-passive-ac"
+  },
+  "raw_trace_sha256": "e0445ad73b8ef52ffd47cf7af8ba844c892745b1312f641036a17207a640bb53",
+  "files": {
+    "deck": "cases/lcl-passive-ac/circuit.cir",
+    "log": "cases/lcl-passive-ac/ngspice.log",
+    "waveform": "cases/lcl-passive-ac/waveform.csv",
+    "raw_waveform": "cases/lcl-passive-ac/audit-waveform.tsv.gz",
+    "metrics": "cases/lcl-passive-ac/metrics.json",
+    "plot": "cases/lcl-passive-ac/waveform.svg"
+  }
+}

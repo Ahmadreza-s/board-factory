@@ -27,3 +27,19 @@ engineering/library/v1/LICENSE-KiCad.md
 
 # Pinned native package models and upstream attribution are preserved byte-for-byte.
 engineering/library/v1/models3d/
+
+# Native reference evidence is validated against producer hashes, not reformatted.
+engineering/projects/neo-reference/cad/
+engineering/projects/neo-reference/firmware/vendor/
+engineering/projects/neo-reference/firmware/build/
+engineering/projects/neo-reference/mechanics/
+engineering/projects/neo-reference/simulation/
+engineering/projects/neo-reference/control-sil/
+engineering/projects/neo-reference/grid-sil/
+engineering/projects/neo-reference/lv-sil/
+engineering/projects/neo-reference/release/
+engineering/projects/neo-reference/acceptance.json
+engineering/projects/neo-reference/procurement/bom.json
+engineering/projects/neo-reference/procurement/index.json
+engineering/projects/neo-reference/procurement/README.md
+public/lab/neo-reference/

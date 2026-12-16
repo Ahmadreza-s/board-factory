@@ -306,6 +306,70 @@ test('only explicit source-study project IDs can capture real nonready document 
   }
 });
 
+test('independent reference capture binds the saved basis to the exact indexed release without fabricating a native run', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'lab-preview-independent-'));
+  try {
+    const source = fixture();
+    const text = 'Actual independent design basis, not a vendor internal schematic.';
+    const project = {
+      id: 'independent-design',
+      title: 'Independent reference',
+      version: 1,
+      kind: 'reference_design',
+      latest_run_id: null,
+      assessment: null,
+      runs: [],
+      request: {
+        prompt: 'Separate reference pipeline',
+        documents: [{ id: 'neo-reference-design-basis', title: 'Design basis', text }],
+      },
+    };
+    (source.metadata.get('/projects') as unknown[]).push(project);
+    source.metadata.set('/projects/' + project.id, project);
+    const output = join(directory, 'out');
+    const assets = join(output, 'lab/neo-reference');
+    await mkdir(assets, { recursive: true });
+    const release = Buffer.from(
+      JSON.stringify({
+        source_basis: {
+          document_id: 'neo-reference-design-basis',
+          text,
+          text_sha256: sha256(text),
+        },
+        qualification: {
+          engineering_approved: false,
+          manufacturing_ready: false,
+          physical_validation: 'not_performed',
+        },
+      }),
+    );
+    await writeFile(join(assets, 'manifest.json'), release);
+    await writeFile(join(assets, 'manifest.sha256'), sha256(release) + '\n');
+    const options = {
+      api: 'http://127.0.0.1:8787',
+      output,
+      manifest: join(directory, 'aliases.json'),
+      projects: [project.id],
+      referenceProjects: [project.id],
+      fetchImpl: source.fetchImpl,
+    };
+    const report = await capturePreview(options);
+    assert.equal(report.run_proofs.length, 0);
+    assert.equal(report.independent_reference_projects[0].manifest_sha256, sha256(release));
+    assert.equal(
+      report.independent_reference_projects[0].execution,
+      'reproducible-reference-pipeline',
+    );
+    project.request.documents[0].text = 'Different saved revision';
+    await assert.rejects(capturePreview(options), /actual indexed design basis/);
+    project.request.documents[0].text = text;
+    await writeFile(join(assets, 'manifest.sha256'), '0'.repeat(64));
+    await assert.rejects(capturePreview(options), /actual indexed design basis/);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 test('explicit staged ZIPs remain separately consent-gated and bound to actual source hashes; tampered role bytes are rejected', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'lab-preview-exports-'));
   try {

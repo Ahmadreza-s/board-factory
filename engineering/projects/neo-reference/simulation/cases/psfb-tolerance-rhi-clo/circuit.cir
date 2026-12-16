@@ -1,0 +1,76 @@
+Independent isolated PSFB; coupled linear windings and explicit assumed leakage
+Vdc bus 0 82.6
+Clv bus 0 2200u ic=82.6
+BaH bus a I=v(bus,a)*(1e-8+(142.85714285714286-1e-8)*.5*(1+tanh(4*(v(gah)-2.5))))
+BaL a 0 I=v(a)*(1e-8+(142.85714285714286-1e-8)*.5*(1+tanh(4*(v(gal)-2.5))))
+BbH bus b I=v(bus,b)*(1e-8+(142.85714285714286-1e-8)*.5*(1+tanh(4*(v(gbh)-2.5))))
+BbL b 0 I=v(b)*(1e-8+(142.85714285714286-1e-8)*.5*(1+tanh(4*(v(gbl)-2.5))))
+DaH a bus DPS
+DaL 0 a DPS
+DbH b bus DPS
+DbL 0 b DPS
+Cblock a cb 100u ic=0
+Rp cb p .003
+Lleak p pp 8e-07 ic=0
+Lp pp b 0.0001264 ic=0
+Ls s sn 0.01264 ic=0
+Ktx Lp Ls 1
+Rs s sr .12
+Rref sn 0 1g
+Rsnub sr sx 346.5
+Csnub sx sn 2.64e-10
+D1 sr dc DRECT
+D2 sn dc DRECT
+D3 ret sr DRECT
+D4 ret sn DRECT
+Rret ret 0 .001
+Ldc dc dl 0.001 ic=5.95238
+Rdc dl out .12
+Chv out 0 940u ic=420
+Rload out 0 70.56
+Rbleed out 0 100k
+Bint 0 integ I=300*(420-v(out))
+Cint integ 0 1 ic=0
+Rint integ 0 1g
+Bcmd cmd 0 V=min(0.94,max(.1,(425+2*(420-v(out))+v(integ)-10*(i(Ldc)-v(out)/70.56*1))/(82.6*10)))
+BgaH gah 0 V=2.5*(1+tanh(50*(sin(2*pi*100000*time)-0.06279051952931336)))
+BgaL gal 0 V=2.5*(1+tanh(50*(-sin(2*pi*100000*time)-0.06279051952931336)))
+BgbH gbh 0 V=2.5*(1+tanh(50*(sin(2*pi*100000*time-pi*v(cmd))-0.06279051952931336)))
+BgbL gbl 0 V=2.5*(1+tanh(50*(-sin(2*pi*100000*time-pi*v(cmd))-0.06279051952931336)))
+.model DPS D(Is=1n N=1 Rs=.01 Cjo=50p)
+* Quasistatic10A forward-point fit; fixed high-bias C only, NOT a vendor nonlinear diode model.
+.model DRECT D(Is=1e-12 N=1.8 Rs=0.14156712173761171 TNOM=25)
+Crect1 sr dc 5.3e-11
+Crect2 sn dc 5.3e-11
+Crect3 ret sr 5.3e-11
+Crect4 ret sn 5.3e-11
+
+.temp 25
+.options reltol=.002 abstol=1n method=gear
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=17
+tran 1e-07 0.1 0.098 1e-07 uic
+let hv_v = v(out)
+let dc_a = i(Ldc)
+let input_a = i(Vdc)
+let primary_v = v(a)-v(b)
+let secondary_v = v(sr)-v(sn)
+let duty = v(cmd)
+let primary_a = i(Lp)
+let secondary_a = i(Ls)
+let block_v = v(a)-v(cb)
+let snubber_r_v = v(sr)-v(sx)
+let diode1_reverse_v = v(dc)-v(sr)
+let diode2_reverse_v = v(dc)-v(sn)
+let diode3_reverse_v = v(sr)-v(ret)
+let diode4_reverse_v = v(sn)-v(ret)
+let gate_a_hi = v(gah)
+let gate_a_lo = v(gal)
+let gate_b_hi = v(gbh)
+let gate_b_lo = v(gbl)
+wrdata native.tsv hv_v dc_a input_a primary_v secondary_v duty primary_a secondary_a block_v snubber_r_v diode1_reverse_v diode2_reverse_v diode3_reverse_v diode4_reverse_v gate_a_hi gate_a_lo gate_b_hi gate_b_lo
+quit
+.endc
+.end

@@ -6,7 +6,7 @@ export type Version = number;
 /**
  * Project profile derived from source documents, independent of native assessment and run status.
  */
-export type ProjectKind = 'board' | 'source_study';
+export type ProjectKind = 'board' | 'source_study' | 'reference_design';
 export type CreatedAt = string;
 export type UpdatedAt = string;
 export type State =
@@ -251,7 +251,7 @@ export type Version2 = number;
 /**
  * Project profile derived from source documents, independent of native assessment and run status.
  */
-export type ProjectKind1 = 'board' | 'source_study';
+export type ProjectKind1 = 'board' | 'source_study' | 'reference_design';
 export type CreatedAt3 = string;
 export type UpdatedAt2 = string;
 export type State1 =

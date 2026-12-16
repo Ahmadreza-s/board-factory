@@ -1,0 +1,3932 @@
+{
+  "schema_version": 1,
+  "board_id": "grid-inverter",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "source_pcb_sha256": "950a7d982345e638e6db203829d15777aef01342b59b713c8d634687bdc8efa4",
+  "source_board_step_sha256": "d84162ec43618367ae1413ecb89359bf885c79dec12e7011fb5f6dc4c8c7a070",
+  "board_dimensions_mm": [
+    200.0,
+    145.0,
+    1.6
+  ],
+  "components": [
+    {
+      "reference": "J5071",
+      "kind": "package-model",
+      "origin_mm": [
+        175.0,
+        28.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          170.0,
+          23.0,
+          -0.9000000000000006
+        ],
+        [
+          180.0,
+          33.0,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          170.0,
+          23.0,
+          -0.8999999761581421
+        ],
+        [
+          180.0,
+          33.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C511",
+      "kind": "package-model",
+      "origin_mm": [
+        150.0,
+        89.2,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          149.2,
+          88.8,
+          1.6
+        ],
+        [
+          150.8,
+          89.60000000000001,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          149.1999969482422,
+          88.80000305175781,
+          1.600000023841858
+        ],
+        [
+          150.8000030517578,
+          89.5999984741211,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R514",
+      "kind": "package-model",
+      "origin_mm": [
+        167.0,
+        91.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          166.2,
+          90.6,
+          1.6
+        ],
+        [
+          167.8,
+          91.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546978
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546978
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546978,
+      "preview_mesh_bounds_mm": [
+        [
+          166.1999969482422,
+          90.5999984741211,
+          1.600000023841858
+        ],
+        [
+          167.8000030517578,
+          91.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R540",
+      "kind": "package-model",
+      "origin_mm": [
+        23.0,
+        57.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          22.2,
+          56.6,
+          1.6
+        ],
+        [
+          23.8,
+          57.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546823
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546823
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546823,
+      "preview_mesh_bounds_mm": [
+        [
+          22.200000762939453,
+          56.599998474121094,
+          1.600000023841858
+        ],
+        [
+          23.799999237060547,
+          57.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R506",
+      "kind": "package-model",
+      "origin_mm": [
+        78.0,
+        69.5,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          77.2,
+          69.1,
+          1.6
+        ],
+        [
+          78.8,
+          69.9,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488547158,
+      "preview_mesh_bounds_mm": [
+        [
+          77.19999694824219,
+          69.0999984741211,
+          1.600000023841858
+        ],
+        [
+          78.80000305175781,
+          69.9000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R503",
+      "kind": "package-model",
+      "origin_mm": [
+        62.0,
+        91.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          61.199999999999996,
+          90.6,
+          1.6
+        ],
+        [
+          62.800000000000004,
+          91.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546476
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546476
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546476,
+      "preview_mesh_bounds_mm": [
+        [
+          61.20000076293945,
+          90.5999984741211,
+          1.600000023841858
+        ],
+        [
+          62.79999923706055,
+          91.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R515",
+      "kind": "package-model",
+      "origin_mm": [
+        147.5,
+        72.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          146.7,
+          71.6,
+          1.6
+        ],
+        [
+          148.3,
+          72.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546978
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546978
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546978,
+      "preview_mesh_bounds_mm": [
+        [
+          146.6999969482422,
+          71.5999984741211,
+          1.600000023841858
+        ],
+        [
+          148.3000030517578,
+          72.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R516",
+      "kind": "package-model",
+      "origin_mm": [
+        156.0,
+        69.5,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          155.2,
+          69.1,
+          1.6
+        ],
+        [
+          156.8,
+          69.9,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546978
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546978
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546978,
+      "preview_mesh_bounds_mm": [
+        [
+          155.1999969482422,
+          69.0999984741211,
+          1.600000023841858
+        ],
+        [
+          156.8000030517578,
+          69.9000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J5042",
+      "kind": "package-model",
+      "origin_mm": [
+        65.0,
+        8.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          60.0,
+          2.9999999999999996,
+          -0.9000000000000006
+        ],
+        [
+          70.00000000000001,
+          13.0,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          60.0,
+          3.0,
+          -0.8999999761581421
+        ],
+        [
+          70.0,
+          13.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R512",
+      "kind": "package-model",
+      "origin_mm": [
+        160.5,
+        91.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          159.7,
+          90.6,
+          1.6
+        ],
+        [
+          161.3,
+          91.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546978
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546978
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546978,
+      "preview_mesh_bounds_mm": [
+        [
+          159.6999969482422,
+          90.5999984741211,
+          1.600000023841858
+        ],
+        [
+          161.3000030517578,
+          91.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "Q502",
+      "kind": "package-model",
+      "origin_mm": [
+        78.0,
+        98.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          72.375,
+          92.99999999999932,
+          1.6
+        ],
+        [
+          87.375,
+          103.00000000000077,
+          6.02
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/34b8121b216e-TO-263-7_TabPin8.step",
+        "sha256": "34b8121b216e7b6490402befe573a69b06919acafd33d6e8da88bd238574da52",
+        "bytes": 244220,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8",
+      "mpn": "SCT040H65G3-7",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "2",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "3",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "4",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "5",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "6",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "7",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 8.881784197001252e-16,
+      "preview_mesh_bounds_mm": [
+        [
+          72.375,
+          93.0,
+          1.600000023841858
+        ],
+        [
+          87.375,
+          103.0,
+          6.019999980926514
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C531",
+      "kind": "component-envelope",
+      "origin_mm": [
+        132.0,
+        117.5,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          129.75,
+          107.25,
+          1.6
+        ],
+        [
+          161.75,
+          127.75,
+          41.1
+        ]
+      ],
+      "source_model": null,
+      "height_scope": "datasheet-dimension envelope; not manufacturer STEP",
+      "footprint": "NeoReference:Capacitor_THT__C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4",
+      "mpn": "MKP4O141006J00KSSD",
+      "native_pad_frame_distances": [],
+      "maximum_native_pad_distance_mm": null,
+      "preview_mesh_bounds_mm": [
+        [
+          129.75,
+          107.25,
+          1.600000023841858
+        ],
+        [
+          161.75,
+          127.75,
+          41.099998474121094
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C503",
+      "kind": "package-model",
+      "origin_mm": [
+        75.0,
+        72.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          74.2,
+          71.6,
+          1.6
+        ],
+        [
+          75.8,
+          72.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          74.19999694824219,
+          71.5999984741211,
+          1.600000023841858
+        ],
+        [
+          75.80000305175781,
+          72.4000015258789,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C513",
+      "kind": "package-model",
+      "origin_mm": [
+        153.0,
+        72.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          152.2,
+          71.6,
+          1.6
+        ],
+        [
+          153.8,
+          72.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          152.1999969482422,
+          71.5999984741211,
+          1.600000023841858
+        ],
+        [
+          153.8000030517578,
+          72.4000015258789,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J510",
+      "kind": "package-model",
+      "origin_mm": [
+        170.0,
+        110.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          166.71999999999989,
+          105.39999990000001,
+          -1.9000000000000004
+        ],
+        [
+          177.62000000000012,
+          115.2000000000039,
+          15.4
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/2684469b03d2-TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step",
+        "sha256": "2684469b03d2dd46f26862eb86eb283215344c311dd485db877e7139b5381497",
+        "bytes": 70419,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          166.72000122070312,
+          105.4000015258789,
+          -1.899999976158142
+        ],
+        [
+          177.6199951171875,
+          115.19999694824219,
+          15.399999618530273
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R502",
+      "kind": "package-model",
+      "origin_mm": [
+        82.5,
+        91.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          81.7,
+          90.6,
+          1.6
+        ],
+        [
+          83.3,
+          91.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          81.69999694824219,
+          90.5999984741211,
+          1.600000023841858
+        ],
+        [
+          83.30000305175781,
+          91.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J5072",
+      "kind": "package-model",
+      "origin_mm": [
+        175.0,
+        8.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          170.0,
+          2.9999999999999996,
+          -0.9000000000000006
+        ],
+        [
+          180.0,
+          13.0,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          170.0,
+          3.0,
+          -0.8999999761581421
+        ],
+        [
+          180.0,
+          13.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J5041",
+      "kind": "package-model",
+      "origin_mm": [
+        65.0,
+        28.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          60.0,
+          23.0,
+          -0.9000000000000006
+        ],
+        [
+          70.00000000000001,
+          33.0,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          60.0,
+          23.0,
+          -0.8999999761581421
+        ],
+        [
+          70.0,
+          33.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J503",
+      "kind": "package-model",
+      "origin_mm": [
+        32.0,
+        130.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          28.719999999999878,
+          125.39999990000001,
+          -1.9000000000000004
+        ],
+        [
+          39.620000000000125,
+          135.20000000000388,
+          15.4
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/2684469b03d2-TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step",
+        "sha256": "2684469b03d2dd46f26862eb86eb283215344c311dd485db877e7139b5381497",
+        "bytes": 70419,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          28.719999313354492,
+          125.4000015258789,
+          -1.899999976158142
+        ],
+        [
+          39.619998931884766,
+          135.1999969482422,
+          15.399999618530273
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U511",
+      "kind": "package-model",
+      "origin_mm": [
+        153.0,
+        81.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          147.8499999,
+          75.85,
+          1.5999999999999999
+        ],
+        [
+          158.1500001,
+          86.15,
+          4.3500001
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/159663ceb2b4-SOIC-16W_7.5x10.3mm_P1.27mm.step",
+        "sha256": "159663ceb2b4996b1b89d3111e4a355fc27de3e24d3570f50e5ed9086e0d73af",
+        "bytes": 223477,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm",
+      "mpn": "UCC21520DWR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "2",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "3",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "4",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "5",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "6",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "7",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "8",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "9",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "10",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "11",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "12",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "13",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "14",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "15",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "16",
+          "distance_mm": 2.220446049250313e-16
+        }
+      ],
+      "maximum_native_pad_distance_mm": 2.220446049250313e-16,
+      "preview_mesh_bounds_mm": [
+        [
+          147.85000610351562,
+          75.8499984741211,
+          1.600000023841858
+        ],
+        [
+          158.14999389648438,
+          86.1500015258789,
+          4.349999904632568
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J508",
+      "kind": "package-model",
+      "origin_mm": [
+        190.0,
+        130.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          186.71999999999989,
+          125.39999990000001,
+          -1.9000000000000004
+        ],
+        [
+          197.62000000000012,
+          135.20000000000388,
+          15.4
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/2684469b03d2-TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step",
+        "sha256": "2684469b03d2dd46f26862eb86eb283215344c311dd485db877e7139b5381497",
+        "bytes": 70419,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          186.72000122070312,
+          125.4000015258789,
+          -1.899999976158142
+        ],
+        [
+          197.6199951171875,
+          135.1999969482422,
+          15.399999618530273
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R513",
+      "kind": "package-model",
+      "origin_mm": [
+        140.0,
+        91.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          139.2,
+          90.6,
+          1.6
+        ],
+        [
+          140.8,
+          91.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546978
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546978
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546978,
+      "preview_mesh_bounds_mm": [
+        [
+          139.1999969482422,
+          90.5999984741211,
+          1.600000023841858
+        ],
+        [
+          140.8000030517578,
+          91.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R504",
+      "kind": "package-model",
+      "origin_mm": [
+        89.0,
+        91.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          88.2,
+          90.6,
+          1.6
+        ],
+        [
+          89.8,
+          91.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488545783
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488545783
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488545783,
+      "preview_mesh_bounds_mm": [
+        [
+          88.19999694824219,
+          90.5999984741211,
+          1.600000023841858
+        ],
+        [
+          89.80000305175781,
+          91.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "Q512",
+      "kind": "package-model",
+      "origin_mm": [
+        156.0,
+        98.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          150.375,
+          92.99999999999932,
+          1.6
+        ],
+        [
+          165.375,
+          103.00000000000077,
+          6.02
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/34b8121b216e-TO-263-7_TabPin8.step",
+        "sha256": "34b8121b216e7b6490402befe573a69b06919acafd33d6e8da88bd238574da52",
+        "bytes": 244220,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8",
+      "mpn": "SCT040H65G3-7",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "2",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "3",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "4",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "5",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "6",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "7",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 8.881784197001252e-16,
+      "preview_mesh_bounds_mm": [
+        [
+          150.375,
+          93.0,
+          1.600000023841858
+        ],
+        [
+          165.375,
+          103.0,
+          6.019999980926514
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U521",
+      "kind": "package-model",
+      "origin_mm": [
+        40.0,
+        63.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          38.6,
+          61.549999899999996,
+          1.6
+        ],
+        [
+          41.4,
+          64.4500001,
+          3.1500001
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/720a6eab0024-SOT-23-5.step",
+        "sha256": "720a6eab0024069bbee68e7cb4c3ff1149468a34611225cdc852662c5d0ec2b7",
+        "bytes": 87532,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_TO_SOT_SMD__SOT-23-5",
+      "mpn": "SN74LVC1G04DBVR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03319108689264998
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03319108689264998
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.03319108689264998
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.03319108689264998
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.03319108689264998
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03319108689264998,
+      "preview_mesh_bounds_mm": [
+        [
+          38.599998474121094,
+          61.54999923706055,
+          1.600000023841858
+        ],
+        [
+          41.400001525878906,
+          64.44999694824219,
+          3.1500000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J502",
+      "kind": "package-model",
+      "origin_mm": [
+        12.0,
+        35.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          10.73,
+          15.95,
+          -1.400000000002443
+        ],
+        [
+          13.270000000000001,
+          36.27,
+          10.140000000002443
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step",
+        "sha256": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+        "bytes": 286283,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          10.729999542236328,
+          15.949999809265137,
+          -1.399999976158142
+        ],
+        [
+          13.270000457763672,
+          36.27000045776367,
+          10.140000343322754
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "Q501",
+      "kind": "package-model",
+      "origin_mm": [
+        58.0,
+        98.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          52.375,
+          92.99999999999932,
+          1.6
+        ],
+        [
+          67.375,
+          103.00000000000077,
+          6.02
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/34b8121b216e-TO-263-7_TabPin8.step",
+        "sha256": "34b8121b216e7b6490402befe573a69b06919acafd33d6e8da88bd238574da52",
+        "bytes": 244220,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8",
+      "mpn": "SCT040H65G3-7",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "2",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "3",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "4",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "5",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "6",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "7",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 8.881784197001252e-16,
+      "preview_mesh_bounds_mm": [
+        [
+          52.375,
+          93.0,
+          1.600000023841858
+        ],
+        [
+          67.375,
+          103.0,
+          6.019999980926514
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R518",
+      "kind": "package-model",
+      "origin_mm": [
+        143.0,
+        77.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          142.2,
+          76.6,
+          1.6
+        ],
+        [
+          143.8,
+          77.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546978
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546978
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546978,
+      "preview_mesh_bounds_mm": [
+        [
+          142.1999969482422,
+          76.5999984741211,
+          1.600000023841858
+        ],
+        [
+          143.8000030517578,
+          77.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J5062",
+      "kind": "package-model",
+      "origin_mm": [
+        135.0,
+        8.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          130.0,
+          2.9999999999999996,
+          -0.9000000000000006
+        ],
+        [
+          140.0,
+          13.0,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          130.0,
+          3.0,
+          -0.8999999761581421
+        ],
+        [
+          140.0,
+          13.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J5051",
+      "kind": "package-model",
+      "origin_mm": [
+        100.0,
+        28.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          94.99999999999999,
+          23.0,
+          -0.9000000000000006
+        ],
+        [
+          105.00000000000001,
+          33.0,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          95.0,
+          23.0,
+          -0.8999999761581421
+        ],
+        [
+          105.0,
+          33.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C512",
+      "kind": "package-model",
+      "origin_mm": [
+        155.5,
+        89.2,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          154.7,
+          88.8,
+          1.6
+        ],
+        [
+          156.3,
+          89.60000000000001,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          154.6999969482422,
+          88.80000305175781,
+          1.600000023841858
+        ],
+        [
+          156.3000030517578,
+          89.5999984741211,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U501",
+      "kind": "package-model",
+      "origin_mm": [
+        75.0,
+        81.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          69.8499999,
+          75.85,
+          1.5999999999999999
+        ],
+        [
+          80.1500001,
+          86.15,
+          4.3500001
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/159663ceb2b4-SOIC-16W_7.5x10.3mm_P1.27mm.step",
+        "sha256": "159663ceb2b4996b1b89d3111e4a355fc27de3e24d3570f50e5ed9086e0d73af",
+        "bytes": 223477,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_SO__SOIC-16W_7.5x10.3mm_P1.27mm",
+      "mpn": "UCC21520DWR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "2",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "3",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "4",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "5",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "6",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "7",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "8",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "9",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "10",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "11",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "12",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "13",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "14",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "15",
+          "distance_mm": 2.220446049250313e-16
+        },
+        {
+          "pad": "16",
+          "distance_mm": 2.220446049250313e-16
+        }
+      ],
+      "maximum_native_pad_distance_mm": 2.220446049250313e-16,
+      "preview_mesh_bounds_mm": [
+        [
+          69.8499984741211,
+          75.8499984741211,
+          1.600000023841858
+        ],
+        [
+          80.1500015258789,
+          86.1500015258789,
+          4.349999904632568
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C541",
+      "kind": "package-model",
+      "origin_mm": [
+        44.0,
+        63.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          43.2,
+          62.6,
+          1.6
+        ],
+        [
+          44.8,
+          63.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          43.20000076293945,
+          62.599998474121094,
+          1.600000023841858
+        ],
+        [
+          44.79999923706055,
+          63.400001525878906,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C540",
+      "kind": "package-model",
+      "origin_mm": [
+        35.0,
+        69.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          34.2,
+          68.6,
+          1.6
+        ],
+        [
+          35.8,
+          69.4,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          34.20000076293945,
+          68.5999984741211,
+          1.600000023841858
+        ],
+        [
+          35.79999923706055,
+          69.4000015258789,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C530",
+      "kind": "component-envelope",
+      "origin_mm": [
+        54.0,
+        117.5,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          51.75,
+          107.25,
+          1.6
+        ],
+        [
+          83.75,
+          127.75,
+          41.1
+        ]
+      ],
+      "source_model": null,
+      "height_scope": "datasheet-dimension envelope; not manufacturer STEP",
+      "footprint": "NeoReference:Capacitor_THT__C_Rect_L31.5mm_W20.0mm_P27.50mm_MKS4",
+      "mpn": "MKP4O141006J00KSSD",
+      "native_pad_frame_distances": [],
+      "maximum_native_pad_distance_mm": null,
+      "preview_mesh_bounds_mm": [
+        [
+          51.75,
+          107.25,
+          1.600000023841858
+        ],
+        [
+          83.75,
+          127.75,
+          41.099998474121094
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J509",
+      "kind": "package-model",
+      "origin_mm": [
+        92.0,
+        110.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          88.71999999999987,
+          105.39999990000001,
+          -1.9000000000000004
+        ],
+        [
+          99.62000000000012,
+          115.2000000000039,
+          15.4
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/2684469b03d2-TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step",
+        "sha256": "2684469b03d2dd46f26862eb86eb283215344c311dd485db877e7139b5381497",
+        "bytes": 70419,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          88.72000122070312,
+          105.4000015258789,
+          -1.899999976158142
+        ],
+        [
+          99.62000274658203,
+          115.19999694824219,
+          15.399999618530273
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R507",
+      "kind": "package-model",
+      "origin_mm": [
+        65.0,
+        81.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          64.2,
+          80.6,
+          1.6
+        ],
+        [
+          65.8,
+          81.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0382165848854717
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0382165848854717,
+      "preview_mesh_bounds_mm": [
+        [
+          64.19999694824219,
+          80.5999984741211,
+          1.600000023841858
+        ],
+        [
+          65.80000305175781,
+          81.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R517",
+      "kind": "package-model",
+      "origin_mm": [
+        143.0,
+        81.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          142.2,
+          80.6,
+          1.6
+        ],
+        [
+          143.8,
+          81.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546978
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546978
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546978,
+      "preview_mesh_bounds_mm": [
+        [
+          142.1999969482422,
+          80.5999984741211,
+          1.600000023841858
+        ],
+        [
+          143.8000030517578,
+          81.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C501",
+      "kind": "package-model",
+      "origin_mm": [
+        72.0,
+        89.2,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          71.2,
+          88.8,
+          1.6
+        ],
+        [
+          72.8,
+          89.60000000000001,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          71.19999694824219,
+          88.80000305175781,
+          1.600000023841858
+        ],
+        [
+          72.80000305175781,
+          89.5999984741211,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R542",
+      "kind": "package-model",
+      "origin_mm": [
+        39.0,
+        57.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          38.199999999999996,
+          56.6,
+          1.6
+        ],
+        [
+          39.800000000000004,
+          57.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546476
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546476
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546476,
+      "preview_mesh_bounds_mm": [
+        [
+          38.20000076293945,
+          56.599998474121094,
+          1.600000023841858
+        ],
+        [
+          39.79999923706055,
+          57.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R541",
+      "kind": "package-model",
+      "origin_mm": [
+        29.0,
+        57.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          28.2,
+          56.6,
+          1.6
+        ],
+        [
+          29.8,
+          57.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488546823
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546823
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.03821658488546823,
+      "preview_mesh_bounds_mm": [
+        [
+          28.200000762939453,
+          56.599998474121094,
+          1.600000023841858
+        ],
+        [
+          29.799999237060547,
+          57.400001525878906,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "U520",
+      "kind": "package-model",
+      "origin_mm": [
+        30.0,
+        63.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          26.8,
+          60.4999999,
+          1.6
+        ],
+        [
+          33.2,
+          65.5000001,
+          2.6000001
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step",
+        "sha256": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+        "bytes": 198789,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm",
+      "mpn": "SN74LVC08APWR",
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "3",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "4",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "5",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "6",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "7",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "9",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "10",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "11",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "12",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "13",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "14",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          26.799999237060547,
+          60.5,
+          1.600000023841858
+        ],
+        [
+          33.20000076293945,
+          65.5,
+          2.5999999046325684
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R501",
+      "kind": "package-model",
+      "origin_mm": [
+        68.2,
+        91.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          67.4,
+          90.6,
+          1.6
+        ],
+        [
+          69.0,
+          91.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0382165848854717
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0382165848854717,
+      "preview_mesh_bounds_mm": [
+        [
+          67.4000015258789,
+          90.5999984741211,
+          1.600000023841858
+        ],
+        [
+          69.0,
+          91.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R511",
+      "kind": "package-model",
+      "origin_mm": [
+        146.2,
+        91.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          145.39999999999998,
+          90.6,
+          1.6
+        ],
+        [
+          147.0,
+          91.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.038216584885473505
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.03821658488546978
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.038216584885473505,
+      "preview_mesh_bounds_mm": [
+        [
+          145.39999389648438,
+          90.5999984741211,
+          1.600000023841858
+        ],
+        [
+          147.0,
+          91.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J5052",
+      "kind": "package-model",
+      "origin_mm": [
+        100.0,
+        8.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          94.99999999999999,
+          2.9999999999999996,
+          -0.9000000000000006
+        ],
+        [
+          105.00000000000001,
+          13.0,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          95.0,
+          3.0,
+          -0.8999999761581421
+        ],
+        [
+          105.0,
+          13.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J5061",
+      "kind": "package-model",
+      "origin_mm": [
+        135.0,
+        28.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          130.0,
+          23.0,
+          -0.9000000000000006
+        ],
+        [
+          140.0,
+          33.0,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          130.0,
+          23.0,
+          -0.8999999761581421
+        ],
+        [
+          140.0,
+          33.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R505",
+      "kind": "package-model",
+      "origin_mm": [
+        69.5,
+        72.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          68.7,
+          71.6,
+          1.6
+        ],
+        [
+          70.3,
+          72.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0382165848854717
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0382165848854717,
+      "preview_mesh_bounds_mm": [
+        [
+          68.69999694824219,
+          71.5999984741211,
+          1.600000023841858
+        ],
+        [
+          70.30000305175781,
+          72.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J5012",
+      "kind": "package-model",
+      "origin_mm": [
+        12.0,
+        110.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          7.0,
+          104.99999999999999,
+          -0.9000000000000006
+        ],
+        [
+          17.0,
+          115.00000000000001,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          7.0,
+          105.0,
+          -0.8999999761581421
+        ],
+        [
+          17.0,
+          115.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "Q511",
+      "kind": "package-model",
+      "origin_mm": [
+        136.0,
+        98.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          130.375,
+          92.99999999999932,
+          1.6
+        ],
+        [
+          145.375,
+          103.00000000000077,
+          6.02
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/34b8121b216e-TO-263-7_TabPin8.step",
+        "sha256": "34b8121b216e7b6490402befe573a69b06919acafd33d6e8da88bd238574da52",
+        "bytes": 244220,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Package_TO_SOT_SMD__TO-263-7_TabPin8",
+      "mpn": "SCT040H65G3-7",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "2",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "3",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "4",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "5",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "6",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "7",
+          "distance_mm": 8.881784197001252e-16
+        },
+        {
+          "pad": "8",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 8.881784197001252e-16,
+      "preview_mesh_bounds_mm": [
+        [
+          130.375,
+          93.0,
+          1.600000023841858
+        ],
+        [
+          145.375,
+          103.0,
+          6.019999980926514
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "C502",
+      "kind": "package-model",
+      "origin_mm": [
+        77.5,
+        89.2,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          76.7,
+          88.8,
+          1.6
+        ],
+        [
+          78.3,
+          89.60000000000001,
+          2.4000000000000004
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/4857b3dc7176-C_0603_1608Metric.step",
+        "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+        "bytes": 43450,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Capacitor_SMD__C_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          76.69999694824219,
+          88.80000305175781,
+          1.600000023841858
+        ],
+        [
+          78.30000305175781,
+          89.5999984741211,
+          2.4000000953674316
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "R508",
+      "kind": "package-model",
+      "origin_mm": [
+        65.0,
+        77.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          64.2,
+          76.6,
+          1.6
+        ],
+        [
+          65.8,
+          77.4,
+          2.0500000000000003
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/1875571c326d-R_0603_1608Metric.step",
+        "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+        "bytes": 40618,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:Resistor_SMD__R_0603_1608Metric",
+      "mpn": null,
+      "native_pad_frame_distances": [
+        {
+          "pad": "1",
+          "distance_mm": 0.03821658488547158
+        },
+        {
+          "pad": "2",
+          "distance_mm": 0.0382165848854717
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0382165848854717,
+      "preview_mesh_bounds_mm": [
+        [
+          64.19999694824219,
+          76.5999984741211,
+          1.600000023841858
+        ],
+        [
+          65.80000305175781,
+          77.4000015258789,
+          2.049999952316284
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    },
+    {
+      "reference": "J5011",
+      "kind": "package-model",
+      "origin_mm": [
+        12.0,
+        130.0,
+        1.6
+      ],
+      "actual_bounds_mm": [
+        [
+          7.0,
+          124.99999999999999,
+          -0.9000000000000006
+        ],
+        [
+          17.0,
+          135.0,
+          8.600000100000349
+        ]
+      ],
+      "source_model": {
+        "path": "engineering/projects/neo-reference/cad/grid-inverter/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step",
+        "sha256": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+        "bytes": 420297,
+        "scope": "generic-kicad-package, not manufacturer-qualified"
+      },
+      "height_scope": "generic-kicad-package",
+      "footprint": "NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR",
+      "mpn": "74650194",
+      "native_pad_frame_distances": [
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        },
+        {
+          "pad": "1",
+          "distance_mm": 0.0
+        }
+      ],
+      "maximum_native_pad_distance_mm": 0.0,
+      "preview_mesh_bounds_mm": [
+        [
+          7.0,
+          125.0,
+          -0.8999999761581421
+        ],
+        [
+          17.0,
+          135.0,
+          8.600000381469727
+        ]
+      ],
+      "native_optimal_bounds_method": "FreeCAD Part.Shape.optimalBoundingBox",
+      "tessellation_linear_deflection_mm": 0.05,
+      "tessellation_angular_deflection_rad": 0.5
+    }
+  ],
+  "mounting_holes": [
+    {
+      "reference": "H1",
+      "x_mm": 4.0,
+      "y_mm": 141.0,
+      "diameter_mm": 3.2
+    },
+    {
+      "reference": "H2",
+      "x_mm": 196.0,
+      "y_mm": 141.0,
+      "diameter_mm": 3.2
+    },
+    {
+      "reference": "H4",
+      "x_mm": 4.0,
+      "y_mm": 4.0,
+      "diameter_mm": 3.2
+    },
+    {
+      "reference": "H3",
+      "x_mm": 196.0,
+      "y_mm": 4.0,
+      "diameter_mm": 3.2
+    }
+  ],
+  "preview_tessellation": {
+    "engine": "FreeCAD MeshPart.meshFromShape",
+    "linear_deflection_mm": 0.05,
+    "angular_deflection_rad": 0.5,
+    "relative": false,
+    "mesh_bounds_tolerance_mm": 0.052,
+    "encoding": "Lossless float32 position/flat-normal vertex indexing and exact buffer reuse; all nondegenerate native faces retained",
+    "maximum_glb_bytes": 12582912,
+    "maximum_decoded_vertices": 1000000
+  },
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design",
+  "contract_hash": "36295596e19f1dd4396d718a9cd11aa6bb4f3874fa5790c1438a896dde0bac1f"
+}

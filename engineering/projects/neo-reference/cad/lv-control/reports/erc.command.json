@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "sch",
+    "erc",
+    "--format",
+    "json",
+    "--output",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/lv-control/reports/erc.json",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_sch"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.417
+}

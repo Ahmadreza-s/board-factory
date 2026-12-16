@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "board_id": "isolated-psfb",
+  "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "source_pcb_sha256": "7b1cf57c582fce0da923a6ce9c38c28c81e967dccede5aa7925e4d806b67a131",
+  "recorded_at": "2026-12-16T10:09:58.195133+00:00",
+  "status": "requires_review",
+  "native_geometry_passed": true,
+  "native_readback": {
+    "kicad_version": "10.0.8",
+    "native_reference_count": 61,
+    "board_dimensions_mm": [
+      225.0,
+      150.0,
+      1.6
+    ]
+  },
+  "preview": {
+    "status": "passed",
+    "source_pcb_sha256": "7b1cf57c582fce0da923a6ce9c38c28c81e967dccede5aa7925e4d806b67a131",
+    "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+    "mesh_nodes": 58,
+    "component_count": 57,
+    "package_model_count": 57,
+    "envelope_count": 0,
+    "vertices": 341934,
+    "triangles": 134084,
+    "mounting_holes_open": 4,
+    "self_contained": true,
+    "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design"
+  },
+  "placement": {
+    "status": "requires_review",
+    "method": "Conservative native courtyard AABBs, exact native anchors/mount bores and declared rule-area copper geometry; not assembly qualification",
+    "outside_board_courtyards": [],
+    "courtyard_aabb_overlaps": [],
+    "minimum_courtyard_aabb_gap_mm": 0.3199999999999932,
+    "mounting_clearances": [
+      {
+        "reference": "H1",
+        "x_mm": 4.0,
+        "y_mm": 146.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J4011",
+        "courtyard_from_bore_edge_mm": 2.860000000000008,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H2",
+        "x_mm": 221.0,
+        "y_mm": 146.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J4061",
+        "courtyard_from_bore_edge_mm": 21.11966549049524,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H3",
+        "x_mm": 221.0,
+        "y_mm": 4.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "R431",
+        "courtyard_from_bore_edge_mm": 9.591005316771144,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H4",
+        "x_mm": 4.0,
+        "y_mm": 4.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J402",
+        "courtyard_from_bore_edge_mm": 12.423187939979982,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      }
+    ],
+    "isolation": {
+      "id": "primary-secondary-policy",
+      "status": "declared_geometry_checked",
+      "source_basis": "Explicit independent CAD design.json isolation policy; only its declared package may bridge. This is not a certified minimum clearance/creepage.",
+      "strip_bounds_mm": [
+        109,
+        0,
+        117,
+        150
+      ],
+      "declared_width_mm": 8,
+      "native_matching_rule_areas": 1,
+      "all_copper_layers_covered": true,
+      "native_rules_forbid_tracks_vias_pads_pours": true,
+      "track_intrusions": [],
+      "pad_intrusions": [],
+      "via_intrusions": [],
+      "filled_copper_in_strip_mm2": 0.0,
+      "package_bridges": [],
+      "unexpected_package_bridges": [],
+      "safety_qualified": false,
+      "physical_insulation_testing": "pending"
+    },
+    "declared_rule_area_checks": [
+      {
+        "id": "primary-secondary-policy",
+        "status": "declared_geometry_checked",
+        "source_basis": "Explicit independent CAD design.json isolation policy; only its declared package may bridge. This is not a certified minimum clearance/creepage.",
+        "strip_bounds_mm": [
+          109,
+          0,
+          117,
+          150
+        ],
+        "declared_width_mm": 8,
+        "native_matching_rule_areas": 1,
+        "all_copper_layers_covered": true,
+        "native_rules_forbid_tracks_vias_pads_pours": true,
+        "track_intrusions": [],
+        "pad_intrusions": [],
+        "via_intrusions": [],
+        "filled_copper_in_strip_mm2": 0.0,
+        "package_bridges": [],
+        "unexpected_package_bridges": [],
+        "safety_qualified": false,
+        "physical_insulation_testing": "pending"
+      }
+    ],
+    "board_dimensions_mm": [
+      225.0,
+      150.0,
+      1.6
+    ],
+    "source_package_xy_outside_native_courtyard": [
+      "D402",
+      "D403",
+      "D404",
+      "D401"
+    ]
+  },
+  "assembly_bounds_mm": [
+    [
+      0,
+      0,
+      -14.23
+    ],
+    [
+      225.0,
+      150.0,
+      26.870000000000783
+    ]
+  ],
+  "assembly_dimensions_mm": [
+    225.0,
+    150.0,
+    41.10000000000078
+  ],
+  "exterior_only_screen": {
+    "source_exterior_dimensions_mm": [
+      396.0,
+      270.0,
+      45.0
+    ],
+    "axis_aligned_bounding_box_within_source_exterior": true,
+    "interior_dimensions_mm": null,
+    "interior_fit_verified": false,
+    "scope": "Necessary bounding arithmetic only; exterior is not usable interior and no full-power arrangement is qualified"
+  },
+  "maximum_package_height_mm": 25.27000000000078,
+  "package_frame_checked_count": 57,
+  "maximum_native_pad_frame_distance_mm": 0.24250000000000682,
+  "native_pad_frame_distance_screen_limit_mm": 1.0,
+  "source_fingerprints": {
+    "engineering/projects/neo-reference/cad/isolated-psfb/design.json": "6bd217bc14834ee09e51954fc5099d5456bd7db3267f2056406bd5e925d4c1a0",
+    "engineering/projects/neo-reference/cad/isolated-psfb/fp-lib-table": "358d43bb3085d4e731ba71f9f2dbb28d4b39ab1e1aacc5ccf85e680f96381745",
+    "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_pcb": "7b1cf57c582fce0da923a6ce9c38c28c81e967dccede5aa7925e4d806b67a131",
+    "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_prl": "982cfb9f150c477a641cd900f015e5a672415273cac974d4f98ab8592abed621",
+    "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_pro": "0e64065ddd75f8fde739d3ca410e494a20b2ab3da2d05165c2cd2868217e8cd7",
+    "engineering/projects/neo-reference/cad/isolated-psfb/isolated-psfb.kicad_sch": "7d7b927232734951963c3e7e9ffedf63f9fbf095c8e3c0c64f6207329bd1dba5",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.kicad_sym": "b6bdb66203f882a2d4757bdd23d6876fe2c13b1017d25007aedaed0293d59cda",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Capacitor_SMD__C_0603_1608Metric.kicad_mod": "0aca0a212eca3023888b6afbe66cc257e2929733e10e8bc459be5159f30072cb",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x10_P2.54mm_Vertical.kicad_mod": "67b75c0fdc03fd70da8ba229052428da5303a75dfe1c06fddf4a846d65b1a1fa",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/MountingHole__MountingHole_3.2mm_M3.kicad_mod": "fbfbf1fd838faea96bb513a93da7b670a169ca545d9ce9acef7cfb126b0b1565",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm.kicad_mod": "071c53603981c97959947db1dd6288c9871c280b910fc5e852d765c2ef46e36a",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Package_SO__TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": "eb1798e27c940abc1ea6193243d697491fe66cc8b4a74b61bc3bcf062df6f4fd",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1.kicad_mod": "63b0ee8f4395f2ddb2bea5415d1037ca071d10b0bcbe05a5d4b4828d64133377",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Package_TO_SOT_THT__TO-247-2_Vertical.kicad_mod": "ea8b9cdd3eb75c08ae98ca704c5ab5cbede8b9abdb9787efe2a4b8bdf4fb3d9e",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Resistor_SMD__R_0603_1608Metric.kicad_mod": "9a577efa624abe7b960e4cc5f9ee32c42d7069ef90d0ed30115095e4fa4abd21",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/Resistor_THT__R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal.kicad_mod": "45c4b2ae336c092ae7e3d8012d14c400a15081cfeb949f57ca6c9a1a43a3dfaa",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/NeoReference.pretty/TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.kicad_mod": "2c5af89d0ca591c8c3334a0ac2efb15ec1ab889daa20d0ae0bce81e0addd2363",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/licenses/CC-BY-SA-4.0.txt": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/licenses/KiCad-LIBRARY-LICENSE.md": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/0652e8cdd874-Infineon_PG-HSOF-8-1.step": "0652e8cdd874cda4aea35fe725bb43e669be09363cb60ad1e7000fe2e3e588d6",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/1875571c326d-R_0603_1608Metric.step": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/4857b3dc7176-C_0603_1608Metric.step": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/5d00b3b9ec21-WSON-8_4x4mm_P0.8mm.step": "5d00b3b9ec212d15aae0b4defc46fef11777f05b27fa55a6aff06bfa447b2986",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/893d74ddf887-TO-247-2_Vertical.step": "893d74ddf8871c7c8b80ebd737622fd0a977d5b20e0e15104d8433b9f0b699b0",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/a2f7a9c513c3-PinHeader_1x10_P2.54mm_Vertical.step": "a2f7a9c513c3be0cbd5de8cdd22fdbf1c2e3510c72d682fd089d252fe71b9dc7",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/models/be0f51563189-R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal.step": "be0f515631891f3cd1f9591c8d71132684131337f901f23ee56d7887f477d710",
+    "engineering/projects/neo-reference/cad/isolated-psfb/lib/provenance.json": "88fba3be7282bf1d7c7fb3cb89f71212d7c4f5831961aaf8a040ef3237d9ea4d",
+    "engineering/projects/neo-reference/cad/isolated-psfb/parts.json": "e5973682f150ada704dd91b83e8932e77ac09aa9f54d1efe7f69f16792e1463e",
+    "engineering/projects/neo-reference/cad/isolated-psfb/power-conductor-screen.json": "f827c7027733316dd2aa472ef3baf6b94d23f5354e39ee7ff5e2904efaba65c5",
+    "engineering/projects/neo-reference/cad/isolated-psfb/power-copper-plan.json": "3d92781dd968b4a77db7e2f227fb63da06c2ad67e974c1dbd5f8e4487c517574",
+    "engineering/projects/neo-reference/cad/isolated-psfb/preview/pcb-bottom.svg": "b16d845d229cec4e098548f827f41e9359f46fd3ac6fcc33617a9cf56a9992ee",
+    "engineering/projects/neo-reference/cad/isolated-psfb/preview/pcb-top.svg": "cb39f51750216339b9f496a74df912440bcaa1baea7f3eba73a7a92fab4e6887",
+    "engineering/projects/neo-reference/cad/isolated-psfb/preview/schematic-regions.json": "6a66637b1dae8c1c3920a3f2c73273749c9ea8c226118f33afa647d464628788",
+    "engineering/projects/neo-reference/cad/isolated-psfb/preview/schematic.svg": "3614d4c6064bcf2810877f2e49e3ed61fa48caa7553b56aba9e97365075c62b5",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/connectivity.json": "e266627dc428068e17f89d222ec749056126e497594d6d0e1a65dd27e44c7059",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/drc.command.json": "ef27f0b1a8f85ef9aa0b64779831eff19cbc08da0f138d1c2c80dab72929369d",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/drc.json": "4085259bcffbe091b300c11ca16c3aa2409ef6ec0f906703c5be57128f6f71af",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/drc.log": "5684688afb5f1050481f2685e5d9956774afab7c6a46c2c7f820a7a405872350",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/erc.command.json": "a7f337766b3e7177239fa1d5de05a1aa932b7235640179f1efef500741a6614d",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/erc.json": "7cbe8873c32ccf11d192d4444729345bf4abca4e67fb8800ac97e9abb97a1a5a",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/erc.log": "ebce723d56a5cd9a7d20556abc966500fc61d431993588f89ad53df1a0bd3918",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/netlist.command.json": "8e8b86d2cabedf2f51fe883e312ea18f922bc96aa75141a0106da0c0273742a2",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/netlist.log": "ab0c2a8aec9bf3f0b80c9efdeff9eee52c377a6d3a4b37632e89621ce1015cec",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/netlist.xml": "1ef775c1ec181dd085d9bc2de5621af8c9c1179e086e0566a2ada913a45356e8",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/pcb-readback.json": "6bd217bc14834ee09e51954fc5099d5456bd7db3267f2056406bd5e925d4c1a0",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/preview-bottom.command.json": "d0fa0d1460aa6949709ae9fa564bba1fcd2a0c18249eadd503c4d7216acd056b",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/preview-bottom.log": "d0e97d2578de77487712259095303634dcfa1a3f18039e172ff0222b792b394a",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/preview-schematic.command.json": "6d24b6c41ae48dc8011cb0b9bdf058414f83e8956e58495bbf66b5ba7a068b6a",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/preview-schematic.log": "03d198f8ffbb79d6c33d82588550253fe027ef70adb602b76b75aee825e6afdd",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/preview-top.command.json": "abe38f06e43563ab22e305edae13a18ceee90d90e35bfe1ad91ef2f8664edfc5",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/preview-top.log": "d89121a52766f1a982d636da102bd8612ab672842e4521979e9b3cfb5f181c1c",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/removed-track-stubs.json": "0f09ffc423456e5c179aa1364e38c3a6234084b53e1b3ba6a5ed8150b58c8645",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/routing-status.json": "5656235d369304ace45becc0967a0b6b83aa2516f92b0ccf2d2da51897aa9aa2",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/signal-routing-policy.json": "43404e3da81d857588202e12d086f05aead0586d21b65618e3bb9995a1180267",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/signal-routing.command.json": "7a58a9a9ba7fa054c1a85781b9223da767db3a54b007f6202f1be8460549a7a3",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/signal-routing.dsn": "5d30e638890a0dc8e2ae7dc9557a2eb5c493251430e2491e6cb5397abce1b0f4",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/signal-routing.log": "8a38a312d3054757b6815050daab21cd5b9349cf69e1e306a428e23f154c30b0",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/signal-routing.ses": "c4a04731ca7d984f6612370f8462dcbec796a421d3552d1284148fd7467e347d",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/stub-inspection-0.command.json": "e9166324d680ea3f5a0f9ef13abf2022d79033a6f89e500e1fab3033fca9af7a",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/stub-inspection-0.json": "53eaab5800001dac7423f599b7ca697ee6932ec8b431c4c9d65c44dc039cfd3e",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/stub-inspection-0.log": "8baab69a30478ee0be2cf7ee813f3a29d492bc9d477acd4caea685f0370331ea",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/stub-inspection-1.command.json": "2cebcfe5df4a41774fa1adc6a364b47c30926497d8930a7e724e3ae00bdfc368",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/stub-inspection-1.json": "da6cb096e3035540e8dc4425bdc5090749307fcfdfc98b6c385e9d899b487dcc",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/stub-inspection-1.log": "3b78f4ba431798d9008bde4543faa41ed109c7d8419c4f89b8f0b89166038da8",
+    "engineering/projects/neo-reference/cad/isolated-psfb/reports/via-annular-reinforcement.json": "7104436211d3e256d0fd8216269af13723b1a2c1314bb924f069ae7f84c61f0d",
+    "engineering/projects/neo-reference/cad/isolated-psfb/schematic-positions.json": "1034b91a2787849e48734312e8f9eccfc06b8b82af912d9d69d675732d0ec6a7",
+    "engineering/projects/neo-reference/cad/isolated-psfb/sym-lib-table": "9ddcc657a7c06d15bf0bd8b43a5f2ce2dbc36c84cc6ead597fcf4039fcfc137d",
+    "engineering/projects/neo-reference/cad/isolated-psfb/verification.json": "a9ecba30ab6c211f616f825e13e2cf8207fa835f06e6b98d0b5f97fcac106cab",
+    "engineering/projects/neo-reference/specification.json": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836",
+    "scripts/engineering/assembly_preview.py": "40330c29de9dce7dce68660b0b79d2308a48944af46d714cb909b9c3b95f6a02",
+    "scripts/engineering/common.py": "1e442c09d5b6773ae8ba251d1e43c08e9b408f48a5eeb59743cb8c26d4d5c924",
+    "scripts/engineering/pilot_sexpr.py": "63c7fd10591a5f666f0774d2a9e6b7b065a50ee5b8124f31d4ccbc04bb9fa6d9",
+    "scripts/lab/neo-reference-mechanics.py": "fc58cbddcca834ab4ecb81d8a2b1d18f9f406ab3d219a8849ba380628f4b2638"
+  },
+  "artifacts": [
+    {
+      "path": "mechanics/isolated-psfb/board-assembly.glb",
+      "board_id": "isolated-psfb",
+      "bytes": 6640232,
+      "sha256": "c914d66bab4e1181ecbc645a19058b736c40d2d4cf2ee0b1110e815864691e06",
+      "media_type": "model/gltf-binary",
+      "public": true,
+      "preview_kind": "assembly"
+    },
+    {
+      "path": "mechanics/isolated-psfb/board.step",
+      "board_id": "isolated-psfb",
+      "bytes": 591629,
+      "sha256": "4bbd7bedabb7e48842a8a3064dd4aba97145247ccd3ed517e90080f02696dcdb",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/isolated-psfb/assembly.step",
+      "board_id": "isolated-psfb",
+      "bytes": 9769432,
+      "sha256": "95239767ecb37a2c81f4219206d8ee4db01ad5b9aec6b01f1a4e03cd24285742",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/isolated-psfb/board.stl",
+      "board_id": "isolated-psfb",
+      "bytes": 2502284,
+      "sha256": "96b9c20a4bb01dcb2ea46d8980c268401c3552b2a4a014c8179117155f61d946",
+      "media_type": "model/stl",
+      "public": true,
+      "preview_kind": "stl"
+    },
+    {
+      "path": "mechanics/isolated-psfb/native-board.step",
+      "board_id": "isolated-psfb",
+      "bytes": 250187,
+      "sha256": "2a4fd1e8269719abf7f932f3ba456dc77d9e66ea42f53aa1987dd2cbd8ce3d99",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/isolated-psfb/assembly.FCStd",
+      "board_id": "isolated-psfb",
+      "bytes": 1404502,
+      "sha256": "c057df72008193880caef62ca163154624935541b8b754510b7c5c25b7051eaf",
+      "media_type": "application/x-freecad",
+      "public": false,
+      "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+    },
+    {
+      "path": "mechanics/isolated-psfb/assembly-contract.json",
+      "board_id": "isolated-psfb",
+      "bytes": 123631,
+      "sha256": "7babce9b1652b2d6824eb63b6def2b0c85cd76641d861715d33ebfe82483cf5c",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/isolated-psfb/native-readback.json",
+      "board_id": "isolated-psfb",
+      "bytes": 2060523,
+      "sha256": "1898b294329721d4af52f6d32eaa073cc50df7430e099b2fbc98e5d856fed3e1",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/isolated-psfb/native-render.json",
+      "board_id": "isolated-psfb",
+      "bytes": 1215,
+      "sha256": "eb108059ec43463785a97d5ecd8e7f366b5e77aa0a3bb621e211407ead420eb9",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/isolated-psfb/modeled-boq.csv",
+      "board_id": "isolated-psfb",
+      "bytes": 23564,
+      "sha256": "64e6a182e6efbb3d3582d6d95072a3e2f103c52a8a4e796b730ecf74d34b2d89",
+      "media_type": "text/csv",
+      "public": true
+    },
+    {
+      "path": "mechanics/isolated-psfb/README.md",
+      "board_id": "isolated-psfb",
+      "bytes": 1832,
+      "sha256": "dfb6b8a0a540cced5136cd6297eaf30e4477395b48b790b649feaf085e66c4ea",
+      "media_type": "text/markdown",
+      "public": true
+    }
+  ],
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design",
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "grid_approved": false,
+  "thermal_qualified": false,
+  "insulation_qualified": false,
+  "ip67_qualified": false,
+  "physical_testing": "pending"
+}

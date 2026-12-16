@@ -1,0 +1,31 @@
+2026-12-16 13:35:52.449 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-16 13:35:52.450 INFO   Hardware: 12 CPU cores, 29491 MB RAM
+2026-12-16 13:35:52.450 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2026-12-16 13:35:52.450 WARN   The '-mt' command-line flag is deprecated and will be removed in a future release; use '--router.max_threads=<n>' instead.
+2026-12-16 13:35:52.714 INFO   [3F2F7E\2C5653] Loading board file 'routing.dsn'...
+2026-12-16 13:35:52.738 INFO   [3F2F7E\2C5653] Job '3F2F7E\2C5653' started at 2026-12-16T10:05:52.738165Z.
+2026-12-16 13:35:52.749 INFO   [3F2F7E\2C5653] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=2.
+2026-12-16 13:35:52.752 INFO   [3F2F7E\2C5653] Fanout stage started on board '718cae93c0a19df41286881d71f39c11' with 157 of 221 SMD pins needing fanout (64 already connected, 0 netless, 0 ignored).
+2026-12-16 13:35:52.752 INFO   BGA detector: evaluated 41 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-16 13:35:52.752 INFO   [3F2F7E\2C5653] BGA detector: evaluated 41 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-16 13:35:53.027 INFO   [3F2F7E\2C5653] Fanout pass #1 on board 'fbc58b9245cf17870f33e1aa1f824aac' completed in 0.26 seconds with 156 SMD pins fanouted, 1 not routed, 0 insert errors, +101 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-16 13:35:53.059 INFO   [3F2F7E\2C5653] Fanout pass #2 on board 'c97430aeff0b4e404d984097336cb2e6' completed in 0.03 seconds with 9 SMD pins fanouted, 0 not routed, 0 insert errors, +5 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-16 13:35:53.073 INFO   [3F2F7E\2C5653] Fanout pass #3 on board 'e7058d3f0a81b45ac7fcf4ea920e8de8' completed in 0.01 seconds with 1 SMD pin fanouted, 0 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-16 13:35:53.084 INFO   [3F2F7E\2C5653] Fanout pass #4 on board 'e7058d3f0a81b45ac7fcf4ea920e8de8' completed in 0.01 seconds with 0 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2026-12-16 13:35:53.085 INFO   [3F2F7E\2C5653] Fanout stage completed: started with 221 total SMD pins, completed in 0.32 seconds, escaped pins: 156/221 (70.6%), using 0.33 total CPU seconds, 0.55 GB total allocated, and 147.4 MB peak heap usage.
+2026-12-16 13:35:53.093 INFO   [3F2F7E\2C5653] Auto-routing stage started on board 'e7058d3f0a81b45ac7fcf4ea920e8de8' with baseline score 210.75 for 106 unrouted items.
+2026-12-16 13:35:54.918 INFO   [3F2F7E\2C5653] Auto-routing pass #1 on board 'e7058d3f0a81b45ac7fcf4ea920e8de8' was completed in 1.82 seconds with score 939.78 (7 unrouted and 0 violations).
+2026-12-16 13:35:55.036 INFO   [3F2F7E\2C5653] Auto-routing pass #2 on board '18cf85b99aa39f3a0d6b1e89b1605395' was completed in 0.10 seconds with score 991.40 (1 unrouted and 0 violations).
+2026-12-16 13:35:55.074 INFO   [3F2F7E\2C5653] Auto-routing pass #3 on board 'c21c49bbd7b7ee6ab751ed438215ae8e' was completed in 0.03 seconds with score 991.40 (1 unrouted and 0 violations).
+2026-12-16 13:35:55.164 INFO   [3F2F7E\2C5653] Auto-routing pass #4 on board '07833b5ab7e256e4aadc251a743eb215' was completed in 0.08 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-16 13:35:55.183 INFO   [3F2F7E\2C5653] Auto-routing pass #5 on board 'e39e4a5fb5d9f3da2987a7c99119a686' was completed in 0.01 seconds with score 1000.00 (0 unrouted and 0 violations).
+2026-12-16 13:35:55.214 INFO   [3F2F7E\2C5653] Auto-routing stage completed: started with 155 unrouted nets, completed in 2.46 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 69.8 MB peak heap usage.
+2026-12-16 13:35:55.228 INFO   [3F2F7E\2C5653] Optimization stage started on board 'c159f5b3be5b3c1bcafe8483c06f7045'. Baseline router score: 1000.00, optimizer score: 575.90, incomplete connections: 0, clearance violations: 0.
+2026-12-16 13:36:03.229 INFO   [3F2F7E\2C5653] Optimizer pass #1 on board 'a888dc075cf25c9ee6efb22b6feecfc5' was completed in 7.97 seconds with the score of 584.81 (0 unrouted and 0 violations).
+2026-12-16 13:36:03.243 INFO   [3F2F7E\2C5653] Optimizer pass #1: optimizer score 575.90 -> 584.81 (IMPROVED, 1.5457%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-12-16 13:36:03.243 INFO   [3F2F7E\2C5653] Stopping optimizer because the improvement in this pass (1.5457%) is below the threshold (2.50%).
+2026-12-16 13:36:03.330 INFO   [3F2F7E\2C5653] Step slide: 6 of 190 tried moves kept in 3 passes, trace length 2565.62 -> 2565.22 mm, bends 330 -> 321, vias 100 -> 100, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 0.08 seconds using 0.08 CPU seconds.
+2026-12-16 13:36:03.343 INFO   [3F2F7E\2C5653] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 575.90, final router score: 1000.00, final optimizer score: 589.24, completed in 8.11 seconds, using 14.13 total CPU seconds, 18.70 GB total allocated, and 137.3 MB peak heap usage.
+2026-12-16 13:36:03.345 INFO   [3F2F7E\2C5653] Job '3F2F7E\2C5653' finished with state: COMPLETED (elapsed: 10.61 seconds, finished at UTC: 2026-12-16T10:06:03.345616Z).
+2026-12-16 13:36:03.377 INFO   Saving output file '/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/reports/routing.ses' (SES)...
+2026-12-16 13:36:03.378 INFO   Successfully saved output file '/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/reports/routing.ses' (54351 bytes).

@@ -1,0 +1,1166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_sch</source>
+    <date>2026-12-16T13:36:12</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Independent NEO reference / Single-channel synchronous MPPT boost card</title>
+        <company/>
+        <rev>neo-cad-cf623d7be160dc2bf4b3</rev>
+        <date/>
+        <source>mppt-boost.kicad_sch</source>
+        <comment number="1" value="ENGINEERING DRAFT / NOT GRID OR MANUFACTURING APPROVED"/>
+        <comment number="2" value="Native pin connectivity; unresolved gates recorded in verification.json"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C301">
+      <value>1u/25V effective&gt;=0.7u</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b3a3b0cd-b5d9-5cd7-ab59-98321b10d6fb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C302">
+      <value>1u/25V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6e552f13-fb01-519a-88ce-228e9a06f8ff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C303">
+      <value>100n/25V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f9af1024-6f46-5ccb-9be9-c57ccae96fee</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C304">
+      <value>100n/10V</value>
+      <footprint>NeoReference:Capacitor_SMD__C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Capacitor_SMD__C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>645c4557-71f3-5a2a-9ec7-6e1697656190</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C305">
+      <value>470u/160V TARGET</value>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1b9cf5cb-0a67-5845-a8d7-1521644d79c1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C306">
+      <value>470u/100V TARGET</value>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e398621c-236e-5106-93ae-82ae399dcb4c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>50c3bb76-95dc-5c90-a546-569952eb08e4</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b9dd33a9-c8eb-592d-8077-01a20d55ac56</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6747ae37-7404-519e-930f-37a2b24f334b</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>Mounting hole 3.2mm</value>
+      <footprint>NeoReference:MountingHole__MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:MountingHole__MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Mechanical__MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ccf74be-91b6-5542-bbde-e7ce97b8991f</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J304">
+      <value>CONTROL / AUXILIARY</value>
+      <footprint>NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x08" description="Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>052cbaf3-3379-562d-b5b5-4c79878446bd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3011">
+      <value>PV INPUT / RATING UNSELECTED / pole 1</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>062086c9-3df7-50c2-b53b-51de84fe7436</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3012">
+      <value>PV INPUT / RATING UNSELECTED / pole 2</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>784c7089-db44-5fef-858b-af9ea2e0841e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3021">
+      <value>80V BUS / RATING UNSELECTED / pole 1</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5e9ed407-1098-5959-8216-34bee0f846ef</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3022">
+      <value>80V BUS / RATING UNSELECTED / pole 2</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e0076b73-4795-55a5-84bc-c24106d7d94e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3031">
+      <value>EXTERNAL 47uH WINDING INTERFACE / pole 1</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8f53aa09-ccc5-518c-8f1a-7c2e82f87308</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3032">
+      <value>EXTERNAL 47uH WINDING INTERFACE / pole 2</value>
+      <footprint>NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</footprint>
+      <fields>
+        <field name="MPN">74650194</field>
+        <field name="Footprint">NeoReference:TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Connector_Generic__Conn_01x01" description="Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="74650194"/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d1af18a-392d-5dae-932e-2095214e4c8e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L301">
+      <value>47uH / &gt;=25A saturation TARGET</value>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__L" description="Inductor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>519e1c51-cbd8-54bf-8244-64bd43422055</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q301">
+      <value>IPT034N15NM6</value>
+      <footprint>NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1</footprint>
+      <fields>
+        <field name="MPN">IPT034N15NM6</field>
+        <field name="Footprint">NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__IPT034N15NM6" description="300A Id, 80V Vds, OptiMOS N-Channel Power MOSFET, 1.2mOhm Ron, Qg (typ) 178.0nC, PG-HSOF-8"/>
+      <property name="MPN" value="IPT034N15NM6"/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="OptiMOS Power MOSFET N-MOS"/>
+      <property name="ki_fp_filters" value="Infineon*PG*HSOF*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>55c80f98-64c6-5466-9eeb-771f2f602b75</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q302">
+      <value>IPT034N15NM6</value>
+      <footprint>NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1</footprint>
+      <fields>
+        <field name="MPN">IPT034N15NM6</field>
+        <field name="Footprint">NeoReference:Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__IPT034N15NM6" description="300A Id, 80V Vds, OptiMOS N-Channel Power MOSFET, 1.2mOhm Ron, Qg (typ) 178.0nC, PG-HSOF-8"/>
+      <property name="MPN" value="IPT034N15NM6"/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="OptiMOS Power MOSFET N-MOS"/>
+      <property name="ki_fp_filters" value="Infineon*PG*HSOF*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ab5d62d1-8fad-54bd-998f-0a5d173c886e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R301">
+      <value>4.7</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e1a597e6-7c60-53f5-8d37-0d5cdc519605</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R302">
+      <value>4.7</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>df1a1d0b-dd55-5a43-a76e-45b6dae6608e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R303">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5a413615-6222-5211-a9a4-428c9cf57402</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R304">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a7da566a-405a-5b9e-8d3c-85a4020c10c1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R305">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5ef9f9c0-951a-5303-9f81-3ab74e51c72d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R306">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>39b75c7d-2e34-5475-be61-880b5376fd61</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R307">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e26b464-366c-5f73-9c40-6894cae25ed5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R308">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>77b9bb6f-8717-5278-996c-9709d6c01f58</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R309">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c98b9e20-b466-5df4-b225-8bb4f9cb6d8c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3010">
+      <value>10k</value>
+      <footprint>NeoReference:Resistor_SMD__R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">NeoReference:Resistor_SMD__R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="Device__R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>35308c31-1816-5e24-99d0-d6aea94fa7d6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U301">
+      <value>UCC27211ADRMR</value>
+      <footprint>NeoReference:Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm</footprint>
+      <fields>
+        <field name="MPN">UCC27211ADRMR</field>
+        <field name="Footprint">NeoReference:Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__UCC27211ADRM" description=""/>
+      <property name="MPN" value="UCC27211ADRMR"/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a7a110a7-766c-55d3-b466-ac94332c3564</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U302">
+      <value>SN74LVC08APWR</value>
+      <footprint>NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <fields>
+        <field name="MPN">SN74LVC08APWR</field>
+        <field name="Footprint">NeoReference:Package_SO__TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="NeoReference" part="NeoReference__SN74LVC08APW" description=""/>
+      <property name="MPN" value="SN74LVC08APWR"/>
+      <property name="Sheetname" value="mppt-boost"/>
+      <property name="Sheetfile" value="mppt-boost.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa388072-716c-56cb-8677-00a6053eafce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x01">
+      <description>Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x01</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Connector_Generic__Conn_01x08">
+      <description>Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x08</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Device__C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Device__L">
+      <description>Inductor</description>
+      <footprints>
+        <fp>Choke_*</fp>
+        <fp>*Coil*</fp>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Inductor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Device__R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="Mechanical__MountingHole">
+      <description>Mounting Hole without connection</description>
+      <footprints>
+        <fp>MountingHole*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole without connection</field>
+      </fields>
+    </libpart>
+    <libpart lib="NeoReference" part="NeoReference__IPT034N15NM6">
+      <description>300A Id, 80V Vds, OptiMOS N-Channel Power MOSFET, 1.2mOhm Ron, Qg (typ) 178.0nC, PG-HSOF-8</description>
+      <docs>http://www.infineon.com/dgdl/Infineon-IPT012N08N5-DS-v02_01-EN.pdf?fileId=5546d4624a75e5f1014aca59127a1eb9</docs>
+      <footprints>
+        <fp>Infineon*PG*HSOF*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">IPT034N15NM6</field>
+        <field name="Footprint">Package_TO_SOT_SMD:Infineon_PG-HSOF-8-1</field>
+        <field name="Datasheet">http://www.infineon.com/dgdl/Infineon-IPT012N08N5-DS-v02_01-EN.pdf?fileId=5546d4624a75e5f1014aca59127a1eb9</field>
+        <field name="Description">300A Id, 80V Vds, OptiMOS N-Channel Power MOSFET, 1.2mOhm Ron, Qg (typ) 178.0nC, PG-HSOF-8</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="NeoReference__SN74LVC08APW">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC08APW</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1A" type="input"/>
+        <pin num="2" name="1B" type="input"/>
+        <pin num="3" name="1Y" type="output"/>
+        <pin num="4" name="2A" type="input"/>
+        <pin num="5" name="2B" type="input"/>
+        <pin num="6" name="2Y" type="output"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="3Y" type="output"/>
+        <pin num="9" name="3A" type="input"/>
+        <pin num="10" name="3B" type="input"/>
+        <pin num="11" name="4Y" type="output"/>
+        <pin num="12" name="4A" type="input"/>
+        <pin num="13" name="4B" type="input"/>
+        <pin num="14" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="NeoReference" part="NeoReference__UCC27211ADRM">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">UCC27211ADRM</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="HB" type="power_in"/>
+        <pin num="3" name="HO" type="output"/>
+        <pin num="4" name="HS" type="passive"/>
+        <pin num="5" name="HI" type="input"/>
+        <pin num="6" name="LI" type="input"/>
+        <pin num="7" name="VSS" type="power_in"/>
+        <pin num="8" name="LO" type="output"/>
+        <pin num="9" name="EP_VSS" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="NeoReference">
+      <uri>${KIPRJMOD}/lib/NeoReference.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="3V3_LV" class="Default">
+      <node ref="C304" pin="1" pintype="passive"/>
+      <node ref="J304" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U302" pin="14" pinfunction="VCC_14" pintype="power_in"/>
+    </net>
+    <net code="2" name="30_GH" class="Default">
+      <node ref="Q301" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R301" pin="2" pintype="passive"/>
+      <node ref="R303" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="30_GL" class="Default">
+      <node ref="Q302" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R302" pin="2" pintype="passive"/>
+      <node ref="R304" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="30_HB" class="Default">
+      <node ref="C301" pin="1" pintype="passive"/>
+      <node ref="U301" pin="2" pinfunction="HB_2" pintype="power_in"/>
+    </net>
+    <net code="5" name="30_HO" class="Default">
+      <node ref="R301" pin="1" pintype="passive"/>
+      <node ref="U301" pin="3" pinfunction="HO_3" pintype="output"/>
+    </net>
+    <net code="6" name="30_LO" class="Default">
+      <node ref="R302" pin="1" pintype="passive"/>
+      <node ref="U301" pin="8" pinfunction="LO_8" pintype="output"/>
+    </net>
+    <net code="7" name="30_PERMITTED_H" class="Default">
+      <node ref="R309" pin="1" pintype="passive"/>
+      <node ref="U301" pin="5" pinfunction="HI_5" pintype="input"/>
+      <node ref="U302" pin="3" pinfunction="1Y_3" pintype="output"/>
+    </net>
+    <net code="8" name="30_PERMITTED_L" class="Default">
+      <node ref="R3010" pin="1" pintype="passive"/>
+      <node ref="U301" pin="6" pinfunction="LI_6" pintype="input"/>
+      <node ref="U302" pin="6" pinfunction="2Y_6" pintype="output"/>
+    </net>
+    <net code="9" name="30_VALID" class="Default">
+      <node ref="U302" pin="2" pinfunction="1B_2" pintype="input"/>
+      <node ref="U302" pin="5" pinfunction="2B_5" pintype="input"/>
+      <node ref="U302" pin="8" pinfunction="3Y_8" pintype="output"/>
+    </net>
+    <net code="10" name="BIAS12_LV" class="Default">
+      <node ref="C302" pin="1" pintype="passive"/>
+      <node ref="C303" pin="1" pintype="passive"/>
+      <node ref="J304" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
+      <node ref="U301" pin="1" pinfunction="VDD_1" pintype="power_in"/>
+    </net>
+    <net code="11" name="BOOST_SW" class="Default">
+      <node ref="C301" pin="2" pintype="passive"/>
+      <node ref="J3032" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="L301" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="Q301" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="Q302" pin="3" pinfunction="D_3" pintype="passive"/>
+      <node ref="R303" pin="2" pintype="passive"/>
+      <node ref="U301" pin="4" pinfunction="HS_4" pintype="passive"/>
+    </net>
+    <net code="12" name="FAULT_N" class="Default">
+      <node ref="J304" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="R308" pin="1" pintype="passive"/>
+      <node ref="U302" pin="10" pinfunction="3B_10" pintype="input"/>
+    </net>
+    <net code="13" name="GATE_ENABLE" class="Default">
+      <node ref="J304" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="R307" pin="1" pintype="passive"/>
+      <node ref="U302" pin="9" pinfunction="3A_9" pintype="input"/>
+    </net>
+    <net code="14" name="LV80_P" class="Default">
+      <node ref="C305" pin="1" pintype="passive"/>
+      <node ref="J3021" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="Q301" pin="3" pinfunction="D_3" pintype="passive"/>
+    </net>
+    <net code="15" name="LV_GND" class="Default">
+      <node ref="C302" pin="2" pintype="passive"/>
+      <node ref="C303" pin="2" pintype="passive"/>
+      <node ref="C304" pin="2" pintype="passive"/>
+      <node ref="C305" pin="2" pintype="passive"/>
+      <node ref="C306" pin="2" pintype="passive"/>
+      <node ref="J3012" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J3022" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J304" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J304" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
+      <node ref="Q302" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="R3010" pin="2" pintype="passive"/>
+      <node ref="R304" pin="2" pintype="passive"/>
+      <node ref="R305" pin="2" pintype="passive"/>
+      <node ref="R306" pin="2" pintype="passive"/>
+      <node ref="R307" pin="2" pintype="passive"/>
+      <node ref="R308" pin="2" pintype="passive"/>
+      <node ref="R309" pin="2" pintype="passive"/>
+      <node ref="U301" pin="7" pinfunction="VSS_7" pintype="power_in"/>
+      <node ref="U301" pin="9" pinfunction="EP_VSS_9" pintype="passive"/>
+      <node ref="U302" pin="12" pinfunction="4A_12" pintype="input"/>
+      <node ref="U302" pin="13" pinfunction="4B_13" pintype="input"/>
+      <node ref="U302" pin="7" pinfunction="GND_7" pintype="power_in"/>
+    </net>
+    <net code="16" name="PV_P" class="Default">
+      <node ref="C306" pin="1" pintype="passive"/>
+      <node ref="J3011" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J3031" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="L301" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="17" name="PWM_H_PERMITTED" class="Default">
+      <node ref="J304" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R305" pin="1" pintype="passive"/>
+      <node ref="U302" pin="1" pinfunction="1A_1" pintype="input"/>
+    </net>
+    <net code="18" name="PWM_L_PERMITTED" class="Default">
+      <node ref="J304" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="R306" pin="1" pintype="passive"/>
+      <node ref="U302" pin="4" pinfunction="2A_4" pintype="input"/>
+    </net>
+    <net code="19" name="unconnected-(U302-4Y-Pad11)" class="Default">
+      <node ref="U302" pin="11" pinfunction="4Y_11" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "pcb",
+    "export",
+    "step",
+    "--force",
+    "--board-only",
+    "--output",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/mechanics/hv-control/native-board.step",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/hv-control/hv-control.kicad_pcb"
+  ],
+  "returncode": 0
+}

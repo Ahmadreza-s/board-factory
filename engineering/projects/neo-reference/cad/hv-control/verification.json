@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "board_id": "hv-control",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "status": "native-cad-checked-reference",
+  "native_checks_passed": true,
+  "factory_approved": false,
+  "grid_approved": false,
+  "physical_testing": "not-performed",
+  "counts": {
+    "erc_errors": 0,
+    "erc_warnings": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "unconnected_items": 0,
+    "schematic_parity_issues": 0,
+    "component_count": 50,
+    "mounting_features": 4,
+    "tracks": 603,
+    "vias": 100,
+    "copper_length_mm": 2565.2246632165225,
+    "layers": 4
+  },
+  "connectivity": {
+    "intended_node_count": 200,
+    "schematic_node_count": 200,
+    "pcb_node_count": 200,
+    "expected_placed_node_count": 200,
+    "schematic_matches_intent": true,
+    "pcb_matches_intent": true,
+    "mismatches": []
+  },
+  "unresolved_gates": [
+    "PWM/ADC/PLL and grid-control firmware is not commissioned.",
+    "No physical, EMC, thermal, surge or isolation qualification.",
+    "Value/package-only passives and headers need procurement selection.",
+    "ISO7742 barrier layout and creepage/clearance under applicable safety conditions require independent review."
+  ],
+  "scope": "Detailed domain-referenced controller and signal/auxiliary interfaces; external power stages and auxiliary supply required.",
+  "source_pcb_sha256": "3f3a0386c6df8d306067c083721e30d4abd90edf70eefed63fd161a670c1689e",
+  "source_schematic_sha256": "cad25637686387494b006d07aca1716ac90962afc4ee9b65f1d339df9c97c888"
+}

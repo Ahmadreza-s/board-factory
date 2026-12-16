@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "board_id": "lv-control",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "status": "native-cad-checked-reference",
+  "native_checks_passed": true,
+  "factory_approved": false,
+  "grid_approved": false,
+  "physical_testing": "not-performed",
+  "counts": {
+    "erc_errors": 0,
+    "erc_warnings": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "unconnected_items": 0,
+    "schematic_parity_issues": 0,
+    "component_count": 72,
+    "mounting_features": 4,
+    "tracks": 851,
+    "vias": 139,
+    "copper_length_mm": 3467.106812901998,
+    "layers": 4
+  },
+  "connectivity": {
+    "intended_node_count": 283,
+    "schematic_node_count": 283,
+    "pcb_node_count": 283,
+    "expected_placed_node_count": 283,
+    "schematic_matches_intent": true,
+    "pcb_matches_intent": true,
+    "mismatches": []
+  },
+  "unresolved_gates": [
+    "PWM/ADC/PLL and grid-control firmware is not commissioned.",
+    "No physical, EMC, thermal, surge or isolation qualification.",
+    "Value/package-only passives and headers need procurement selection."
+  ],
+  "scope": "Detailed domain-referenced controller and signal/auxiliary interfaces; external power stages and auxiliary supply required.",
+  "source_pcb_sha256": "52a472c60c1eb7a7e081ec5caf77f4603eeb55fe347a396121b016f60cceeb94",
+  "source_schematic_sha256": "d8894707ef4c05177146ab67e302a790c5e3e4316a8af51dba0dcfba505e9c02"
+}

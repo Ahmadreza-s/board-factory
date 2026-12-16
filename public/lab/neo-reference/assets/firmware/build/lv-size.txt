@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  15000	    136	   2136	  17272	   4378	/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/firmware/build/lv.elf

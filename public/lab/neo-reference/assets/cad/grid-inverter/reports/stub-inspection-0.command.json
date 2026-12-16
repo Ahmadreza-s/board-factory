@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "pcb",
+    "drc",
+    "--format",
+    "json",
+    "--output",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/grid-inverter/reports/stub-inspection-0.json",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/grid-inverter/grid-inverter.kicad_pcb"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.774
+}

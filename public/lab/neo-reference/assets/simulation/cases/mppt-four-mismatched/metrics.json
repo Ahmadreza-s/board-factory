@@ -1,0 +1,323 @@
+{
+  "id": "mppt-four-mismatched",
+  "stage": "mppt",
+  "status": "passed",
+  "expected_outcome": "pass",
+  "parameters": {
+    "voltages": [
+      16,
+      20,
+      40,
+      55
+    ],
+    "irradiance": [
+      1,
+      0.75,
+      0.5,
+      0.9
+    ],
+    "enabled": true
+  },
+  "measurement": {
+    "start_s": 0.007,
+    "stop_s": 0.008,
+    "maximum_step_s": 2.5e-08,
+    "aliases": [
+      "pv1_v",
+      "pv1_a",
+      "l1_a",
+      "out1_a",
+      "gate1_lo",
+      "gate1_hi",
+      "pv2_v",
+      "pv2_a",
+      "l2_a",
+      "out2_a",
+      "gate2_lo",
+      "gate2_hi",
+      "pv3_v",
+      "pv3_a",
+      "l3_a",
+      "out3_a",
+      "gate3_lo",
+      "gate3_hi",
+      "pv4_v",
+      "pv4_a",
+      "l4_a",
+      "out4_a",
+      "gate4_lo",
+      "gate4_hi"
+    ],
+    "plot": [
+      "pv1_v",
+      "l1_a"
+    ],
+    "boundary": "Stiff ideal 80 V sink; PV1..4 voltage loops independent; MPP targets supplied, P&O firmware not modeled.",
+    "actual_samples": 59415,
+    "published_sampling": {
+      "method": "uniform-time linear interpolation between actual adaptive ngspice samples; not an averaged behavioral replacement",
+      "samples": 10000,
+      "published_vectors": [
+        "time",
+        "pv1_v",
+        "pv1_a",
+        "l1_a",
+        "out1_a",
+        "gate1_lo",
+        "gate1_hi",
+        "pv2_v",
+        "pv2_a",
+        "l2_a",
+        "out2_a",
+        "gate2_lo",
+        "gate2_hi",
+        "pv3_v",
+        "pv3_a",
+        "l3_a",
+        "out3_a",
+        "gate3_lo",
+        "gate3_hi",
+        "pv4_v",
+        "pv4_a",
+        "l4_a",
+        "out4_a",
+        "gate4_lo",
+        "gate4_hi"
+      ],
+      "step_s": 1e-07,
+      "value_significant_digits": 10,
+      "time_significant_digits": 17,
+      "edge_window_s": [
+        0.00714160938813083,
+        0.0071575942057097875
+      ],
+      "edge_stress_window_s": null,
+      "edge_method": "actual adaptive points around largest observed converter current; all gate-overlap checks still use entire private adaptive trace",
+      "audit_limitations": "Fixed-time samples can alias narrow switching input-current pulses. Exact power/edge measurements use full adaptive trace; reproduce or inspect private original for strict audit."
+    }
+  },
+  "metrics": {
+    "channels": [
+      {
+        "channel": 1,
+        "target_vmp_v": 16,
+        "synthetic_peak_power_w": 288,
+        "pv_mean_v": 16.001022929796182,
+        "input_power_w": 287.9988891811822,
+        "output_power_w": 283.51323707278897,
+        "capture_fraction": 0.999996142990216,
+        "measured_stage_efficiency": 0.984424758994222,
+        "inductor_peak_a": 18.58502230043947,
+        "gate_overlap": false,
+        "minimum_gate_deadtime_s": 1.3900516337983504e-07
+      },
+      {
+        "channel": 2,
+        "target_vmp_v": 20,
+        "synthetic_peak_power_w": 270.0,
+        "pv_mean_v": 20.000460569421627,
+        "input_power_w": 269.9790194908002,
+        "output_power_w": 267.49596432212024,
+        "capture_fraction": 0.9999222944103712,
+        "measured_stage_efficiency": 0.9908027847002215,
+        "inductor_peak_a": 14.283499763375639,
+        "gate_overlap": false,
+        "minimum_gate_deadtime_s": 1.409046866771707e-07
+      },
+      {
+        "channel": 3,
+        "target_vmp_v": 40,
+        "synthetic_peak_power_w": 360.0,
+        "pv_mean_v": 40.00052193475373,
+        "input_power_w": 359.9914743600893,
+        "output_power_w": 358.7001654171463,
+        "capture_fraction": 0.9999763176669146,
+        "measured_stage_efficiency": 0.9964129457642341,
+        "inductor_peak_a": 9.978161348368134,
+        "gate_overlap": false,
+        "minimum_gate_deadtime_s": 1.4178261613113224e-07
+      },
+      {
+        "channel": 4,
+        "target_vmp_v": 55,
+        "synthetic_peak_power_w": 891.0,
+        "pv_mean_v": 55.00456837734794,
+        "input_power_w": 890.9594466162924,
+        "output_power_w": 887.3756306862286,
+        "capture_fraction": 0.9999544855401711,
+        "measured_stage_efficiency": 0.9959775768205,
+        "inductor_peak_a": 17.161532350128414,
+        "gate_overlap": false,
+        "minimum_gate_deadtime_s": 1.4213517495007683e-07
+      }
+    ],
+    "input_power_w": 1808.9288296483642,
+    "output_power_w": 1797.084997498284,
+    "conditional_ac_budget_w": 1633.121784
+  },
+  "checks": [
+    {
+      "id": "channel-1-no-overlap",
+      "actual": false,
+      "passed": true,
+      "criterion": "No simultaneous high/low gate commands in actual samples"
+    },
+    {
+      "id": "channel-1-deadtime",
+      "actual": 1.3900516337983504e-07,
+      "passed": true,
+      "criterion": "Actual gate threshold crossings preserve at least80% of specified deadtime; not physical driver timing"
+    },
+    {
+      "id": "channel-1-mpp-actuator",
+      "actual": 16.001022929796182,
+      "passed": true,
+      "criterion": "Known synthetic MPP reference tracked within3.5%; outerMPPT algorithm not simulated"
+    },
+    {
+      "id": "channel-1-capture",
+      "actual": 0.999996142990216,
+      "passed": true,
+      "criterion": "Measured PV power at least94% of exact synthetic curve maximum"
+    },
+    {
+      "id": "channel-1-power-transfer",
+      "actual": 283.51323707278897,
+      "passed": true,
+      "criterion": "Positive boost output power below source input (within1.5% numerical allowance)"
+    },
+    {
+      "id": "channel-1-current",
+      "actual": 18.58502230043947,
+      "passed": true,
+      "criterion": "Model inductor peak below declared25A target; not a hot saturation test"
+    },
+    {
+      "id": "channel-2-no-overlap",
+      "actual": false,
+      "passed": true,
+      "criterion": "No simultaneous high/low gate commands in actual samples"
+    },
+    {
+      "id": "channel-2-deadtime",
+      "actual": 1.409046866771707e-07,
+      "passed": true,
+      "criterion": "Actual gate threshold crossings preserve at least80% of specified deadtime; not physical driver timing"
+    },
+    {
+      "id": "channel-2-mpp-actuator",
+      "actual": 20.000460569421627,
+      "passed": true,
+      "criterion": "Known synthetic MPP reference tracked within3.5%; outerMPPT algorithm not simulated"
+    },
+    {
+      "id": "channel-2-capture",
+      "actual": 0.9999222944103712,
+      "passed": true,
+      "criterion": "Measured PV power at least94% of exact synthetic curve maximum"
+    },
+    {
+      "id": "channel-2-power-transfer",
+      "actual": 267.49596432212024,
+      "passed": true,
+      "criterion": "Positive boost output power below source input (within1.5% numerical allowance)"
+    },
+    {
+      "id": "channel-2-current",
+      "actual": 14.283499763375639,
+      "passed": true,
+      "criterion": "Model inductor peak below declared25A target; not a hot saturation test"
+    },
+    {
+      "id": "channel-3-no-overlap",
+      "actual": false,
+      "passed": true,
+      "criterion": "No simultaneous high/low gate commands in actual samples"
+    },
+    {
+      "id": "channel-3-deadtime",
+      "actual": 1.4178261613113224e-07,
+      "passed": true,
+      "criterion": "Actual gate threshold crossings preserve at least80% of specified deadtime; not physical driver timing"
+    },
+    {
+      "id": "channel-3-mpp-actuator",
+      "actual": 40.00052193475373,
+      "passed": true,
+      "criterion": "Known synthetic MPP reference tracked within3.5%; outerMPPT algorithm not simulated"
+    },
+    {
+      "id": "channel-3-capture",
+      "actual": 0.9999763176669146,
+      "passed": true,
+      "criterion": "Measured PV power at least94% of exact synthetic curve maximum"
+    },
+    {
+      "id": "channel-3-power-transfer",
+      "actual": 358.7001654171463,
+      "passed": true,
+      "criterion": "Positive boost output power below source input (within1.5% numerical allowance)"
+    },
+    {
+      "id": "channel-3-current",
+      "actual": 9.978161348368134,
+      "passed": true,
+      "criterion": "Model inductor peak below declared25A target; not a hot saturation test"
+    },
+    {
+      "id": "channel-4-no-overlap",
+      "actual": false,
+      "passed": true,
+      "criterion": "No simultaneous high/low gate commands in actual samples"
+    },
+    {
+      "id": "channel-4-deadtime",
+      "actual": 1.4213517495007683e-07,
+      "passed": true,
+      "criterion": "Actual gate threshold crossings preserve at least80% of specified deadtime; not physical driver timing"
+    },
+    {
+      "id": "channel-4-mpp-actuator",
+      "actual": 55.00456837734794,
+      "passed": true,
+      "criterion": "Known synthetic MPP reference tracked within3.5%; outerMPPT algorithm not simulated"
+    },
+    {
+      "id": "channel-4-capture",
+      "actual": 0.9999544855401711,
+      "passed": true,
+      "criterion": "Measured PV power at least94% of exact synthetic curve maximum"
+    },
+    {
+      "id": "channel-4-power-transfer",
+      "actual": 887.3756306862286,
+      "passed": true,
+      "criterion": "Positive boost output power below source input (within1.5% numerical allowance)"
+    },
+    {
+      "id": "channel-4-current",
+      "actual": 17.161532350128414,
+      "passed": true,
+      "criterion": "Model inductor peak below declared25A target; not a hot saturation test"
+    }
+  ],
+  "private_adaptive_trace": {
+    "path": "dist/lab/neo-reference-raw/neo-switching-xd3w8fm6/mppt-four-mismatched/native.tsv.gz",
+    "bytes": 9566706,
+    "sha256": "48f366d5433233131e458535a926e7d9451e9055432afc62a5eeff119b2e67c4",
+    "uncompressed_bytes": 37194416,
+    "uncompressed_sha256": "18a20685405a24b99bc02754a4a47f5a953e4185ea406ff7c5712e8d14078d46",
+    "published": false,
+    "reproduce_command": "python3 scripts/lab/neo-reference-simulate.py --case mppt-four-mismatched --output dist/lab/neo-reference-reproduce/mppt-four-mismatched"
+  },
+  "raw_trace_sha256": "18a20685405a24b99bc02754a4a47f5a953e4185ea406ff7c5712e8d14078d46",
+  "files": {
+    "deck": "cases/mppt-four-mismatched/circuit.cir",
+    "log": "cases/mppt-four-mismatched/ngspice.log",
+    "waveform": "cases/mppt-four-mismatched/waveform.csv",
+    "raw_waveform": "cases/mppt-four-mismatched/audit-waveform.tsv.gz",
+    "edge_waveform": "cases/mppt-four-mismatched/edge-waveform.tsv.gz",
+    "metrics": "cases/mppt-four-mismatched/metrics.json",
+    "plot": "cases/mppt-four-mismatched/waveform.svg"
+  }
+}

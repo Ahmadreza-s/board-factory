@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Users/ahmadreza/Projects/board-factory/.tools/apps/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "pcb",
+    "export",
+    "drill",
+    "--format",
+    "excellon",
+    "--excellon-separate-th",
+    "--output",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/lv-control/cam",
+    "/Users/ahmadreza/Projects/board-factory/engineering/projects/neo-reference/cad/lv-control/lv-control.kicad_pcb"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.377
+}

@@ -1,0 +1,116 @@
+Independent reference synchronous boost; synthetic PV I/V curve, not a module model
+Vbus bus 0 80
+Vcarrier car 0 PULSE(0 1 0 1.98e-06 1.98e-06 2e-08 4e-06)
+Cbus bus 0 2200u ic=80
+* Channel 1: analytic synthetic knee Vmp=16V, Imp=18A, Voc=17.4459V.
+Bpv1 0 src1 I=18.40909090909091*max(0,1-pow(max(v(pv1)/17.445884556962735,0),44))
+Vpv1 src1 pv1 0
+Cpv1 pv1 0 47u ic=16
+Rpv1 pv1 0 1meg
+L1 pv1 lx1 4.7e-05 ic=18
+Rl1 lx1 sw1 .006
+Sl1 sw1 0 gl1 0 SWLV
+Sh1 sw1 out1 gh1 0 SWLV
+Dl1 0 sw1 DLV
+Dh1 sw1 out1 DLV
+Vout1 out1 bus 0
+Berr1 0 integ1 I=20*(v(pv1)-16)
+Cint1 integ1 0 1 ic=0
+Rint1 integ1 0 1g
+Bcmd1 cmd1 0 V=min(.94,max(.04,1-16/80+0.0378788+.02*(v(pv1)-16)+v(integ1)))
+Bgl1 gl1 0 V=5*1*(v(car)<v(cmd1)-0.0378788)
+Bgh1 gh1 0 V=5*1*(v(car)>v(cmd1)+0.0378788)
+
+* Channel 2: analytic synthetic knee Vmp=20V, Imp=13.5A, Voc=21.8074V.
+Bpv2 0 src2 I=13.806818181818182*max(0,1-pow(max(v(pv2)/21.80735569620342,0),44))
+Vpv2 src2 pv2 0
+Cpv2 pv2 0 47u ic=20
+Rpv2 pv2 0 1meg
+L2 pv2 lx2 4.7e-05 ic=13.5
+Rl2 lx2 sw2 .006
+Sl2 sw2 0 gl2 0 SWLV
+Sh2 sw2 out2 gh2 0 SWLV
+Dl2 0 sw2 DLV
+Dh2 sw2 out2 DLV
+Vout2 out2 bus 0
+Berr2 0 integ2 I=20*(v(pv2)-20)
+Cint2 integ2 0 1 ic=0
+Rint2 integ2 0 1g
+Bcmd2 cmd2 0 V=min(.94,max(.04,1-20/80+0.0378788+.02*(v(pv2)-20)+v(integ2)))
+Bgl2 gl2 0 V=5*1*(v(car)<v(cmd2)-0.0378788)
+Bgh2 gh2 0 V=5*1*(v(car)>v(cmd2)+0.0378788)
+
+* Channel 3: analytic synthetic knee Vmp=40V, Imp=9.0A, Voc=43.6147V.
+Bpv3 0 src3 I=9.204545454545455*max(0,1-pow(max(v(pv3)/43.614711392406839,0),44))
+Vpv3 src3 pv3 0
+Cpv3 pv3 0 47u ic=40
+Rpv3 pv3 0 1meg
+L3 pv3 lx3 4.7e-05 ic=9
+Rl3 lx3 sw3 .006
+Sl3 sw3 0 gl3 0 SWLV
+Sh3 sw3 out3 gh3 0 SWLV
+Dl3 0 sw3 DLV
+Dh3 sw3 out3 DLV
+Vout3 out3 bus 0
+Berr3 0 integ3 I=20*(v(pv3)-40)
+Cint3 integ3 0 1 ic=0
+Rint3 integ3 0 1g
+Bcmd3 cmd3 0 V=min(.94,max(.04,1-40/80+0.0378788+.02*(v(pv3)-40)+v(integ3)))
+Bgl3 gl3 0 V=5*1*(v(car)<v(cmd3)-0.0378788)
+Bgh3 gh3 0 V=5*1*(v(car)>v(cmd3)+0.0378788)
+
+* Channel 4: analytic synthetic knee Vmp=55V, Imp=16.2A, Voc=59.9702V.
+Bpv4 0 src4 I=16.568181818181817*max(0,1-pow(max(v(pv4)/59.970228164559401,0),44))
+Vpv4 src4 pv4 0
+Cpv4 pv4 0 47u ic=55
+Rpv4 pv4 0 1meg
+L4 pv4 lx4 4.7e-05 ic=16.2
+Rl4 lx4 sw4 .006
+Sl4 sw4 0 gl4 0 SWLV
+Sh4 sw4 out4 gh4 0 SWLV
+Dl4 0 sw4 DLV
+Dh4 sw4 out4 DLV
+Vout4 out4 bus 0
+Berr4 0 integ4 I=20*(v(pv4)-55)
+Cint4 integ4 0 1 ic=0
+Rint4 integ4 0 1g
+Bcmd4 cmd4 0 V=min(.94,max(.04,1-55/80+0.0378788+.02*(v(pv4)-55)+v(integ4)))
+Bgl4 gl4 0 V=5*1*(v(car)<v(cmd4)-0.0378788)
+Bgh4 gh4 0 V=5*1*(v(car)>v(cmd4)+0.0378788)
+
+.model SWLV SW(Ron=.004 Roff=100meg Vt=2.5 Vh=.05)
+.model DLV D(Is=1n N=1 Rs=.004 Cjo=20p)
+.options reltol=.002 abstol=1n method=gear
+.control
+set wr_vecnames
+set wr_singlescale
+set numdgt=17
+tran 2.5e-08 0.008 0.007 2.5e-08 uic
+let pv1_v = v(pv1)
+let pv1_a = i(Vpv1)
+let l1_a = i(L1)
+let out1_a = i(Vout1)
+let gate1_lo = v(gl1)
+let gate1_hi = v(gh1)
+let pv2_v = v(pv2)
+let pv2_a = i(Vpv2)
+let l2_a = i(L2)
+let out2_a = i(Vout2)
+let gate2_lo = v(gl2)
+let gate2_hi = v(gh2)
+let pv3_v = v(pv3)
+let pv3_a = i(Vpv3)
+let l3_a = i(L3)
+let out3_a = i(Vout3)
+let gate3_lo = v(gl3)
+let gate3_hi = v(gh3)
+let pv4_v = v(pv4)
+let pv4_a = i(Vpv4)
+let l4_a = i(L4)
+let out4_a = i(Vout4)
+let gate4_lo = v(gl4)
+let gate4_hi = v(gh4)
+wrdata native.tsv pv1_v pv1_a l1_a out1_a gate1_lo gate1_hi pv2_v pv2_a l2_a out2_a gate2_lo gate2_hi pv3_v pv3_a l3_a out3_a gate3_lo gate3_hi pv4_v pv4_a l4_a out4_a gate4_lo gate4_hi
+quit
+.endc
+.end

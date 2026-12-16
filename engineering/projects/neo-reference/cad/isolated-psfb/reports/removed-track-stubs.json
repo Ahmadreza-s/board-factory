@@ -1,0 +1,12 @@
+{
+  "removed": [
+    {
+      "uuid": "1fd60492-87da-4501-8936-30028c1d7731",
+      "net": "PSFB_A",
+      "length_mm": 1.5434,
+      "reason": "Native DRC identifies an actual dangling route end; physical track removed and full terminal/connectivity checks repeated."
+    }
+  ],
+  "source_pcb_sha256": "7b1cf57c582fce0da923a6ce9c38c28c81e967dccede5aa7925e4d806b67a131",
+  "scope": "Geometry cleanup only; no native finding was filtered from final verification."
+}

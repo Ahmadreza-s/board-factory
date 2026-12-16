@@ -4,3 +4,7 @@
 
 # Preserve checksum-pinned upstream CAD bytes, including original notice spacing.
 engineering/library/v1/models3d/*.step -text whitespace=-blank-at-eol
+
+# Native reference reports and upstream CAD are fingerprinted byte for byte.
+engineering/projects/neo-reference/** -text whitespace=-blank-at-eol,-blank-at-eof
+public/lab/neo-reference/** -text whitespace=-blank-at-eol,-blank-at-eof

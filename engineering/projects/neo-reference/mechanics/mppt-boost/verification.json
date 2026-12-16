@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "board_id": "mppt-boost",
+  "source_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+  "source_pcb_sha256": "1565ccada1c4836a66525de4085098ce7881f611a15276836f5b6f9116f7a4c1",
+  "recorded_at": "2026-12-16T10:10:13.945050+00:00",
+  "status": "geometry_checked",
+  "native_geometry_passed": true,
+  "native_readback": {
+    "kicad_version": "10.0.8",
+    "native_reference_count": 29,
+    "board_dimensions_mm": [
+      120.0,
+      100.0,
+      1.6
+    ]
+  },
+  "preview": {
+    "status": "passed",
+    "source_pcb_sha256": "1565ccada1c4836a66525de4085098ce7881f611a15276836f5b6f9116f7a4c1",
+    "design_revision": "neo-cad-cf623d7be160dc2bf4b3",
+    "mesh_nodes": 26,
+    "component_count": 25,
+    "package_model_count": 25,
+    "envelope_count": 0,
+    "vertices": 142674,
+    "triangles": 56006,
+    "mounting_holes_open": 4,
+    "self_contained": true,
+    "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design"
+  },
+  "placement": {
+    "status": "geometry_checked",
+    "method": "Conservative native courtyard AABBs, exact native anchors/mount bores and declared rule-area copper geometry; not assembly qualification",
+    "outside_board_courtyards": [],
+    "courtyard_aabb_overlaps": [],
+    "minimum_courtyard_aabb_gap_mm": 0.3200000000000003,
+    "mounting_clearances": [
+      {
+        "reference": "H4",
+        "x_mm": 4.0,
+        "y_mm": 4.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J304",
+        "courtyard_from_bore_edge_mm": 4.539657970929651,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H2",
+        "x_mm": 116.0,
+        "y_mm": 96.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J3021",
+        "courtyard_from_bore_edge_mm": 5.450049645215264,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H1",
+        "x_mm": 4.0,
+        "y_mm": 96.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "J3011",
+        "courtyard_from_bore_edge_mm": 2.8599999999999937,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      },
+      {
+        "reference": "H3",
+        "x_mm": 116.0,
+        "y_mm": 4.0,
+        "diameter_mm": 3.2,
+        "nearest_component": "R304",
+        "courtyard_from_bore_edge_mm": 47.82388896070401,
+        "screw_head_and_tool_clearance": "pending specification/physical fit"
+      }
+    ],
+    "isolation": {
+      "status": "not_claimed_on_this_board",
+      "safety_qualified": false,
+      "native_rule_areas": 0,
+      "physical_insulation_testing": "pending"
+    },
+    "declared_rule_area_checks": [],
+    "board_dimensions_mm": [
+      120.0,
+      100.0,
+      1.6
+    ],
+    "source_package_xy_outside_native_courtyard": []
+  },
+  "assembly_bounds_mm": [
+    [
+      0,
+      0,
+      -1.400000000002443
+    ],
+    [
+      120.0,
+      100.0,
+      10.140000000002443
+    ]
+  ],
+  "assembly_dimensions_mm": [
+    120.0,
+    100.0,
+    11.540000000004886
+  ],
+  "exterior_only_screen": {
+    "source_exterior_dimensions_mm": [
+      396.0,
+      270.0,
+      45.0
+    ],
+    "axis_aligned_bounding_box_within_source_exterior": true,
+    "interior_dimensions_mm": null,
+    "interior_fit_verified": false,
+    "scope": "Necessary bounding arithmetic only; exterior is not usable interior and no full-power arrangement is qualified"
+  },
+  "maximum_package_height_mm": 8.540000000002443,
+  "package_frame_checked_count": 25,
+  "maximum_native_pad_frame_distance_mm": 0.24250000000000682,
+  "native_pad_frame_distance_screen_limit_mm": 1.0,
+  "source_fingerprints": {
+    "engineering/projects/neo-reference/cad/mppt-boost/design.json": "f214929209f1fc098c57d35d34f51efb90af2e20bafd5fe83a790ecaefeac8d3",
+    "engineering/projects/neo-reference/cad/mppt-boost/fp-lib-table": "358d43bb3085d4e731ba71f9f2dbb28d4b39ab1e1aacc5ccf85e680f96381745",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.kicad_sym": "10060c830dcb5907ff775b074e3d1c9edf265d90c71e1041d5ae7c21867bce55",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Capacitor_SMD__C_0603_1608Metric.kicad_mod": "0aca0a212eca3023888b6afbe66cc257e2929733e10e8bc459be5159f30072cb",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Connector_PinHeader_2.54mm__PinHeader_1x08_P2.54mm_Vertical.kicad_mod": "c7813974ed560fe5d1a6ab1ebe092c0f062e15439c8369102516d9645882f882",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/MountingHole__MountingHole_3.2mm_M3.kicad_mod": "fbfbf1fd838faea96bb513a93da7b670a169ca545d9ce9acef7cfb126b0b1565",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Package_SON__WSON-8-1EP_4x4mm_P0.8mm_EP2.2x3mm.kicad_mod": "071c53603981c97959947db1dd6288c9871c280b910fc5e852d765c2ef46e36a",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Package_SO__TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": "eb1798e27c940abc1ea6193243d697491fe66cc8b4a74b61bc3bcf062df6f4fd",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Package_TO_SOT_SMD__Infineon_PG-HSOF-8-1.kicad_mod": "63b0ee8f4395f2ddb2bea5415d1037ca071d10b0bcbe05a5d4b4828d64133377",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/Resistor_SMD__R_0603_1608Metric.kicad_mod": "9a577efa624abe7b960e4cc5f9ee32c42d7069ef90d0ed30115095e4fa4abd21",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/NeoReference.pretty/TerminalBlock_Wuerth__Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.kicad_mod": "2c5af89d0ca591c8c3334a0ac2efb15ec1ab889daa20d0ae0bce81e0addd2363",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/licenses/CC-BY-SA-4.0.txt": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/licenses/KiCad-LIBRARY-LICENSE.md": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/models/0652e8cdd874-Infineon_PG-HSOF-8-1.step": "0652e8cdd874cda4aea35fe725bb43e669be09363cb60ad1e7000fe2e3e588d6",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/models/081e2b47a2d7-PinHeader_1x08_P2.54mm_Vertical.step": "081e2b47a2d73a4502efc64d77b9002c9a28047b5776a46043c3d9ca37bac9e1",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/models/16777ffd7b6a-Wuerth_REDCUBE-THR_WP-THRBU_74650194_THR.step": "16777ffd7b6a99a3789446daed1d3cc37617970220b2db5c30c3edf49dbd1210",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/models/1875571c326d-R_0603_1608Metric.step": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/models/3ee5786aae56-TSSOP-14_4.4x5mm_P0.65mm.step": "3ee5786aae56190997aa793ba3cfc003fd616782770e29719b4562f012982245",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/models/4857b3dc7176-C_0603_1608Metric.step": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/models/5d00b3b9ec21-WSON-8_4x4mm_P0.8mm.step": "5d00b3b9ec212d15aae0b4defc46fef11777f05b27fa55a6aff06bfa447b2986",
+    "engineering/projects/neo-reference/cad/mppt-boost/lib/provenance.json": "54537d1ffac6248f3cd324aebffe3dc24edb3af0737432a7abfc5d514b189059",
+    "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_pcb": "1565ccada1c4836a66525de4085098ce7881f611a15276836f5b6f9116f7a4c1",
+    "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_prl": "1833bcb3036a695b1fa52e56c718015b47bbc5d5afb3ee5b56fb7d7d20c2b866",
+    "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_pro": "0b6a54c148f8d5d341c644c815fdea03f295a5f0d0726f763d178d7e71f07f4f",
+    "engineering/projects/neo-reference/cad/mppt-boost/mppt-boost.kicad_sch": "ba4ad4a7ee912d54e25c0a003c5fc1e1881371a4e20ffe0fcf7a0ccf3b6f89b4",
+    "engineering/projects/neo-reference/cad/mppt-boost/parts.json": "c2e805f41aa76d89f93d82914398b4cb47da258512b2283f97c5d594f47e66b4",
+    "engineering/projects/neo-reference/cad/mppt-boost/power-conductor-screen.json": "44f79d1f1ceb53da94cd8817042019a4c7b4e084a8ee328b31978321f51ebceb",
+    "engineering/projects/neo-reference/cad/mppt-boost/power-copper-plan.json": "e3871f55e91daaac701a9ce600b425a96a2c04a864bc87b6d6b0343c1a1bf4de",
+    "engineering/projects/neo-reference/cad/mppt-boost/preview/pcb-bottom.svg": "d3fcc28baf5fb79b97de625653ff477d9d13ad99bc4af0ef2865f364adb83c6d",
+    "engineering/projects/neo-reference/cad/mppt-boost/preview/pcb-top.svg": "13a2985b5ab305b70e8cc8fe93e8ef8e443591abf020aca7a9a70bfdef94eb4b",
+    "engineering/projects/neo-reference/cad/mppt-boost/preview/schematic-regions.json": "541fdc129ee17b7980455ffa751666c1a6767470dcd33d8251c0445d48d7d342",
+    "engineering/projects/neo-reference/cad/mppt-boost/preview/schematic.svg": "11bd66c94e9cc60ca0dba42103d27710ff3e0cc6fe2be2222a3881830bf2d71f",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/connectivity.json": "e8886dfc50c7010fd2a3e0e07742aa1b232a248bda3de5167f94d3f5b454a7c9",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/drc.command.json": "bbb9e6d3bfec6b354c8558cd0ed43aa5d41052b6a70773d80c0843164185a6da",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/drc.json": "e645ca74ceb0f2d6aac0ef88ad55c4e9d43aad09a145c9c25ae653b8dd23c32b",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/drc.log": "0ea39e039a4792b03dda1ac133ea9d2de0da0e1ca26a972c47c321167ec38629",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/erc.command.json": "4c785192d53b53369d2df59ed4c08d50c298767838d69c60955abfd313bf2108",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/erc.json": "0be5b4d86c16a5a1aa4823b49bc184e9e354f321ef1747caa63d1e398ff9d529",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/erc.log": "c153c103579a53eef2c276f2063776c8c12ea729543d9114a7927c66213e83a8",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/netlist.command.json": "9705e70ee59002bfb2fbe294cb37990cdfd5101fa8ec1052450c5e3acf57642c",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/netlist.log": "ab0c2a8aec9bf3f0b80c9efdeff9eee52c377a6d3a4b37632e89621ce1015cec",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/netlist.xml": "2be962d3ea07378498ef630c7652f8e444a9b5694c44efe13556121c43c68549",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/pcb-readback.json": "f214929209f1fc098c57d35d34f51efb90af2e20bafd5fe83a790ecaefeac8d3",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/preview-bottom.command.json": "8c0c60bad1d0f29b9c1d332fef7e59d89d4ab6da7194bb0bf58897094c233985",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/preview-bottom.log": "2a72b67595eade9977697f039316a877e8f001e9ba0cf753019c77e2133198f0",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/preview-schematic.command.json": "9e52254ffde18bf769cf4378f7047f7434779ffa9ca1b4b4d900c2b55da6ea77",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/preview-schematic.log": "52e166bd72bd5fe5794861d12b5c8c12d9007069ba092a054906925e7ee8481b",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/preview-top.command.json": "e5f8acd778af931a7d8fe2eaa653fd359263616236881e4fee8a374b1862b17e",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/preview-top.log": "e47c96f381d43e9c727b2367946ba24fec687fa186e91fbba3295a0acf7f0f59",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/removed-track-stubs.json": "fb99e189623bfb55aaa86e9fd88a0706b637ca8d05995f36c80d538638183907",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/routing-status.json": "5656235d369304ace45becc0967a0b6b83aa2516f92b0ccf2d2da51897aa9aa2",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/signal-routing-policy.json": "b8f6a0e2b6b46b81b0ab08358cfa93c67c960877ce1777762abb306009b1a210",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/signal-routing.command.json": "6342a4bc6fc1dbfbeaaa5fa8610ba75605472ebe92a8835a5e145b9843285ef6",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/signal-routing.dsn": "2f247365c2cf1d5d83f8a5587491a3a48aa838f4846ab73172d2bd33f977efd2",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/signal-routing.log": "48b51b079a0b7de1e497749f25ac02d0612db8a40b95cda0c54860bb76c1b62b",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/signal-routing.ses": "1026509885bd8616aba670160bd576e178f83ebdb32b6b8f978694b9324c3dc0",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/stub-inspection-0.command.json": "d79b427e009f07a499555eccab2eeffd0bcf1d50288ea6969faca86ddfdff9fc",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/stub-inspection-0.json": "ae0ddd24677cb54f7cf8a6f2cd3f32b79a98d07e9f6f67bc9eb862161f15460a",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/stub-inspection-0.log": "f4a22a3746ab3dedcece22733de918328fad5e64d96f64dc31ea90b74e27effd",
+    "engineering/projects/neo-reference/cad/mppt-boost/reports/via-annular-reinforcement.json": "7104436211d3e256d0fd8216269af13723b1a2c1314bb924f069ae7f84c61f0d",
+    "engineering/projects/neo-reference/cad/mppt-boost/schematic-positions.json": "0f4429138205179ae60170df79e07be3da0c161fde211731531d7058b6aa0e4b",
+    "engineering/projects/neo-reference/cad/mppt-boost/sym-lib-table": "9ddcc657a7c06d15bf0bd8b43a5f2ce2dbc36c84cc6ead597fcf4039fcfc137d",
+    "engineering/projects/neo-reference/cad/mppt-boost/verification.json": "c856d1ac723420d3758b3e3d21aeecf92184fa417e5e7bc11836c1116f930cb2",
+    "engineering/projects/neo-reference/specification.json": "3ea3be18aa9fc76bd9e02d3ed78452136bfa47e0a26b1d0f3375f1aa1e56a836",
+    "scripts/engineering/assembly_preview.py": "40330c29de9dce7dce68660b0b79d2308a48944af46d714cb909b9c3b95f6a02",
+    "scripts/engineering/common.py": "1e442c09d5b6773ae8ba251d1e43c08e9b408f48a5eeb59743cb8c26d4d5c924",
+    "scripts/engineering/pilot_sexpr.py": "63c7fd10591a5f666f0774d2a9e6b7b065a50ee5b8124f31d4ccbc04bb9fa6d9",
+    "scripts/lab/neo-reference-mechanics.py": "fc58cbddcca834ab4ecb81d8a2b1d18f9f406ab3d219a8849ba380628f4b2638"
+  },
+  "artifacts": [
+    {
+      "path": "mechanics/mppt-boost/board-assembly.glb",
+      "board_id": "mppt-boost",
+      "bytes": 4014284,
+      "sha256": "60e7ffc5ae92775381038039cb850df94ef671fccbbfbb1a10c2b5b969e2d92a",
+      "media_type": "model/gltf-binary",
+      "public": true,
+      "preview_kind": "assembly"
+    },
+    {
+      "path": "mechanics/mppt-boost/board.step",
+      "board_id": "mppt-boost",
+      "bytes": 259573,
+      "sha256": "e58c3a727f911802348db6a94c4491cedf9f0e0ebbae1592de009a873fbd6654",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/mppt-boost/assembly.step",
+      "board_id": "mppt-boost",
+      "bytes": 4216069,
+      "sha256": "ba13f5b71bb312cd9fb6cecfd059b01a21c8de214785dcbc2269035ce8664b52",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/mppt-boost/board.stl",
+      "board_id": "mppt-boost",
+      "bytes": 1085084,
+      "sha256": "98aa4c20653fe58919c56017fa3e9abbbaa724475743d0b11a4eb170ae995206",
+      "media_type": "model/stl",
+      "public": true,
+      "preview_kind": "stl"
+    },
+    {
+      "path": "mechanics/mppt-boost/native-board.step",
+      "board_id": "mppt-boost",
+      "bytes": 112574,
+      "sha256": "251b94d70e375dd6623ff8d8bdd2a8e57286b9652d6cd3db6026980ee215c9fb",
+      "media_type": "model/step",
+      "public": true,
+      "preview_kind": "step"
+    },
+    {
+      "path": "mechanics/mppt-boost/assembly.FCStd",
+      "board_id": "mppt-boost",
+      "bytes": 610989,
+      "sha256": "e89ae46b471950868251bcb29c6325d360318b5d0d3d975fba1b993af6c8cd13",
+      "media_type": "application/x-freecad",
+      "public": false,
+      "private_reason": "Native FreeCAD ZIP container; inspectable native source stays private"
+    },
+    {
+      "path": "mechanics/mppt-boost/assembly-contract.json",
+      "board_id": "mppt-boost",
+      "bytes": 56328,
+      "sha256": "df760d15be8aeecade47400fc8cd80ee8ca835eea156c97fef8f19eb445007b4",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/mppt-boost/native-readback.json",
+      "board_id": "mppt-boost",
+      "bytes": 920291,
+      "sha256": "9a8cd7fb18268cf55dab2d9d91d4d02b6b0e13fe7eab0957a4ac9acd889dc670",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/mppt-boost/native-render.json",
+      "board_id": "mppt-boost",
+      "bytes": 1214,
+      "sha256": "1de469b91ca5f808a6cf3b876c49faba6866bf6442d993b4df5bb0d2acb59724",
+      "media_type": "application/json",
+      "public": true
+    },
+    {
+      "path": "mechanics/mppt-boost/modeled-boq.csv",
+      "board_id": "mppt-boost",
+      "bytes": 10428,
+      "sha256": "00eef3ea4269bf3e85b1ef5ab23a8e1c38272814f7d1529170eac5560c8ff708",
+      "media_type": "text/csv",
+      "public": true
+    },
+    {
+      "path": "mechanics/mppt-boost/README.md",
+      "board_id": "mppt-boost",
+      "bytes": 1829,
+      "sha256": "c9c91d87f22bae6ddea4e9c8890230d75ad4b6ad1cf540ed37fff00093c35fb3",
+      "media_type": "text/markdown",
+      "public": true
+    }
+  ],
+  "scope": "Independent NEO reference PCB placement only: native PCB and sourced generic package geometry or explicitly declared envelopes; not manufacturer internal CAD, qualified full-power assembly or qualified insulation/thermal/IP67 design",
+  "engineering_approved": false,
+  "manufacturing_ready": false,
+  "grid_approved": false,
+  "thermal_qualified": false,
+  "insulation_qualified": false,
+  "ip67_qualified": false,
+  "physical_testing": "pending"
+}

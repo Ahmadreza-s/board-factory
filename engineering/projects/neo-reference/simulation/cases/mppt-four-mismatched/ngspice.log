@@ -1,0 +1,20 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: independent reference synchronous boost; synthetic pv i/v curve, not a module model
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  7.00000e-03
+ Reference value :  7.19679e-03
+ Reference value :  7.39192e-03
+ Reference value :  7.58323e-03
+ Reference value :  7.77700e-03
+ Reference value :  7.96957e-03
+No. of Data Rows : 59415
+ngspice-47 done
+

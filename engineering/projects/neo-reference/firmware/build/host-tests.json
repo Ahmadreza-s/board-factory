@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "fault_injections": 17,
+  "coupled_ready_handshake": true,
+  "grid_power_derating": true,
+  "mppt_direction_reversal": true,
+  "protocol_crc_replay": true,
+  "unloaded_pv_negative_probe_and_timeout": true,
+  "pwm_deadtime_contract": true,
+  "physical_hil": false
+}
