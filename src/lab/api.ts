@@ -1,3 +1,4 @@
+import { requestWorker } from './worker-rpc.js';
 import Ajv2020 from 'ajv/dist/2020';
 import schema from '../../engineering/contracts/lab.schema.json';
 import type {
@@ -380,19 +381,8 @@ export async function signOutPreview(): Promise<void> {
   if (!isReadOnlyPreview) return;
   const worker = navigator.serviceWorker?.controller;
   if (!worker) throw new Error('The protected preview session is unavailable. Reload this page.');
-  await new Promise<void>((resolve, reject) => {
-    const channel = new MessageChannel();
-    const timer = setTimeout(() => {
-      channel.port1.close();
-      reject(new Error('The preview could not confirm sign-out. Reload and try again.'));
-    }, 5000);
-    channel.port1.onmessage = (event) => {
-      if (event.data?.type !== 'protected-pages:logged-out') return;
-      clearTimeout(timer);
-      channel.port1.close();
-      resolve();
-    };
-    worker.postMessage({ type: 'protected-pages:logout' }, [channel.port2]);
-  });
+  const response = await requestWorker(worker, { type: 'protected-pages:logout' }, 5000);
+  if (response.type !== 'protected-pages:logged-out')
+    throw Error('Sign-out could not be confirmed.');
   window.location.replace(basePath + '/');
 }

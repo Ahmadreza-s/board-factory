@@ -1,3 +1,4 @@
+import { requestWorker } from './worker-rpc.js';
 import type { LabRun } from './contracts.generated';
 
 export const previewExportRoleIds = [
@@ -165,43 +166,12 @@ async function workerRequest(message: Record<string, unknown>): Promise<Record<s
   );
   const worker = navigator.serviceWorker?.controller;
   ensure(worker, 'Unlock the protected preview before reviewing downloads.');
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel();
-    const timer = setTimeout(() => {
-      channel.port1.close();
-      reject(new Error('The protected download session did not respond. Reload and review again.'));
-    }, 10000);
-    channel.port1.onmessage = (event) => {
-      clearTimeout(timer);
-      channel.port1.close();
-      if (!event.data || typeof event.data !== 'object') {
-        reject(new Error('The protected download session returned an invalid response.'));
-        return;
-      }
-      if (event.data.error) {
-        reject(
-          new Error(
-            typeof event.data.error === 'string'
-              ? event.data.error
-              : 'The protected download request was rejected.',
-          ),
-        );
-        return;
-      }
-      if (event.data.type !== message.type) {
-        reject(new Error('The protected download session returned an unrelated response.'));
-        return;
-      }
-      resolve(event.data);
-    };
-    try {
-      worker.postMessage(message, [channel.port2]);
-    } catch (reason) {
-      clearTimeout(timer);
-      channel.port1.close();
-      reject(reason);
-    }
-  });
+  const response = await requestWorker(worker, message, 10000);
+  ensure(
+    response && response.type === message.type,
+    'The protected download session returned an unrelated response.',
+  );
+  return response;
 }
 
 export async function getPreviewExportStatus(run: LabRun): Promise<PreviewExportStatus> {

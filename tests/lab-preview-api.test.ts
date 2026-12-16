@@ -57,11 +57,20 @@ test('preview sign-out sends no credentials and awaits worker key-clear acknowle
     import assert from 'node:assert/strict';
     let location=null;
     let acknowledged=false;
-    Object.defineProperty(globalThis,'navigator',{configurable:true,value:{serviceWorker:{controller:{postMessage(message,ports){
-      assert.deepEqual(message,{type:'protected-pages:logout'});
+    const container=new EventTarget();
+    const worker={postMessage(message){
+      assert.equal(message.type,'protected-pages:logout');
+      assert.deepEqual(Object.keys(message).sort(),['request_id','type']);
       assert.equal(location,null);
-      setTimeout(()=>{acknowledged=true;ports[0].postMessage({type:'protected-pages:logged-out'});ports[0].close();},5);
-    }}}}});
+      setTimeout(()=>{
+        acknowledged=true;
+        const event=new Event('message');
+        Object.defineProperties(event,{data:{value:{type:'protected-pages:logged-out',request_id:message.request_id}},source:{value:worker}});
+        container.dispatchEvent(event);
+      },5);
+    }};
+    container.controller=worker;
+    Object.defineProperty(globalThis,'navigator',{configurable:true,value:{serviceWorker:container}});
     globalThis.window={location:{replace(value){assert.equal(acknowledged,true);location=value;}}};
     const api=await import('./src/lab/api.ts');
     await api.signOutPreview();

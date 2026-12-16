@@ -4,6 +4,7 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { createExportPolicy } from './export-policy.mjs';
+import { requestWorker } from '../../src/lab/worker-rpc.js';
 import {
   checkedBase,
   checkedFilename,
@@ -124,10 +125,14 @@ export async function buildProtectedPreview({ input, output, base, credentials, 
     );
     await writeFile(join(target, 'index.html'), html);
     await writeFile(join(target, '404.html'), html);
-    await writeFile(join(target, 'gate-login.js'), await readFile(new URL('login.js', templates)));
+    const rpc = requestWorker.toString() + '\n';
+    await writeFile(
+      join(target, 'gate-login.js'),
+      rpc + (await readFile(new URL('login.js', templates), 'utf8')),
+    );
     await writeFile(
       join(target, 'gate-session.js'),
-      await readFile(new URL('session.js', templates)),
+      rpc + (await readFile(new URL('session.js', templates), 'utf8')),
     );
     await writeFile(join(target, '.nojekyll'), '');
   } catch (reason) {

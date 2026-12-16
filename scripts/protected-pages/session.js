@@ -1,3 +1,4 @@
+/* global requestWorker */
 (() => {
   const url = new URL(location.href);
   let hidden = false;
@@ -25,14 +26,8 @@
       lock();
       return;
     }
-    const channel = new MessageChannel();
-    let timeout;
     try {
-      const result = await new Promise((resolve, reject) => {
-        timeout = setTimeout(() => reject(Error('Session unavailable.')), 5000);
-        channel.port1.onmessage = ({ data }) => resolve(data);
-        worker.postMessage({ type: 'protected-pages:status' }, [channel.port2]);
-      });
+      const result = await requestWorker(worker, { type: 'protected-pages:status' }, 5000);
       if (!result?.unlocked) lock();
       else if (hidden) {
         document.documentElement.style.visibility = previousVisibility;
@@ -40,9 +35,6 @@
       }
     } catch {
       lock();
-    } finally {
-      clearTimeout(timeout);
-      channel.port1.close();
     }
   }
   // A restored page must not display a previous decrypted session after sign-out.

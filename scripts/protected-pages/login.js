@@ -1,8 +1,10 @@
+/* global requestWorker */
 const form = document.querySelector('form');
 const username = document.querySelector('#username');
 const password = document.querySelector('#password');
 const submit = form.querySelector('button');
 const feedback = document.querySelector('#feedback');
+const repair = document.querySelector('#repair');
 const base = document.body.dataset.base;
 let worker;
 async function prepare() {
@@ -13,47 +15,79 @@ async function prepare() {
     !globalThis.DecompressionStream
   )
     throw Error('Open this HTTPS preview in a current browser with secure storage support.');
-  const registration = await navigator.serviceWorker.register(base + 'gate-worker.js', {
+  const registration = await navigator.serviceWorker.register(base + 'gate-worker.js?protocol=3', {
     scope: base,
     updateViaCache: 'none',
   });
-  await navigator.serviceWorker.ready;
-  worker = registration.active;
+  worker = registration.installing || registration.waiting || registration.active;
   if (!worker) throw Error('The preview is updating. Reload to sign in.');
+  if (worker.state !== 'activated')
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        cleanup();
+        reject(Error('The preview update timed out. Reset sign-in and try again.'));
+      }, 10000);
+      function cleanup() {
+        clearTimeout(timer);
+        worker.removeEventListener('statechange', changed);
+      }
+      function changed() {
+        if (worker.state === 'activated') {
+          cleanup();
+          resolve();
+        } else if (worker.state === 'redundant') {
+          cleanup();
+          reject(Error('The preview changed. Reset sign-in and try again.'));
+        }
+      }
+      worker.addEventListener('statechange', changed);
+      changed();
+    });
+  await requestWorker(worker, { type: 'protected-pages:status' }, 6000);
+  feedback.textContent = '';
   submit.disabled = false;
 }
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!worker || submit.disabled) return;
   submit.disabled = true;
-  feedback.textContent = '';
-  const channel = new MessageChannel();
-  let timeout;
+  feedback.textContent = 'Unlocking your design studio…';
   try {
-    const result = await new Promise((resolve, reject) => {
-      timeout = setTimeout(() => reject(Error('Sign-in timed out. Please try again.')), 20000);
-      channel.port1.onmessage = ({ data }) => resolve(data);
-      worker.postMessage(
-        { type: 'protected-pages:unlock', username: username.value, password: password.value },
-        [channel.port2],
-      );
-      password.value = '';
-    });
-    if (!result?.ticket) throw Error(result?.error || 'Check your username and password.');
+    const pending = requestWorker(
+      worker,
+      { type: 'protected-pages:unlock', username: username.value.trim(), password: password.value },
+      20000,
+    );
+    password.value = '';
+    const result = await pending;
+    if (!result?.ticket) throw Error('Check your username and password.');
     const target = new URL(location.href);
     if (!target.pathname.startsWith(base)) target.pathname = base;
     target.searchParams.set('__bf_ticket', result.ticket);
     location.replace(target);
   } catch (reason) {
     feedback.textContent = reason.message;
+    repair.hidden = false;
     password.focus();
     submit.disabled = false;
   } finally {
     password.value = '';
-    clearTimeout(timeout);
-    channel.port1.close();
+  }
+});
+repair.addEventListener('click', async () => {
+  repair.disabled = true;
+  submit.disabled = true;
+  try {
+    const scope = new URL(base, location.href).href;
+    const registration = await navigator.serviceWorker.getRegistration(scope);
+    if (registration?.scope === scope) await registration.unregister();
+    location.replace(base);
+  } catch {
+    feedback.textContent = 'Close this preview tab and open it again to reset sign-in.';
+    repair.disabled = false;
   }
 });
 prepare().catch((reason) => {
   feedback.textContent = reason.message || 'The preview could not initialize.';
+  repair.hidden = false;
 });
