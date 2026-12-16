@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "verified_at": "2026-12-16T07:04:47.849934+00:00",
+  "client_timezone": "Asia/Tehran",
+  "source_changes": ["78707fc", "ca04cf4", "03a056b"],
+  "preview_commit": "3a8842c80408cdea8db33ff90b686161085dbbd4",
+  "release": "7892b59d799e44ab195bae8bb3408812",
+  "site": "https://ahmadreza-s.github.io/board-factory-preview/",
+  "user_browser": {
+    "existing_in_app_tab": "2",
+    "login": "passed",
+    "projects_loaded": 5,
+    "left_open": true
+  },
+  "tests": {
+    "typescript_passed": 72,
+    "protected_policy_units_passed": 4,
+    "existing_credentials": "retained and verified",
+    "evidence": {
+      "chromium_https": "66c2b38fc0864d0d8eaabafbea04d0b0f90e88b06a3ba0d32e1aff95ebfbe91a",
+      "webkit_https": "4d5146e3e18ea51a292f8498b29dc0d2c92b4d3501ec70c500ebdb52859d2ab9",
+      "full_local_export_workflow": "ca7bf510145597b5108f2104f1ca3d0c347bc9299897a7ed420823dfdb65cc71",
+      "chromium_local": "66c2b38fc0864d0d8eaabafbea04d0b0f90e88b06a3ba0d32e1aff95ebfbe91a"
+    }
+  }
+}

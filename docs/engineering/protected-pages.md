@@ -85,7 +85,7 @@ The capture merges staged packages into the private export and extends its encry
 
 The packager validates every ZIP's complete bytes and matching alias. It computes `candidate_sha256` over the normalized candidate, including all five role hashes, paths and descriptions. ZIP signatures are checked independently of filename: a renamed unguarded archive is also refused. Both the API alias and its underlying static snapshot filename are guarded, including encoded path variants, HEAD requests and ranges.
 
-The frontend communicates with the unlocked worker through MessageChannel:
+The frontend communicates with the unlocked worker through request-ID-bound replies sent only to the originating client. The receiver checks the responding worker and nonce; legacy MessageChannel requests remain supported for compatibility:
 
 1. `protected-pages:export-status` with `run_id` returns the staged `candidate`, its `candidate_sha256` and a matching session `receipt`, or no receipt.
 2. `protected-pages:export-challenge` with `run_id` returns that candidate, fingerprint, an opaque `challenge` and `expires_at`. The challenge expires after two minutes and belongs to the source browser document.
@@ -103,7 +103,7 @@ A receipt survives reloads in the same login session. A pending challenge does n
 - The service worker imports a non-extractable browser key. Keys and route maps remain in worker memory, never localStorage, sessionStorage or Cache Storage. Only ciphertext may enter the HTTP cache; decrypted responses use `Cache-Control: no-store` and a no-referrer policy.
 - A random, single-use navigation ticket expires after 15 seconds and is removed from the address bar before application scripts execute. Unlocking is per tab. A new tab requires sign-in; page reloads in an unlocked tab retain the session while its worker survives. Sessions expire after four hours, and restarting or updating the worker requires sign-in again.
 - Sign-out clears every protected-preview session and pending ticket in this browser's worker, then notifies the preview tabs. A hidden browser-history snapshot is revealed only after the session is rechecked. Other applications on the shared GitHub Pages origin are unaffected.
-- The frontend signs out with a MessageChannel message `{ "type": "protected-pages:logout" }` and waits for `{ "type": "protected-pages:logged-out" }`, then navigates to the deployment base. The injected session helper also reacts to lock broadcasts and worker replacement.
+- The frontend signs out with a correlated worker request `{ "type": "protected-pages:logout" }` and waits for `{ "type": "protected-pages:logged-out" }`, then navigates to the deployment base. The injected session helper also reacts to lock broadcasts and worker replacement.
 
 This is encrypted static distribution with a shared credential, not a server-managed account system. Anyone with the credentials can decrypt and retain the release. Offline password guessing remains possible against downloaded ciphertext, so the existing strong private password matters. Previously downloaded files or releases cannot be revoked by signing out or replacing the site. Modern HTTPS browsers need Web Crypto, service workers and gzip `DecompressionStream`; localhost is supported for testing.
 
@@ -124,3 +124,9 @@ The no-argument browser test creates disposable credentials and a private fixtur
 `test-exports.mjs` requires actual authorized staged ZIPs, not generated substitutes. It accepts a merged route manifest and static-export directory, or the stager's `exports.json` and its private staging directory. It verifies all actual ZIP CRCs/member paths and byte hashes, creates a disposable encrypted fixture and drives the exact packaged service-worker code in an isolated VM. A controlled clock tests expiry without sleeping. It checks missing/invalid/replayed/cross-document consent, direct-path/alias/HEAD/range gating, same-tab reload scope, changed authenticated bytes, ciphertext tampering, logout/restart/new-login reset and rejection of unguarded ZIP copies. The original source files and backend are never modified. The separate project-release browser acceptance exercises the actual published UI and download flow.
 
 The JSON browser result is written to `dist/protected-pages/acceptance.json`; native-export worker results go to `dist/protected-pages/export-acceptance.json`. Set `PROTECTED_PAGES_REPORT` or `PROTECTED_EXPORT_REPORT` for alternate paths. Reports contain no credential values, navigation tickets or decrypted native contents. Current automated browser qualification uses Chromium; Safari/VoiceOver acceptance is not claimed.
+
+## Recovering an existing browser login
+
+Login waits for the registered worker to activate and respond before enabling submission. Login and session scripts carry the encrypted release ID in their URLs; the worker registration also includes the release ID, so an older page does not retain a cached login handler or an obsolete worker reference after publication. Each request has a fresh random ID and accepts a reply only from its expected worker. No credential is sent over HTTP.
+
+When initialization or sign-in fails, **Reset sign-in** unregisters only this preview's exact scope and reloads the login page. It does not change the password, reset project data, clear another application's registration or grant export consent. Authentication, per-tab unlock, logout, archive checks and canonical review gates keep their existing scope.
